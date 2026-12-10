@@ -4,7 +4,13 @@ const { createContext, runInContext } = require('node:vm');
 const { source } = require('../tpt/source-audit.cjs');
 
 // Pinned official JavaScript, checked against recorded SHA-256 by source().
-const context = createContext({});
+const context = createContext({
+  document: {
+    getElementById: () => ({ textContent: '', style: {} }),
+    getElementsByClassName: () => [{ textContent: '', style: {} }],
+  },
+  format: value => String(value),
+});
 for (const file of ['scripts/break_eternity.js', 'scripts/gold.js']) {
   runInContext(source('dd', file).text, context, { timeout: 5000 });
 }
