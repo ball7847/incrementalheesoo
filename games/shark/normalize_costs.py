@@ -9,12 +9,15 @@ BASE = Path(__file__).resolve().parent
 
 
 def build():
-    raw = json.loads((BASE / "upgrade-cost-samples.json").read_text(encoding="utf-8"))
+    originals = [
+        json.loads((BASE / filename).read_text(encoding="utf-8"))
+        for filename in ("upgrade-cost-samples.json", "extended-cost-samples.json")
+    ]
     result = []
-    for sample in raw["records"]:
+    for sample in (row for origin in originals for row in origin["records"]):
         result.append({
             "id": sample["id"], "game_id": "shark",
-            "version_id": sample["version_id"], "kind": "upgrade",
+            "version_id": sample["version_id"], "kind": sample.get("kind", "upgrade"),
             "name": {"original": sample["name"]},
             "status": "VERIFIED", "basis": "runtime", "observed_on": "2026-12-10",
             "evidence": [sample["source"]],
