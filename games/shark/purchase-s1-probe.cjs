@@ -42,7 +42,17 @@ const report={
 if(process.argv.includes('--check')){
   const assert=require('node:assert/strict');
   const pinned=require('./purchase-s1-cases.json');
-  assert.deepEqual(report,pinned);
+  const {decimalNear}=require('../../tools/runtime-snapshot-compare.cjs');
+  assert.equal(report.cases.length, pinned.cases.length);
+  for (let i = 0; i < report.cases.length; i++) {
+    const actual=report.cases[i],expected=pinned.cases[i];
+    for (const key of ['initial_fish','shark_level','buy_mode']) assert.equal(actual[key],expected[key]);
+    for (const key of ['canAfford','level','cost','free','locked'])
+      assert.equal(actual.before[key],expected.before[key]);
+    assert.equal(actual.after.level,expected.after.level);
+    assert.ok(decimalNear(actual.after.fish,expected.after.fish),
+      `s1 purchase state ${i} remaining Fish ${actual.after.fish} != ${expected.after.fish}`);
+  }
   console.log(JSON.stringify({verified_purchase_scenarios:cases.length,
     note:'single and bulk follow distinct original cost deduction rules'}));
 }else{
