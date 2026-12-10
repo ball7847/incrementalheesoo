@@ -76,3 +76,8 @@ python -m unittest discover -s tests -v
 - [원본 s2/p1 구매 실험](reports/shark-multi-currency-purchase-20261210.md) 및 `node games/shark/purchase-s2-p1-probe.cjs --check`로 최초 상태 8개를 검증한다.
 - Shark `purchase-records.json`에는 s1 2개, s2·p1 각 1개로 총 4개 범위 제한 상호작용이 있다. 비용/해금/잔액 대조 범위를 넘어선 의미는 추정하지 않는다.
 - 후속: Prestige 획득 후 실제 초기화·유지 조건과 p1 비용 증가율 및 bulk 구매를 정책별로 검증.
+
+## Shark 리셋·구매 정책 정적 감사 후속
+
+- [리셋 8종·구매 공식 7종 원본 감사](reports/shark-reset-matrix-20261210.md)를 읽고 `node games/shark/reset-purchase-regression.cjs`의 CI 결과를 먼저 확인한다.
+- 정적 코드 감사와 신규 실행 테스트의 통과 여부를 분리한다. 이후 core의 c1/c2 보존 및 humanoid/black-hole 연쇄 리셋을 조건별 원본 실행으로 확대한다.

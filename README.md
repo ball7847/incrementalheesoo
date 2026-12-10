@@ -66,3 +66,7 @@ Shark 비용 함수 117개(자동화·업그레이드·고유 시스템)를 고�
 ## Shark 다중 재화 구매 실행 검증
 
 s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원본 8개 상태에서 확인했다. [결과](reports/shark-multi-currency-purchase-20261210.md). 6게임 정규화 **2,551개**.
+
+## Shark 리셋 및 구매 정책 정적 감사
+
+[리셋 8종·구매 정책 및 공식 7종](reports/shark-reset-matrix-20261210.md)의 고정 원본 분석과 독립 회귀 테스트를 추가했다. 신규 테스트 결과는 CI에서 확인하며 정규화 합계는 변경하지 않았다.
