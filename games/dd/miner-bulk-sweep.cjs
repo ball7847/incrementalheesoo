@@ -60,6 +60,13 @@ for (const level of [0, 1, 2]) {
     sampledStates: 501, differingPurchaseCounts: differences, examples: first});
 }
 
+const saved = require('./miner-bulk-sweep-summary.json');
+assert.deepEqual(report.map(row => ({
+  platinumUpgradeIndex3: row.platinumUpgradeIndex3,
+  sampledStates: row.sampledStates,
+  differingPurchaseCounts: row.differingPurchaseCounts,
+  firstMismatch: row.examples[0],
+})), saved.results, 'pinned original purchase sweep differs from committed reference');
 const example = report[0];
 assert.ok(example.differingPurchaseCounts > 0, 'pinned original should differ on some prices');
 assert.equal(scenario(66, 0, false).miners, 3);
