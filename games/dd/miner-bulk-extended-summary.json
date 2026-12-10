@@ -1,0 +1,726 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "original": "SHA-256 pinned deployed scripts/gold.js",
+  "scope": "isolated gold 501..2000 integer, platinum upgrade index3 0,1,2, no production timers",
+  "samples": 4500,
+  "results": [
+    {
+      "platinum_upgrade_index3": 0,
+      "gold_from": 501,
+      "gold_to": 2000,
+      "samples": 1500,
+      "equal": 1395,
+      "bulkLower": 105,
+      "bulkHigher": 0,
+      "maxDelta": 1,
+      "totalMissingMiners": 105,
+      "first": [
+        {
+          "gold": 554,
+          "single": {
+            "miners": 14,
+            "gold": 0,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 63.545757121379836,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 555,
+          "single": {
+            "miners": 14,
+            "gold": 1,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 64.54575712137984,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 556,
+          "single": {
+            "miners": 14,
+            "gold": 2,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 65.54575712137984,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 557,
+          "single": {
+            "miners": 14,
+            "gold": 3,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 66.54575712137984,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 558,
+          "single": {
+            "miners": 14,
+            "gold": 4,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 67.54575712137984,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 559,
+          "single": {
+            "miners": 14,
+            "gold": 5,
+            "cost": 75
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 68.54575712137984,
+            "cost": 69
+          },
+          "difference": 1
+        },
+        {
+          "gold": 629,
+          "single": {
+            "miners": 15,
+            "gold": 0,
+            "cost": 83
+          },
+          "bulk": {
+            "miners": 14,
+            "gold": 69.50033283351775,
+            "cost": 75
+          },
+          "difference": 1
+        },
+        {
+          "gold": 630,
+          "single": {
+            "miners": 15,
+            "gold": 1,
+            "cost": 83
+          },
+          "bulk": {
+            "miners": 14,
+            "gold": 70.50033283351775,
+            "cost": 75
+          },
+          "difference": 1
+        }
+      ],
+      "last": [
+        {
+          "gold": 1959,
+          "single": {
+            "miners": 25,
+            "gold": 3,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 189.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1960,
+          "single": {
+            "miners": 25,
+            "gold": 4,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 190.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1961,
+          "single": {
+            "miners": 25,
+            "gold": 5,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 191.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1962,
+          "single": {
+            "miners": 25,
+            "gold": 6,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 192.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1963,
+          "single": {
+            "miners": 25,
+            "gold": 7,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 193.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1964,
+          "single": {
+            "miners": 25,
+            "gold": 8,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 194.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1965,
+          "single": {
+            "miners": 25,
+            "gold": 9,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 195.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1966,
+          "single": {
+            "miners": 25,
+            "gold": 10,
+            "cost": 216
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 196.05346483847597,
+            "cost": 196
+          },
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "platinum_upgrade_index3": 1,
+      "gold_from": 501,
+      "gold_to": 2000,
+      "samples": 1500,
+      "equal": 1392,
+      "bulkLower": 108,
+      "bulkHigher": 0,
+      "maxDelta": 1,
+      "totalMissingMiners": 108,
+      "first": [
+        {
+          "gold": 533,
+          "single": {
+            "miners": 14,
+            "gold": 0,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 58.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 534,
+          "single": {
+            "miners": 14,
+            "gold": 1,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 59.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 535,
+          "single": {
+            "miners": 14,
+            "gold": 2,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 60.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 536,
+          "single": {
+            "miners": 14,
+            "gold": 3,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 61.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 537,
+          "single": {
+            "miners": 14,
+            "gold": 4,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 62.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 538,
+          "single": {
+            "miners": 14,
+            "gold": 5,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 63.527312351821934,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 539,
+          "single": {
+            "miners": 14,
+            "gold": 6,
+            "cost": 71
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 64.52731235182193,
+            "cost": 65
+          },
+          "difference": 1
+        },
+        {
+          "gold": 604,
+          "single": {
+            "miners": 15,
+            "gold": 0,
+            "cost": 78
+          },
+          "bulk": {
+            "miners": 14,
+            "gold": 64.45240702524507,
+            "cost": 71
+          },
+          "difference": 1
+        }
+      ],
+      "last": [
+        {
+          "gold": 1817,
+          "single": {
+            "miners": 25,
+            "gold": 3,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 168.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1818,
+          "single": {
+            "miners": 25,
+            "gold": 4,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 169.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1819,
+          "single": {
+            "miners": 25,
+            "gold": 5,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 170.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1820,
+          "single": {
+            "miners": 25,
+            "gold": 6,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 171.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1821,
+          "single": {
+            "miners": 25,
+            "gold": 7,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 172.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1822,
+          "single": {
+            "miners": 25,
+            "gold": 8,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 173.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1823,
+          "single": {
+            "miners": 25,
+            "gold": 9,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 174.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1824,
+          "single": {
+            "miners": 25,
+            "gold": 10,
+            "cost": 193
+          },
+          "bulk": {
+            "miners": 24,
+            "gold": 175.67244295509795,
+            "cost": 176
+          },
+          "difference": 1
+        }
+      ]
+    },
+    {
+      "platinum_upgrade_index3": 2,
+      "gold_from": 501,
+      "gold_to": 2000,
+      "samples": 1500,
+      "equal": 1355,
+      "bulkLower": 145,
+      "bulkHigher": 0,
+      "maxDelta": 1,
+      "totalMissingMiners": 145,
+      "first": [
+        {
+          "gold": 513,
+          "single": {
+            "miners": 14,
+            "gold": 0,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 53.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 514,
+          "single": {
+            "miners": 14,
+            "gold": 1,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 54.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 515,
+          "single": {
+            "miners": 14,
+            "gold": 2,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 55.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 516,
+          "single": {
+            "miners": 14,
+            "gold": 3,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 56.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 517,
+          "single": {
+            "miners": 14,
+            "gold": 4,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 57.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 518,
+          "single": {
+            "miners": 14,
+            "gold": 5,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 58.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 519,
+          "single": {
+            "miners": 14,
+            "gold": 6,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 59.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        },
+        {
+          "gold": 520,
+          "single": {
+            "miners": 14,
+            "gold": 7,
+            "cost": 66
+          },
+          "bulk": {
+            "miners": 13,
+            "gold": 60.932308412587474,
+            "cost": 61
+          },
+          "difference": 1
+        }
+      ],
+      "last": [
+        {
+          "gold": 1859,
+          "single": {
+            "miners": 26,
+            "gold": 5,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 164.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1860,
+          "single": {
+            "miners": 26,
+            "gold": 6,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 165.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1861,
+          "single": {
+            "miners": 26,
+            "gold": 7,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 166.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1862,
+          "single": {
+            "miners": 26,
+            "gold": 8,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 167.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1863,
+          "single": {
+            "miners": 26,
+            "gold": 9,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 168.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1864,
+          "single": {
+            "miners": 26,
+            "gold": 10,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 169.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1865,
+          "single": {
+            "miners": 26,
+            "gold": 11,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 170.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        },
+        {
+          "gold": 1866,
+          "single": {
+            "miners": 26,
+            "gold": 12,
+            "cost": 187
+          },
+          "bulk": {
+            "miners": 25,
+            "gold": 171.98207546595768,
+            "cost": 172
+          },
+          "difference": 1
+        }
+      ]
+    }
+  ]
+}
