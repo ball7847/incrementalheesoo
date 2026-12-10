@@ -127,3 +127,8 @@ python -m unittest discover -s tests -v
 
 - [원본 layerShown 전체 31×17=527건](reports/tpt-all-layer-visibility-20261210.md) · [고정 JSON](games/tpt/all-layer-shown-samples.json) · `node --expose-internals games/tpt/all-layer-shown-probe.cjs --check`.
 - 최초 31계층에서 p와 a가 표시됨. 업적 a21+player.scShown 모두 필요할 때 sc 표시, t 또는 s 하나면 ab 표시. 초기 15계층 실험과 중복 상태는 교차 회귀한다. 다음 단계는 `doReset`과 `canReset`의 실제 조건·보존 규칙 대조.
+
+## TPT p/t/e/s/m doReset 보존 행렬 (2026-12-10)
+
+- [원본 함수 5종×리셋 주체 13개×상태16개=1,040건](reports/tpt-reset-retention-matrix-20261210.md), [정규 관측 JSON](games/tpt/five-layer-reset-samples.json), `node --expose-internals games/tpt/five-layer-reset-probe.cjs --check`.
+- 직접 `layerDataReset` 호출 560건, 보존 항목이 존재한 호출 165건. s의 q2 보너스는 재설정 주체 q/h에서만 buyables와 spent까지 보존함. 이후 layerDataReset 내부 저장 변형과 다른 23개 doReset 콜백을 확인한다.
