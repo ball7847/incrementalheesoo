@@ -117,3 +117,8 @@ python -m unittest discover -s tests -v
 - [원본 AST 감사](reports/tpt-callback-dependency-audit-20261210.md) · [2,116개 콜백 원시 위치·헬퍼 참조](games/tpt/callback-dependency-samples.json) · `node --expose-internals games/tpt/callback-dependency-probe.cjs --check`.
 - 원본 addLayer 등록 31개에서 최상위/업그레이드/마일스톤/구매 가능/챌린지/클릭 가능/업적 등의 콜백 2,116개와 조건·효과·리셋 헬퍼 참조 1,165건을 정적으로 확보했다. 531개 콘텐츠 후보와 중복 개념이므로 합산하지 않는다.
 - 다음 실행 테스트는 `layerShown`, `doReset`, `onPrestige`, `effect`, `canAfford` 등 각 콜백을 고정 상태에서 실제 호출하고 조건/보존/수치 결과를 별도 분리 검증한다.
+
+## TPT layerShown 원본 실행 105개 상태
+
+- [원본 15종 표시 함수×7개 주입 상태](reports/tpt-layer-shown-runtime-20261210.md), [스냅샷](games/tpt/layer-shown-runtime-samples.json), `node --expose-internals games/tpt/layer-shown-runtime-probe.cjs --check`.
+- `layerShown`은 UI 표시 조건만 검증한다. `canReset`·`onPrestige`·`doReset`과 실제 해금 경로는 검증되지 않았다. p만 해금하면 b/g가 표시되고, q와 ss만 주입하면 ba가 표시되지만 실제 진행에서 해당 주입 상태의 도달 가능성은 별개다.

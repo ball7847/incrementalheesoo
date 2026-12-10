@@ -119,3 +119,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 배포 파일 SHA-256 검증으로 31개 레이어 선언 안의 **2,116개 콜백 함수 표현식**(layer 518, upgrades 602, milestones 125, buyables 486, challenges 46, bars 4, clickables 235, achievements 100)을 식별했다. 관련 헬퍼 호출의 콜백별 정적 참조 1,165개도 위치와 함께 고정. [보고서](reports/tpt-callback-dependency-audit-20261210.md).
 - 함수 본문의 호출 위치 식별과 실제 UI 노출/해금/효과 실행은 분리한다. 기존 531개 콘텐츠 후보 및 정규화 TPT 543개, 전체 2,551개·수식 47개는 변경하지 않았다.
+
+## TPT 동적 콜백 첫 원본 실행 (2026-12-10)
+
+- 기존 2,116개 정적 콜백 지도에서 `layerShown()` 15종을 선택해 7개의 독립 해금·마일스톤·업그레이드 상태에 실행하여 총 **105개 Boolean 관측값**을 확보했다. [분석 보고서](reports/tpt-layer-shown-runtime-20261210.md).
+- UI 표시 판정이 정상 진행 경로 또는 구매 가능 상태의 전수 검증이 아님을 명시. 기존 2,551개 정규화 레코드와 47개 수식 유지.

@@ -39,3 +39,7 @@ node --expose-internals games/tpt/test.cjs
 ## 동적 콜백 위치와 참조 지도
 
 [고정 배포 AST 분석](../../reports/tpt-callback-dependency-audit-20261210.md) · [전체 JSON](callback-dependency-samples.json) · `node --expose-internals games/tpt/callback-dependency-probe.cjs --check`. layer 선언 31개 안에 있는 함수/메서드 2,116개와 관련 헬퍼 참조 1,165건을 확인했다. 효과의 실제 함수 호출이나 최종 해금 여부의 전수 검증은 아니다.
+
+## layerShown 함수 직접 대조
+
+[초반 15계층·7조건의 105개 Boolean 실행 결과](../../reports/tpt-layer-shown-runtime-20261210.md) · [고정 스냅샷](layer-shown-runtime-samples.json) · `node --expose-internals games/tpt/layer-shown-runtime-probe.cjs --check`. 이는 도달 가능성·실제 UI 종단 테스트가 아닌 원본 함수의 개별 상태 실행이다.

@@ -31,3 +31,6 @@
 
 - [x] TPT Rewritten addLayer 31개에서 동적 콜백 2,116개와 조건·효과 헬퍼 호출 1,165개 정적 인덱스 생성
 - [ ] TPT layerShown/doReset/effect/canAfford에 대해 실제 원본 실행 상태를 구성하고 최초 검증 가능 조건들을 점진적으로 확장
+
+- [x] TPT 초기 계층 layerShown 15종 × 상태 7개를 공식 원본 함수로 직접 실행하고 105개 결과 고정
+- [ ] TPT 실제 초기 정상 진행 및 고급 layerShown/canReset/doReset 결합 상태 검증
