@@ -18,7 +18,7 @@ const run=s=>runInContext(s,ctx,{timeout:5000});
 run(source('tpt','js/technical/break_eternity.js').text);
 for(const [file,name] of [[game,'layerDataReset'],[game,'resetBuyables'],[utils,'layOver'],[utils,'getStartBuyables'],[utils,'getStartChallenges'],[utils,'getStartClickables']])
  run(topLevelFunction(file,name));
-const keepDeclaration=mod.text.split('\\n').find(line=>line.trim().startsWith('var alwaysKeepTheseVariables ='));
+const keepDeclaration=mod.text.split(String.fromCharCode(10)).find(line=>line.trim().startsWith('var alwaysKeepTheseVariables ='));
 assert.ok(keepDeclaration,'pinned alwaysKeep array not found');
 run(keepDeclaration);
 ctx.layers={s:{layer:'s',row:2,buyables:{11:{}},clickables:null},
