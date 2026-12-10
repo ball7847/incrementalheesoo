@@ -136,4 +136,4 @@ python -m unittest discover -s tests -v
 ## TPT Space 실제 원본 저장 필드 연쇄 리셋
 
 - [Space doReset + layerDataReset + resetBuyables + layOver 통합 실행 8개 상태](reports/tpt-space-integrated-reset-20261210.md) · [고정 JSON](games/tpt/space-real-reset-samples.json) · `node --expose-internals games/tpt/space-real-reset-probe.cjs --check`.
-- q2에서 q/h 리셋은 `spent=15`, `buyables[11]=3`을 보존하지만 `spentOnBuyables=0`으로 초기화한다. ma 리셋은 q2여도 spent/buyables가 초기화된다. 실제 게임의 getStartBuyables/getStartChallenges/alwaysKeepTheseVariables는 실험 모사이므로 후속 검증 필요.
+- q2에서 q/h 리셋은 `spent=15`, `buyables[11]=3`을 보존하지만 `spentOnBuyables=0`으로 초기화한다. ma 리셋은 q2여도 spent/buyables가 초기화된다. getStartBuyables/getStartChallenges/getStartClickables 및 mod.js의 alwaysKeepTheseVariables는 고정 원본에서 실행·추출한다. 레이어 구매 등록은 index11의 축소 모형이며 다른 필드와 전체 rowReset은 후속 검증 대상.
