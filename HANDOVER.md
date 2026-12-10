@@ -69,3 +69,10 @@ python -m unittest discover -s tests -v
 - [s1 실행 8상태](reports/shark-purchase-paths-20261210.md)의 재현 명령은 `node games/shark/purchase-s1-probe.cjs --check`다. 신규 코드와 기본 세이브를 혼동하지 않는다.
 - `games/shark/purchase-records.json` 2개가 SQLite에 등록되며 `tools/design_readiness_audit.py`가 별도 기록한다.
 - 수식/정밀도보다 더 중요할 수 있는 원본 **구매 명령 단위 소비 규칙** 차이를 발견했다. 다음 단계에 다른 Shark 업그레이드와 자동화의 할인·해금·일괄 구매, 이어서 프레스티지 리셋을 실제 런타임에서 대조한다.
+
+
+## Shark 여러 통화 구매 추가 검증
+
+- [원본 s2/p1 구매 실험](reports/shark-multi-currency-purchase-20261210.md) 및 `node games/shark/purchase-s2-p1-probe.cjs --check`로 최초 상태 8개를 검증한다.
+- Shark `purchase-records.json`에는 s1 2개, s2·p1 각 1개로 총 4개 범위 제한 상호작용이 있다. 비용/해금/잔액 대조 범위를 넘어선 의미는 추정하지 않는다.
+- 후속: Prestige 획득 후 실제 초기화·유지 조건과 p1 비용 증가율 및 bulk 구매를 정책별로 검증.
