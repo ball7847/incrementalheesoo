@@ -17,3 +17,21 @@
 - `python database/query.py records --game dd --kind achievement` 및 `--kind upgrade`로 새 레코드를 조회한다.
 - 다음 마이닝은 DD의 동적 효과·해금 조건을 정적 상수와 연결하고, IMR·Shark·TPT·AD 원본 코드의 동적 분기를 순차 대조한다.
 - `games/dd/*-records.json`의 `data.*_verified: false`를 변경하려면 관련 원본 함수 실행 검증과 근거를 먼저 추가한다.
+
+## 2026-12-10 최신 재개 상태: 2,430개 정규화 레코드
+
+```sh
+python tools/normalize_source_candidates.py tpt --check
+python tools/normalize_source_candidates.py dd --check
+python games/imr/normalize_costs.py
+python tools/design_readiness_audit.py --json
+python tools/inventory_lineage.py --json
+python database/query.py audit
+python -m unittest discover -s tests -v
+```
+
+- TPT: 기존 12개 대표 레코드 + 531개 출처 고정 정적 선언. **동적 콜백 함수 본문/실행 결과**를 후속 마이닝에서 연결한다.
+- DD: 기존 466개 + 초기값 235·고유 계층명 9개. 저장 복구 및 프레스티지 리셋 경로를 통해 **초기값의 실제 유지/초기화**를 대조한다.
+- IMR: 기존 7개 대표 수식 + 955개 런타임 Decimal 비용. 그중 **368개 비유한 엔진 출력**을 구매 가능 금액으로 오해하지 않는다. `numeric_simulation_ready: false`를 유지한다.
+- 마이닝된 전체 2,430개 레코드 중 *자동 밸런싱 적용 가능* 여부는 `tools/design_readiness_audit.py`의 명시적 세 가지 검증 플래그 기준으로 판단하며 현재 0개다. 이는 전체 레코드의 가치 또는 원본 공식 표본검증의 부재를 의미하지 않는다.
+- 향후에는 동적 비용/효과/해금/초기화의 실제 실행 샘플을 늘리고 해당 테스트를 원본 코드 SHA와 연결하라. 검증 성공을 근거 없이 100% 콘텐츠 완료로 표시하지 않는다.
