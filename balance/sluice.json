@@ -1,0 +1,60 @@
+{
+  "name": "수문 연구소",
+  "precision": 48,
+  "currencies": {
+    "flow": {"rate": "1", "softcap_start": "40", "softcap_power": "0.65"},
+    "samples": {"cap": "45"},
+    "permits": {}
+  },
+  "actions": {
+    "channel": {
+      "cost": {"flow": "8"},
+      "ratio": "1.7",
+      "scaling_start": 4,
+      "scaling_ratio": "1.15",
+      "production": {"flow": "1.5"}
+    },
+    "filter": {
+      "cost": {"flow": "30"},
+      "ratio": "1.5",
+      "max_level": 3,
+      "requires": ["collection_unlocked"],
+      "production": {"samples": "0.25"}
+    },
+    "valve": {
+      "cost": {"samples": "8"},
+      "ratio": "2",
+      "max_level": 3,
+      "multiplier": {"flow": "1.5"}
+    }
+  },
+  "milestones": {
+    "first_collection": {"currency": "flow", "threshold": "8"},
+    "collection_unlocked": {"currency": "flow", "threshold": "25", "requires": ["first_collection"]},
+    "automation_unlocked": {"currency": "samples", "threshold": "1", "requires": ["collection_unlocked"]},
+    "review_ready": {"currency": "flow", "threshold": "360", "requires": ["automation_unlocked"]},
+    "two_permits": {"currency": "permits", "threshold": "2"}
+  },
+  "prestiges": {
+    "review": {
+      "currency": "flow",
+      "threshold": "360",
+      "reward": "permits",
+      "exponent": "0.55",
+      "requires": ["review_ready"],
+      "reset_currencies": ["flow", "samples"],
+      "reset_actions": ["channel", "filter", "valve"]
+    }
+  },
+  "boost_by_balance": {"permits": {"flow": "0.22"}},
+  "simulation": {
+    "duration": "600",
+    "step": "0.25",
+    "policy": {
+      "mode": "priority",
+      "priority": ["review", "filter", "valve", "channel"],
+      "manual_interval": "4",
+      "max_per_step": 10
+    }
+  }
+}
