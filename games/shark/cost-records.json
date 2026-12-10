@@ -1,0 +1,1083 @@
+[
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/s1",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"s1\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "100"
+        },
+        {
+          "level": 1,
+          "engine_value": "110.00000000000001"
+        },
+        {
+          "level": 2,
+          "engine_value": "121.00000000000001"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/s2",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"s2\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1000000"
+        },
+        {
+          "level": 1,
+          "engine_value": "10000000"
+        },
+        {
+          "level": 2,
+          "engine_value": "239008986.34043777"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/s3",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"s3\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s3\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1e21"
+        },
+        {
+          "level": 1,
+          "engine_value": "1e24"
+        },
+        {
+          "level": 2,
+          "engine_value": "1.3653458984157978e28"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/s4",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"s4\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s4\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1e135"
+        },
+        {
+          "level": 1,
+          "engine_value": "1e140"
+        },
+        {
+          "level": 2,
+          "engine_value": "7.79957879770099e146"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/s5",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"s5\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s5\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1.0000000008041685e800000"
+        },
+        {
+          "level": 1,
+          "engine_value": "1.0000000021444495e880000"
+        },
+        {
+          "level": 2,
+          "engine_value": "9.999999997319438e967999"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/p1",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"p1\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1"
+        },
+        {
+          "level": 1,
+          "engine_value": "2"
+        },
+        {
+          "level": 2,
+          "engine_value": "5"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/p2",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"p2\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1000"
+        },
+        {
+          "level": 1,
+          "engine_value": "10000"
+        },
+        {
+          "level": 2,
+          "engine_value": "239008.98634043775"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/p3",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"p3\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p3\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1e33"
+        },
+        {
+          "level": 1,
+          "engine_value": "1e39"
+        },
+        {
+          "level": 2,
+          "engine_value": "1e57"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m1",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m1\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "30"
+        },
+        {
+          "level": 2,
+          "engine_value": "90"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m2",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m2\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "20"
+        },
+        {
+          "level": 2,
+          "engine_value": "40"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m3",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m3\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m3\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "30"
+        },
+        {
+          "level": 2,
+          "engine_value": "90"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m4",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m4\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m4\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "20"
+        },
+        {
+          "level": 2,
+          "engine_value": "40"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m5",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m5\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m5\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "40"
+        },
+        {
+          "level": 2,
+          "engine_value": "160"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m6",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m6\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m6\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "100"
+        },
+        {
+          "level": 1,
+          "engine_value": "300"
+        },
+        {
+          "level": 2,
+          "engine_value": "900"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m7",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m7\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m7\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "20"
+        },
+        {
+          "level": 2,
+          "engine_value": "40"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m8",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m8\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m8\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "30"
+        },
+        {
+          "level": 2,
+          "engine_value": "90"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/m9",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"m9\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m9\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "20"
+        },
+        {
+          "level": 2,
+          "engine_value": "40"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/os1",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"os1\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10"
+        },
+        {
+          "level": 1,
+          "engine_value": "100"
+        },
+        {
+          "level": 2,
+          "engine_value": "1023.2929922807516"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/os2",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"os2\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1000"
+        },
+        {
+          "level": 1,
+          "engine_value": "10000"
+        },
+        {
+          "level": 2,
+          "engine_value": "10000000"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/os3",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"os3\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os3\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1000000000000000"
+        },
+        {
+          "level": 1,
+          "engine_value": "1e18"
+        },
+        {
+          "level": 2,
+          "engine_value": "1.9952623149688828e21"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/os4",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"os4\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os4\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1e1000000000000000"
+        },
+        {
+          "level": 1,
+          "engine_value": "1.7782794100389228e2000000000000000"
+        },
+        {
+          "level": 2,
+          "engine_value": "1e4027822200226867"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/t1",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"t1\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"t1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "1"
+        },
+        {
+          "level": 1,
+          "engine_value": "2"
+        },
+        {
+          "level": 2,
+          "engine_value": "4.027822200226872"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "shark/inventory/SHARK_UPGRADES/t2",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "upgrade",
+    "name": {
+      "original": "SHARK_UPGRADES[\"t2\"]"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"t2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "fresh_state_cost_function_sample",
+      "evaluation_arg": "level E(0), E(1), E(2)",
+      "sampled_cost_levels": [
+        {
+          "level": 0,
+          "engine_value": "10000"
+        },
+        {
+          "level": 1,
+          "engine_value": "100000"
+        },
+        {
+          "level": 2,
+          "engine_value": "1023292.9922807516"
+        }
+      ],
+      "number_engine": "pinned deployed break_eternity.js",
+      "numeric_simulation_ready": false,
+      "purchase_rule_verified": false,
+      "effect_verified": false,
+      "runtime_effect_verified": false,
+      "unlock_verified": false
+    },
+    "links": []
+  }
+]
