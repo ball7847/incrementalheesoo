@@ -23,6 +23,8 @@ def classify(record):
                  "static_declaration_only", "initial_state_declaration_only",
                  "static_label_only"):
         return "pinned_static_only"
+    if scope == "fresh_state_cost_function_sample":
+        return "runtime_cost_sample_unvalidated_for_purchase"
     if scope == "runtime_registry_cost_snapshot":
         if not data.get("finite_source_value", False):
             return "nonfinite_runtime_cost"

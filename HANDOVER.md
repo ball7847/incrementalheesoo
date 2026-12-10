@@ -46,3 +46,11 @@ python -m unittest discover -s tests -v
 - Shark `games/shark/analyze.cjs --verify-source`는 대표 공식·등록객체를 검증하며 원래 3×720틱 모델의 느린 전체 재생은 별도 실행한다.
 - AD의 `ad-pinned-runtime.yml`은 커밋 고정 원본의 산출물과 수치 원형 테스트를 실행한다. 게임 전체 후반·엔드게임을 검증한 것이 아니다.
 - 다음 마이닝 작업은 기본 공식의 실행 결과를 게임 상태·업그레이드·해금·리셋과 직접 연결하여 재현 가능 영역을 넓히는 것. 반올림 불일치와 원본 버전 차이를 설계 오류로 섣불리 수정하지 않는다.
+
+
+## Shark 비용 함수 마이닝 추가
+
+- [분석 보고서](reports/shark-cost-probe-20261210.md) 및 `games/shark/upgrade-cost-samples.json`을 확인한다.
+- `python games/shark/normalize_costs.py`로 23개 정규화 비용 레코드를 재생성하고 `node games/shark/upgrade-cost-probe.cjs --check`로 실제 고정 원본의 69개 가격 표본을 비교한다.
+- 가격 함수의 출력값과 실제 구매·할인·해금 정책은 아직 별개다. 자동 시뮬레이터에 무조건 연결하지 않는다.
+- 다음 목표: `SHARK_UPGRADES`의 모든 구매 경로 및 할인·스케일링·리셋 처리를 원본에서 검증하고, 23개 외 업그레이드/자동화 비용으로 확장한다.
