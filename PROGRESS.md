@@ -129,3 +129,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 고정 원본 `layerShown` 31개를 해금/마일스톤/업적/강화 주입 상태 17종에 직접 실행해 **527개** Boolean 결과를 관측하고 고정했다. [보고서](reports/tpt-all-layer-visibility-20261210.md).
 - p와 a의 초기 노출, sc의 a21+scShown AND, ab의 t/s OR을 구분. 중복된 기존 15계층 실험과 대조했다. 도달·재화 획득은 미검증이며 전체 정규화 2,551 및 대표 수식 47 유지.
+
+## TPT 다섯 계층 doReset 직접 호출 행렬
+
+- 고정 원본 `p,t,e,s,m` 콜백 **5개×리셋 계층13개×조건16개=1,040회** 실행. `layerDataReset` 호출 **560개**, 보존 목록 비어 있지 않은 호출 **165개**. `s`의 q2 보존 buyables/spent는 q/h 리셋 주체에서만 생기는 분기를 검증했다. [보고서](reports/tpt-reset-retention-matrix-20261210.md).
+- 전체 계층 리셋과 저장 상태까지 실행한 것은 아니다. 전체 정규화 2,551개·대표 공식47개 유지.
