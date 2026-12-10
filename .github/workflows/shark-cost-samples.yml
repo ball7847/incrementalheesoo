@@ -27,4 +27,4 @@ jobs:
         run: node games/shark/extended-cost-probe.cjs --check
 
       - name: Observe s1 source-executed purchase transitions
-        run: node games/shark/purchase-s1-probe.cjs
+        run: node games/shark/purchase-s1-probe.cjs --check
