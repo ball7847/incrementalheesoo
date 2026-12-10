@@ -5,12 +5,12 @@
 | 게임 | 식별 후보 | 정규화 | 수식 | 이번 실행의 대표 검증 | 성장 모델 |
 |---|---:|---:|---:|---|---|
 | Calculator Evolution | 187 | 187 | 11 | 12개 테스트. 구매, 연구, 프레스티지, 경계·상한·유지 | 180초·3정책, 생산/비용 4조합 |
-| Prestige Tree Rewritten | 531 | 12 | 8 | 원본 11건, 인벤토리·시뮬레이터 검증 | 초기 계층 리셋의 즉시/지연 |
-| DodecaDragons | 820 | 13 | 5 | 원본 8건, 인벤토리·시뮬레이터 검증 | 초기 Gold·Miner, 비용 및 성장 값 변동 |
+| Prestige Tree Rewritten | 531 | 543 | 8 | 원본 11건, 인벤토리·시뮬레이터 검증 | 초기 계층 리셋의 즉시/지연 |
+| DodecaDragons | 820 | 710 | 5 | 원본 8건, 인벤토리·시뮬레이터 검증 | 초기 Gold·Miner, 비용 및 성장 값 변동 |
 | Shark Incremental | 691 | 7 | 7 | 원본 Decimal 32건 | 24초·3정책 |
-| Incremental Mass Rewritten | 1469 | 7 | 7 | 원본 Decimal 27건 | 60초·2정책 |
+| Incremental Mass Rewritten | 1469 | 962 | 7 | 원본 Decimal 27건 | 60초·2정책 |
 | Antimatter Dimensions | 766 | 21 | 9 | 격리 수치 대조 246건, 정책 회귀 3건 | 초기 2티어·3정책, 비용/생산 9조합 |
-| 합계 | 4464 | 247 | 47 | 테스트 단위가 게임마다 달라 합산하지 않음 | 모든 모델은 범위 지정 부분 재현 |
+| 합계 | 4464 | 2430 | 47 | 테스트 단위가 게임마다 달라 합산하지 않음 | 모든 모델은 범위 지정 부분 재현 |
 
 여섯 게임에서 전체 콘텐츠 수, 전수 추출 완료 수, 전수 실행 검증 완료 수, 전체 미분석·접근 불가 콘텐츠 수와 완료율은 미확정이다. 후보별 세부 상태와 아직 대상이 없는 관계는 `python database/query.py audit`로 갱신한다. 이번 색인에서 정규화 관계의 누락 대상은 0개였다.
 
@@ -31,3 +31,12 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 - 신규 453개 레코드는 원본 정적 상수의 값과 출처만 검증 대상으로 삼는다. **실제 효과, 동적 가격 공식, 업적 판정, 초기화 및 후기 성장 검증은 완료하지 않았다.**
 - 6개 게임의 인벤토리와 정규화 ID 대응을 감사했다. 같은 ID만으로는 콘텐츠 전수 검증 여부를 판정할 수 없으며 전수 완료율은 여전히 미확정이다.
 - 신규 Python 테스트·CI는 [PR #2](https://github.com/ball7847/incrementalheesoo/pull/2)에 포함했다. 연구 비용 원본 실행 검증은 별도 [PR #1](https://github.com/ball7847/incrementalheesoo/pull/1)에서 진행한다.
+
+## 2026-12-10 추가 마이닝: 정적 선언·런타임 비용 및 AI 사용 적합성
+
+- **TPT Rewritten**: `games/tpt/declaration-records.json`에 정적 등록 선언 531개를 추가했다. 계층·업그레이드 등의 `static_fields`와 동적 콜백 **이름만** 기록하고 실제 효과/비용 계산은 미검증. 12 → **543**.
+- **DodecaDragons**: 초기 상태 235개와 지옥 계층 명칭 9개를 정규화했다. 이전 비용 상수 153·업적 요구 상수 300을 포함해 466 → **710**.
+- **IMR**: 고정 런타임 레지스트리의 Decimal 비용 속성 **955개**를 정규화했다. 표준 표기 445개, `ee...` 초대형 142개, `(e^Infinity)Infinity` 비유한 368개. 모두 실제 구매 가격과 적용 조건 검증 전에는 시뮬레이터에 자동 투입 금지. 7 → **962**.
+- 총합 **2,430개**, 신규 **1,730개**(기존 700 + TPT 531 + DD 244 + IMR 955). 전체 47개 수식은 기존 값 유지. 6개 게임 콘텐츠 모집단과 전수 검증률은 여전히 **미확정**이다.
+- 재생성·테스트·감사: `tools/normalize_source_candidates.py`, `games/imr/normalize_costs.py`, `tools/design_readiness_audit.py`.
+- [정적 선언 배치](reports/static-declaration-batch-20261210.md) · [IMR 값의 분류](reports/imr-runtime-costs-20261210.md) · [AI 밸런싱 준비 감사](reports/design-readiness-20261210.md).
