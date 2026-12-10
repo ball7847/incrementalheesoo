@@ -111,3 +111,9 @@ python -m unittest discover -s tests -v
 
 - [배포 갱신 주기와 9개 정책 비교](reports/dd-update-cadence-equivalence-20261210.md) · [관측값](games/dd/large-tick-policy-samples.json) · `node --expose-internals games/dd/large-tick-policy-probe.cjs --check`.
 - 배포 `script.js`의 `updateSmall 150ms` / `updateLarge 500ms` 및 실제 Gold 적립 문장을 고정했다. 이번 300초, 9개 시나리오에서 즉시 생산 500ms 모델과 일치. 전체 브라우저 시간루프를 구현했다는 뜻은 아니다.
+
+## Prestige Tree 2,116개 콜백 의존성 감사 (2026-12-10)
+
+- [원본 AST 감사](reports/tpt-callback-dependency-audit-20261210.md) · [2,116개 콜백 원시 위치·헬퍼 참조](games/tpt/callback-dependency-samples.json) · `node --expose-internals games/tpt/callback-dependency-probe.cjs --check`.
+- 원본 addLayer 등록 31개에서 최상위/업그레이드/마일스톤/구매 가능/챌린지/클릭 가능/업적 등의 콜백 2,116개와 조건·효과·리셋 헬퍼 참조 1,165건을 정적으로 확보했다. 531개 콘텐츠 후보와 중복 개념이므로 합산하지 않는다.
+- 다음 실행 테스트는 `layerShown`, `doReset`, `onPrestige`, `effect`, `canAfford` 등 각 콜백을 고정 상태에서 실제 호출하고 조건/보존/수치 결과를 별도 분리 검증한다.
