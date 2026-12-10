@@ -27,3 +27,5 @@
 
 - [조건부 원본 실험](../../reports/shark-conditional-reset-automation-20261210.md) · `node games/shark/conditional-reset-regression.cjs` · `node games/shark/automation-purchase-regression.cjs`.
 - 핵심: Humanoid 목표 3 복원 후 Core 호출이 0~3 탐험 깊이를 다시 0으로 만든다(c2=0 조건). 자동화 구매 역시 목표 단위 가격 차감을 수행한다. 개별 조건별 VM 테스트이며 실제 장기 플레이 재현과 구별한다.
+
+- AUTOMATION 23종 전체의 초기 비용·상한·최소 실행 간격은 [표본 JSON](automation-interval-samples.json)과 `node games/shark/automation-interval-probe.cjs --check`로 고정했다. 해금 후 실제 구매/트리거 전수 검증이 아님.
