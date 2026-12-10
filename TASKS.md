@@ -46,3 +46,6 @@
 
 - [x] DD Fire 강화 6개 native single/bulk × 16 초기 Fire 잔액, 총 96개 실험 및 Fire 500 정확 비용 경계 기록
 - [ ] DD Fire 실제 생산·Dragon unlock과 강화 6종 구매의 장기 성장시간 연결 및 기하급수 역산 오차 확장
+
+- [x] DD Dragon 업그레이드 10단계 및 Dragon/Fire 해금 37개 원본 구매·비차감 경계 검사
+- [ ] DD 실제 UI 단계별 해금 흐름, Fire 생산 및 Dragon 레벨 시간 성장과 연결된 정상 플레이 시뮬레이터 확장
