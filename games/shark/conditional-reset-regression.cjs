@@ -117,4 +117,23 @@ scenario('gates: black-hole threshold6',
  `for(const x in player.humanoid.particle_accel.percent)player.humanoid.particle_accel.percent[x]=E(0);
  player.humanoid.particle_accel.percent[0]=E(3);player.humanoid.particle_accel.percent[1]=E(3);`,'',
  `RESETS["black-hole"].require`,true);
+
+// Interacting evolution goal and core research: validate FINAL state after chained reset.
+scenario('humanoid: goal3 plus core c2=1 retains only first restored depth',
+ humSeed+`player.humanoid.goal=[3];player.research.c2=E(1);`,
+ 'RESETS.humanoid.doReset()',humState,
+ {...humBase,depths:['10935','0','0','0','7290']});
+scenario('humanoid: goal3 plus core c2=2 retains first two restored depths',
+ humSeed+`player.humanoid.goal=[3];player.research.c2=E(2);`,
+ 'RESETS.humanoid.doReset()',humState,
+ {...humBase,depths:['10935','5450','0','0','7290']});
+scenario('humanoid: goal3 plus core c2=3 retains first three restored depths',
+ humSeed+`player.humanoid.goal=[3];player.research.c2=E(3);`,
+ 'RESETS.humanoid.doReset()',humState,
+ {...humBase,depths:['10935','5450','8605','0','7290']});
+scenario('humanoid: goal3 plus core c2=4 retains all restored depths',
+ humSeed+`player.humanoid.goal=[3];player.research.c2=E(4);player.feature=8;`,
+ 'RESETS.humanoid.doReset()',humState,
+ {...humBase,depths:['10935','5450','8605','7236','7290']});
+
 console.log(JSON.stringify({source:'shark original VM SHA-256 pinned',scenarios:results.length,labels:results.map(x=>x.label)}));
