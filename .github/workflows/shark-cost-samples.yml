@@ -25,3 +25,6 @@ jobs:
         run: node games/shark/upgrade-cost-probe.cjs --check
       - name: Inspect extended 94 cost function signatures and defaults
         run: node games/shark/extended-cost-probe.cjs --check
+
+      - name: Observe s1 source-executed purchase transitions
+        run: node games/shark/purchase-s1-probe.cjs
