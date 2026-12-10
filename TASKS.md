@@ -37,3 +37,6 @@
 
 - [x] TPT 31개 계층의 layerShown을 17개 가상 해금 상태에서 527회 원본 실행, 초기 a·sc·ab 조건 확인
 - [ ] TPT doReset 단계별 keep 행렬과 canReset 경계(가상 상태 vs 정상 진행)를 원본 실행으로 검증
+
+- [x] TPT p/t/e/s/m 원본 doReset 1,040회 실행해 layerDataReset 호출과 보존 목록 확인
+- [ ] TPT 다른 doReset 계층과 실제 layerDataReset 필드별 보존 검증, 후반/오프라인 전이 정합성 비교

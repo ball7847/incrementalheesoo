@@ -104,3 +104,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 전체 31계층 표시 판정
 
 [31개 원본 layerShown 메서드 × 17개 조건 = 527개 직접 실행](reports/tpt-all-layer-visibility-20261210.md). 초기 상태에서 p+a 표시, a21과 scShown의 AND, t/s의 OR 분기 확인. 전체 게임 해금 경로는 미검증.
+
+## TPT 리셋 보존 정책 1,040개 실행 상태
+
+[5개 원본 doReset 콜백 × 13개 리셋 주체 × 16개 마일스톤·업적 조건](reports/tpt-reset-retention-matrix-20261210.md). 직접 `layerDataReset` 호출 560건, 보존 165건. 주체 ID와 마일스톤의 복합 조건을 검증했다.
