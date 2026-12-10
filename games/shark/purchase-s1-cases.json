@@ -1,0 +1,144 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source": "SHA-256 verified original js/features/shark.js buySharkUpgrade/buyMaxSharkUpgrade",
+  "scope": "s1 purchase behavior on fresh sandbox states, not broader game progression",
+  "cases": [
+    {
+      "initial_fish": 99,
+      "shark_level": 2,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": false,
+        "fish": "99",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "99",
+        "level": "0"
+      }
+    },
+    {
+      "initial_fish": 100,
+      "shark_level": 2,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": false,
+        "fish": "100",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "100",
+        "level": "0"
+      }
+    },
+    {
+      "initial_fish": 99,
+      "shark_level": 3,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": false,
+        "fish": "99",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "99",
+        "level": "0"
+      }
+    },
+    {
+      "initial_fish": 100,
+      "shark_level": 3,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": true,
+        "fish": "100",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "0",
+        "level": "1"
+      }
+    },
+    {
+      "initial_fish": 1000,
+      "shark_level": 3,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": true,
+        "fish": "1000",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "900",
+        "level": "1"
+      }
+    },
+    {
+      "initial_fish": 1000,
+      "shark_level": 3,
+      "buy_mode": "max",
+      "before": {
+        "canAfford": true,
+        "fish": "1000",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "15.026732419237192",
+        "level": "25"
+      }
+    },
+    {
+      "initial_fish": 10000,
+      "shark_level": 3,
+      "buy_mode": "single",
+      "before": {
+        "canAfford": true,
+        "fish": "10000",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "9900",
+        "level": "1"
+      }
+    },
+    {
+      "initial_fish": 10000,
+      "shark_level": 3,
+      "buy_mode": "max",
+      "before": {
+        "canAfford": true,
+        "fish": "10000",
+        "level": "0",
+        "cost": "100",
+        "free": false,
+        "locked": false
+      },
+      "after": {
+        "fish": "298.2766215127522",
+        "level": "49"
+      }
+    }
+  ]
+}
