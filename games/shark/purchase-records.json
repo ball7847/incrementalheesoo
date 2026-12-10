@@ -100,5 +100,87 @@
         "target_id": "shark/inventory/SHARK_UPGRADES/s1"
       }
     ]
+  },
+  {
+    "id": "shark/interaction/s2-native-purchase",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "interaction",
+    "name": {
+      "original": "s2 original purchase currency and unlock"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s2\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "initial_buy_path_selected_states",
+      "currency": "fish",
+      "initial_cost": "1000000",
+      "required_predicate": "shark_level >= 7",
+      "tested_cases": 4,
+      "verification": {
+        "command": "node games/shark/purchase-s2-p1-probe.cjs --check",
+        "cases": 4
+      },
+      "numeric_simulation_ready": false,
+      "whole_game_unlock_verified": false
+    },
+    "links": [
+      {
+        "relation": "modifies",
+        "target_id": "shark/inventory/SHARK_UPGRADES/s2"
+      }
+    ]
+  },
+  {
+    "id": "shark/interaction/p1-native-purchase",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "kind": "interaction",
+    "name": {
+      "original": "p1 original purchase currency and unlock"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "initial_buy_path_selected_states",
+      "currency": "prestige",
+      "initial_cost": "1",
+      "required_predicate": "prestige.times > 0",
+      "tested_cases": 4,
+      "verification": {
+        "command": "node games/shark/purchase-s2-p1-probe.cjs --check",
+        "cases": 4
+      },
+      "numeric_simulation_ready": false,
+      "whole_game_unlock_verified": false
+    },
+    "links": [
+      {
+        "relation": "modifies",
+        "target_id": "shark/inventory/SHARK_UPGRADES/p1"
+      }
+    ]
   }
 ]
