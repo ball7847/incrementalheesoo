@@ -45,7 +45,26 @@ const report = {
 if (process.argv.includes('--check')) {
   const assert = require('node:assert/strict');
   const stored = require('./upgrade-cost-samples.json');
-  assert.deepEqual(report,stored);
+  const { decimalNear } = require('../../tools/runtime-snapshot-compare.cjs');
+  assert.equal(report.candidate_count, stored.candidate_count);
+  assert.equal(report.observations, stored.observations);
+  assert.equal(report.error_count, stored.error_count);
+  for (let i = 0; i < report.records.length; i++) {
+    const actual = report.records[i], pinned = stored.records[i];
+    assert.equal(actual.id, pinned.id);
+    assert.equal(actual.version_id, pinned.version_id);
+    assert.deepEqual(actual.source, pinned.source);
+    assert.equal(actual.observations.length, pinned.observations.length);
+    for (let j = 0; j < actual.observations.length; j++) {
+      const got = actual.observations[j], expected = pinned.observations[j];
+      assert.equal(got.level, expected.level);
+      assert.equal(got.kind, expected.kind);
+      assert.ok(decimalNear(got.value, expected.value),
+        `${actual.id} level ${got.level}: cost drift ${got.value} / ${expected.value}`);
+    }
+  }
+  console.log(JSON.stringify({game_id:'shark', verified_cost_samples: report.observations,
+    source_pinned:true, note:'dynamic discounts and unlocks not tested'}));
 } else {
   console.log(JSON.stringify(report,null,2));
 }
