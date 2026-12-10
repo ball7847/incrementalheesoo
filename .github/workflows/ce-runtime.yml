@@ -1,0 +1,25 @@
+name: Calculator Evolution pinned runtime
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore and verify deployed CE sources
+        run: python tools/fetch_evidence.py ce --directory ../work
+      - name: Run pinned CE runtime tests
+        run: node --test games/ce/runtime.test.cjs games/ce/research-records.test.cjs
