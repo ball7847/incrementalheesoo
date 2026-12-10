@@ -1,0 +1,42 @@
+name: Antimatter Dimensions pinned source verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ad-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned official source commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../work/ad-pin ../work/ad-deps
+          curl --fail --silent --show-error --location --retry 3 \
+            https://codeload.github.com/IvarK/AntimatterDimensionsSourceCode/tar.gz/0b70035ab849f3d79c3a873e94171c62b3d08cf5 \
+            -o ../work/ad-pin.tar.gz
+          tar -xzf ../work/ad-pin.tar.gz --strip-components=1 -C ../work/ad-pin
+          test -f ../work/ad-pin/src/game.js
+      - name: Install exact pinned analysis dependencies
+        run: npm install --prefix ../work/ad-deps --no-audit --no-fund --save-exact acorn@8.15.0 break_infinity.js@2.0.0
+      - name: Reproduce 766 candidate inventory, formulas, and early trajectories
+        shell: bash
+        env:
+          NODE_PATH: ../work/ad-deps/node_modules
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$(realpath ../work/ad-deps/node_modules)"
+          node games/ad/inventory.cjs ../work/ad-pin | cmp - games/ad/inventory.json
+          node games/ad/verify.cjs ../work/ad-pin
+          node games/ad/model.cjs | cmp - games/ad/growth-sample.json
+          node games/ad/model.cjs --sensitivity | cmp - games/ad/sensitivity.json
