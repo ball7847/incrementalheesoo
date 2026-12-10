@@ -80,3 +80,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## Shark Prestige / Core 보상 곡선
 
 [58개 원본 실행 표본](reports/shark-prestige-core-gain-20261210.md)을 기록했다. 누적 Fish 기반 Prestige 48개 및 누적 Prestige 기반 Core 10개를 주입 상태에서 대조했다. 정규화 합계는 변경하지 않았다.
+
+## DD Miner 구매 정책 확장 검사
+
+[6,003개 원본 상태의 개별·일괄 구매 비교](reports/dd-miner-bulk-expanded-20261210.md)에서 503건의 광부 수 불일치를 관측했다(검사된 조건의 8.38%). 성장 시간의 오차율은 별도 검증 대상이다.
