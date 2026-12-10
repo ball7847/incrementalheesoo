@@ -113,6 +113,7 @@ def populate(connection, root):
         for name, parser in (
             ("records.json", insert_records),
             ("formulas.json", insert_records),
+            ("cost-records.json", insert_records),
             ("inventory.json", insert_inventory),
         ):
             for path in sorted(data_dir.glob(f"**/{name}")):
