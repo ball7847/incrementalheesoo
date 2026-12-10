@@ -2,7 +2,8 @@
 
 const { boot, collect, check, formula, generate } = require('../shark-imr.cjs')
 const game = 'shark'
-const runtime = boot(game, process.argv[2] === '--write' ? process.argv[3] : process.argv[2])
+const sourceArgument = process.argv[2] === '--write' ? process.argv[3] : process.argv[2]
+const runtime = boot(game, sourceArgument?.startsWith('--') ? undefined : sourceArgument)
 const { evaluate } = runtime
 const me = file => `js/modules/${file}.js`
 const feature = file => `js/features/${file}.js`
