@@ -19,7 +19,7 @@ run(source('tpt','js/technical/break_eternity.js').text);
 for(const [file,name] of [[game,'layerDataReset'],[game,'resetBuyables'],[utils,'layOver']])
  run(topLevelFunction(file,name));
 run('var alwaysKeepTheseVariables=[]; function getStartChallenges(){return []}; function getStartBuyables(){return {11:new Decimal(0)}}; function getStartClickables(){return []}');
-ctx.layers={s:{row:2,buyables:{11:{}},clickables:null},
+ctx.layers={s:{layer:'s',row:2,buyables:{11:{}},clickables:null},
  q:{row:3},h:{row:3},ma:{row:6}};
 run('Object.assign(layers.s,({'+getMethod('startData')+','+getMethod('doReset')+'}))');
 const cases=[
