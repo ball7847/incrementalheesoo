@@ -40,3 +40,19 @@ python -m unittest discover -s tests -p 'test_inventory_lineage.py' -v
 7. IMR과 Shark의 런타임 등록 객체는 동적 효과가 실제 실행되었는지 별도로 확인한다.
 
 이 문서는 코드 원본의 새로운 효과를 발견했다고 주장하지 않는다. **기존 기록 간 추적 가능성의 결함을 확인한 감사**다.
+
+## 후속 DodecaDragons 정규화 (동일 PR)
+
+원본 배포와 연결된 `games/dd/inventory.json`에 있는 153개 비용 상수(`cost_constant`), 300개 업적 요구 상수(`requirement_constant`)를 구분해 구조화했다. 데이터는 기존 정적 인벤토리에서 변환했으며 새로운 원본 실행 검증 결과가 아니다.
+
+- 신규 파일: `games/dd/cost-records.json` 153개, `games/dd/achievement-records.json` 300개.
+- 재현 도구: `python games/dd/normalize_costs.py`, `python games/dd/normalize_achievements.py`.
+- 정규화 레코드: DD 13 → 466개; 전체 6개 게임 247 → 700개(기존 247 + 신규 453).
+- 원본 인벤토리와 ID로 직접 연결 가능한 DD 후보: 신규 453개. 그 외 대표 13개는 다른 이름 공간이다.
+- `data.scope`는 각각 `static_constant_only`, `static_requirement_constant_only`이다.
+- **효과, 동적 구매 비용 공식, 해금·달성 판정은 아직 검증하지 않았다.** 각 필드에 false를 기록하여 완료 여부를 혼동하지 않도록 했다.
+- 기존 게임 원본·기존 레코드·수치 공식은 변경하지 않았다.
+- 신규 정규화 레코드는 통합 SQLite 재생성 시 자동 포함된다.
+
+**검증:** 신규 레코드 453개의 ID 중복 0, DD 기존 13종과 충돌 0, 신규 레코드 출처의 기존 배포 증거 해시 불일치 0(구조·해시 교차검사). Python 테스트는 GitHub Actions 실행 여부를 별도 확인해야 한다.
+
