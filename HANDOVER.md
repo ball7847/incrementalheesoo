@@ -142,3 +142,8 @@ python -m unittest discover -s tests -v
 
 - [Fire 강화 1~6 × 잔액 16종](reports/dd-fire-native-purchase-20261210.md) · [고정 결과 JSON](games/dd/fire-native-buy-samples.json) · `node --expose-internals games/dd/fire-native-buy-probe.cjs --check`.
 - Fire 강화4에서 보유 Fire=500(첫 비용)일 때 개별 구매는 1레벨, `fireBuyMax`는 0레벨이 되는 원본 실행 경계 확인. 같은 레벨에서도 잔액이 달라진다. 후속은 원본 역산 함수의 반올림, Fire 생산/Dragon 해금 비용과 결합한다.
+
+## DD Dragon 단계 37개 원본 실행 (2026-12-10)
+
+- [단계 업그레이드 1~10 및 Dragon/Fire 탭 해금 37건](reports/dd-dragon-threshold-audit-20261210.md) · [고정 JSON](games/dd/dragon-threshold-samples.json) · `node --expose-internals games/dd/dragon-threshold-probe.cjs --check`.
+- upgradeDragon 1~4는 Gold 소비, 5~10은 **보유 문턱만 충족하면 차감 없음**. 직접 함수 호출에는 현재 stage 검사가 없지만 UI/정상 진행에서 건너뛰기 가능성은 미검증. 후기 비용 모델에서 require와 spend 구분.
