@@ -30,6 +30,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node --test tools/runtime-snapshot-compare.test.cjs
           case "${{ matrix.game }}" in
             tpt) node --expose-internals games/tpt/test.cjs ;;
             dd) node --expose-internals games/dd/test.cjs; node --expose-internals games/dd/miner-bulk-sweep.cjs ;;
