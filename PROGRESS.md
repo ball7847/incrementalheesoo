@@ -79,3 +79,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 - s2 Fish 구매: Shark Lv.7 필요, 시작 비용 1e6 Fish인 조건에서 4개 상태 실행 검증. p1 Prestige Shards 구매: 최초 Prestige를 1회 수행한 상태가 필요하고 시작 비용 1 Shard인 조건에서 4개 상태 검증.
 - 실제 원본 구매·잔액·해금 결과 8개를 고정해 구매 상호작용 2개를 추가했다. [결과](reports/shark-multi-currency-purchase-20261210.md).
 - Shark 정규화 **128개**, 6개 게임 합계 **2,551개**, 기존 수학 공식 47개 유지. 프레스티지 리셋의 정확한 보존 범위는 미완료.
+
+## Shark 리셋·구매 정책 정적 감사
+
+- 고정 원본 resets.js, shark.js, currency.js 등에서 리셋 8종의 진입·지급·초기화 연쇄와 구매 공식 7종, 무차감 조건을 정적 대조했다. [보고서](reports/shark-reset-matrix-20261210.md).
+- 6개 독립 원본 실행 회귀 사례를 작성했다. 이번 기록은 실행 성공을 선언하지 않는다. 정규화 레코드 2,551개 및 대표 수식 47개 유지.
