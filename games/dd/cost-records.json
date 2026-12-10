@@ -1,0 +1,4783 @@
+[
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 50,
+      "cost_base": 1.8,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 100,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 100,
+      "cost_base": 1.4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 500,
+      "cost_base": 1.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 5,
+      "cost_constant": 500,
+      "cost_base": 2.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/fireUpgradeInitialCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "fireUpgradeInitialCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L8 fireUpgradeInitialCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "fireUpgradeInitialCosts",
+      "index": 6,
+      "cost_constant": 20000000,
+      "cost_base": 5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 0,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 1,
+      "cost_constant": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 2,
+      "cost_constant": 8,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 3,
+      "cost_constant": 12,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 4,
+      "cost_constant": 30,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 5,
+      "cost_constant": 100,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 6,
+      "cost_constant": 300,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 7,
+      "cost_constant": 1500,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 8,
+      "cost_constant": 4000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 9,
+      "cost_constant": 20000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 10,
+      "cost_constant": 100000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 11,
+      "cost_constant": 400000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/12",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[12]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[12]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 12,
+      "cost_constant": 100000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/13",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[13]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[13]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 13,
+      "cost_constant": 300000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/14",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[14]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[14]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 14,
+      "cost_constant": 1500000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/15",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[15]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[15]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 15,
+      "cost_constant": 3000000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/16",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[16]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[16]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 16,
+      "cost_constant": 100000000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/17",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[17]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[17]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 17,
+      "cost_constant": 4000000000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/18",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[18]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[18]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 18,
+      "cost_constant": 10000000000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/magicUpgradeCosts/19",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "magicUpgradeCosts[19]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L10 magicUpgradeCosts[19]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "magicUpgradeCosts",
+      "index": 19,
+      "cost_constant": 10000000000000000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 0,
+      "cost_constant": "e110",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 1,
+      "cost_constant": "e125",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 2,
+      "cost_constant": "e165",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 3,
+      "cost_constant": "e240",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 4,
+      "cost_constant": "e285",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 5,
+      "cost_constant": "e320",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 6,
+      "cost_constant": "e360",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 7,
+      "cost_constant": "e450",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 8,
+      "cost_constant": "e120000",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 9,
+      "cost_constant": "e140000",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 10,
+      "cost_constant": "e3e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 11,
+      "cost_constant": "e4.5e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/12",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[12]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[12]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 12,
+      "cost_constant": "e5e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/13",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[13]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[13]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 13,
+      "cost_constant": "e6e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/14",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[14]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[14]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 14,
+      "cost_constant": "e6.75e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/15",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[15]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[15]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 15,
+      "cost_constant": "e8e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/16",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[16]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[16]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 16,
+      "cost_constant": "e1.2e9",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/17",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[17]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[17]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 17,
+      "cost_constant": "e1.45e9",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/18",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[18]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[18]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 18,
+      "cost_constant": "e1.6e9",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkMagicUpgradeCosts/19",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkMagicUpgradeCosts[19]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L11 darkMagicUpgradeCosts[19]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkMagicUpgradeCosts",
+      "index": 19,
+      "cost_constant": "e1.65e9",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 0,
+      "cost_constant": "e1.25e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 1,
+      "cost_constant": "e1.4e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 2,
+      "cost_constant": "e1.55e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 3,
+      "cost_constant": "e1.65e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 4,
+      "cost_constant": "e2e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 5,
+      "cost_constant": "e3e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 6,
+      "cost_constant": "e4e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 7,
+      "cost_constant": "e6.5e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 8,
+      "cost_constant": "e9.6e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 9,
+      "cost_constant": "e1.2e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 10,
+      "cost_constant": "e2.25e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 11,
+      "cost_constant": "e3.4e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/12",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[12]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[12]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 12,
+      "cost_constant": "e4.6e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/13",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[13]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[13]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 13,
+      "cost_constant": "e5.25e12",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/14",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[14]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[14]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 14,
+      "cost_constant": "e2e13",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/15",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[15]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[15]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 15,
+      "cost_constant": "e4.25e13",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/voidMagicUpgradeCosts/16",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "voidMagicUpgradeCosts[16]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L12 voidMagicUpgradeCosts[16]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "voidMagicUpgradeCosts",
+      "index": 16,
+      "cost_constant": "e3.75e16",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 0,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 1,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 2,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 3,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 4,
+      "cost_constant": 4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 5,
+      "cost_constant": 20,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 6,
+      "cost_constant": 75,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 7,
+      "cost_constant": 175,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 8,
+      "cost_constant": 500,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 9,
+      "cost_constant": 1000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 10,
+      "cost_constant": 1500,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 11,
+      "cost_constant": 2250,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/12",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[12]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[12]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 12,
+      "cost_constant": 2800,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/tomeUpgradeCosts/13",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "tomeUpgradeCosts[13]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L18 tomeUpgradeCosts[13]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "tomeUpgradeCosts",
+      "index": 13,
+      "cost_constant": 7500,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 500,
+      "cost_base": 1.8,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 1000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 50000,
+      "cost_base": 2.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 50000000,
+      "cost_base": 1.8,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 5,
+      "cost_constant": 150000000,
+      "cost_base": 2.2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/blueFireUpgradeInitialCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "blueFireUpgradeInitialCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L19 blueFireUpgradeInitialCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "blueFireUpgradeInitialCosts",
+      "index": 6,
+      "cost_constant": 100000000000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 0,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 1,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 2,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 3,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 4,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 5,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 6,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 7,
+      "cost_constant": 5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 8,
+      "cost_constant": 5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 9,
+      "cost_constant": 15,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 10,
+      "cost_constant": 50,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 11,
+      "cost_constant": 2000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyTetrahedronUpgradeCosts/12",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyTetrahedronUpgradeCosts[12]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L28 holyTetrahedronUpgradeCosts[12]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyTetrahedronUpgradeCosts",
+      "index": 12,
+      "cost_constant": 50000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 0,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 1,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 2,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 3,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 4,
+      "cost_constant": 4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 5,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 6,
+      "cost_constant": 50,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 7,
+      "cost_constant": 750,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyOctahedronUpgradeCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyOctahedronUpgradeCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L29 holyOctahedronUpgradeCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyOctahedronUpgradeCosts",
+      "index": 8,
+      "cost_constant": 25000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 0,
+      "cost_constant": 1,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 1,
+      "cost_constant": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 2,
+      "cost_constant": 6,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 3,
+      "cost_constant": 12,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 4,
+      "cost_constant": 1000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyDodecahedronUpgradeCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyDodecahedronUpgradeCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L30 holyDodecahedronUpgradeCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyDodecahedronUpgradeCosts",
+      "index": 5,
+      "cost_constant": 150000,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 500,
+      "cost_base": 1.8,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 1000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 10000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 50000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 5,
+      "cost_constant": 10000000,
+      "cost_base": 2.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/holyFireUpgradeInitialCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "holyFireUpgradeInitialCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L31 holyFireUpgradeInitialCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "holyFireUpgradeInitialCosts",
+      "index": 6,
+      "cost_constant": 1e+45,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/plagueUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "plagueUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L33 plagueUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "plagueUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 25,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/plagueUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "plagueUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L33 plagueUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "plagueUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 100,
+      "cost_base": 2.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/plagueUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "plagueUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L33 plagueUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "plagueUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 100000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/plagueUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "plagueUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L33 plagueUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "plagueUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 1000000,
+      "cost_base": 5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/plagueUpgradeInitialCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "plagueUpgradeInitialCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L33 plagueUpgradeInitialCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "plagueUpgradeInitialCosts",
+      "index": 5,
+      "cost_constant": 10000000000000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 0,
+      "cost_constant": "ee20000",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 1,
+      "cost_constant": "ee160000",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 2,
+      "cost_constant": "ee400000",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 3,
+      "cost_constant": "ee1e6",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 4,
+      "cost_constant": "ee2.4e6",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 5,
+      "cost_constant": "ee1e7",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/6",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[6]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[6]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 6,
+      "cost_constant": "ee4e7",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/7",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[7]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[7]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 7,
+      "cost_constant": "ee7e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/8",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[8]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[8]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 8,
+      "cost_constant": "ee2e9",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/9",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[9]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[9]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 9,
+      "cost_constant": "ee1.5e10",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/10",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[10]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[10]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 10,
+      "cost_constant": "ee1e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/hypergodDefeatCosts/11",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "hypergodDefeatCosts[11]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L36 hypergodDefeatCosts[11]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "hypergodDefeatCosts",
+      "index": 11,
+      "cost_constant": "ee7.5e11",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/lightEssenceUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "lightEssenceUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L38 lightEssenceUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "lightEssenceUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 100,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/lightEssenceUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "lightEssenceUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L38 lightEssenceUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "lightEssenceUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 600,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/lightEssenceUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "lightEssenceUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L38 lightEssenceUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "lightEssenceUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 3000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkEssenceUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkEssenceUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L40 darkEssenceUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkEssenceUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 100,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkEssenceUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkEssenceUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L40 darkEssenceUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkEssenceUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 1000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/darkEssenceUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "darkEssenceUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L40 darkEssenceUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "darkEssenceUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 10000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/deathEssenceUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "deathEssenceUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L42 deathEssenceUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "deathEssenceUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 1000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/deathEssenceUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "deathEssenceUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L42 deathEssenceUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "deathEssenceUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 10000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/deathEssenceUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "deathEssenceUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L42 deathEssenceUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "deathEssenceUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 200000,
+      "cost_base": 3,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/deathEssenceUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "deathEssenceUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L42 deathEssenceUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "deathEssenceUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 10000000,
+      "cost_base": 2.5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/deathEssenceUpgradeInitialCosts/5",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "deathEssenceUpgradeInitialCosts[5]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L42 deathEssenceUpgradeInitialCosts[5]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "deathEssenceUpgradeInitialCosts",
+      "index": 5,
+      "cost_constant": 1e+40,
+      "cost_base": 4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/finalityEssenceUpgradeInitialCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "finalityEssenceUpgradeInitialCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L44 finalityEssenceUpgradeInitialCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "finalityEssenceUpgradeInitialCosts",
+      "index": 1,
+      "cost_constant": 1000,
+      "cost_base": 2,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/finalityEssenceUpgradeInitialCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "finalityEssenceUpgradeInitialCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L44 finalityEssenceUpgradeInitialCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "finalityEssenceUpgradeInitialCosts",
+      "index": 2,
+      "cost_constant": 4000,
+      "cost_base": 5,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/finalityEssenceUpgradeInitialCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "finalityEssenceUpgradeInitialCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L44 finalityEssenceUpgradeInitialCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "finalityEssenceUpgradeInitialCosts",
+      "index": 3,
+      "cost_constant": 1000000000000000,
+      "cost_base": 4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/finalityEssenceUpgradeInitialCosts/4",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "finalityEssenceUpgradeInitialCosts[4]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L44 finalityEssenceUpgradeInitialCosts[4]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "finalityEssenceUpgradeInitialCosts",
+      "index": 4,
+      "cost_constant": 100000000000000000000,
+      "cost_base": 4,
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/nuclearPastaUpgradeCosts/0",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "nuclearPastaUpgradeCosts[0]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L49 nuclearPastaUpgradeCosts[0]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "nuclearPastaUpgradeCosts",
+      "index": 0,
+      "cost_constant": "ee7.5e6",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/nuclearPastaUpgradeCosts/1",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "nuclearPastaUpgradeCosts[1]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L49 nuclearPastaUpgradeCosts[1]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "nuclearPastaUpgradeCosts",
+      "index": 1,
+      "cost_constant": "ee1.2e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/nuclearPastaUpgradeCosts/2",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "nuclearPastaUpgradeCosts[2]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L49 nuclearPastaUpgradeCosts[2]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "nuclearPastaUpgradeCosts",
+      "index": 2,
+      "cost_constant": "ee2.5e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  },
+  {
+    "id": "dd/table/nuclearPastaUpgradeCosts/3",
+    "kind": "upgrade",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "name": {
+      "original": "nuclearPastaUpgradeCosts[3]"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://demonin.com/games/dodecaDragons/scripts/constants.js",
+        "sha256": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "path": "scripts/constants.js",
+        "locator": "L49 nuclearPastaUpgradeCosts[3]",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "array": "nuclearPastaUpgradeCosts",
+      "index": 3,
+      "cost_constant": "ee7.5e8",
+      "scope": "static_constant_only",
+      "effect_verified": false,
+      "unlock_verified": false,
+      "cost_formula_verified": false
+    },
+    "links": []
+  }
+]
