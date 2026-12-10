@@ -35,3 +35,7 @@ node --expose-internals games/tpt/test.cjs
 ```
 
 저장소의 형제 디렉터리 `work`에 배포 파일 캐시가 필요하다. `MINING_SOURCE_DIR`로 대체 캐시를 지정할 수 있다. 파일명은 `tpt-live-js_layers.js` 방식이며 배포 경로의 슬래시를 밑줄로 바꾼다. 감사 도구는 Node 내장 Acorn을 사용하며 파싱과 실행 전에 기록 SHA-256을 확인한다. 테스트 VM에는 DOM·브라우저 저장·실제 시간 흐름이 포함되지 않는다.
+
+## 동적 콜백 위치와 참조 지도
+
+[고정 배포 AST 분석](../../reports/tpt-callback-dependency-audit-20261210.md) · [전체 JSON](callback-dependency-samples.json) · `node --expose-internals games/tpt/callback-dependency-probe.cjs --check`. layer 선언 31개 안에 있는 함수/메서드 2,116개와 관련 헬퍼 참조 1,165건을 확인했다. 효과의 실제 함수 호출이나 최종 해금 여부의 전수 검증은 아니다.

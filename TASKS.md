@@ -28,3 +28,6 @@
 
 - [x] DD 공식 배포 150ms 생산 갱신 / 500ms Gold 적립을 단일 고정 시계로 대조하고 기존 9개 성장 궤적과 범위 한정 동치 확인
 - [ ] DD 타이머 지연·이벤트 순서 민감도, Fire 및 Dragon 단계의 실제 동작·정책 효과 검증
+
+- [x] TPT Rewritten addLayer 31개에서 동적 콜백 2,116개와 조건·효과 헬퍼 호출 1,165개 정적 인덱스 생성
+- [ ] TPT layerShown/doReset/effect/canAfford에 대해 실제 원본 실행 상태를 구성하고 최초 검증 가능 조건들을 점진적으로 확장
