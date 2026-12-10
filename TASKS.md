@@ -22,3 +22,6 @@
 
 - [x] DD Gold 0~2000, Platinum 보정 3종에서 원본 Miner 개별·일괄 구매 6,003개 초기 상태 비교
 - [ ] DD 광부 구매 정책 불일치의 실제 틱·클릭 정책별 성장 시간 및 다른 생산 시설 해금 영향 정량화
+
+- [x] DD 실제 `buyMiner`/`buyMaxMiners`와 `produceGold`로 300초·9정책 시간축 비교 및 270개 체크포인트 고정
+- [ ] DD 배포 UI 업데이트/생산 계산 주기를 재현하고 Fire·Dragon 해금, Platinum 조달 비용을 포함한 장기 정책 비교
