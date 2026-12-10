@@ -4,9 +4,10 @@
   "source_sha256": {
     "layers": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
     "game": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
-    "utils": "b445cf9285d6f236cccadbaf2970c0343f57f6358c728af6bf5ee8b1100e6cb1"
+    "utils": "b445cf9285d6f236cccadbaf2970c0343f57f6358c728af6bf5ee8b1100e6cb1",
+    "mod": "f8201f134dbba44c2c67987c355f6d6813ae527cc6daa366b85a0aa43e003824"
   },
-  "scope": "original layer.s.doReset+layerDataReset+resetBuyables+layOver integrated on eight injected states; mocks alwaysKeep=[], getStartBuyables and getStartChallenges",
+  "scope": "original layer.s.doReset+layerDataReset+resetBuyables+layOver+source_initializers+mod_alwaysKeep list integrated on eight controlled states; mocked only reduced layer registry buyable keys",
   "records": [
     {
       "id": "no_milestones_q",
@@ -22,7 +23,12 @@
         "buyable11": "0",
         "upgrades": [],
         "milestones": [],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -44,7 +50,12 @@
           12
         ],
         "milestones": [],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -66,7 +77,12 @@
           12
         ],
         "milestones": [],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -88,7 +104,12 @@
           12
         ],
         "milestones": [],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -114,7 +135,12 @@
           0,
           1
         ],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -136,7 +162,12 @@
           12
         ],
         "milestones": [],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -158,7 +189,12 @@
           0,
           1
         ],
-        "spentOnBuyables": "0"
+        "spentOnBuyables": "0",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     },
     {
@@ -183,7 +219,12 @@
           0,
           1
         ],
-        "spentOnBuyables": "8"
+        "spentOnBuyables": "8",
+        "auto": true,
+        "autoBld": true,
+        "pseudoUpgs": [
+          77
+        ]
       }
     }
   ]
