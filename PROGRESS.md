@@ -139,3 +139,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 원본 `s.doReset`, `layerDataReset`, `resetBuyables`, `layOver`를 결합한 **8개 독립 저장 상태**를 실행했다. q2 마일스톤과 q/h 리셋에 따라 `spent` 및 `buyables`이 보존되지만 `spentOnBuyables`은 다시 0이 되는 점을 확인했다. [결과](reports/tpt-space-integrated-reset-20261210.md).
 - 실제 mod.js의 항상 보존 목록 및 utils.js의 초기화 함수까지 통합했고 auto/autoBld/pseudoUpgs 유지도 검증했다. 레이어 등록의 전체 구매 목록, 전체 rowReset/저장은 미검증. 정규화 2,551·대표 수식 47 유지.
+
+## DD Fire 강화 6종 원본 개별·일괄 구매 비교
+
+- 고정 배포 break_eternity/constants/fire 원본의 구매 명령으로 **6강화 × 16잔액=96개** 격리 상태를 실행. 구매 레벨 차이는 **1개**(Fire 강화4, Fire=500, single Lv1/bulk Lv0). 잔여 Fire 문자열 불일치 34개, 절대차 1e-7 초과 29개 관측. [보고서](reports/dd-fire-native-purchase-20261210.md).
+- Fire/Dragon 정상 진행 및 해금 비용·시간은 이번 결과 범위 밖. 전체 정규화 2,551개, 대표 공식 47개 보존.

@@ -43,3 +43,6 @@
 
 - [x] TPT Space 계층 원본 layerDataReset까지 통합하여 q2 보존 조건별 최종 필드 8개 실험
 - [ ] TPT 실제 전 buyables 등록 및 다른 계층 전체 rowReset 전파와 저장 마이그레이션 검증
+
+- [x] DD Fire 강화 6개 native single/bulk × 16 초기 Fire 잔액, 총 96개 실험 및 Fire 500 정확 비용 경계 기록
+- [ ] DD Fire 실제 생산·Dragon unlock과 강화 6종 구매의 장기 성장시간 연결 및 기하급수 역산 오차 확장

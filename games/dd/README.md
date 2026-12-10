@@ -59,3 +59,7 @@ node --expose-internals games/dd/test.cjs
 ## 배포 시간 갱신 원형 150ms / 500ms
 
 배포 `script.js`의 생산율 갱신 150ms, Gold 적립 500ms 코드를 검증하는 [9개 정책 시계 실험](../../reports/dd-update-cadence-equivalence-20261210.md) · [고정 관측값](large-tick-policy-samples.json). 기존 500ms 즉시 생산 모델과 지정 정책에서는 일치했다. `node --expose-internals games/dd/large-tick-policy-probe.cjs --check`로 재검증한다.
+
+## Fire 강화 6종 원본 구매 동치성
+
+[원본 Fire 구매 함수 96개 초기 상태](../../reports/dd-fire-native-purchase-20261210.md) · [고정 JSON](fire-native-buy-samples.json) · `node --expose-internals games/dd/fire-native-buy-probe.cjs --check`. Fire 500에서 강화4 단독 구매는 가능하지만 bulk는 구매하지 않는 경계 상태를 발견했다. 실제 Fire 조달/Dragon 진척과는 별도다.
