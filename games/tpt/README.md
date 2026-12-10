@@ -43,3 +43,7 @@ node --expose-internals games/tpt/test.cjs
 ## layerShown 함수 직접 대조
 
 [초반 15계층·7조건의 105개 Boolean 실행 결과](../../reports/tpt-layer-shown-runtime-20261210.md) · [고정 스냅샷](layer-shown-runtime-samples.json) · `node --expose-internals games/tpt/layer-shown-runtime-probe.cjs --check`. 이는 도달 가능성·실제 UI 종단 테스트가 아닌 원본 함수의 개별 상태 실행이다.
+
+## 전체 31개 layerShown 실행
+
+[31계층×17조건=527개 결과](../../reports/tpt-all-layer-visibility-20261210.md) · [고정 JSON](all-layer-shown-samples.json) · `node --expose-internals games/tpt/all-layer-shown-probe.cjs --check`. 기존 15계층 실험과 교차 대조했다. 계층 UI 표시 판정만을 검증하며 리셋 가능·정상 플레이 도달을 주장하지 않는다.
