@@ -74,3 +74,5 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## Shark 조건부 리셋과 자동화 후속 검증
 
 [원본의 조건부 리셋 26개 시나리오와 자동화 구매 10개 시나리오](reports/shark-conditional-reset-automation-20261210.md) 추가. 게임 설계에서는 개별 보존 효과가 연쇄 리셋에서 다시 초기화될 수 있음을 구분한다. 정규화 합계는 2,551개로 유지.
+
+- 자동화 23종의 초기 비용·통화·상한·30FPS 최소 주기: [원본 실행 데이터](games/shark/automation-interval-samples.json) · [검증 재실행](games/shark/automation-interval-probe.cjs).
