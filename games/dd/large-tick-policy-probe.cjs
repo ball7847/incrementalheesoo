@@ -86,6 +86,21 @@ if(process.argv.includes('--check')){
    assert.ok(decimalNear(a.points[j].gold,b.points[j].gold));
   }
  }
+ // Fixed event ordering gives the same checkpoints as the 500ms immediate-cache model
+ // because every purchase at a 500ms boundary is followed by a 150ms refresh before
+ // the next 500ms production credit. This is a bounded equivalence, not universal.
+ const baseline=require('./native-time-policy-samples.json');
+ for(let i=0;i<result.length;i++){
+  const a=result[i],b=baseline.scenarios[i];
+  assert.deepEqual([a.firstMiner,a.firstFive,a.firstTen],
+    [b.firstMiner,b.firstFive,b.firstTen],`baseline milestone ${i}`);
+  assert.equal(a.ending.miners,b.ending.miners);
+  assert.ok(decimalNear(a.ending.gold,b.ending.gold),`baseline remaining gold ${i}`);
+  for(let j=0;j<a.points.length;j++){
+   assert.equal(a.points[j].miners,b.points[j].miners);
+   assert.ok(decimalNear(a.points[j].gold,b.points[j].gold));
+  }
+ }
  console.log(JSON.stringify({verified_scenarios:result.length,
   total_events:result.reduce((v,x)=>v+x.events.length,0)}));
 }else console.log(JSON.stringify(output));
