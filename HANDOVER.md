@@ -153,3 +153,8 @@ python -m unittest discover -s tests -v
 - [광부 single/bulk × Fire 강화1 사용/미사용 × 성체 Dragon 구매 정책 총 8개 30분 비교](reports/dd-gold-fire-dragon-1800s-20261211.md) · [고정 관측 480개](games/dd/gold-fire-dragon-policy-samples.json) · `node --expose-internals games/dd/gold-fire-dragon-policy-probe.cjs --check`.
 - 150ms 초기 생산 캐시, 500ms 원본 적립 식, 클릭 1회/초 및 명시적 구매 호출. 초기 Dragon 해금 single 164초/bulk 173초; Fire 탭 single 501초/bulk 508초. 30분 종료 Miner 82. 모든 정책에서 Gold250만 미도달로 성체 Dragon 효과 미검증.
 - 후속은 광부 구매 중단/저축으로 Dragon 성체 진입, Fire 2·4·5 강화와 Gold/s 원본 조건 결합.
+
+## DD Adult Dragon 저축 정책 (2026-12-11)
+
+- [광부 구매를 Fire 탭 해금 후 중단하는 4정책 × 4시간](reports/dd-adult-dragon-savings-14400s-20261211.md) · [원본 관측 480개](games/dd/adult-dragon-savings-samples.json) · `node --expose-internals games/dd/adult-dragon-savings-probe.cjs --check`.
+- single에서 성체 Dragon 최초 진입 7,652초(Fire1 미구매) 또는 7,112초(Fire1 구매); bulk에서는 7,659.5초/7,119.5초. Fire1 구매에 따른 두 정책 모두 540초 단축 관측. Stage2 Fire/s ×100 원본 분기를 실제로 연결했다. 추가 Fire 강화2~5, 정상 UI와 3단계 진입은 미검증.
