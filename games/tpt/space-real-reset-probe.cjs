@@ -1,10 +1,10 @@
 'use strict';
 // Source integrated original layer.s.doReset + layerDataReset + resetBuyables + layOver.
-// Inject fresh simple test states; getStartBuyables/getStartChallenges, alwaysKeep are explicit mocks.
+// Inject fresh controlled states, but load original alwaysKeep list and initializers.
 const assert=require('node:assert/strict');
 const {createContext,runInContext}=require('node:vm');
 const {source,topLevelFunction,properties,key,literal}=require('./source-audit.cjs');
-const game=source('tpt','js/game.js'),utils=source('tpt','js/utils.js'),layers=source('tpt','js/layers.js');
+const game=source('tpt','js/game.js'),utils=source('tpt','js/utils.js'),layers=source('tpt','js/layers.js'),mod=source('tpt','js/mod.js');
 const definitions=layers.tree.body.filter(n=>n.type==='ExpressionStatement'&&
  n.expression?.type==='CallExpression'&&n.expression.callee?.name==='addLayer');
 const space=definitions.find(n=>literal(n.expression.arguments[0])==='s').expression.arguments[1];
@@ -16,9 +16,11 @@ const getMethod=name=>{
 const ctx=createContext({});
 const run=s=>runInContext(s,ctx,{timeout:5000});
 run(source('tpt','js/technical/break_eternity.js').text);
-for(const [file,name] of [[game,'layerDataReset'],[game,'resetBuyables'],[utils,'layOver']])
+for(const [file,name] of [[game,'layerDataReset'],[game,'resetBuyables'],[utils,'layOver'],[utils,'getStartBuyables'],[utils,'getStartChallenges'],[utils,'getStartClickables']])
  run(topLevelFunction(file,name));
-run('var alwaysKeepTheseVariables=[]; function getStartChallenges(){return []}; function getStartBuyables(){return {11:new Decimal(0)}}; function getStartClickables(){return []}');
+const keepDeclaration=mod.text.match(/var alwaysKeepTheseVariables\\s*=\\s*\\[[^\\]]*\\]/)?.[0];
+assert.ok(keepDeclaration,'pinned alwaysKeep array not found');
+run(keepDeclaration);
 ctx.layers={s:{layer:'s',row:2,buyables:{11:{}},clickables:null},
  q:{row:3},h:{row:3},ma:{row:6}};
 run('Object.assign(layers.s,({'+getMethod('startData')+','+getMethod('doReset')+'}))');
@@ -42,12 +44,13 @@ for(const c of cases){
   player.s.points=new Decimal(99);player.s.best=new Decimal(199);player.s.spent=new Decimal(15);
   player.s.buyables={11:new Decimal(3)};player.s.upgrades=[11,12];player.s.milestones=[0,1];
   player.s.spentOnBuyables=new Decimal(8);
+  player.s.auto=true;player.s.autoBld=true;player.s.pseudoUpgs=[77];
   layers.s.doReset(${JSON.stringify(c.resetter)});
   return {unlocked:player.s.unlocked,first:player.s.first,
    points:player.s.points.toString(),best:player.s.best.toString(),
    spent:player.s.spent.toString(),buyable11:player.s.buyables[11].toString(),
    upgrades:player.s.upgrades,milestones:player.s.milestones,
-   spentOnBuyables:player.s.spentOnBuyables.toString()};
+   spentOnBuyables:player.s.spentOnBuyables.toString(),auto:player.s.auto,autoBld:player.s.autoBld,pseudoUpgs:player.s.pseudoUpgs};
  })())`));
  outputs.push({id:c.id,resetter:c.resetter,milestones:c.milestones??[],achievements:c.achievements??[],result});
 }
@@ -64,9 +67,10 @@ expect('a64_reset_q',{spent:'0',buyable11:'0',upgrades:[11,12],milestones:[]});
 expect('q0_reset_q',{spent:'0',buyable11:'0',upgrades:[],milestones:[0,1]});
 expect('q2_same_row',{points:'99',best:'199',spent:'15',buyable11:'3',upgrades:[11,12],milestones:[0,1],spentOnBuyables:'8'});
 assert.equal(outputs.length,8);
+for(const row of outputs) { assert.equal(row.result.auto,true); assert.equal(row.result.autoBld,true); assert.deepEqual(row.result.pseudoUpgs,[77]); }
 const result={game_id:'tpt',version_id:require('./inventory.json').version_id,
- source_sha256:{layers:layers.expected.sha256,game:game.expected.sha256,utils:utils.expected.sha256},
- scope:'original layer.s.doReset+layerDataReset+resetBuyables+layOver integrated on eight injected states; mocks alwaysKeep=[], getStartBuyables and getStartChallenges',
+ source_sha256:{layers:layers.expected.sha256,game:game.expected.sha256,utils:utils.expected.sha256,mod:mod.expected.sha256},
+ scope:'original layer.s.doReset+layerDataReset+resetBuyables+layOver+source_initializers+mod_alwaysKeep list integrated on eight controlled states; mocked only reduced layer registry buyable keys',
  records:outputs};
 if(process.argv.includes('--check')){
  assert.deepEqual(result,require('./space-real-reset-samples.json'));
