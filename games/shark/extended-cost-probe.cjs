@@ -37,9 +37,38 @@ for(const row of result) {
   group.errors += row.observations.filter(x=>x.kind==='error').length;
   groupCounts[row.group]=group;
 }
-console.log(JSON.stringify({
+const report = {
   game_id:'shark', version_id:inventory.version_id,
   scope:'default_state_partial_cost_function_probe_no_unlock_or_purchase',
   candidate_count:result.length,sample_count:result.length*3,group_counts:groupCounts,
   records:result,
-},null,2));
+};
+if (process.argv.includes('--check')) {
+  const assert = require('node:assert/strict');
+  const pinned = require('./extended-cost-samples.json');
+  const { decimalNear } = require('../../tools/runtime-snapshot-compare.cjs');
+  assert.equal(report.candidate_count, pinned.candidate_count);
+  assert.equal(report.sample_count, pinned.sample_count);
+  assert.deepEqual(report.group_counts, pinned.group_counts);
+  assert.equal(report.records.length, pinned.records.length);
+  for (let i = 0; i < report.records.length; i++) {
+    const actual = report.records[i], stored = pinned.records[i];
+    for (const field of ['id','version_id','kind','group','name'])
+      assert.equal(actual[field], stored[field]);
+    assert.deepEqual(actual.source, stored.source);
+    for (let j = 0; j < 3; j++) {
+      const a = actual.observations[j], b = stored.observations[j];
+      assert.equal(a.level,b.level);
+      assert.equal(a.kind,b.kind);
+      const equal = (a.value === b.value) || decimalNear(a.value,b.value)
+        || (a.value?.startsWith('ee') && b.value?.startsWith('ee')
+            && Math.abs(Number(a.value.slice(2))-Number(b.value.slice(2)))
+              <= 1e-10 * Math.max(1,Math.abs(Number(a.value.slice(2))),Math.abs(Number(b.value.slice(2)))));
+      assert.ok(equal, `${actual.id} level=${a.level}: ${a.value} != ${b.value}`);
+    }
+  }
+  console.log(JSON.stringify({verified_cost_functions:report.candidate_count,verified_samples:report.sample_count,
+    categories:Object.keys(report.group_counts)}));
+} else {
+  console.log(JSON.stringify(report,null,2));
+}
