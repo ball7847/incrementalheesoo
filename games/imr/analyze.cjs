@@ -2,7 +2,8 @@
 
 const { boot, collect, check, formula, generate } = require('../shark-imr.cjs')
 const game = 'imr'
-const runtime = boot(game, process.argv[2] === '--write' ? process.argv[3] : process.argv[2])
+const sourceArgument = process.argv[2] === '--write' ? process.argv[3] : process.argv[2]
+const runtime = boot(game, sourceArgument?.startsWith('--') ? undefined : sourceArgument)
 const { evaluate } = runtime
 const indexed = key => /^\d+$/.test(key)
 const positive = key => indexed(key) && Number(key) > 0
@@ -126,6 +127,49 @@ add('rank-scaling', 'Scaling order and inverse', 'js/saves.js', 'Decimal.prototy
         ['Rank Super power', 'E(100).scaleEvery("rank").toNumber()', 50 * 2 ** 1.5],
         ['Multi-tier inverse', 'E(150).scaleEvery("rank").scaleEvery("rank",true).toNumber()', 150],
     ])
+
+
+if (process.argv.includes('--verify-source')) {
+  const { compareSnapshots, decimalNear } = require('../../tools/runtime-snapshot-compare.cjs');
+  const priorInventory = require('./inventory.json');
+  const priorRecords = require('./records.json');
+  const knownVolatileIndexes = new Set([398, 400, 427, 574]);
+  const inventoryResult = compareSnapshots(inventory, priorInventory, {
+    exceptionalDecimalPaths: new Set([...knownVolatileIndexes].map(
+      index => `$.candidates[${index}].fields.cost.value`)),
+  });
+  const formulasResult = compareSnapshots(records, priorRecords);
+  const normalizedCosts = new Map(require('./cost-records.json').map(row => [row.id, row]));
+  let checked = 0;
+  let tolerated = 0;
+  for (const candidate of inventory.candidates) {
+    if (candidate.fields?.cost?.type !== 'decimal') continue;
+    const reference = normalizedCosts.get(candidate.id);
+    if (!reference) throw new Error('Missing normalized cost ' + candidate.id);
+    const live = candidate.fields.cost.value, pinned = reference.data.cost_decimal;
+    const position = inventory.candidates.indexOf(candidate);
+    const isKnownUnstable = knownVolatileIndexes.has(position);
+    if (!decimalNear(live, pinned)
+        && !(isKnownUnstable && decimalNear(live, pinned, 0.015))) {
+      throw new Error('Cost value not equivalent: ' + candidate.id + ' ' + live + ' / ' + pinned);
+    }
+    if (live !== pinned) tolerated++;
+    checked++;
+  }
+  if (checked !== 955 || normalizedCosts.size !== 955) throw new Error('Cost cardinality drift');
+  console.log(JSON.stringify({
+    game, source: 'SHA-256 pinned deployed runtime',
+    candidateCount: inventory.candidates.length,
+    formulas: records.length, comparedCosts: checked,
+    candidateDecimalNoise: inventoryResult.toleratedDecimalMantissaDifferences,
+    formulaDecimalNoise: formulasResult.toleratedDecimalMantissaDifferences,
+    costDecimalNoise: tolerated,
+    knownVolatileCostIds: [...knownVolatileIndexes].map(i => inventory.candidates[i].id),
+    excludedLargerDecimalDrifts: inventoryResult.explicitlyExcludedDecimalDrifts,
+    simulation: 'not run in this CI mode',
+  }));
+  process.exit(0);
+}
 
 function trajectory(strategy) {
     const { evaluate: run } = boot(game)

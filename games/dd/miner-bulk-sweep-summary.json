@@ -1,0 +1,60 @@
+{
+  "source": "2026-12-10 GitHub Actions pinned DD source",
+  "scenario": "gold=0..500 integer, platinum upgrade index 3=0,1,2, isolated start state",
+  "results": [
+    {
+      "platinumUpgradeIndex3": 0,
+      "sampledStates": 501,
+      "differingPurchaseCounts": 35,
+      "firstMismatch": {
+        "gold": 66,
+        "single": {
+          "miners": 3,
+          "remainingGold": 0,
+          "nextCost": 26
+        },
+        "bulk": {
+          "miners": 2,
+          "remainingGold": 24,
+          "nextCost": 24
+        }
+      }
+    },
+    {
+      "platinumUpgradeIndex3": 1,
+      "sampledStates": 501,
+      "differingPurchaseCounts": 53,
+      "firstMismatch": {
+        "gold": 41,
+        "single": {
+          "miners": 2,
+          "remainingGold": 0,
+          "nextCost": 23
+        },
+        "bulk": {
+          "miners": 1,
+          "remainingGold": 21,
+          "nextCost": 21
+        }
+      }
+    },
+    {
+      "platinumUpgradeIndex3": 2,
+      "sampledStates": 501,
+      "differingPurchaseCounts": 57,
+      "firstMismatch": {
+        "gold": 41,
+        "single": {
+          "miners": 2,
+          "remainingGold": 0,
+          "nextCost": 23
+        },
+        "bulk": {
+          "miners": 1,
+          "remainingGold": 21,
+          "nextCost": 21
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 
 const { boot, collect, check, formula, generate } = require('../shark-imr.cjs')
 const game = 'shark'
-const runtime = boot(game, process.argv[2] === '--write' ? process.argv[3] : process.argv[2])
+const sourceArgument = process.argv[2] === '--write' ? process.argv[3] : process.argv[2]
+const runtime = boot(game, sourceArgument?.startsWith('--') ? undefined : sourceArgument)
 const { evaluate } = runtime
 const me = file => `js/modules/${file}.js`
 const feature = file => `js/features/${file}.js`
@@ -139,6 +140,21 @@ add('scaling', 'Scaling and inverse', me('scalings'), 'Decimal.prototype.scale a
         ['ME2 inverse', 'E(30).scale(10,3,"ME2").scale(10,3,"ME2",true).toNumber()', 30],
         ['Stacked scale inverse', 'E(101).scaleAll("shark_level").scaleAll("shark_level",true).toNumber()', 101],
     ])
+
+
+if (process.argv.includes('--verify-source')) {
+  const { compareSnapshots } = require('../../tools/runtime-snapshot-compare.cjs');
+  const candidateResult = compareSnapshots(inventory, require('./inventory.json'));
+  const formulaResult = compareSnapshots(records, require('./records.json'));
+  console.log(JSON.stringify({
+    game, source: 'SHA-256 pinned deployed runtime',
+    candidateCount: inventory.candidates.length, formulas: records.length,
+    candidateDecimalNoise: candidateResult.toleratedDecimalMantissaDifferences,
+    formulaDecimalNoise: formulaResult.toleratedDecimalMantissaDifferences,
+    simulation: 'not run in this CI mode',
+  }));
+  process.exit(0);
+}
 
 function trajectory(strategy) {
     const { evaluate: run } = boot(game)

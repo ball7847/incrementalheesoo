@@ -1,0 +1,40 @@
+name: Four-game pinned runtime verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  source-and-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [tpt, dd, shark, imr]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch pinned original assets with SHA-256 verification
+        run: python tools/fetch_evidence.py ${{ matrix.game }} --directory ../work
+      - name: Verify static inventories and isolated runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tools/runtime-snapshot-compare.test.cjs
+          case "${{ matrix.game }}" in
+            tpt) node --expose-internals games/tpt/test.cjs ;;
+            dd) node --expose-internals games/dd/test.cjs; node --expose-internals games/dd/miner-bulk-sweep.cjs ;;
+            shark) node games/shark/analyze.cjs --verify-source ;;
+            imr) node games/imr/analyze.cjs --verify-source
+              ;;
+          esac
