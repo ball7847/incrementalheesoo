@@ -1,0 +1,1533 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+  "method": "pinned addLayer direct doReset AST; walk nested expressions and list callsites, without executing or inferring reachability",
+  "summary": {
+    "reset_handlers": 28,
+    "with_layerDataReset": 28,
+    "with_keep_push": 18,
+    "with_direct_player_writes": 13,
+    "total_direct_player_field_targets": 32,
+    "total_conditionals": 78,
+    "explicit_retain_pushes": 48
+  },
+  "records": [
+    {
+      "layer": "p",
+      "row": 0,
+      "method_line": 39,
+      "method_end_line": 48,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 7,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 5,
+        "keep.push": 6,
+        "hasAchievement": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "b",
+            0
+          ],
+          "line": 41
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 41
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "g",
+            0
+          ],
+          "line": 42
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 42
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "e",
+            1
+          ],
+          "line": 43
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 43
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "t",
+            1
+          ],
+          "line": 44
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 44
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "s",
+            1
+          ],
+          "line": 45
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 45
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            41
+          ],
+          "line": 46
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 46
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            "p",
+            null
+          ],
+          "line": 47
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "b",
+      "row": 1,
+      "method_line": 348,
+      "method_end_line": 357,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 7,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 6,
+        "keep.push": 6,
+        "hasAchievement": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "e",
+            0
+          ],
+          "line": 350
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 350
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "t",
+            0
+          ],
+          "line": 351
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 351
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "s",
+            0
+          ],
+          "line": 352
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 352
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            0
+          ],
+          "line": 353
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 353
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "t",
+            2
+          ],
+          "line": 354
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            64
+          ],
+          "line": 354
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 354
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "e",
+            2
+          ],
+          "line": 355
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 355
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            "b",
+            null
+          ],
+          "line": 356
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "g",
+      "row": 1,
+      "method_line": 643,
+      "method_end_line": 653,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 7,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 6,
+        "keep.push": 6,
+        "hasAchievement": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "e",
+            0
+          ],
+          "line": 646
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 646
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "t",
+            0
+          ],
+          "line": 647
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 647
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "s",
+            0
+          ],
+          "line": 648
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 648
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            0
+          ],
+          "line": 649
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 649
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "s",
+            2
+          ],
+          "line": 650
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            64
+          ],
+          "line": 650
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 650
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "e",
+            2
+          ],
+          "line": 651
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 651
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            "g",
+            null
+          ],
+          "line": 652
+        }
+      ],
+      "mutates_player": [
+        "player.g.power"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "t",
+      "row": 2,
+      "method_line": 1029,
+      "method_end_line": 1034,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 3,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 2,
+        "keep.push": 2,
+        "hasAchievement": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            0
+          ],
+          "line": 1031
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 1031
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            2
+          ],
+          "line": 1032
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            64
+          ],
+          "line": 1032
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 1032
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 1033
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "e",
+      "row": 2,
+      "method_line": 1339,
+      "method_end_line": 1343,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "hasAchievement": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            2
+          ],
+          "line": 1341
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            64
+          ],
+          "line": 1341
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 1341
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 1342
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "s",
+      "row": 2,
+      "method_line": 1609,
+      "method_end_line": 1618,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 4,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 3,
+        "keep.push": 4,
+        "hasAchievement": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            0
+          ],
+          "line": 1611
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 1611
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            2
+          ],
+          "line": 1612
+        },
+        {
+          "fn": "hasAchievement",
+          "args": [
+            "a",
+            64
+          ],
+          "line": 1612
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 1612
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "q",
+            2
+          ],
+          "line": 1613
+        },
+        {
+          "fn": "keep.push",
+          "arg": "buyables",
+          "line": 1614
+        },
+        {
+          "fn": "keep.push",
+          "arg": "spent",
+          "line": 1615
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 1617
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "sb",
+      "row": 2,
+      "method_line": 2501,
+      "method_end_line": 2504,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 2503
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "sg",
+      "row": 2,
+      "method_line": 2586,
+      "method_end_line": 2589,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 2588
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "h",
+      "row": 3,
+      "method_line": 2647,
+      "method_end_line": 2656,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "m",
+            1
+          ],
+          "line": 2652
+        },
+        {
+          "fn": "keep.push",
+          "arg": "challenges",
+          "line": 2652
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 2654
+        }
+      ],
+      "mutates_player": [
+        "player.h.chall31bought",
+        "player.q.energy",
+        "player.q.time"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "q",
+      "row": 3,
+      "method_line": 2955,
+      "method_end_line": 2961,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ba",
+            0
+          ],
+          "line": 2959
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 2959
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 2960
+        }
+      ],
+      "mutates_player": [
+        "player.q.energy",
+        "player.q.time"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "o",
+      "row": 3,
+      "method_line": 3575,
+      "method_end_line": 3580,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 3579
+        }
+      ],
+      "mutates_player": [
+        "player.q.energy",
+        "player.q.time"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ss",
+      "row": 3,
+      "method_line": 3983,
+      "method_end_line": 3987,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ba",
+            2
+          ],
+          "line": 3985
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 3985
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 3986
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "m",
+      "row": 4,
+      "method_line": 4173,
+      "method_end_line": 4177,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "hn",
+            0
+          ],
+          "line": 4175
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 4175
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 4176
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ba",
+      "row": 4,
+      "method_line": 4542,
+      "method_end_line": 4551,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 4,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 3,
+        "keep.push": 2,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ba",
+            4
+          ],
+          "line": 4544
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "hn",
+            0
+          ],
+          "line": 4548
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 4548
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "hn",
+            3
+          ],
+          "line": 4549
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 4549
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 4550
+        }
+      ],
+      "mutates_player": [
+        "player.ba.neg",
+        "player.ba.pos"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ps",
+      "row": 4,
+      "method_line": 4864,
+      "method_end_line": 4871,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 4869
+        }
+      ],
+      "mutates_player": [
+        "player.ps.buyables[21]",
+        "player.ps.souls"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "hn",
+      "row": 5,
+      "method_line": 5217,
+      "method_end_line": 5224,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 2,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            1
+          ],
+          "line": 5219
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 5220
+        },
+        {
+          "fn": "keep.push",
+          "arg": "upgrades",
+          "line": 5221
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 5223
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "n",
+      "row": 5,
+      "method_line": 5804,
+      "method_end_line": 5815,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 4,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasUpgrade": 1,
+        "hasMilestone": 2,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasUpgrade",
+          "args": [
+            "hn",
+            53
+          ],
+          "line": 5806
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            0
+          ],
+          "line": 5811
+        },
+        {
+          "fn": "keep.push",
+          "arg": "buyables",
+          "line": 5811
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 5813
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            0
+          ],
+          "line": 5814
+        }
+      ],
+      "mutates_player": [
+        "player.n.activeSecondaries",
+        "player.n.blueDust",
+        "player.n.orangeDust",
+        "player.n.purpleDust"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "hs",
+      "row": 5,
+      "method_line": 6027,
+      "method_end_line": 6036,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 3,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 2,
+        "keep.push": 2,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            2
+          ],
+          "line": 6030
+        },
+        {
+          "fn": "keep.push",
+          "arg": "buyables",
+          "line": 6031
+        },
+        {
+          "fn": "keep.push",
+          "arg": "spentHS",
+          "line": 6032
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 6034
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            0
+          ],
+          "line": 6035
+        }
+      ],
+      "mutates_player": [
+        "player.hs.buyables[11]"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "i",
+      "row": 5,
+      "method_line": 6458,
+      "method_end_line": 6464,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 1,
+        "keep.push": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ma",
+            2
+          ],
+          "line": 6461
+        },
+        {
+          "fn": "keep.push",
+          "arg": "buyables",
+          "line": 6461
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 6462
+        }
+      ],
+      "mutates_player": [
+        "player.i.buyables[12]"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ma",
+      "row": 6,
+      "method_line": 6729,
+      "method_end_line": 6732,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 6731
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ge",
+      "row": 6,
+      "method_line": 6969,
+      "method_end_line": 6978,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 6971
+        }
+      ],
+      "mutates_player": [
+        "player.ge.energy",
+        "player.ge.rotations",
+        "player.ge.shrinkPower",
+        "player.ge.toothPower"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "mc",
+      "row": 6,
+      "method_line": 7293,
+      "method_end_line": 7296,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 7295
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "en",
+      "row": 4,
+      "method_line": 7624,
+      "method_end_line": 7635,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 4,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 1,
+        "returns": 0
+      },
+      "call_counts": {
+        "hasMilestone": 2,
+        "keep.push": 5,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "en",
+            3
+          ],
+          "line": 7626
+        },
+        {
+          "fn": "keep.push",
+          "arg": "tw",
+          "line": 7628
+        },
+        {
+          "fn": "keep.push",
+          "arg": "sw",
+          "line": 7629
+        },
+        {
+          "fn": "keep.push",
+          "arg": "ow",
+          "line": 7630
+        },
+        {
+          "fn": "keep.push",
+          "arg": "mw",
+          "line": 7631
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "en",
+            1
+          ],
+          "line": 7632
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 7632
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 7634
+        }
+      ],
+      "mutates_player": [
+        "player.en.target"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ne",
+      "row": 4,
+      "method_line": 7791,
+      "method_end_line": 7799,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 3,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "keep.push": 3,
+        "hasMilestone": 1,
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "keep.push",
+          "arg": "thoughts",
+          "line": 7794
+        },
+        {
+          "fn": "keep.push",
+          "arg": "buyables",
+          "line": 7795
+        },
+        {
+          "fn": "hasMilestone",
+          "args": [
+            "ne",
+            1
+          ],
+          "line": 7796
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 7796
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 7798
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "id",
+      "row": 5,
+      "method_line": 8027,
+      "method_end_line": 8036,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 3,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "keep.push": 3,
+        "layerDataReset": 1,
+        "hasUpgrade": 1
+      },
+      "callsites": [
+        {
+          "fn": "keep.push",
+          "arg": "points",
+          "line": 8030
+        },
+        {
+          "fn": "keep.push",
+          "arg": "best",
+          "line": 8031
+        },
+        {
+          "fn": "keep.push",
+          "arg": "milestones",
+          "line": 8032
+        },
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 8034
+        },
+        {
+          "fn": "hasUpgrade",
+          "args": [
+            "ai",
+            22
+          ],
+          "line": 8035
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "r",
+      "row": 5,
+      "method_line": 8172,
+      "method_end_line": 8185,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 8184
+        }
+      ],
+      "mutates_player": [
+        "player.r.buildings",
+        "player.r.deathTime",
+        "player.r.fuel",
+        "player.r.growTime",
+        "player.r.grownMinibots",
+        "player.r.maxMinibots",
+        "player.r.spentMinibots"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "ai",
+      "row": 6,
+      "method_line": 8494,
+      "method_end_line": 8501,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 2,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 8500
+        }
+      ],
+      "mutates_player": [
+        "player.ai.consc",
+        "player.ai.time"
+      ],
+      "validation": "static AST callsite analysis, not source execution"
+    },
+    {
+      "layer": "c",
+      "row": 6,
+      "method_line": 8971,
+      "method_end_line": 8974,
+      "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+      "guards": {
+        "if": 1,
+        "switch": 0,
+        "loops": 0,
+        "ternary": 0,
+        "returns": 0
+      },
+      "call_counts": {
+        "layerDataReset": 1
+      },
+      "callsites": [
+        {
+          "fn": "layerDataReset",
+          "args": [
+            null,
+            null
+          ],
+          "line": 8973
+        }
+      ],
+      "mutates_player": [],
+      "validation": "static AST callsite analysis, not source execution"
+    }
+  ]
+}
