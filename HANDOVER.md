@@ -89,3 +89,9 @@ python -m unittest discover -s tests -v
 - 후속은 Core/Humanoid/BH/Prestige 합산 보상 및 연구별 리셋 행렬, 자동화 구매 가능한 구간과 실행 주기, 장기 재현 순으로 진행한다. 실제 누적 성장 체크포인트와 독립 주입 시나리오를 혼동하지 않는다.
 
 - `node games/shark/automation-interval-probe.cjs --check`로 원본 등록 AUTOMATION 23개의 첫 가격·최대 레벨·tick 하한을 검증한다. [고정 표본](games/shark/automation-interval-samples.json)을 변경할 때 원본 버전·반올림을 함께 기록한다.
+
+## Shark Prestige/Core 지급 구간 표본
+
+- [원본 보상 곡선](reports/shark-prestige-core-gain-20261210.md): `node games/shark/prestige-core-gain-probe.cjs --check`로 고정 원본 58개 지급 및 해금 상태 대조.
+- Prestige 48개(누적 Fish 지수 16 × 기본/p4/Shark Lv.20), Core 10개(누적 Shard 지수). 원본 함수 결과는 [스냅샷](games/shark/prestige-core-gain-samples.json)으로 유지한다.
+- 주입 상태의 보상 곡선과 실제 진행 시각·해금 도달 가능성은 구분한다. 다음은 비용/생산 상태까지 연결한 시간 궤적 비교다.
