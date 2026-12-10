@@ -32,7 +32,7 @@ jobs:
           set -euo pipefail
           case "${{ matrix.game }}" in
             tpt) node --expose-internals games/tpt/test.cjs ;;
-            dd) node --expose-internals games/dd/test.cjs ;;
+            dd) node --expose-internals games/dd/test.cjs; node --expose-internals games/dd/miner-bulk-sweep.cjs ;;
             shark) node games/shark/analyze.cjs ;;
             imr) node games/imr/analyze.cjs; node games/imr/verify-cost-snapshots.cjs ;;
           esac
