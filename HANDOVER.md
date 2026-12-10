@@ -54,3 +54,11 @@ python -m unittest discover -s tests -v
 - `python games/shark/normalize_costs.py`로 23개 정규화 비용 레코드를 재생성하고 `node games/shark/upgrade-cost-probe.cjs --check`로 실제 고정 원본의 69개 가격 표본을 비교한다.
 - 가격 함수의 출력값과 실제 구매·할인·해금 정책은 아직 별개다. 자동 시뮬레이터에 무조건 연결하지 않는다.
 - 다음 목표: `SHARK_UPGRADES`의 모든 구매 경로 및 할인·스케일링·리셋 처리를 원본에서 검증하고, 23개 외 업그레이드/자동화 비용으로 확장한다.
+
+
+## Shark 후속 비용 함수 94개 인수인계
+
+- `games/shark/extended-cost-probe.cjs --check`는 원본 배포 코드에서 94개 비용 함수를 레벨 0·1·2로 호출해 282개 값을 검증한다. 기존 `upgrade-cost-probe.cjs --check` 69개와 함께 실행한다.
+- `games/shark/cost-records.json`은 117개(기존 23 + 신규 94)로 확장됐다. `python games/shark/normalize_costs.py`로 전체 재생성이 가능하다.
+- 자동화·리미트·업그레이드별 실제 구매 경로와 조건은 미검증이다. 각 레코드의 `numeric_simulation_ready: false`를 유지한다.
+- [확장 결과](reports/shark-extended-cost-probe-20261210.md). 다음에는 자동화의 요구 통화, 해금 조건, 프레스티지 리셋을 실제 코드 경로에서 대조한다.
