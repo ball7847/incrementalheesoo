@@ -93,3 +93,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 - 6종 정규화 **2,551개**, 대표 수식 **47개** 그대로. 테스트 통과 범위를 전체 플레이의 전수 검증으로 표현하지 않는다.
 
 - Shark AUTOMATION 등록 23종의 최초 비용·통화·레벨 상한·최소 간격 원본 표본을 고정하고 CI 대조를 추가했다. [자료](games/shark/automation-interval-samples.json). 해금 후 자동 동작의 성공 검증과 별개다.
+
+## Shark Prestige·Core 보상 함수 58개 격리 원본 실행
+
+- 누적 Fish 16개 경계 × 기본/연구 p4/Shark Lv.20 3종의 Prestige 보상 **48개**, 누적 Prestige 10개 경계의 Core 보상 **10개**, 총 **58개 원본 실행 표본**을 추가했다. [보고서](reports/shark-prestige-core-gain-20261210.md).
+- 보상 경계와 두 계층의 누적량 기반 해금 조건을 검사하며 정상 플레이 경로·후기 진행·시간 역산으로 해석하지 않는다. 전체 정규화 2,551개/대표 수식 47개 유지.
