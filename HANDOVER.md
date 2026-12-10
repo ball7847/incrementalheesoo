@@ -81,3 +81,11 @@ python -m unittest discover -s tests -v
 
 - [리셋 8종·구매 공식 7종 원본 감사](reports/shark-reset-matrix-20261210.md)를 읽고 `node games/shark/reset-purchase-regression.cjs`의 CI 결과를 먼저 확인한다.
 - 정적 코드 감사와 신규 실행 테스트의 통과 여부를 분리한다. 이후 core의 c1/c2 보존 및 humanoid/black-hole 연쇄 리셋을 조건별 원본 실행으로 확대한다.
+
+## Shark 조건부 리셋·자동화 후속 (2026-12-10)
+
+- [조건부 원본 검증](reports/shark-conditional-reset-automation-20261210.md)와 `games/shark/conditional-reset-regression.cjs` (26상태), `games/shark/automation-purchase-regression.cjs` (10상태)을 기준으로 재개한다.
+- Humanoid 진화 목표 3의 탐험 깊이 복원 후 Core가 일부를 재초기화하는 **최종 상태 우선** 순서 문제를 반드시 유지한다.
+- 후속은 Core/Humanoid/BH/Prestige 합산 보상 및 연구별 리셋 행렬, 자동화 구매 가능한 구간과 실행 주기, 장기 재현 순으로 진행한다. 실제 누적 성장 체크포인트와 독립 주입 시나리오를 혼동하지 않는다.
+
+- `node games/shark/automation-interval-probe.cjs --check`로 원본 등록 AUTOMATION 23개의 첫 가격·최대 레벨·tick 하한을 검증한다. [고정 표본](games/shark/automation-interval-samples.json)을 변경할 때 원본 버전·반올림을 함께 기록한다.

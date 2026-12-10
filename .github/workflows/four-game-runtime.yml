@@ -34,7 +34,7 @@ jobs:
           case "${{ matrix.game }}" in
             tpt) node --expose-internals games/tpt/test.cjs ;;
             dd) node --expose-internals games/dd/test.cjs; node --expose-internals games/dd/miner-bulk-sweep.cjs ;;
-            shark) node games/shark/analyze.cjs --verify-source; node games/shark/reset-purchase-regression.cjs ;;
+            shark) node games/shark/analyze.cjs --verify-source; node games/shark/reset-purchase-regression.cjs; node games/shark/conditional-reset-regression.cjs; node games/shark/automation-purchase-regression.cjs; node games/shark/automation-interval-probe.cjs --check ;;
             imr) node games/imr/analyze.cjs --verify-source
               ;;
           esac

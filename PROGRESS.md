@@ -84,3 +84,12 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 고정 원본 resets.js, shark.js, currency.js 등에서 리셋 8종의 진입·지급·초기화 연쇄와 구매 공식 7종, 무차감 조건을 정적 대조했다. [보고서](reports/shark-reset-matrix-20261210.md).
 - 6개 독립 원본 실행 회귀 사례를 작성했다. 이번 기록은 실행 성공을 선언하지 않는다. 정규화 레코드 2,551개 및 대표 수식 47개 유지.
+
+## 2026-12-10 Shark 조건부 리셋·자동화 검증
+
+- 고정 배포 원본의 Core 6, Humanoid 9, 태양계 2, Black Hole 4, 게이트 5개 총 **26개** 격리 조건별 원본 회귀 시나리오 추가.
+- Shark/Upgrade/Prestige 자동화의 unlock·toggle·bulk 지출에 **10개** 독립 검사 추가.
+- Humanoid 목표 3의 탐험 깊이 복구가 연쇄 Core 리셋에서 일부 취소되는 순서 의존성 발견 및 회귀 고정. [검증 보고서](reports/shark-conditional-reset-automation-20261210.md).
+- 6종 정규화 **2,551개**, 대표 수식 **47개** 그대로. 테스트 통과 범위를 전체 플레이의 전수 검증으로 표현하지 않는다.
+
+- Shark AUTOMATION 등록 23종의 최초 비용·통화·레벨 상한·최소 간격 원본 표본을 고정하고 CI 대조를 추가했다. [자료](games/shark/automation-interval-samples.json). 해금 후 자동 동작의 성공 검증과 별개다.

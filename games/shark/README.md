@@ -22,3 +22,10 @@
 저장소 루트에서 `node games/shark/analyze.cjs`를 실행해 스냅샷, 대조 수식, 궤적을 다시 확인할 수 있다. `--write`는 관측 기준에 맞는 JSON을 다시 생성한다. 기본 캐시는 인접한 `../work`다. 캐시가 없으면 `python tools/fetch_evidence.py shark`로 기준 해시와 일치하는 배포 파일을 다시 확보할 수 있다.
 
 후반부 레지스트리의 인게임 노출, 업그레이드·연구의 모든 효과식 및 해금 분기, 동적 초기화와 보존 조건, 오프라인 시뮬레이션, 장기 궤적·민감도는 후속 검토 대상이다.
+
+## 리셋 연쇄와 자동화 구매의 실행 검사
+
+- [조건부 원본 실험](../../reports/shark-conditional-reset-automation-20261210.md) · `node games/shark/conditional-reset-regression.cjs` · `node games/shark/automation-purchase-regression.cjs`.
+- 핵심: Humanoid 목표 3 복원 후 Core 호출이 0~3 탐험 깊이를 다시 0으로 만든다(c2=0 조건). 자동화 구매 역시 목표 단위 가격 차감을 수행한다. 개별 조건별 VM 테스트이며 실제 장기 플레이 재현과 구별한다.
+
+- AUTOMATION 23종 전체의 초기 비용·상한·최소 실행 간격은 [표본 JSON](automation-interval-samples.json)과 `node games/shark/automation-interval-probe.cjs --check`로 고정했다. 해금 후 실제 구매/트리거 전수 검증이 아님.
