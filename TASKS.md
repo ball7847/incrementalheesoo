@@ -42,4 +42,4 @@
 - [ ] TPT 다른 doReset 계층과 실제 layerDataReset 필드별 보존 검증, 후반/오프라인 전이 정합성 비교
 
 - [x] TPT Space 계층 원본 layerDataReset까지 통합하여 q2 보존 조건별 최종 필드 8개 실험
-- [ ] TPT 실제 getStartBuyables·getStartChallenges·alwaysKeepTheseVariables에 따른 보존 차이 및 다른 계층 전체 rowReset 전파 검증
+- [ ] TPT 실제 전 buyables 등록 및 다른 계층 전체 rowReset 전파와 저장 마이그레이션 검증
