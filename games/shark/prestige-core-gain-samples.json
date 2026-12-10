@@ -1,0 +1,448 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "fresh_state_injected_currency_gain_prestige_core_only_no_longitudinal_play",
+  "fishExps": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    45,
+    50,
+    60,
+    70,
+    80,
+    100,
+    150,
+    200
+  ],
+  "coreExps": [
+    449,
+    450,
+    451,
+    455,
+    459,
+    460,
+    470,
+    500,
+    550,
+    650
+  ],
+  "cases": [
+    {
+      "kind": "prestige",
+      "exponent": 35,
+      "variant": "base",
+      "amount": "0",
+      "unlocked": false
+    },
+    {
+      "kind": "prestige",
+      "exponent": 35,
+      "variant": "p4",
+      "amount": "0",
+      "unlocked": false
+    },
+    {
+      "kind": "prestige",
+      "exponent": 35,
+      "variant": "shark20",
+      "amount": "0",
+      "unlocked": false
+    },
+    {
+      "kind": "prestige",
+      "exponent": 36,
+      "variant": "base",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 36,
+      "variant": "p4",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 36,
+      "variant": "shark20",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 37,
+      "variant": "base",
+      "amount": "2",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 37,
+      "variant": "p4",
+      "amount": "2",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 37,
+      "variant": "shark20",
+      "amount": "3",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 38,
+      "variant": "base",
+      "amount": "5",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 38,
+      "variant": "p4",
+      "amount": "6",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 38,
+      "variant": "shark20",
+      "amount": "6",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 39,
+      "variant": "base",
+      "amount": "10",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 39,
+      "variant": "p4",
+      "amount": "13",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 39,
+      "variant": "shark20",
+      "amount": "12",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 40,
+      "variant": "base",
+      "amount": "17",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 40,
+      "variant": "p4",
+      "amount": "26",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 40,
+      "variant": "shark20",
+      "amount": "21",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 41,
+      "variant": "base",
+      "amount": "28",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 41,
+      "variant": "p4",
+      "amount": "47",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 41,
+      "variant": "shark20",
+      "amount": "35",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 42,
+      "variant": "base",
+      "amount": "44",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 42,
+      "variant": "p4",
+      "amount": "82",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 42,
+      "variant": "shark20",
+      "amount": "55",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 45,
+      "variant": "base",
+      "amount": "145",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 45,
+      "variant": "p4",
+      "amount": "353",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 45,
+      "variant": "shark20",
+      "amount": "181",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 50,
+      "variant": "base",
+      "amount": "746",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 50,
+      "variant": "p4",
+      "amount": "2719",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 50,
+      "variant": "shark20",
+      "amount": "933",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 60,
+      "variant": "base",
+      "amount": "10000",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 60,
+      "variant": "p4",
+      "amount": "74661",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 60,
+      "variant": "shark20",
+      "amount": "12500",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 70,
+      "variant": "base",
+      "amount": "82428",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 70,
+      "variant": "p4",
+      "amount": "1166911",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 70,
+      "variant": "shark20",
+      "amount": "103036",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 80,
+      "variant": "base",
+      "amount": "510744",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 80,
+      "variant": "p4",
+      "amount": "13019539",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 80,
+      "variant": "shark20",
+      "amount": "638430",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 100,
+      "variant": "base",
+      "amount": "11541380",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 100,
+      "variant": "p4",
+      "amount": "858027375",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 100,
+      "variant": "shark20",
+      "amount": "14426725",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 150,
+      "variant": "base",
+      "amount": "5294260355",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 150,
+      "variant": "p4",
+      "amount": "3936805928239",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 150,
+      "variant": "shark20",
+      "amount": "6617825444",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 200,
+      "variant": "base",
+      "amount": "700216884276",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 200,
+      "variant": "p4",
+      "amount": "3812484426876254",
+      "unlocked": true
+    },
+    {
+      "kind": "prestige",
+      "exponent": 200,
+      "variant": "shark20",
+      "amount": "875271105345",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 449,
+      "variant": "base",
+      "amount": "0",
+      "unlocked": false
+    },
+    {
+      "kind": "core",
+      "exponent": 450,
+      "variant": "base",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 451,
+      "variant": "base",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 455,
+      "variant": "base",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 459,
+      "variant": "base",
+      "amount": "1",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 460,
+      "variant": "base",
+      "amount": "2",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 470,
+      "variant": "base",
+      "amount": "2",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 500,
+      "variant": "base",
+      "amount": "6",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 550,
+      "variant": "base",
+      "amount": "10",
+      "unlocked": true
+    },
+    {
+      "kind": "core",
+      "exponent": 650,
+      "variant": "base",
+      "amount": "21",
+      "unlocked": true
+    }
+  ],
+  "provenance": {
+    "run": "https://github.com/ball7847/incrementalheesoo/actions/runs/48557253737",
+    "source": "SHA-256 pinned source VM; isolated injected fresh states",
+    "date": "2026-12-10"
+  }
+}
