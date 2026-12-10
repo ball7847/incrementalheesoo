@@ -114,3 +114,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 배포 코드의 `updateSmall` 150ms·`updateLarge` 500ms, 생산 기준식과 실제 Gold 적립 코드를 고정 SHA에서 대조하고, 50ms 공통 정수 시계로 300초 × 9정책에 적용했다. 이전 즉시 500ms 생산 모형과 이번 9개 시나리오의 최종 Miner·Gold·마일스톤 시간이 일치했다. [보고서](reports/dd-update-cadence-equivalence-20261210.md).
 - 브라우저 타이머 지연·Fire/Dragon·자동화·오프라인 및 정상 해금 경로는 여전히 제외한다.
+
+## TPT Rewritten 콜백·조건 호출 원본 AST 지도
+
+- 배포 파일 SHA-256 검증으로 31개 레이어 선언 안의 **2,116개 콜백 함수 표현식**(layer 518, upgrades 602, milestones 125, buyables 486, challenges 46, bars 4, clickables 235, achievements 100)을 식별했다. 관련 헬퍼 호출의 콜백별 정적 참조 1,165개도 위치와 함께 고정. [보고서](reports/tpt-callback-dependency-audit-20261210.md).
+- 함수 본문의 호출 위치 식별과 실제 UI 노출/해금/효과 실행은 분리한다. 기존 531개 콘텐츠 후보 및 정규화 TPT 543개, 전체 2,551개·수식 47개는 변경하지 않았다.
