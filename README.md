@@ -120,3 +120,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD Dragon Gold 보유 요구와 지출 분리
 
 [Dragon 10단계·해금 함수 37개 원본 실행](reports/dd-dragon-threshold-audit-20261210.md). 1~4 단계 강화에서 요구 Gold를 소비하고 5~10에서는 보유 문턱만 확인하는 정책을 재현했다.
+
+## DD Gold–Fire–Dragon 30분 통합 초기 경제
+
+[8개 가상 구매 정책과 480개 시간 관측](reports/dd-gold-fire-dragon-1800s-20261211.md). 개별 광부 구매에서 Dragon과 Fire 탭이 각각 9초·7초 빨리 해금되었지만 전체 브라우저 게임 실측은 아니다.

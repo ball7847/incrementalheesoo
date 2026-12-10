@@ -147,3 +147,9 @@ python -m unittest discover -s tests -v
 
 - [단계 업그레이드 1~10 및 Dragon/Fire 탭 해금 37건](reports/dd-dragon-threshold-audit-20261210.md) · [고정 JSON](games/dd/dragon-threshold-samples.json) · `node --expose-internals games/dd/dragon-threshold-probe.cjs --check`.
 - upgradeDragon 1~4는 Gold 소비, 5~10은 **보유 문턱만 충족하면 차감 없음**. 직접 함수 호출에는 현재 stage 검사가 없지만 UI/정상 진행에서 건너뛰기 가능성은 미검증. 후기 비용 모델에서 require와 spend 구분.
+
+## DD Gold·Fire·Dragon 1800초 초기 궤적 (2026-12-11)
+
+- [광부 single/bulk × Fire 강화1 사용/미사용 × 성체 Dragon 구매 정책 총 8개 30분 비교](reports/dd-gold-fire-dragon-1800s-20261211.md) · [고정 관측 480개](games/dd/gold-fire-dragon-policy-samples.json) · `node --expose-internals games/dd/gold-fire-dragon-policy-probe.cjs --check`.
+- 150ms 초기 생산 캐시, 500ms 원본 적립 식, 클릭 1회/초 및 명시적 구매 호출. 초기 Dragon 해금 single 164초/bulk 173초; Fire 탭 single 501초/bulk 508초. 30분 종료 Miner 82. 모든 정책에서 Gold250만 미도달로 성체 Dragon 효과 미검증.
+- 후속은 광부 구매 중단/저축으로 Dragon 성체 진입, Fire 2·4·5 강화와 Gold/s 원본 조건 결합.

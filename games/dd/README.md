@@ -67,3 +67,7 @@ node --expose-internals games/dd/test.cjs
 ## Dragon 단계 구매/보유 문턱 비교
 
 [Dragon 업그레이드 1~10과 첫 Dragon·Fire 탭 해금 37개 원본 실행](../../reports/dd-dragon-threshold-audit-20261210.md) · [고정 JSON](dragon-threshold-samples.json). 업그레이드 5~10은 Gold가 충분하면 단계가 바뀌지만 **Gold가 감소하지 않는다**. 함수에는 이전 Stage 확인이 없으며 UI 정상 경로는 후속 검증 대상이다.
+
+## Gold·Fire·Dragon 초기 30분 정책 분석
+
+[8정책×1800초·480관측](../../reports/dd-gold-fire-dragon-1800s-20261211.md) · [정밀 JSON](gold-fire-dragon-policy-samples.json) · `node --expose-internals games/dd/gold-fire-dragon-policy-probe.cjs --check`. 정상 UI 반복 호출이 아닌 명시한 스케줄에서 원본 구매/해금/초기 생산 함수를 조합했다. 30분에 Gold250만 미달로 Dragon 성체 구간은 미검증.

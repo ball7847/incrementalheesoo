@@ -149,3 +149,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - `upgradeDragon(1..10)` 비용 아래/정확/위 30상태, `unlockDragon`·`buyFireUpgrades` 6상태, UI 미경유 직접 호출 1상태, 총 **37개** 실제 배포 함수 실행. Dragon 단계 업그레이드 **1~4 소비, 5~10 보유 문턱만 검사**하는 경계 확인. [보고서](reports/dd-dragon-threshold-audit-20261210.md).
 - DOM과 addUnlock 업적 전파는 모사하므로 정상 해금 경로 미검증. 전체 정규화 2,551건·수식 47개 유지.
+
+## DD 초기 Gold·Fire·Dragon 연계 생산·구매 (2026-12-11)
+
+- 원본 구매·해금 함수와 고정 초기 생산 식을 결합한 **8정책 × 1800초**, 30초 간격 **480개 체크포인트** 실행. Dragon 해금 single164초/bulk173초, Fire 탭 single501초/bulk508초, Miner50개 single350.5초/bulk357초. Fire 강화1을 8회 구매하면 종료 Fire/s는 약11.175, 미구매면 1. [보고서](reports/dd-gold-fire-dragon-1800s-20261211.md).
+- 8정책 모두 Gold250만 미도달로 성체 Dragon의 원본 동작이 발동하지 않은 상태다. 제한적 초기 모델이며 실제 전체 브라우저/실사용 최적 정책 주장은 금지.
