@@ -34,3 +34,6 @@
 
 - [x] TPT 초기 계층 layerShown 15종 × 상태 7개를 공식 원본 함수로 직접 실행하고 105개 결과 고정
 - [ ] TPT 실제 초기 정상 진행 및 고급 layerShown/canReset/doReset 결합 상태 검증
+
+- [x] TPT 31개 계층의 layerShown을 17개 가상 해금 상태에서 527회 원본 실행, 초기 a·sc·ab 조건 확인
+- [ ] TPT doReset 단계별 keep 행렬과 canReset 경계(가상 상태 vs 정상 진행)를 원본 실행으로 검증
