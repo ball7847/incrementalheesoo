@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "증분형 게임 연구 레코드 초안",
+  "type": "object",
+  "required": ["id", "game_id", "version_id", "kind", "name", "status", "basis", "observed_on", "evidence", "data"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9_-]+/.+$"},
+    "game_id": {"type": "string", "pattern": "^[a-z0-9_-]+$"},
+    "version_id": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["currency", "generator", "upgrade", "prestige", "milestone", "achievement", "challenge", "research", "limiter", "automation", "time", "unlock", "formula", "interaction", "game_specific"]},
+    "name": {"type": "object", "required": ["original"], "properties": {"original": {"type": "string", "minLength": 1}, "ko": {"type": "string"}}},
+    "status": {"enum": ["VERIFIED", "DOCUMENTED", "SECONDARY", "INFERRED", "UNVERIFIED", "CONFLICT", "NOT_APPLICABLE"]},
+    "basis": {"enum": ["deployed_code", "pinned_source", "runtime", "official_document", "in_game_description", "wiki", "community", "inference", "none"]},
+    "observed_on": {"type": "string", "format": "date"},
+    "notes": {"type": "string"},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "data": {"type": "object"},
+    "links": {"type": "array", "items": {
+      "type": "object", "required": ["relation", "target_id"],
+      "properties": {
+        "relation": {"enum": ["produces", "consumes", "requires", "unlocks", "modifies", "applies_before", "resets", "preserves", "automates", "uses_formula"]},
+        "target_id": {"type": "string", "minLength": 1},
+        "condition": {"type": "string"}
+      }
+    }}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"enum": ["VERIFIED", "DOCUMENTED", "SECONDARY", "INFERRED", "NOT_APPLICABLE"]}}},
+     "then": {"properties": {"evidence": {"minItems": 1}}}},
+    {"if": {"properties": {"status": {"const": "CONFLICT"}}},
+     "then": {"required": ["notes"], "properties": {"evidence": {"minItems": 2}}}},
+    {"if": {"properties": {"status": {"const": "VERIFIED"}}},
+     "then": {"properties": {"evidence": {"contains": {"anyOf": [{"required": ["commit"]}, {"required": ["sha256"]}]}}}}},
+    {"if": {"properties": {"kind": {"const": "formula"}, "status": {"const": "VERIFIED"}}},
+     "then": {"properties": {"data": {"required": ["expression", "original_symbol", "inputs", "output", "domain", "order", "number_engine", "verification"]}}}}
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["url", "method"],
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "method": {"enum": ["source_review", "byte_comparison", "runtime_observation", "document_review", "simulation", "inference"]},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "path": {"type": "string"},
+        "locator": {"type": "string"}
+      }
+    }
+  }
+}

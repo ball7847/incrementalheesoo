@@ -1,0 +1,23 @@
+# 증분형 게임 설계 지식베이스
+
+6개 웹 증분형 게임의 성장 구조, 수치 연산, 프레스티지와 자동화 설계를 검증 가능한 형태로 기록하는 독립 연구 저장소다. 장기 목표는 목표 성장 시간으로부터 수치를 역산하고, 새로운 게임의 설계를 시뮬레이션과 민감도 분석으로 검증하는 것이다.
+
+## 현재 상태
+
+초기 조사와 기반 구축을 마쳤다. 배포 HTML과 같은 사이트에서 로드하는 외부 JS를 대상으로 6개 게임에서 154개 파일을 대조했다. 151개 파일의 바이트가 일치했다. 비교 범위는 해당 진입 페이지의 직접 참조에 한하며, 전체 배포나 콘텐츠 완성도를 나타내는 수치로 사용할 수 없다. 게임별 콘텐츠 모집단은 미확정이다.
+
+| 게임 | 분석 기준 | 일치/비교 | 난이도 |
+|---|---|---:|---|
+| Calculator Evolution | 웹 1.1.37, Singularity 스크립트 1.1.37.1 | 13/13 | 낮음~중간 |
+| Prestige Tree Rewritten | 웹 1.3.1 및 일치하는 원본 JS | 13/14 | 중간 |
+| DodecaDragons | 웹 1.0.0 계열의 파일별 해시 | 20/22 | 중간~높음 |
+| Shark Incremental | 웹 해시 및 원본 커밋, 저장 형식 3 | 56/56 | 높음 |
+| Incremental Mass Rewritten | 웹 해시 및 원본 커밋 | 46/46 | 매우 높음 |
+| Antimatter Dimensions | 웹 빌드와 배포 커밋이 가리키는 소스 커밋 | 3/3 | 매우 높음 |
+
+- [게임별 조사와 출처](sources/README.md)
+- [게임·버전 인덱스](sources/games.json)와 [파일별 비교 근거](sources/deployment-evidence.json)
+- [초기 개발 가이드와 단계별 승인 기준](docs/development.md)
+- [레코드 JSON Schema](schemas/record.schema.json)와 [기준 검증 테스트](tests/test_evidence.py)
+
+오프라인 검증은 저장소 루트에서 `python -m unittest discover -s tests -v`로 실행한다. 스키마 검사에는 `jsonschema`가 필요하다. 게임 파일을 다시 확인하려면 `python tools/check_deployment.py ce`처럼 게임 ID를 전달한다. 라이브 변경은 해시 불일치로 보고되며, 기존 증거 파일은 유지된다.
