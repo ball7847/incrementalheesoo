@@ -63,3 +63,7 @@ node --expose-internals games/dd/test.cjs
 ## Fire 강화 6종 원본 구매 동치성
 
 [원본 Fire 구매 함수 96개 초기 상태](../../reports/dd-fire-native-purchase-20261210.md) · [고정 JSON](fire-native-buy-samples.json) · `node --expose-internals games/dd/fire-native-buy-probe.cjs --check`. Fire 500에서 강화4 단독 구매는 가능하지만 bulk는 구매하지 않는 경계 상태를 발견했다. 실제 Fire 조달/Dragon 진척과는 별도다.
+
+## Dragon 단계 구매/보유 문턱 비교
+
+[Dragon 업그레이드 1~10과 첫 Dragon·Fire 탭 해금 37개 원본 실행](../../reports/dd-dragon-threshold-audit-20261210.md) · [고정 JSON](dragon-threshold-samples.json). 업그레이드 5~10은 Gold가 충분하면 단계가 바뀌지만 **Gold가 감소하지 않는다**. 함수에는 이전 Stage 확인이 없으며 UI 정상 경로는 후속 검증 대상이다.
