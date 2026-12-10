@@ -13,6 +13,7 @@ GAMES = ("ce", "tpt", "dd", "shark", "imr", "ad")
 MANIFESTS = (
     "records.json", "formulas.json", "cost-records.json",
     "achievement-records.json", "declaration-records.json", "state-records.json",
+    "purchase-records.json",
 )
 
 

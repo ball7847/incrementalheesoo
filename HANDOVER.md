@@ -62,3 +62,10 @@ python -m unittest discover -s tests -v
 - `games/shark/cost-records.json`은 117개(기존 23 + 신규 94)로 확장됐다. `python games/shark/normalize_costs.py`로 전체 재생성이 가능하다.
 - 자동화·리미트·업그레이드별 실제 구매 경로와 조건은 미검증이다. 각 레코드의 `numeric_simulation_ready: false`를 유지한다.
 - [확장 결과](reports/shark-extended-cost-probe-20261210.md). 다음에는 자동화의 요구 통화, 해금 조건, 프레스티지 리셋을 실제 코드 경로에서 대조한다.
+
+
+## Shark s1 구매/일괄 구매 원본 대조
+
+- [s1 실행 8상태](reports/shark-purchase-paths-20261210.md)의 재현 명령은 `node games/shark/purchase-s1-probe.cjs --check`다. 신규 코드와 기본 세이브를 혼동하지 않는다.
+- `games/shark/purchase-records.json` 2개가 SQLite에 등록되며 `tools/design_readiness_audit.py`가 별도 기록한다.
+- 수식/정밀도보다 더 중요할 수 있는 원본 **구매 명령 단위 소비 규칙** 차이를 발견했다. 다음 단계에 다른 Shark 업그레이드와 자동화의 할인·해금·일괄 구매, 이어서 프레스티지 리셋을 실제 런타임에서 대조한다.

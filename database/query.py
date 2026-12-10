@@ -117,6 +117,7 @@ def populate(connection, root):
             ("achievement-records.json", insert_records),
             ("declaration-records.json", insert_records),
             ("state-records.json", insert_records),
+            ("purchase-records.json", insert_records),
             ("inventory.json", insert_inventory),
         ):
             for path in sorted(data_dir.glob(f"**/{name}")):

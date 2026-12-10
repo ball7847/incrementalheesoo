@@ -1,0 +1,104 @@
+[
+  {
+    "id": "shark/interaction/s1-gate-and-single-purchase",
+    "kind": "interaction",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "name": {
+      "original": "SHARK_UPGRADES.s1 single purchase / gate"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "s1_initial_purchase_path",
+      "source_symbols": [
+        "canAffordSharkUpgrade",
+        "buySharkUpgrade"
+      ],
+      "rule_observed": "s1 requires Shark level >=3; cost at upgrade level 0 = 100 Fish; on a permitted single purchase level increments by 1 and 100 Fish is debited when no free-purchase flag is active.",
+      "tested_initial_fish": [
+        99,
+        100,
+        1000,
+        10000
+      ],
+      "tested_shark_levels": [
+        2,
+        3
+      ],
+      "verification": {
+        "command": "node games/shark/purchase-s1-probe.cjs --check",
+        "cases": 6
+      },
+      "numeric_simulation_ready": false,
+      "unlock_verified": false,
+      "whole_game_unlock_verified": false
+    },
+    "links": [
+      {
+        "relation": "modifies",
+        "target_id": "shark/inventory/SHARK_UPGRADES/s1"
+      }
+    ]
+  },
+  {
+    "id": "shark/interaction/s1-bulk-highest-price-debit",
+    "kind": "interaction",
+    "game_id": "shark",
+    "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+    "name": {
+      "original": "SHARK_UPGRADES.s1 max-buy debit"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s1\"] (runtime own property)",
+        "method": "runtime_observation"
+      }
+    ],
+    "data": {
+      "scope": "s1_initial_bulk_purchase_path",
+      "source_symbols": [
+        "buyMaxSharkUpgrade"
+      ],
+      "rule_observed": "bulk target is computed from available Fish and only the cost of final purchased level is debited (not sum of all intermediate prices), while starting cost must be affordable.",
+      "tested_initial_fish": [
+        1000,
+        10000
+      ],
+      "observed_targets": [
+        25,
+        49
+      ],
+      "verification": {
+        "command": "node games/shark/purchase-s1-probe.cjs --check",
+        "cases": 2
+      },
+      "numeric_simulation_ready": false,
+      "other_upgrade_verification": false
+    },
+    "links": [
+      {
+        "relation": "modifies",
+        "target_id": "shark/inventory/SHARK_UPGRADES/s1"
+      }
+    ]
+  }
+]
