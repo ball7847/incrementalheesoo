@@ -112,3 +112,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT Space 저장 상태 리셋 함수 결합 실행
 
 [원본 layerDataReset 연결 8개 상태](reports/tpt-space-integrated-reset-20261210.md): `spent`와 `spentOnBuyables`를 혼동하지 않도록 별도 추적하며, 실험 대체 함수의 한계를 표시했다.
+
+## DD Fire 강화 구매·일괄 구매 정책
+
+[Fire 6강화 × 16잔액의 96개 원본 실행](reports/dd-fire-native-purchase-20261210.md). 1개 구매 레벨 불일치와 34개 잔여 Fire 문자열 차이를 기록했으며, 연속 생산과 최적 전략은 별도 검증한다.
