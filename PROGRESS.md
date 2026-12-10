@@ -132,7 +132,7 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 ## TPT 다섯 계층 doReset 직접 호출 행렬
 
-- 고정 원본 `p,t,e,s,m` 콜백 **5개×리셋 계층13개×조건16개=1,040회** 실행. `layerDataReset` 호출 **560개**, 보존 목록 비어 있지 않은 호출 **165개**. `s`의 q2 보존 buyables/spent는 q/h 리셋 주체에서만 생기는 분기를 검증했다. [보고서](reports/tpt-reset-retention-matrix-20261210.md).
+- 고정 원본 `p,t,e,s,m` 콜백 **5개×리셋 계층13개×조건16개=1,040회** 실행. `layerDataReset` 호출 **560개**, 보존 목록 비어 있지 않은 호출 **187개**. `s`의 q2 보존 buyables/spent는 q/h 리셋 주체에서만 생기는 분기를 검증했다. [보고서](reports/tpt-reset-retention-matrix-20261210.md).
 - 전체 계층 리셋과 저장 상태까지 실행한 것은 아니다. 전체 정규화 2,551개·대표 공식47개 유지.
 
 ## TPT Space 실제 layerDataReset 저장 필드 검증

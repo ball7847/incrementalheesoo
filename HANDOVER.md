@@ -131,7 +131,7 @@ python -m unittest discover -s tests -v
 ## TPT p/t/e/s/m doReset 보존 행렬 (2026-12-10)
 
 - [원본 함수 5종×리셋 주체 13개×상태16개=1,040건](reports/tpt-reset-retention-matrix-20261210.md), [정규 관측 JSON](games/tpt/five-layer-reset-samples.json), `node --expose-internals games/tpt/five-layer-reset-probe.cjs --check`.
-- 직접 `layerDataReset` 호출 560건, 보존 항목이 존재한 호출 165건. s의 q2 보너스는 재설정 주체 q/h에서만 buyables와 spent까지 보존함. 이후 layerDataReset 내부 저장 변형과 다른 23개 doReset 콜백을 확인한다.
+- 직접 `layerDataReset` 호출 560건, 보존 항목이 존재한 호출 187건. s의 q2 보너스는 재설정 주체 q/h에서만 buyables와 spent까지 보존함. 이후 layerDataReset 내부 저장 변형과 다른 23개 doReset 콜백을 확인한다.
 
 ## TPT Space 실제 원본 저장 필드 연쇄 리셋
 
