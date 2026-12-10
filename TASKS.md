@@ -16,3 +16,6 @@
 
 - [x] Shark 초기 Core/Humanoid/BH 및 Solar 조건부 리셋 26개 격리 시나리오와 자동화 10개 구매·해금 테스트 작성
 - [ ] Shark Black Hole 후기 조건에서 최종 보존 행렬을 확대하고 실제 연속 플레이 체크포인트를 확보
+
+- [x] Shark Prestige/Core 누적 재화 문턱·p4·Shark20 상태의 58개 지급 함수 표본 작성 및 원본 대조
+- [ ] Shark 첫 Prestige 이후 실제 경과 시간과 반복 보상 정책, Core 진입까지의 실제 플레이 궤적 연결
