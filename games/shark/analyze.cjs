@@ -140,6 +140,21 @@ add('scaling', 'Scaling and inverse', me('scalings'), 'Decimal.prototype.scale a
         ['Stacked scale inverse', 'E(101).scaleAll("shark_level").scaleAll("shark_level",true).toNumber()', 101],
     ])
 
+
+if (process.argv.includes('--verify-source')) {
+  const { compareSnapshots } = require('../../tools/runtime-snapshot-compare.cjs');
+  const candidateResult = compareSnapshots(inventory, require('./inventory.json'));
+  const formulaResult = compareSnapshots(records, require('./records.json'));
+  console.log(JSON.stringify({
+    game, source: 'SHA-256 pinned deployed runtime',
+    candidateCount: inventory.candidates.length, formulas: records.length,
+    candidateDecimalNoise: candidateResult.toleratedDecimalMantissaDifferences,
+    formulaDecimalNoise: formulaResult.toleratedDecimalMantissaDifferences,
+    simulation: 'not run in this CI mode',
+  }));
+  process.exit(0);
+}
+
 function trajectory(strategy) {
     const { evaluate: run } = boot(game)
     return JSON.parse(run(`JSON.stringify((() => {
