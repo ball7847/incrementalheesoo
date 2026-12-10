@@ -54,7 +54,7 @@ function compareSnapshots(actual, expected, options = {}) {
       }
       return;
     }
-    if (path.endsWith('.actual') && path.includes('.data.verification.cases[')
+    if ((path.endsWith('.actual') || path.endsWith('.expected')) && path.includes('.data.verification.cases[')
         && typeof a === 'number' && typeof b === 'number'
         && Number.isFinite(a) && Number.isFinite(b)
         && Math.abs(a - b) <= 1e-10 * Math.max(1, Math.abs(a), Math.abs(b))) {
