@@ -1,0 +1,491 @@
+{
+  "game_id": "dd",
+  "source_reference": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd"
+  },
+  "scope": "native dragon/fire unlock 3-way thresholds 10+2 actions, plus 1 bypass direct call; injected states, DOM/addUnlock stub",
+  "samples": 37,
+  "thresholds": [
+    {
+      "x": 1,
+      "cost": "2500000"
+    },
+    {
+      "x": 2,
+      "cost": "1e12"
+    },
+    {
+      "x": 3,
+      "cost": "1e25"
+    },
+    {
+      "x": 4,
+      "cost": "1e150"
+    },
+    {
+      "x": 5,
+      "cost": "e1.5e11"
+    },
+    {
+      "x": 6,
+      "cost": "e1e55"
+    },
+    {
+      "x": 7,
+      "cost": "e1e200"
+    },
+    {
+      "x": 8,
+      "cost": "ee35000"
+    },
+    {
+      "x": 9,
+      "cost": "ee1.75e6"
+    },
+    {
+      "x": 10,
+      "cost": "ee1.5e9"
+    }
+  ],
+  "results": [
+    {
+      "action": "upgradeDragon",
+      "upgrade": 1,
+      "threshold": "2500000",
+      "state": "below",
+      "before": "1581.1388300841895",
+      "after": "1581.1388300841895",
+      "oldStage": 1,
+      "newStage": 1,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 1,
+      "threshold": "2500000",
+      "state": "equal",
+      "before": "2500000",
+      "after": "0",
+      "oldStage": 1,
+      "newStage": 2,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 1,
+      "threshold": "2500000",
+      "state": "above",
+      "before": "5000000",
+      "after": "2500000",
+      "oldStage": 1,
+      "newStage": 2,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 2,
+      "threshold": "1e12",
+      "state": "below",
+      "before": "1000000",
+      "after": "1000000",
+      "oldStage": 2,
+      "newStage": 2,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 2,
+      "threshold": "1e12",
+      "state": "equal",
+      "before": "1000000000000",
+      "after": "0",
+      "oldStage": 2,
+      "newStage": 3,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 2,
+      "threshold": "1e12",
+      "state": "above",
+      "before": "2000000000000",
+      "after": "1000000000000",
+      "oldStage": 2,
+      "newStage": 3,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 3,
+      "threshold": "1e25",
+      "state": "below",
+      "before": "3162277660168.3794",
+      "after": "3162277660168.3794",
+      "oldStage": 3,
+      "newStage": 3,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 3,
+      "threshold": "1e25",
+      "state": "equal",
+      "before": "1e25",
+      "after": "0",
+      "oldStage": 3,
+      "newStage": 4,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 3,
+      "threshold": "1e25",
+      "state": "above",
+      "before": "2.0000000000000004e25",
+      "after": "1e25",
+      "oldStage": 3,
+      "newStage": 4,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 4,
+      "threshold": "1e150",
+      "state": "below",
+      "before": "1e75",
+      "after": "1e75",
+      "oldStage": 4,
+      "newStage": 4,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 4,
+      "threshold": "1e150",
+      "state": "equal",
+      "before": "1e150",
+      "after": "0",
+      "oldStage": 4,
+      "newStage": 5,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 4,
+      "threshold": "1e150",
+      "state": "above",
+      "before": "2.0000000000000004e150",
+      "after": "1e150",
+      "oldStage": 4,
+      "newStage": 5,
+      "unlocks": 0,
+      "spent": true
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 5,
+      "threshold": "e1.5e11",
+      "state": "below",
+      "before": "1.000035135277462e75000000000",
+      "after": "1.000035135277462e75000000000",
+      "oldStage": 5,
+      "newStage": 5,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 5,
+      "threshold": "e1.5e11",
+      "state": "equal",
+      "before": "1.0000702717894114e150000000000",
+      "after": "1.0000702717894114e150000000000",
+      "oldStage": 5,
+      "newStage": 6,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 5,
+      "threshold": "e1.5e11",
+      "state": "above",
+      "before": "2.0001193352127897e150000000000",
+      "after": "2.0001193352127897e150000000000",
+      "oldStage": 5,
+      "newStage": 6,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 6,
+      "threshold": "e1e55",
+      "state": "below",
+      "before": "ee54.69897000433602",
+      "after": "ee54.69897000433602",
+      "oldStage": 6,
+      "newStage": 6,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 6,
+      "threshold": "e1e55",
+      "state": "equal",
+      "before": "ee55",
+      "after": "ee55",
+      "oldStage": 6,
+      "newStage": 7,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 6,
+      "threshold": "e1e55",
+      "state": "above",
+      "before": "ee55",
+      "after": "ee55",
+      "oldStage": 6,
+      "newStage": 7,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 7,
+      "threshold": "e1e200",
+      "state": "below",
+      "before": "ee199.69897000433602",
+      "after": "ee199.69897000433602",
+      "oldStage": 7,
+      "newStage": 7,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 7,
+      "threshold": "e1e200",
+      "state": "equal",
+      "before": "ee200",
+      "after": "ee200",
+      "oldStage": 7,
+      "newStage": 8,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 7,
+      "threshold": "e1e200",
+      "state": "above",
+      "before": "ee200",
+      "after": "ee200",
+      "oldStage": 7,
+      "newStage": 8,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 8,
+      "threshold": "ee35000",
+      "state": "below",
+      "before": "ee34999.698970004334",
+      "after": "ee34999.698970004334",
+      "oldStage": 8,
+      "newStage": 8,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 8,
+      "threshold": "ee35000",
+      "state": "equal",
+      "before": "ee35000",
+      "after": "ee35000",
+      "oldStage": 8,
+      "newStage": 9,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 8,
+      "threshold": "ee35000",
+      "state": "above",
+      "before": "ee35000",
+      "after": "ee35000",
+      "oldStage": 8,
+      "newStage": 9,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 9,
+      "threshold": "ee1.75e6",
+      "state": "below",
+      "before": "ee1749999.6989700045",
+      "after": "ee1749999.6989700045",
+      "oldStage": 9,
+      "newStage": 9,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 9,
+      "threshold": "ee1.75e6",
+      "state": "equal",
+      "before": "ee1750000",
+      "after": "ee1750000",
+      "oldStage": 9,
+      "newStage": 10,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 9,
+      "threshold": "ee1.75e6",
+      "state": "above",
+      "before": "ee1750000",
+      "after": "ee1750000",
+      "oldStage": 9,
+      "newStage": 10,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 10,
+      "threshold": "ee1.5e9",
+      "state": "below",
+      "before": "ee1499999999.6989706",
+      "after": "ee1499999999.6989706",
+      "oldStage": 10,
+      "newStage": 10,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 10,
+      "threshold": "ee1.5e9",
+      "state": "equal",
+      "before": "ee1500000000.0000005",
+      "after": "ee1500000000.0000005",
+      "oldStage": 10,
+      "newStage": 11,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "upgradeDragon",
+      "upgrade": 10,
+      "threshold": "ee1.5e9",
+      "state": "above",
+      "before": "ee1500000000.0000005",
+      "after": "ee1500000000.0000005",
+      "oldStage": 10,
+      "newStage": 11,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "unlockDragon",
+      "threshold": "200",
+      "state": "below",
+      "before": "199",
+      "after": "199",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "unlockDragon",
+      "threshold": "200",
+      "state": "equal",
+      "before": "200",
+      "after": "0",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 1,
+      "spent": true
+    },
+    {
+      "action": "unlockDragon",
+      "threshold": "200",
+      "state": "above",
+      "before": "400",
+      "after": "200",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 1,
+      "spent": true
+    },
+    {
+      "action": "buyFireUpgrades",
+      "threshold": "5000",
+      "state": "below",
+      "before": "4999",
+      "after": "4999",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 0,
+      "spent": false
+    },
+    {
+      "action": "buyFireUpgrades",
+      "threshold": "5000",
+      "state": "equal",
+      "before": "5000",
+      "after": "0",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 1,
+      "spent": true
+    },
+    {
+      "action": "buyFireUpgrades",
+      "threshold": "5000",
+      "state": "above",
+      "before": "10000",
+      "after": "5000",
+      "oldStage": 0,
+      "newStage": 0,
+      "unlocks": 1,
+      "spent": true
+    },
+    {
+      "action": "direct_call_out_of_order",
+      "upgrade": 1,
+      "threshold": "2500000",
+      "oldStage": 0,
+      "newStage": 2,
+      "unlocks": 0,
+      "spent": true
+    }
+  ]
+}
