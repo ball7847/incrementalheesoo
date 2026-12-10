@@ -47,3 +47,7 @@ node --expose-internals games/dd/test.cjs
 ```
 
 소스 캐시는 형제 `work` 또는 `MINING_SOURCE_DIR`에 저장한다. 예를 들어 `scripts/script.js`는 `dd-live-scripts_script.js`다. 파일은 기존 출처 해시로 확인되며 원본 전체 코드는 이 저장소에 포함되지 않는다.
+
+## Miner 개별/최대 구매 확장 비교
+
+[Gold 0~2,000 / 6,003개 시작 상태의 결과](../../reports/dd-miner-bulk-expanded-20261210.md) · [Gold 501~2,000 추가 4,500상태](miner-bulk-extended-summary.json). 조건별 불일치 합계는 140·161·202개다. `node --expose-internals games/dd/miner-bulk-extended.cjs --check`로 고정 원본 실행을 대조한다. 나머지 경제·실제 플레이 시간은 이 테스트에 포함하지 않는다.
