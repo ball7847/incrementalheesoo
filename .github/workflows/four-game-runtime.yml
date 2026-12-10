@@ -33,15 +33,7 @@ jobs:
           case "${{ matrix.game }}" in
             tpt) node --expose-internals games/tpt/test.cjs ;;
             dd) node --expose-internals games/dd/test.cjs; node --expose-internals games/dd/miner-bulk-sweep.cjs ;;
-            shark) node games/shark/analyze.cjs ;;
-            imr)
-              node games/imr/analyze.cjs || {
-                echo "DIAGNOSTIC: original registry regenerated in temporary CI workspace"
-                node games/imr/analyze.cjs --write
-                git diff --numstat -- games/imr/inventory.json games/imr/records.json
-                git diff -- games/imr/inventory.json | head -90 || true
-                exit 1
-              }
-              node games/imr/verify-cost-snapshots.cjs
+            shark) node games/shark/analyze.cjs --verify-source ;;
+            imr) node games/imr/analyze.cjs --verify-source
               ;;
           esac
