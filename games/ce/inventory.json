@@ -1,13 +1,13 @@
 {
   "game_id": "ce",
   "version_id": "1.1.37-web",
-  "identified_count": 183,
+  "identified_count": 187,
   "total": null,
-  "extracted_count": 183,
-  "runtime_sample_count": 7,
+  "extracted_count": 187,
+  "runtime_sample_count": 11,
   "coverage": {
     "overall_content_total": null,
-    "verified_records": 183,
+    "verified_records": 187,
     "partial": true
   },
   "counts_by_kind": {
@@ -24,7 +24,7 @@
     "milestone": 7,
     "time": 1,
     "limiter": 3,
-    "formula": 7
+    "formula": 11
   },
   "candidates": [
     {
@@ -1123,6 +1123,30 @@
       "id": "ce/formula/calcMoneyGain",
       "kind": "formula",
       "name": "calcMoneyGain",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcResearchCost",
+      "kind": "formula",
+      "name": "calcResearchCost",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcResearchDivide",
+      "kind": "formula",
+      "name": "calcResearchDivide",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcQubitSpeed",
+      "kind": "formula",
+      "name": "calcQubitSpeed",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcMultiProcess",
+      "kind": "formula",
+      "name": "calcMultiProcess",
       "detail": "runtime_sample"
     }
   ],

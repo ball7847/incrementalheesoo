@@ -72,3 +72,36 @@ test('초대형 수, cap 순서 및 Reboot 유지', () => {
     game.programActive[4]=true;game.shopBought[2]=2;game.shopBought[5]=4;rebootReset()`);
   assert.equal(run('[game.base,game.digits,game.number,game.money,game.shopBought[5]].join(",")'), '10,3,34,0,0');
 });
+test('연구 시작·비정의 유형 비용', () => {
+  const { run } = boot();
+  const rp = ['1','1','25','4000','3000','1000000','100000000','1000000000','Infinity'];
+  const money = ['0','90000000000','10000000000000000','1e+32','1e+30','1e+76','1e+80','1e+90','Infinity'];
+  for (const [type, results] of [[0,rp],[1,money]]) {
+    for (const [index, expected] of results.entries()) {
+      assert.equal(string(run, `calcResearchCost(${index},${type},0)`), expected);
+    }
+  }
+});
+test('연구 진행 분모 및 팩토리얼 전환', () => {
+  const { run } = boot();
+  assert.equal(string(run, 'calcResearchDivide(1,1)'), '40');
+  assert.equal(string(run, 'calcResearchDivide(2,2)'), '4800');
+  assert.equal(run('D(factorial(29)).mul(30).gt(factorial(30))'), true);
+  assert.equal(run('D(factorial(29)).mul(30).mul(0.99).lt(factorial(30))'), true);
+});
+test('Qubit 생산의 기준·성취 승수', () => {
+  const { run } = boot();
+  assert.equal(string(run, 'calcQubitSpeed()'), '0');
+  run('game.quantumLab=D(1)');
+  assert.equal(string(run, 'calcQubitSpeed()'), '7.2');
+  run('game.quantumUpgradeBought=["31"];game.achievements=[18,19]');
+  assert.equal(string(run, 'calcQubitSpeed()'), '3240');
+});
+test('Singularity 프로세스 경계 및 가산', () => {
+  const { run } = boot();
+  for (const [sp, expected] of [[0,1],[6.25,26],[6.5,27],[7.25,28]]) {
+    assert.equal(run(`game.singularityPower=D(${sp});calcMultiProcess()`), expected);
+  }
+  run('game.achievements=[7,34];game.ipPassiveBought=6');
+  assert.equal(run('calcMultiProcess()'), 289);
+});

@@ -4348,6 +4348,9 @@
       ],
       "prerequisite": null,
       "effect": "CPU 지수 +레벨, Quantum 13이면 +2/레벨",
+      "rp_cost_formula": "floor((10+sqrt(n))^(n/1.2)/(n+1))",
+      "money_cost_formula": "(1e10·10^(n²))^(n/100+1)−1e10",
+      "progress_divisor": "10·fact(L+1)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4360,6 +4363,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4411,6 +4422,9 @@
       ],
       "prerequisite": null,
       "effect": "프로세스 용량 +레벨",
+      "rp_cost_formula": "(10+n²)^n",
+      "money_cost_formula": "(1e10·10^(n²+1))^(n/2+1)−1e10",
+      "progress_divisor": "20·fact(2.5L)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4423,6 +4437,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4474,6 +4496,9 @@
       ],
       "prerequisite": null,
       "effect": "Digit 상한 +레벨",
+      "rp_cost_formula": "25·2^n",
+      "money_cost_formula": "(1e16·10^n)^(sqrt(n)/4+1)",
+      "progress_divisor": "40·fact(2L+1)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4486,6 +4511,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4537,6 +4570,9 @@
       ],
       "prerequisite": "Bonus CPU ≥1",
       "effect": "Overclock 기본값 10·2^레벨",
+      "rp_cost_formula": "4e3·(1.3+n/15)^n",
+      "money_cost_formula": "(1e32·10^(n^1.46))^(sqrt(n)/20+1)",
+      "progress_divisor": "5·fact(L)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4549,6 +4585,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4600,6 +4644,9 @@
       ],
       "prerequisite": "Bonus CPU ≥1",
       "effect": "내구도 감소 분모 1.1^레벨",
+      "rp_cost_formula": "3e3·(1.4+n/9)^n",
+      "money_cost_formula": "(1e30·10^(n^1.2))^(sqrt(n)/20+1)",
+      "progress_divisor": "50·fact(L)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": [
         5,
@@ -4615,6 +4662,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4666,6 +4721,9 @@
       ],
       "prerequisite": "Overclock Boost ≥1",
       "effect": "리셋 시 내구도 1+레벨",
+      "rp_cost_formula": "1e6·(3+n/5)^n",
+      "money_cost_formula": "1e75·(n+10)^(3^n)",
+      "progress_divisor": "5·fact(2L)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": [
         5,
@@ -4681,6 +4739,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4732,6 +4798,9 @@
       ],
       "prerequisite": "Max Durability ≥1 (도전 5/7 제외)",
       "effect": "RP 보상 ×2^레벨",
+      "rp_cost_formula": "1e8·(2+n)^n",
+      "money_cost_formula": "(1e80·(1e10)^n)^(1+(n/10)^2)",
+      "progress_divisor": "50·fact(L^1.4)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4744,6 +4813,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -4795,6 +4872,9 @@
       ],
       "prerequisite": "RP Gain ≥1 (도전 5/7 제외)",
       "effect": "Reboot 냉각시간 ×(2/3)^레벨",
+      "rp_cost_formula": "1e9·(1+n/5)^n",
+      "money_cost_formula": "(1e90·(1e5)^n)^(1+(n/11)^2)",
+      "progress_divisor": "150·fact(L²/2)",
       "money_requirement_removed_by": "25",
       "blocked_challenges": []
     },
@@ -4807,6 +4887,14 @@
         "relation": "consumes",
         "target_id": "ce/currency/money",
         "condition": "Quantum 25 미보유"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchCost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "ce/formula/calcResearchDivide"
       }
     ]
   },
@@ -7414,6 +7502,165 @@
       "verification": {
         "command": "node --test games/ce/runtime.test.cjs",
         "case": "Mine 통화 효과 및 표시 차이"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ce/formula/calcResearchCost",
+    "kind": "formula",
+    "game_id": "ce",
+    "version_id": "1.1.37-web",
+    "name": {
+      "original": "calcResearchCost"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://spotky1004.com/Calculator-Evolution/scripts/progress/reboot.js?ver=1.1.37",
+        "sha256": "ec6e37b8364a0dc2d548a2ae3edf344352a61b07c7795b754074deec88d81210",
+        "path": "scripts/progress/reboot.js",
+        "locator": "L149 function calcResearchCost(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "종류별 RP 및 Money 함수는 연구 0–7 레코드 참조. 그 외 +∞.",
+      "original_symbol": "calcResearchCost",
+      "inputs": [
+        "research index",
+        "cost type",
+        "speed-purchase level n"
+      ],
+      "output": "cost in RP or Money",
+      "domain": "n≥0",
+      "order": "종류별 분기. 레벨 n은 연구 효과 레벨과 구분. Quantum 25는 비용 함수가 아닌 구매 경로의 Money 조건을 우회",
+      "number_engine": "decimal.js 10.2.1 / 원본 JS Number 피연산자 포함",
+      "verification": {
+        "command": "node --test games/ce/runtime.test.cjs",
+        "case": "연구 시작·비정의 유형 비용"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ce/formula/calcResearchDivide",
+    "kind": "formula",
+    "game_id": "ce",
+    "version_id": "1.1.37-web",
+    "name": {
+      "original": "calcResearchDivide"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://spotky1004.com/Calculator-Evolution/scripts/progress/reboot.js?ver=1.1.37",
+        "sha256": "ec6e37b8364a0dc2d548a2ae3edf344352a61b07c7795b754074deec88d81210",
+        "path": "scripts/progress/reboot.js",
+        "locator": "L202 function calcResearchDivide(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "연구별 상수×fact(f(level)), fact는 입력 floor 후 30 이상에서 Stirling 근사",
+      "original_symbol": "calcResearchDivide",
+      "inputs": [
+        "research index",
+        "research level L"
+      ],
+      "output": "progress divisor",
+      "domain": "L≥0",
+      "order": "종류별 산식 → 입력 내림 → 30 미만 정수 팩토리얼 또는 30 이상 근사 → 계수",
+      "number_engine": "decimal.js 10.2.1 / 원본 JS Number 피연산자 포함",
+      "verification": {
+        "command": "node --test games/ce/runtime.test.cjs",
+        "case": "연구 진행 분모 및 팩토리얼 전환"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ce/formula/calcQubitSpeed",
+    "kind": "formula",
+    "game_id": "ce",
+    "version_id": "1.1.37-web",
+    "name": {
+      "original": "calcQubitSpeed"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://spotky1004.com/Calculator-Evolution/scripts/progress/quantum.js?ver=1.1.37",
+        "sha256": "321643efdc826c6af10710ab55cd7e06e3c246182e0eba47271526b7642701b6",
+        "path": "scripts/progress/quantum.js",
+        "locator": "L315 function calcQubitSpeed(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "(L^sqrt(L)·(10+L²)^(L−1)−0.1)×8×M, 업적 31이면 최종값 ^(1+도전완료/200)",
+      "original_symbol": "calcQubitSpeed",
+      "inputs": [
+        "QL plus achievement 24 bonus",
+        "Number",
+        "Qubit",
+        "bought upgrades",
+        "grid",
+        "IP effect"
+      ],
+      "output": "Qubit progress/s",
+      "domain": "QL≥0",
+      "order": "업적 24로 L 조정 → 기본식 → 업적 18/19, Quantum 31/33/34/35 → ×8, 격자, IP → 업적 31 거듭제곱",
+      "number_engine": "decimal.js 10.2.1 / 원본 JS Number 피연산자 포함",
+      "verification": {
+        "command": "node --test games/ce/runtime.test.cjs",
+        "case": "Qubit 생산의 기준·성취 승수"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ce/formula/calcMultiProcess",
+    "kind": "formula",
+    "game_id": "ce",
+    "version_id": "1.1.37-web",
+    "name": {
+      "original": "calcMultiProcess"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://spotky1004.com/Calculator-Evolution/scripts/progress/game.js?ver=1.1.37",
+        "sha256": "a67f72d1e3a51d01bf34c26b66fd608767fb3c9ab12c6def9364c79b32c544d5",
+        "path": "scripts/progress/game.js",
+        "locator": "L543 function calcMultiProcess(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "1+research[1]+floor(min(25,4SP)+sqrt(max(0,4SP−25)))+fixed bonuses",
+      "original_symbol": "calcMultiProcess",
+      "inputs": [
+        "SP",
+        "Multi Process research",
+        "achievement flags",
+        "IP passive level"
+      ],
+      "output": "process capacity",
+      "domain": "SP≥0",
+      "order": "SP 한계 구간을 정수화한 뒤 업적 7(+1)·34(+10), IP Passive≥6(+250)",
+      "number_engine": "decimal.js 10.2.1 / 원본 JS Number 피연산자 포함",
+      "verification": {
+        "command": "node --test games/ce/runtime.test.cjs",
+        "case": "Singularity 프로세스 경계 및 가산"
       }
     },
     "links": []

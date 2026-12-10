@@ -6,12 +6,21 @@ const strategies = {
   cpu_first: { memoryAtCap: true, buyCPU: true },
 };
 
-function simulate(strategy, seconds = 120, dtMs = 33) {
+function simulate(strategy, seconds = 180, dtMs = 33, changes = {}) {
   const policy = strategies[strategy];
   if (!policy || !Number.isFinite(seconds) || seconds <= 0 || !Number.isInteger(dtMs) || dtMs <= 0) {
     throw new Error('전략, 양의 시간, 정수 ms 틱을 지정해야 한다');
   }
   const { run, advance } = boot();
+  const { production = 1, cpuCost = 1 } = changes;
+  if (![production, cpuCost].every(value => Number.isFinite(value) && value > 0)) {
+    throw new Error('실험 승수는 유한한 양수여야 한다');
+  }
+  if (production !== 1 || cpuCost !== 1) {
+    run(`const originalMineGain = calcMoneyGain, originalShopCost = calcShopCost;
+      calcMoneyGain = () => originalMineGain().mul(${production});
+      calcShopCost = (idx, level) => originalShopCost(idx,level).mul(idx===5 ? ${cpuCost} : 1)`);
+  }
   run('game.programActive[0]=true; tickDone=0');
   const events = {};
   const samples = [];
@@ -44,7 +53,7 @@ function simulate(strategy, seconds = 120, dtMs = 33) {
       });
     }
   }
-  return { game: 'ce', version: '1.1.37-web', strategy, seconds, dt_ms: dtMs, start: 'fresh', offline: false, events, samples };
+  return { game: 'ce', version: '1.1.37-web', strategy, seconds, dt_ms: dtMs, start: 'fresh', offline: false, changes: {production,cpuCost}, events, samples };
 }
 
 if (require.main === module) {

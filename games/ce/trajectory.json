@@ -7,6 +7,10 @@
     "dt_ms": 33,
     "start": "fresh",
     "offline": false,
+    "changes": {
+      "production": 1,
+      "cpuCost": 1
+    },
     "events": {
       "first_number_cap_ms": 1023
     },
@@ -165,6 +169,10 @@
     "dt_ms": 33,
     "start": "fresh",
     "offline": false,
+    "changes": {
+      "production": 1,
+      "cpuCost": 1
+    },
     "events": {
       "first_number_cap_ms": 1023,
       "first_cpu_affordable_ms": 129822,
@@ -325,6 +333,10 @@
     "dt_ms": 33,
     "start": "fresh",
     "offline": false,
+    "changes": {
+      "production": 1,
+      "cpuCost": 1
+    },
     "events": {
       "first_number_cap_ms": 1023,
       "first_cpu_affordable_ms": 129822,

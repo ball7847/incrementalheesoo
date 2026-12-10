@@ -70,6 +70,21 @@ source.quantumUpgradeNames.forEach((group, row) => source.quantumUpgradeDesc[row
 const researchEffects = ['CPU 지수 +레벨, Quantum 13이면 +2/레벨', '프로세스 용량 +레벨',
   'Digit 상한 +레벨', 'Overclock 기본값 10·2^레벨', '내구도 감소 분모 1.1^레벨',
   '리셋 시 내구도 1+레벨', 'RP 보상 ×2^레벨', 'Reboot 냉각시간 ×(2/3)^레벨'];
+const researchRpCost = [
+  'floor((10+sqrt(n))^(n/1.2)/(n+1))', '(10+n²)^n', '25·2^n',
+  '4e3·(1.3+n/15)^n', '3e3·(1.4+n/9)^n', '1e6·(3+n/5)^n',
+  '1e8·(2+n)^n', '1e9·(1+n/5)^n',
+];
+const researchMoneyCost = [
+  '(1e10·10^(n²))^(n/100+1)−1e10', '(1e10·10^(n²+1))^(n/2+1)−1e10',
+  '(1e16·10^n)^(sqrt(n)/4+1)', '(1e32·10^(n^1.46))^(sqrt(n)/20+1)',
+  '(1e30·10^(n^1.2))^(sqrt(n)/20+1)', '1e75·(n+10)^(3^n)',
+  '(1e80·(1e10)^n)^(1+(n/10)^2)', '(1e90·(1e5)^n)^(1+(n/11)^2)',
+];
+const researchDivide = [
+  '10·fact(L+1)', '20·fact(2.5L)', '40·fact(2L+1)', '5·fact(L)',
+  '50·fact(L)', '5·fact(2L)', '50·fact(L^1.4)', '150·fact(L²/2)',
+];
 const researchUnlocks = [null, null, null, 'Bonus CPU ≥1', 'Bonus CPU ≥1',
   'Overclock Boost ≥1', 'Max Durability ≥1 (도전 5/7 제외)', 'RP Gain ≥1 (도전 5/7 제외)'];
 [...html.matchAll(/class="researchName">\s*([^<]+)/g)].forEach(([,name], idx) => {
@@ -78,9 +93,11 @@ const researchUnlocks = [null, null, null, 'Bonus CPU ≥1', 'Bonus CPU ≥1',
   record('research', `research/${idx}`, name.trim(),
     [['index.html', name.trim()], [script('reboot'), 'function calcResearchCost('], [script('reboot'), 'function researchBuy(']],
     { index: idx, rp_cost_levels_0_to_2: rp, money_cost_levels_0_to_2: money, prerequisite: researchUnlocks[idx],
-      effect: researchEffects[idx], money_requirement_removed_by: '25',
+      effect: researchEffects[idx], rp_cost_formula: researchRpCost[idx], money_cost_formula: researchMoneyCost[idx],
+      progress_divisor: researchDivide[idx], money_requirement_removed_by: '25',
       blocked_challenges: [4,5].includes(idx) ? [5,7] : [] },
-    'partial', [ref('consumes', 'currency/rp'), ref('consumes', 'currency/money', 'Quantum 25 미보유')]);
+    'partial', [ref('consumes', 'currency/rp'), ref('consumes', 'currency/money', 'Quantum 25 미보유'),
+      ref('uses_formula', 'formula/calcResearchCost'), ref('uses_formula', 'formula/calcResearchDivide')]);
 });
 
 const programEffects = [
@@ -185,6 +202,19 @@ formula('calcMoneyGain',script('game'),
   ['CPU','Number','achievements','Miner tier','grid boost'],'Money/s','Number≥0 under normal play',
   'achievement 13 twice, then Miner tier modifiers and grid multiplier','Mine 통화 효과 및 표시 차이');
 
+formula('calcResearchCost',script('reboot'),'종류별 RP 및 Money 함수는 연구 0–7 레코드 참조. 그 외 +∞.',
+  ['research index','cost type','speed-purchase level n'],'cost in RP or Money','n≥0',
+  '종류별 분기. 레벨 n은 연구 효과 레벨과 구분. Quantum 25는 비용 함수가 아닌 구매 경로의 Money 조건을 우회','연구 시작·비정의 유형 비용');
+formula('calcResearchDivide',script('reboot'),'연구별 상수×fact(f(level)), fact는 입력 floor 후 30 이상에서 Stirling 근사',
+  ['research index','research level L'],'progress divisor','L≥0',
+  '종류별 산식 → 입력 내림 → 30 미만 정수 팩토리얼 또는 30 이상 근사 → 계수','연구 진행 분모 및 팩토리얼 전환');
+formula('calcQubitSpeed',script('quantum'),
+  '(L^sqrt(L)·(10+L²)^(L−1)−0.1)×8×M, 업적 31이면 최종값 ^(1+도전완료/200)',
+  ['QL plus achievement 24 bonus','Number','Qubit','bought upgrades','grid','IP effect'],'Qubit progress/s','QL≥0',
+  '업적 24로 L 조정 → 기본식 → 업적 18/19, Quantum 31/33/34/35 → ×8, 격자, IP → 업적 31 거듭제곱','Qubit 생산의 기준·성취 승수');
+formula('calcMultiProcess',script('game'),'1+research[1]+floor(min(25,4SP)+sqrt(max(0,4SP−25)))+fixed bonuses',
+  ['SP','Multi Process research','achievement flags','IP passive level'],'process capacity','SP≥0',
+  'SP 한계 구간을 정수화한 뒤 업적 7(+1)·34(+10), IP Passive≥6(+250)','Singularity 프로세스 경계 및 가산');
 const kinds = {};
 for (const {kind} of records) kinds[kind] = (kinds[kind] ?? 0) + 1;
 const inventory = {
