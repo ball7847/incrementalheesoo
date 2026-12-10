@@ -24,4 +24,10 @@ for(const r of result.rows){
  assert.ok(r.cap_interval<=result.min_interval+1e-12,r.id);
  assert.ok(r.first_level_interval>0 && r.reduction>0 && r.reduction<1,r.id);
 }
-console.log(JSON.stringify({game_id:'shark',source_commit:require('./inventory.json').version_id,scope:'source_runtime_automation_interval_initial_state',...result}));
+if (process.argv.includes('--check')) {
+ const stored=require('./automation-interval-samples.json');
+ const observed={game_id:'shark',source_commit:require('./inventory.json').version_id,scope:'source_runtime_automation_interval_initial_state',...result};
+ for(const k of ['game_id','source_commit','scope','fps','min_interval'])assert.deepEqual(observed[k],stored[k],k);
+ assert.deepEqual(observed.rows,stored.rows,'pinned automation rows changed');
+ console.log(JSON.stringify({verified_automation_entries:result.rows.length,source:'pinned runtime'}));
+} else console.log(JSON.stringify({game_id:'shark',source_commit:require('./inventory.json').version_id,scope:'source_runtime_automation_interval_initial_state',...result}));
