@@ -29,3 +29,8 @@
 - [게임별 진행표](PROGRESS.md) · [결과와 검증 범위](reports/phase-02.md) · [재개 절차](HANDOVER.md)
 - [로드맵](ROADMAP.md) · [작업 목록](TASKS.md) · [의사결정](DECISIONS.md) · [열린 문제](ISSUES.md)
 - [비교](comparisons/README.md) · [설계 패턴](design-patterns/README.md) · [AI 설계 가이드](design-guide/README.md) · [밸런스 CLI](balance/README.md)
+
+
+## 정규화 확장 (2026-12-10)
+
+DodecaDragons의 정적 비용 상수 153개 및 업적 요구 상수 300개를 정규화해, 전체 레코드는 **700개**(기존 247+453)가 되었다. 이는 전수 마이닝 완료율이 아니며 효과·조건·후기 진행 검증은 계속 남아 있다. [근거·범위 감사](reports/inventory-lineage-audit.md)와 [진행표](PROGRESS.md)를 참고한다.
