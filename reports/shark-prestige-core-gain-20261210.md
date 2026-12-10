@@ -37,6 +37,11 @@
 
 Core는 누적 Prestige `1e450`에서 처음으로 1개 지급되는 기본 경계가 확인된다. 1e451~1e459에서는 1개에 머무르고 1e460에서 2개가 된다. Prestige와 Core 모두 현재 보유량이 아닌 누적 재화 기준의 리셋 요구 여부를 개별적으로 검증했다.
 
+
+### 연구 p4 실제 선행 비용
+
+원본 `RESEARCH.p4.require`는 **Prestige Shards 1e56개**를 요구한다([연구 원본](https://github.com/MrRedShark77/shark-incremental/blob/7c4003568bc62e070cb35e612674efce9ee2ef90/js/features/research.js)). 그러므로 p4 활성 상태에서 누적 Fish 1e36~1e50의 지급 예시는 **해금 완료 상태를 인위적으로 주입한 수학적 조건부 비교**이지, 그만큼의 누적 Fish만으로 p4를 실제로 획득할 수 있다는 뜻이 아니다. 장기 경제·해금 경로 시뮬레이션 없이 연구 p4를 추천하거나 보상 효율을 평가하면 안 된다.
+
 ## 검증 제한
 - 각 관측점은 `getPlayerData()` 초기 상태에 재화·연구·레벨을 직접 주입하고 `updateTemp()` 후 `CURRENCIES.*.gain`을 계산했다.
 - 정상 게임에서 높은 지수의 재화를 실제로 모았거나 연구·Shark Lv.20의 해금 비용을 계산한 것이 아니다.
