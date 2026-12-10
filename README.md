@@ -96,3 +96,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 계층 콜백 AST 지도
 
 [TPT 원본에서 계층 선언 31개와 함수 2,116개, 헬퍼 참조 1,165건](reports/tpt-callback-dependency-audit-20261210.md)의 위치를 추출했다. 이 수는 실제 실행 완료 수나 게임 콘텐츠 수가 아닌 정적 소스 호출 지점 수다.
+
+## TPT 초반 표시 조건 직접 실행
+
+[15개 layerShown 원본 함수 × 7개 주입 상태 = 105개 실행 결과](reports/tpt-layer-shown-runtime-20261210.md). 표시 여부는 실제 도달 및 구매 가능 여부와 분리했다.
