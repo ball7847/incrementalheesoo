@@ -21,3 +21,11 @@
 - [레코드 JSON Schema](schemas/record.schema.json)와 [기준 검증 테스트](tests/test_evidence.py)
 
 오프라인 검증은 저장소 루트에서 `python -m unittest discover -s tests -v`로 실행한다. 스키마 검사에는 `jsonschema`가 필요하다. 게임 파일을 다시 확인하려면 `python tools/check_deployment.py ce`처럼 게임 ID를 전달한다. 라이브 변경은 해시 불일치로 보고되며, 기존 증거 파일은 유지된다.
+
+## 본 마이닝 작업
+
+6개 게임의 인벤토리·대표 수식과 초기 성장 모델을 추가했다. 정규화 레코드와 원본 증거는 [통합 SQLite 조회](database/README.md)로 검색할 수 있다. 총 4,464개 후보와 247개 레코드, 그중 수식 47개가 등록됐다. 전체 콘텐츠 모집단과 후기 진행 검증은 진행 중이다.
+
+- [게임별 진행표](PROGRESS.md) · [결과와 검증 범위](reports/phase-02.md) · [재개 절차](HANDOVER.md)
+- [로드맵](ROADMAP.md) · [작업 목록](TASKS.md) · [의사결정](DECISIONS.md) · [열린 문제](ISSUES.md)
+- [비교](comparisons/README.md) · [설계 패턴](design-patterns/README.md) · [AI 설계 가이드](design-guide/README.md) · [밸런스 CLI](balance/README.md)

@@ -3,9 +3,10 @@
 const {createContext, runInContext} = require('node:vm');
 const {source} = require('./source-audit.cjs');
 
-function simulate({strategy = 'immediate', horizon = 15, dt = 0.05} = {}) {
+function simulate({strategy = 'immediate', horizon = 15, dt = 0.05, prestigeRequirement = 10, pointRate = 1} = {}) {
     if (!['immediate', 'delayed', 'idle'].includes(strategy) || !Number.isFinite(horizon) ||
-        !Number.isFinite(dt) || horizon < 0 || dt <= 0 || horizon / dt > 1e6) {
+        !Number.isFinite(dt) || horizon < 0 || dt <= 0 || horizon / dt > 1e6 ||
+        ![prestigeRequirement, pointRate].every(value => Number.isFinite(value) && value > 0)) {
         throw new Error('Expected a known policy and finite, bounded simulation time');
     }
     const context = createContext();
@@ -20,8 +21,8 @@ function simulate({strategy = 'immediate', horizon = 15, dt = 0.05} = {}) {
 
     for (let step = 0; step <= Math.floor(horizon / dt); step++) {
         const t = step * dt;
-        if (strategy !== 'idle' && points.gte(10) && resets < 2 && (strategy !== 'delayed' || t >= 5)) {
-            const gain = points.div(10).sqrt().floor();
+        if (strategy !== 'idle' && points.gte(prestigeRequirement) && resets < 2 && (strategy !== 'delayed' || t >= 5)) {
+            const gain = points.div(prestigeRequirement).sqrt().floor();
             prestige = prestige.add(gain);
             points = new Decimal(0);
             resets++;
@@ -32,15 +33,14 @@ function simulate({strategy = 'immediate', horizon = 15, dt = 0.05} = {}) {
             begin = true;
             events.push({t, event: 'p11'});
         }
-        samples.push({t, points: points.toString(), prestige: prestige.toString(), point_rate: begin ? 1 : 0});
-        points = points.add(begin ? dt : 0);
+        samples.push({t, points: points.toString(), prestige: prestige.toString(), point_rate: begin ? pointRate : 0});
+        points = points.add(begin ? dt * pointRate : 0);
     }
     return {game_id: 'tpt', version_id: '1.3.1', strategy, offline: false,
-        horizon_seconds: horizon, dt, events, samples};
+        horizon_seconds: horizon, dt, prestigeRequirement, pointRate, events, samples};
 }
 
 if (require.main === module) {
-    const {strategy, horizon, dt} = JSON.parse(process.argv[2] ?? '{}');
-    console.log(JSON.stringify(simulate({strategy, horizon, dt}), null, 2));
+    console.log(JSON.stringify(simulate(JSON.parse(process.argv[2] ?? '{}')), null, 2));
 }
 module.exports = simulate;

@@ -1,0 +1,153 @@
+{
+  "game_id": "tpt",
+  "version_id": "classic-1.2",
+  "identified_count": 24,
+  "coverage_complete": false,
+  "total_content": null,
+  "candidates": [
+    {
+      "id": "tpt/classic/layer/p",
+      "name": "prestige points",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/b",
+      "name": "boosters",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/g",
+      "name": "generators",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/e",
+      "name": "enhance points",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/t",
+      "name": "time capsules",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/s",
+      "name": "space energy",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/sb",
+      "name": "super-boosters",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/sg",
+      "name": "super-generators",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/h",
+      "name": "hindrance spirit",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/q",
+      "name": "quirks",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/hb",
+      "name": "hyper-boosters",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/ss",
+      "name": "subspace energy",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/m",
+      "name": "magic",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/ba",
+      "name": "balance energy",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/ps",
+      "name": "phantom souls",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/sp",
+      "name": "super-prestige points",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/l",
+      "name": "life essence",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/hs",
+      "name": "hyperspace energy",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/i",
+      "name": "imperium bricks",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/mb",
+      "name": "mastery bricks",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/ge",
+      "name": "gears",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/layer/ma",
+      "name": "machine power",
+      "kind": "prestige",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/formula/getResetGain",
+      "name": "getResetGain",
+      "kind": "formula",
+      "detail": "partial"
+    },
+    {
+      "id": "tpt/classic/formula/getNextAt",
+      "name": "getNextAt",
+      "kind": "formula",
+      "detail": "partial"
+    }
+  ]
+}

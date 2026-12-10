@@ -1,0 +1,8 @@
+[
+  {"id":"capacity-contention","name":"생산 역할 교대","game_id":"ce","evidence_path":"games/ce/trajectory.json","evidence_type":"runtime_simulation"},
+  {"id":"dual-requirement","name":"복수 재화 프레스티지","game_id":"ce","evidence_id":"ce/formula/calcQuantumLabGain","evidence_type":"deployed_code_and_runtime"},
+  {"id":"retention","name":"계층별 유지 조건","game_id":"tpt","evidence_path":"games/tpt/records.json","evidence_type":"source_analysis"},
+  {"id":"layered-scaling","name":"다층 수치 스케일링","game_id":"imr","evidence_path":"games/imr/records.json","evidence_type":"source_analysis"},
+  {"id":"production-chain","name":"생산 계층","game_id":"ad","evidence_path":"games/ad/growth-sample.json","evidence_type":"partial_simulation"},
+  {"id":"earlier-currency-feedback","name":"후속 재화와 기존 생산의 피드백","game_id":"dd","evidence_path":"sources/README.md","evidence_type":"deployment_comparison"}
+]

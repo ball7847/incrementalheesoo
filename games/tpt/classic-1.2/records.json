@@ -1,0 +1,815 @@
+[
+  {
+    "id": "tpt/classic/layer/p",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "prestige points"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L4 \tp: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 1,
+      "gain_type": "normal",
+      "exponent": "0.5",
+      "base": null,
+      "visual_branches": []
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/b",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "boosters"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L15 \tb: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 2,
+      "gain_type": "static",
+      "exponent": "1.25",
+      "base": "5",
+      "visual_branches": [
+        "p"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/g",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "generators"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L38 \tg: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 2,
+      "gain_type": "static",
+      "exponent": "1.25",
+      "base": "5",
+      "visual_branches": [
+        "p"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/e",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "enhance points"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L60 \te: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 3,
+      "gain_type": "normal",
+      "exponent": "0.02",
+      "base": null,
+      "visual_branches": [
+        "b",
+        "g"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/t",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "time capsules"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L74 \tt: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 3,
+      "gain_type": "static",
+      "exponent": "1.85",
+      "base": "1000000000000000",
+      "visual_branches": [
+        "b"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/s",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "space energy"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L95 \ts: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 3,
+      "gain_type": "static",
+      "exponent": "1.85",
+      "base": "1000000000000000",
+      "visual_branches": [
+        "g"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/sb",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "super-boosters"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L111 \tsb: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 3,
+      "gain_type": "static",
+      "exponent": "1.25",
+      "base": "1.05",
+      "visual_branches": [
+        "b"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/sg",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "super-generators"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L128 \tsg: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 3,
+      "gain_type": "static",
+      "exponent": "1.4",
+      "base": "1.2",
+      "visual_branches": [
+        "g"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/h",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "hindrance spirit"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L144 \th: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 4,
+      "gain_type": "normal",
+      "exponent": "0.015",
+      "base": null,
+      "visual_branches": [
+        "t"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/q",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "quirks"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L163 \tq: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 4,
+      "gain_type": "normal",
+      "exponent": "0.0075",
+      "base": null,
+      "visual_branches": [
+        "e"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/hb",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "hyper-boosters"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L174 \thb: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 4,
+      "gain_type": "static",
+      "exponent": "2.5",
+      "base": "1.05",
+      "visual_branches": [
+        "sb",
+        "t"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/ss",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "subspace energy"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L195 \tss: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 4,
+      "gain_type": "static",
+      "exponent": "1.1",
+      "base": "1.15",
+      "visual_branches": [
+        "e",
+        "s"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/m",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "magic"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L216 \tm: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 5,
+      "gain_type": "normal",
+      "exponent": "0.01",
+      "base": null,
+      "visual_branches": [
+        "hb",
+        "h",
+        "q"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/ba",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "balance energy"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L227 \tba: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 5,
+      "gain_type": "normal",
+      "exponent": "0.00667",
+      "base": null,
+      "visual_branches": [
+        [
+          "h",
+          2
+        ],
+        "q",
+        "ss"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/ps",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "phantom souls"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L248 \tps: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 5,
+      "gain_type": "static",
+      "exponent": "1.2",
+      "base": "1e250",
+      "visual_branches": [
+        [
+          "h",
+          3
+        ],
+        [
+          "q",
+          3
+        ]
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/sp",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "super-prestige points"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L272 \tsp: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 6,
+      "gain_type": "normal",
+      "exponent": "2e-7",
+      "base": null,
+      "visual_branches": [
+        "m",
+        "ba"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/l",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "life essence"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L283 \tl: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 6,
+      "gain_type": "normal",
+      "exponent": "0.012",
+      "base": null,
+      "visual_branches": [
+        "hb",
+        "m"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/hs",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "hyperspace energy"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L301 \ths: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 6,
+      "gain_type": "normal",
+      "exponent": "40",
+      "base": null,
+      "visual_branches": [
+        "ss",
+        "ba"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/i",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "imperium bricks"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L318 \ti: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 6,
+      "gain_type": "static",
+      "exponent": "1",
+      "base": "1e20",
+      "visual_branches": [
+        "ss",
+        "sg"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/mb",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "mastery bricks"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L333 \tmb: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 7,
+      "gain_type": "static",
+      "exponent": "1.07",
+      "base": "1.03",
+      "visual_branches": [
+        "l",
+        [
+          "ps",
+          2
+        ]
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/ge",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "gears"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L348 \tge: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 7,
+      "gain_type": "normal",
+      "exponent": "0.05",
+      "base": null,
+      "visual_branches": [
+        [
+          "sp",
+          2
+        ]
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/layer/ma",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "prestige",
+    "name": {
+      "original": "machine power"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L359 \tma: {",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "row": 7,
+      "gain_type": "normal",
+      "exponent": "0.0075",
+      "base": null,
+      "visual_branches": [
+        "hs",
+        "i"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/formula/getResetGain",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "formula",
+    "name": {
+      "original": "getResetGain"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L718 function getResetGain(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "Normal: floor(((amount/req)^exp · multiplier)^gainExp) with gain cap; static log and exponent before scaling and owned-level subtraction.",
+      "original_symbol": "getResetGain",
+      "order": "Check zero multiplier or exponent; Normal checks req and caps before floor; static applies paired thresholds before floor and subtraction.",
+      "output": "prestige reward",
+      "inputs": [
+        "layer",
+        "layer amount and requirement",
+        "effect multiplier and exponent",
+        "layer data"
+      ],
+      "domain": "Classic normal/static supported branches; test case only samples normal early Prestige",
+      "number_engine": "break_eternity.js (Classic 배포 사본)",
+      "verification": {
+        "command": "node games/tpt/classic-1.2/audit.cjs",
+        "cases": "Prestige 250→5 next 360; 9→0 next 10"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "tpt/classic/formula/getNextAt",
+    "game_id": "tpt",
+    "version_id": "classic-1.2",
+    "kind": "formula",
+    "name": {
+      "original": "getNextAt"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+        "path": "js/layers.js",
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232",
+        "locator": "L741 function getNextAt(",
+        "method": "source_review"
+      }
+    ],
+    "data": {
+      "expression": "Normal: max(req,req·(inverseSoftcap(gain+1)^(1/gainExp)/multiplier)^(1/exp)); static inverse scale input followed by exponential cost.",
+      "original_symbol": "getNextAt",
+      "order": "Static reverses late and early scaling then exponentiates; Normal inverts cap and reverses effect order before applying rounding.",
+      "output": "next input threshold",
+      "inputs": [
+        "layer",
+        "layer amount and requirement",
+        "effect multiplier and exponent",
+        "layer data"
+      ],
+      "domain": "Classic normal/static supported branches; test case only samples normal early Prestige",
+      "number_engine": "break_eternity.js (Classic 배포 사본)",
+      "verification": {
+        "command": "node games/tpt/classic-1.2/audit.cjs",
+        "cases": "Prestige 250→5 next 360; 9→0 next 10"
+      }
+    },
+    "links": []
+  }
+]

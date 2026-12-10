@@ -1,0 +1,215 @@
+{
+  "game_id": "tpt-classic",
+  "repository": "https://github.com/Jacorb90/Prestige-Tree-Classic",
+  "commit": "4dd41d6d6dca1a5acf51cde45134eed977ec29ac",
+  "web_url": "https://jacorb90.me/Prestige-Tree-Classic/",
+  "license": "MIT",
+  "observed_on": "2026-12-10",
+  "comparison_scope": "HTML and same-origin directly loaded JavaScript",
+  "files": [
+    {
+      "path": "index.html",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/index.html",
+        "sha256": "14d86eb05bc429d4363165a79a215167305b559c483c2d2a2bbfff659d6bf4d9"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/index.html",
+        "sha256": "42134b939954ce984357d43d6683588c6eaac4450a97dead09114d15338caa4c"
+      },
+      "matches": false
+    },
+    {
+      "path": "js/break_eternity.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/break_eternity.js",
+        "sha256": "91c8461ee0fb286545c9ba3c3b884eb471f85ce827c8a7c63fa01a07b0bb4f99"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/break_eternity.js",
+        "sha256": "91c8461ee0fb286545c9ba3c3b884eb471f85ce827c8a7c63fa01a07b0bb4f99"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/temp.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/temp.js",
+        "sha256": "9f956009881d3e771f0acecd1128fba7a7986c4922b741646cf541bcb1a46b94"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/temp.js",
+        "sha256": "9f956009881d3e771f0acecd1128fba7a7986c4922b741646cf541bcb1a46b94"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/saves.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/saves.js",
+        "sha256": "a60b87c0cdc8e2a27c40ef40b4ff70f60074906f4e0744f5cb12a7c9e9b2e35f"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/saves.js",
+        "sha256": "a60b87c0cdc8e2a27c40ef40b4ff70f60074906f4e0744f5cb12a7c9e9b2e35f"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/layers.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/layers.js",
+        "sha256": "28c3c5c5fc1c30f7ec89a4147982942bf8ac6f7323c3afbfd095f138aaea3232"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/upgrades.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/upgrades.js",
+        "sha256": "26f67f25bf09cf5bc340d76160c8b731d1e5ed2831effa06ddf677a2be8e82ae"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/upgrades.js",
+        "sha256": "26f67f25bf09cf5bc340d76160c8b731d1e5ed2831effa06ddf677a2be8e82ae"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/challs.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/challs.js",
+        "sha256": "eebd484103d20e6c98861eb81d5f3c1f42cfd34f2f8bd05b7864f27214b7af0f"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/challs.js",
+        "sha256": "eebd484103d20e6c98861eb81d5f3c1f42cfd34f2f8bd05b7864f27214b7af0f"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_1.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_1.js",
+        "sha256": "01542680ee8a1db6b6a88d892f6035d5e90a36b1c748db066f139027c0d867ce"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_1.js",
+        "sha256": "01542680ee8a1db6b6a88d892f6035d5e90a36b1c748db066f139027c0d867ce"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_2.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_2.js",
+        "sha256": "5d9c3c87676bbd5903dfd5501573ee6964a6a31725368f9dd9415d527ff1aa24"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_2.js",
+        "sha256": "5d9c3c87676bbd5903dfd5501573ee6964a6a31725368f9dd9415d527ff1aa24"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_3.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_3.js",
+        "sha256": "146ec6d287826dbc2e16135105336e9bb2b7cd20e2aad3588d662c282a091281"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_3.js",
+        "sha256": "146ec6d287826dbc2e16135105336e9bb2b7cd20e2aad3588d662c282a091281"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_4.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_4.js",
+        "sha256": "6dddc3d7dc8cac4133ed86c8bf9628e5cd53d6cf4aec48df1c8af68a9f1e2fec"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_4.js",
+        "sha256": "6dddc3d7dc8cac4133ed86c8bf9628e5cd53d6cf4aec48df1c8af68a9f1e2fec"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_5.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_5.js",
+        "sha256": "78f65f639599bee19257e2720e23196fe84e7a1ac4fb24c580d26450cb24386b"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_5.js",
+        "sha256": "78f65f639599bee19257e2720e23196fe84e7a1ac4fb24c580d26450cb24386b"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_6.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_6.js",
+        "sha256": "937d0a92ef5454e2d243a08483c82a7c6ee961e4dc730d6f8c19602897d01aba"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_6.js",
+        "sha256": "937d0a92ef5454e2d243a08483c82a7c6ee961e4dc730d6f8c19602897d01aba"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/row_7.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/row_7.js",
+        "sha256": "09b960053f453441300a71246e4d3628e46e531688c4ac351fceb138ca934267"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/row_7.js",
+        "sha256": "09b960053f453441300a71246e4d3628e46e531688c4ac351fceb138ca934267"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/game.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/game.js",
+        "sha256": "84e8e9e29755046c3203caa7e73257ca822be647a5bb054f2ade0e38104ed2fc"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/game.js",
+        "sha256": "84e8e9e29755046c3203caa7e73257ca822be647a5bb054f2ade0e38104ed2fc"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/v.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/v.js",
+        "sha256": "afa627048be67b2584a22d897ff089548885a7bd9ed4ea58c2dd998a12bb3777"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/v.js",
+        "sha256": "afa627048be67b2584a22d897ff089548885a7bd9ed4ea58c2dd998a12bb3777"
+      },
+      "matches": true
+    },
+    {
+      "path": "js/canvas.js",
+      "deployed": {
+        "url": "https://jacorb90.me/Prestige-Tree-Classic/js/canvas.js",
+        "sha256": "d188d161da9f051f054a4be3ce2b8ec550bbae65ea28fa1676539b240425f133"
+      },
+      "pinned": {
+        "url": "https://raw.githubusercontent.com/Jacorb90/Prestige-Tree-Classic/4dd41d6d6dca1a5acf51cde45134eed977ec29ac/js/canvas.js",
+        "sha256": "d188d161da9f051f054a4be3ce2b8ec550bbae65ea28fa1676539b240425f133"
+      },
+      "matches": true
+    }
+  ]
+}
