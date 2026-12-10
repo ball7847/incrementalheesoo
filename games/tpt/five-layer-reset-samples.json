@@ -1,0 +1,9523 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+  "method": "source-executed original layer.doReset callback with mocked hasMilestone/hasAchievement and layerDataReset spy",
+  "scope": "five_reset_handlers_13_resetter_layers_16_injected_milestone_achievement_vectors",
+  "handlers": 5,
+  "resetter_layers": 13,
+  "condition_vectors": 16,
+  "verified_calls": 1040,
+  "summary": [
+    {
+      "layer": "p",
+      "row": 0,
+      "original_line": 39,
+      "tested": 208,
+      "reset_invocations": 192,
+      "with_preservation": 41
+    },
+    {
+      "layer": "t",
+      "row": 2,
+      "original_line": 1029,
+      "tested": 208,
+      "reset_invocations": 112,
+      "with_preservation": 49
+    },
+    {
+      "layer": "e",
+      "row": 2,
+      "original_line": 1339,
+      "tested": 208,
+      "reset_invocations": 112,
+      "with_preservation": 42
+    },
+    {
+      "layer": "s",
+      "row": 2,
+      "original_line": 1609,
+      "tested": 208,
+      "reset_invocations": 112,
+      "with_preservation": 49
+    },
+    {
+      "layer": "m",
+      "row": 4,
+      "original_line": 4173,
+      "tested": 208,
+      "reset_invocations": 32,
+      "with_preservation": 6
+    }
+  ],
+  "observations": [
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "p",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "b",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "g",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "t",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "e",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "s",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "q",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "h",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "m",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ba",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "hn",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "ma",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "p",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "p",
+      "resetter": "en",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "p",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "p",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "b",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "g",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "t",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "e",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "s",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "q",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "h",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "m",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ba",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "hn",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "ma",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "t",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "t",
+      "resetter": "en",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "t",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "p",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "b",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "g",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "t",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "e",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "s",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "q",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "h",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "m",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ba",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "hn",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "ma",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "e",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "e",
+      "resetter": "en",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "e",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "p",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "b",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "g",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "t",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "e",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "s",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "q",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "h",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades",
+            "buyables",
+            "spent"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "m",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ba",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "hn",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "ma",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "s",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "s",
+      "resetter": "en",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "s",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "p",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "b",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "g",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "t",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "e",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "s",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "q",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "h",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "m",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "ba",
+      "condition": "all",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "hn",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "none",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "b0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "g0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "e1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "t1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "s1",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "a41",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "q0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "q2",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "a64",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "hn0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "q0_q2",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "q2_a64",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "b0_a41",
+      "calls": [
+        {
+          "id": "m",
+          "keep": []
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "q2_hn0",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "ma",
+      "condition": "all",
+      "calls": [
+        {
+          "id": "m",
+          "keep": [
+            "milestones"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "none",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "b0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "g0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "e1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "t1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "s1",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "q0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "q0_q2",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "q2_a64",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "b0_a41",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "q2_hn0",
+      "calls": []
+    },
+    {
+      "target": "m",
+      "resetter": "en",
+      "condition": "all",
+      "calls": []
+    }
+  ]
+}
