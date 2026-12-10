@@ -87,7 +87,7 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 ## 2026-12-10 Shark 조건부 리셋·자동화 검증
 
-- 고정 배포 원본의 Core 6, Humanoid 5, 태양계 2, Black Hole 4, 게이트 5개 총 **22개** 격리 조건별 원본 회귀 시나리오 추가.
+- 고정 배포 원본의 Core 6, Humanoid 9, 태양계 2, Black Hole 4, 게이트 5개 총 **26개** 격리 조건별 원본 회귀 시나리오 추가.
 - Shark/Upgrade/Prestige 자동화의 unlock·toggle·bulk 지출에 **10개** 독립 검사 추가.
 - Humanoid 목표 3의 탐험 깊이 복구가 연쇄 Core 리셋에서 일부 취소되는 순서 의존성 발견 및 회귀 고정. [검증 보고서](reports/shark-conditional-reset-automation-20261210.md).
 - 6종 정규화 **2,551개**, 대표 수식 **47개** 그대로. 테스트 통과 범위를 전체 플레이의 전수 검증으로 표현하지 않는다.
