@@ -87,3 +87,5 @@ python -m unittest discover -s tests -v
 - [조건부 원본 검증](reports/shark-conditional-reset-automation-20261210.md)와 `games/shark/conditional-reset-regression.cjs` (26상태), `games/shark/automation-purchase-regression.cjs` (10상태)을 기준으로 재개한다.
 - Humanoid 진화 목표 3의 탐험 깊이 복원 후 Core가 일부를 재초기화하는 **최종 상태 우선** 순서 문제를 반드시 유지한다.
 - 후속은 Core/Humanoid/BH/Prestige 합산 보상 및 연구별 리셋 행렬, 자동화 구매 가능한 구간과 실행 주기, 장기 재현 순으로 진행한다. 실제 누적 성장 체크포인트와 독립 주입 시나리오를 혼동하지 않는다.
+
+- `node games/shark/automation-interval-probe.cjs --check`로 원본 등록 AUTOMATION 23개의 첫 가격·최대 레벨·tick 하한을 검증한다. [고정 표본](games/shark/automation-interval-samples.json)을 변경할 때 원본 버전·반올림을 함께 기록한다.
