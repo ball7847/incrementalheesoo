@@ -6,16 +6,16 @@
 - 실행: `node games/shark/conditional-reset-regression.cjs` 및 `node games/shark/automation-purchase-regression.cjs`.
 - 테스트 성공은 GitHub Actions 완료 결과로 확정한다. 실행 전 결과를 성공으로 표시하지 않는다.
 
-## 22개 조건부 리셋 시나리오
+## 26개 조건부 리셋 시나리오
 
 | 조건 영역 | 시나리오 수 | 원본에서 검증하는 내용 |
 |---|---:|---|
 | Core | 6 | 기본 Prestige/Level 초기화, c1 연구 보존, c2 깊이 유지(0·2·4), feature 8 이상에서 5번째 탐험, bestBH 4 이상에서 탐험 기본 생산 |
-| Humanoid | 5 | Core 계층 초기화, bestBH 4·진화 목표 1의 건물 보존, 목표 4의 연구 보존, 목표 3의 탐험 깊이 |
+| Humanoid | 9 | Core 계층 초기화, bestBH 4·진화 목표 1의 건물 보존, 목표 4의 연구 보존, 목표 3의 탐험 깊이 |
 | Solar Observ/Reserv | 2 | `reserv.doReset`과 `traject.doReset`의 재화·업그레이드 연쇄 |
 | Black Hole | 4 | bestBH 0·3·4·7별 reset 횟수, feature, humanoid shark, 자동화, 진화 보상 |
 | 요구 조건 | 5 | 누적 Prestige와 현재 Fish 구분, 난이도별 태양계 리셋, 입자 가속기 합계 임계 6 |
-| 합계 | **22** | 개별 격리 상태; 장기 플레이 경로와는 구분 |
+| 합계 | **26** | 개별 격리 상태; 장기 플레이 경로와는 구분 |
 
 ### 검증 중 발견: 진화 목표 3의 깊이 복구는 Core 리셋에서 다시 소멸
 
@@ -42,3 +42,5 @@ Humanoid `doReset`은 목표 3이 있으면 탐험 5종의 깊이를 각 최대�
 - 테스트에는 직접 함수 호출이 포함된다. UI 접근 경로의 모든 해금 조건과 동일하다고 표시하지 않는다.
 - 실제 게임 로그와 장기 시뮬레이션을 획득한 것이 아니다.
 - 누적 정규화 레코드 2,551개, 수식 47개, `numeric_simulation_ready` 판정은 변경하지 않았다.
+
+추가 교차 검증: 목표3 + Core 연구 c2가 1·2·3·4인 경우 최종 남는 탐험 깊이 수가 차례로 2·3·4·5개(항상 Kelp 포함)로 달라지는 조건을 검증한다. 이는 독립 시뮬레이터에서 리셋을 함수 순서대로 실행해야 하는 직접적 근거다.
