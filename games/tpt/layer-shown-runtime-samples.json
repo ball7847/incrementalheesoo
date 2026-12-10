@@ -1,0 +1,296 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "scope": "first_15_layerShown_source_function_direct_calls_on_7_injected_unlock_states",
+  "evidence": {
+    "file": "js/layers.js",
+    "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+    "method": "original method extracted from pinned AST and invoked in controlled VM"
+  },
+  "selectors": [
+    {
+      "layer": "p",
+      "start": 37,
+      "end": 37
+    },
+    {
+      "layer": "b",
+      "start": 305,
+      "end": 305
+    },
+    {
+      "layer": "g",
+      "start": 576,
+      "end": 576
+    },
+    {
+      "layer": "t",
+      "start": 1035,
+      "end": 1035
+    },
+    {
+      "layer": "e",
+      "start": 1353,
+      "end": 1353
+    },
+    {
+      "layer": "s",
+      "start": 1666,
+      "end": 1666
+    },
+    {
+      "layer": "sb",
+      "start": 2477,
+      "end": 2477
+    },
+    {
+      "layer": "sg",
+      "start": 2556,
+      "end": 2556
+    },
+    {
+      "layer": "h",
+      "start": 2665,
+      "end": 2665
+    },
+    {
+      "layer": "q",
+      "start": 2962,
+      "end": 2962
+    },
+    {
+      "layer": "o",
+      "start": 3581,
+      "end": 3581
+    },
+    {
+      "layer": "ss",
+      "start": 3988,
+      "end": 3988
+    },
+    {
+      "layer": "m",
+      "start": 4179,
+      "end": 4179
+    },
+    {
+      "layer": "ba",
+      "start": 4552,
+      "end": 4552
+    },
+    {
+      "layer": "ps",
+      "start": 4883,
+      "end": 4883
+    }
+  ],
+  "cases": [
+    {
+      "name": "fresh",
+      "unlocked": [],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": false,
+        "g": false,
+        "t": false,
+        "e": false,
+        "s": false,
+        "sb": false,
+        "sg": false,
+        "h": false,
+        "q": false,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": false,
+        "ps": false
+      }
+    },
+    {
+      "name": "p_only",
+      "unlocked": [
+        "p"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": true,
+        "g": true,
+        "t": false,
+        "e": false,
+        "s": false,
+        "sb": false,
+        "sg": false,
+        "h": false,
+        "q": false,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": false,
+        "ps": false
+      }
+    },
+    {
+      "name": "b_only",
+      "unlocked": [
+        "b"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": false,
+        "g": false,
+        "t": true,
+        "e": false,
+        "s": false,
+        "sb": false,
+        "sg": false,
+        "h": false,
+        "q": false,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": false,
+        "ps": false
+      }
+    },
+    {
+      "name": "b_g",
+      "unlocked": [
+        "p",
+        "b",
+        "g"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": true,
+        "g": true,
+        "t": true,
+        "e": true,
+        "s": true,
+        "sb": false,
+        "sg": false,
+        "h": false,
+        "q": false,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": false,
+        "ps": false
+      }
+    },
+    {
+      "name": "t_e_s",
+      "unlocked": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": true,
+        "g": true,
+        "t": true,
+        "e": true,
+        "s": true,
+        "sb": true,
+        "sg": false,
+        "h": false,
+        "q": true,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": false,
+        "ps": false
+      }
+    },
+    {
+      "name": "q_and_ss",
+      "unlocked": [
+        "q",
+        "ss"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "selectionActive": false,
+      "shown": {
+        "p": true,
+        "b": false,
+        "g": false,
+        "t": false,
+        "e": false,
+        "s": false,
+        "sb": false,
+        "sg": false,
+        "h": false,
+        "q": false,
+        "o": false,
+        "ss": false,
+        "m": false,
+        "ba": true,
+        "ps": false
+      }
+    },
+    {
+      "name": "all_early_with_q_milestone",
+      "unlocked": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "sb",
+        "sg",
+        "h",
+        "q",
+        "o",
+        "ss",
+        "m",
+        "ba",
+        "ps"
+      ],
+      "milestones": [
+        "q:4"
+      ],
+      "upgrades": [
+        "q:33"
+      ],
+      "selectionActive": true,
+      "shown": {
+        "p": true,
+        "b": true,
+        "g": true,
+        "t": true,
+        "e": true,
+        "s": true,
+        "sb": true,
+        "sg": true,
+        "h": true,
+        "q": true,
+        "o": true,
+        "ss": true,
+        "m": true,
+        "ba": true,
+        "ps": true
+      }
+    }
+  ],
+  "total_executed": 105
+}
