@@ -137,3 +137,8 @@ python -m unittest discover -s tests -v
 
 - [Space doReset + layerDataReset + resetBuyables + layOver 통합 실행 8개 상태](reports/tpt-space-integrated-reset-20261210.md) · [고정 JSON](games/tpt/space-real-reset-samples.json) · `node --expose-internals games/tpt/space-real-reset-probe.cjs --check`.
 - q2에서 q/h 리셋은 `spent=15`, `buyables[11]=3`을 보존하지만 `spentOnBuyables=0`으로 초기화한다. ma 리셋은 q2여도 spent/buyables가 초기화된다. getStartBuyables/getStartChallenges/getStartClickables 및 mod.js의 alwaysKeepTheseVariables는 고정 원본에서 실행·추출한다. 레이어 구매 등록은 index11의 축소 모형이며 다른 필드와 전체 rowReset은 후속 검증 대상.
+
+## DD Fire 강화 원본 구매 96개 상태 (2026-12-10)
+
+- [Fire 강화 1~6 × 잔액 16종](reports/dd-fire-native-purchase-20261210.md) · [고정 결과 JSON](games/dd/fire-native-buy-samples.json) · `node --expose-internals games/dd/fire-native-buy-probe.cjs --check`.
+- Fire 강화4에서 보유 Fire=500(첫 비용)일 때 개별 구매는 1레벨, `fireBuyMax`는 0레벨이 되는 원본 실행 경계 확인. 같은 레벨에서도 잔액이 달라진다. 후속은 원본 역산 함수의 반올림, Fire 생산/Dragon 해금 비용과 결합한다.
