@@ -144,3 +144,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 고정 배포 break_eternity/constants/fire 원본의 구매 명령으로 **6강화 × 16잔액=96개** 격리 상태를 실행. 구매 레벨 차이는 **1개**(Fire 강화4, Fire=500, single Lv1/bulk Lv0). 잔여 Fire 문자열 불일치 34개, 절대차 1e-7 초과 29개 관측. [보고서](reports/dd-fire-native-purchase-20261210.md).
 - Fire/Dragon 정상 진행 및 해금 비용·시간은 이번 결과 범위 밖. 전체 정규화 2,551개, 대표 공식 47개 보존.
+
+## DD Dragon 업그레이드 및 해금 임계 37개 원본 호출
+
+- `upgradeDragon(1..10)` 비용 아래/정확/위 30상태, `unlockDragon`·`buyFireUpgrades` 6상태, UI 미경유 직접 호출 1상태, 총 **37개** 실제 배포 함수 실행. Dragon 단계 업그레이드 **1~4 소비, 5~10 보유 문턱만 검사**하는 경계 확인. [보고서](reports/dd-dragon-threshold-audit-20261210.md).
+- DOM과 addUnlock 업적 전파는 모사하므로 정상 해금 경로 미검증. 전체 정규화 2,551건·수식 47개 유지.
