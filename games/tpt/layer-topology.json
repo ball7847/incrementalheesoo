@@ -1,0 +1,1236 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "scope": "static_topology_only",
+  "verified_gameplay_reset_semantics": false,
+  "nodes": [
+    {
+      "id": "p",
+      "name": "prestige",
+      "row": 0,
+      "category": "normal",
+      "base_resource": "points",
+      "resource": "prestige points",
+      "requires_static": {
+        "decimal": "10"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 1
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "b",
+      "name": "boosters",
+      "row": 1,
+      "category": "static",
+      "base_resource": "points",
+      "resource": "boosters",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 281
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "automate",
+        "doReset",
+        "resetsNothing",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "g",
+      "name": "generators",
+      "row": 1,
+      "category": "static",
+      "base_resource": "points",
+      "resource": "generators",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 552
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "automate",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "t",
+      "name": "time",
+      "row": 2,
+      "category": "static",
+      "base_resource": "points",
+      "resource": "time capsules",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 897
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "e",
+      "name": "enhance",
+      "row": 2,
+      "category": "normal",
+      "base_resource": "points",
+      "resource": "enhance points",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 1302
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "s",
+      "name": "space",
+      "row": 2,
+      "category": "static",
+      "base_resource": "points",
+      "resource": "space energy",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 1574
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "base",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "sb",
+      "name": "super boosters",
+      "row": 2,
+      "category": "static",
+      "base_resource": "boosters",
+      "resource": "super boosters",
+      "requires_static": {
+        "decimal": "100"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 2451
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "automate",
+        "doReset",
+        "resetsNothing",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "sg",
+      "name": "super generators",
+      "row": 2,
+      "category": "static",
+      "base_resource": "generators",
+      "resource": "super generators",
+      "requires_static": {
+        "decimal": "200"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 2526
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "h",
+      "name": "hindrance",
+      "row": 3,
+      "category": "normal",
+      "base_resource": "time energy",
+      "resource": "hindrance spirit",
+      "requires_static": {
+        "decimal": "1e+30"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 2614
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "effect",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "q",
+      "name": "quirks",
+      "row": 3,
+      "category": "normal",
+      "base_resource": "generator power",
+      "resource": "quirks",
+      "requires_static": {
+        "decimal": "1e512"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 2917
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "o",
+      "name": "solarity",
+      "row": 3,
+      "category": "normal",
+      "base_resource": "super boosters",
+      "resource": "solarity",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 3525
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "effect",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "ss",
+      "name": "subspace",
+      "row": 3,
+      "category": "static",
+      "base_resource": "space energy",
+      "resource": "subspace energy",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 3898
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "base",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "m",
+      "name": "magic",
+      "row": 4,
+      "category": "normal",
+      "base_resource": "hindrance spirit",
+      "resource": "magic",
+      "requires_static": {
+        "decimal": "1e+285"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 4123
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "ba",
+      "name": "balance",
+      "row": 4,
+      "category": "normal",
+      "base_resource": "quirks",
+      "resource": "balance energy",
+      "requires_static": {
+        "decimal": "1e365"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 4507
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "phantom souls",
+      "row": 4,
+      "category": "static",
+      "base_resource": "quirk energy",
+      "resource": "phantom souls",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 4822
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "base",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "hn",
+      "name": "honour",
+      "row": 5,
+      "category": "custom",
+      "base_resource": "magic and balance energy",
+      "resource": "honour",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 5142
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "exponent",
+        "canReset",
+        "getResetGain",
+        "getNextAt",
+        "passiveGeneration",
+        "doReset",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "n",
+      "name": "nebula",
+      "row": 5,
+      "category": "normal",
+      "base_resource": "solarity",
+      "resource": "nebula energy",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 5753
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "effect",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "hs",
+      "name": "hyperspace",
+      "row": 5,
+      "category": "normal",
+      "base_resource": "space energy",
+      "resource": "hyperspace energy",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 5982
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "exponent",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "i",
+      "name": "imperium",
+      "row": 5,
+      "category": "static",
+      "base_resource": "subspace",
+      "resource": "imperium bricks",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 6424
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "base",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "ma",
+      "name": "mastery",
+      "row": 6,
+      "category": "static",
+      "base_resource": "phantom souls",
+      "resource": "mastery",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 6681
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "ge",
+      "name": "gears",
+      "row": 6,
+      "category": "normal",
+      "base_resource": "dust product",
+      "resource": "gears",
+      "requires_static": {
+        "decimal": "1e+256"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 6916
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "mc",
+      "name": "machines",
+      "row": 6,
+      "category": "normal",
+      "base_resource": "hyperspatial bricks",
+      "resource": "machine parts",
+      "requires_static": {
+        "decimal": "128000"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 7249
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "en",
+      "name": "energy",
+      "row": 4,
+      "category": "custom",
+      "base_resource": "solarity",
+      "resource": "energy",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 7550
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "exponent",
+        "canReset",
+        "getResetGain",
+        "getNextAt",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "onPrestige",
+        "update"
+      ]
+    },
+    {
+      "id": "ne",
+      "name": "neurons",
+      "row": 4,
+      "category": "static",
+      "base_resource": "subspace",
+      "resource": "neurons",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 7758
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "id",
+      "name": "ideas",
+      "row": 5,
+      "category": "static",
+      "base_resource": "thoughts",
+      "resource": "ideas",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 7985
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "effect",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown"
+      ]
+    },
+    {
+      "id": "r",
+      "name": "robots",
+      "row": 5,
+      "category": "custom",
+      "base_resource": "total energy",
+      "resource": "robots",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 8088
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "exponent",
+        "canReset",
+        "getResetGain",
+        "getNextAt",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "row": 6,
+      "category": "normal",
+      "base_resource": "revelations",
+      "resource": "superintelligence",
+      "requires_static": {
+        "decimal": "408"
+      },
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 8449
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "passiveGeneration",
+        "doReset",
+        "layerShown",
+        "update"
+      ]
+    },
+    {
+      "id": "c",
+      "name": "civilizations",
+      "row": 6,
+      "category": "static",
+      "base_resource": "imperium bricks",
+      "resource": "civilization power",
+      "requires_static": null,
+      "evidence": {
+        "url": "https://jacorb90.me/Prestige-Tree/js/layers.js",
+        "sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "path": "js/layers.js",
+        "line": 8938
+      },
+      "dynamic_properties": [
+        "baseAmount",
+        "requires",
+        "startData",
+        "gainMult",
+        "gainExp",
+        "canBuyMax",
+        "autoPrestige",
+        "doReset",
+        "resetsNothing",
+        "layerShown",
+        "update"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "p",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "b",
+      "to": "g",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "g",
+      "to": "p",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "g",
+      "to": "b",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "t",
+      "to": "b",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "t",
+      "to": "e",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "t",
+      "to": "s",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "e",
+      "to": "b",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "e",
+      "to": "g",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "e",
+      "to": "t",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "e",
+      "to": "s",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "s",
+      "to": "g",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "s",
+      "to": "t",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "s",
+      "to": "e",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "sb",
+      "to": "b",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "sg",
+      "to": "g",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "h",
+      "to": "t",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "q",
+      "to": "e",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "o",
+      "to": "sb",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "o",
+      "to": "t",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "o",
+      "to": "ss",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "ss",
+      "to": "s",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ss",
+      "to": "o",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "m",
+      "to": "o",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "m",
+      "to": "h",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "m",
+      "to": "q",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ba",
+      "to": "q",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ba",
+      "to": "ss",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ps",
+      "to": "q",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ps",
+      "to": "h",
+      "type": "branch",
+      "qualifier": [
+        2
+      ],
+      "source_field": "branches"
+    },
+    {
+      "from": "hn",
+      "to": "m",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "hn",
+      "to": "ba",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "n",
+      "to": "o",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "n",
+      "to": "ps",
+      "type": "branch",
+      "qualifier": [
+        2
+      ],
+      "source_field": "branches"
+    },
+    {
+      "from": "n",
+      "to": "hs",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "hs",
+      "to": "ss",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "hs",
+      "to": "ba",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "hs",
+      "to": "n",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "i",
+      "to": "ss",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ma",
+      "to": "hn",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ma",
+      "to": "hs",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ma",
+      "to": "ps",
+      "type": "branch",
+      "qualifier": [
+        2
+      ],
+      "source_field": "branches"
+    },
+    {
+      "from": "ge",
+      "to": "n",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ge",
+      "to": "r",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "mc",
+      "to": "hs",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "mc",
+      "to": "i",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "mc",
+      "to": "id",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "en",
+      "to": "sb",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "en",
+      "to": "o",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "en",
+      "to": "ne",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "ne",
+      "to": "ss",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ne",
+      "to": "sg",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ne",
+      "to": "en",
+      "type": "unlock_order",
+      "qualifier": [],
+      "source_field": "increaseUnlockOrder"
+    },
+    {
+      "from": "id",
+      "to": "ne",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "r",
+      "to": "en",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ai",
+      "to": "r",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    },
+    {
+      "from": "ai",
+      "to": "id",
+      "type": "branch",
+      "qualifier": [
+        3
+      ],
+      "source_field": "branches"
+    },
+    {
+      "from": "c",
+      "to": "i",
+      "type": "branch",
+      "qualifier": [
+        2
+      ],
+      "source_field": "branches"
+    },
+    {
+      "from": "c",
+      "to": "id",
+      "type": "branch",
+      "qualifier": [],
+      "source_field": "branches"
+    }
+  ]
+}
