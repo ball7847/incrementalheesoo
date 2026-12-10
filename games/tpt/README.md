@@ -51,3 +51,7 @@ node --expose-internals games/tpt/test.cjs
 ## 보존·초기화 콜백 직접 실행
 
 [p/t/e/s/m 원본 doReset 1,040회 보존 행렬](../../reports/tpt-reset-retention-matrix-20261210.md) · [고정 결과](five-layer-reset-samples.json) · `node --expose-internals games/tpt/five-layer-reset-probe.cjs --check`. 이는 `layerDataReset` 호출/keep 목록을 기록한 실험이며 전체 저장 상태 변화는 미검증이다.
+
+## Space 실제 필드 보존 경계
+
+[원본 4개 함수 결합 8개 상태](../../reports/tpt-space-integrated-reset-20261210.md) · [고정 JSON](space-real-reset-samples.json). q2 보유+q/h 리셋에서 `spent`와 `buyables`은 보존되지만 `spentOnBuyables`은 0으로 초기화된다. 모사된 초기화 헬퍼의 범위를 보고서에 명시했다.
