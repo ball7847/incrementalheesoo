@@ -1,0 +1,1133 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "identified_count": 183,
+  "total": null,
+  "extracted_count": 183,
+  "runtime_sample_count": 7,
+  "coverage": {
+    "overall_content_total": null,
+    "verified_records": 183,
+    "partial": true
+  },
+  "counts_by_kind": {
+    "upgrade": 69,
+    "achievement": 40,
+    "automation": 8,
+    "research": 8,
+    "generator": 6,
+    "challenge": 8,
+    "game_specific": 11,
+    "currency": 7,
+    "prestige": 4,
+    "unlock": 4,
+    "milestone": 7,
+    "time": 1,
+    "limiter": 3,
+    "formula": 7
+  },
+  "candidates": [
+    {
+      "id": "ce/shop/0/1",
+      "kind": "upgrade",
+      "name": "Base_Increaser.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/0/2",
+      "kind": "upgrade",
+      "name": "Base_Increaser_2.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/0/3",
+      "kind": "upgrade",
+      "name": "Base_Increaser_3.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/0/4",
+      "kind": "upgrade",
+      "name": "Base_Increaser_4.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/0/5",
+      "kind": "upgrade",
+      "name": "Base_Increaser_5.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/1/1",
+      "kind": "upgrade",
+      "name": "Miner_2.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/1/2",
+      "kind": "upgrade",
+      "name": "Miner_3.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/1/3",
+      "kind": "upgrade",
+      "name": "Miner_4.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/1/4",
+      "kind": "upgrade",
+      "name": "Miner_5.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/2/1",
+      "kind": "upgrade",
+      "name": "Data_Holder.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/2/2",
+      "kind": "upgrade",
+      "name": "Data_Holder_2.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/2/3",
+      "kind": "upgrade",
+      "name": "Data_Holder_3.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/3/1",
+      "kind": "upgrade",
+      "name": "Auto_Upgrader.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/4/1",
+      "kind": "upgrade",
+      "name": "Memory_2.0.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/shop/cpu",
+      "kind": "upgrade",
+      "name": "CPU upgrade",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/0",
+      "kind": "achievement",
+      "name": "Memory exceed",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/1",
+      "kind": "achievement",
+      "name": "A Dollar",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/2",
+      "kind": "achievement",
+      "name": "Upgrade!",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/3",
+      "kind": "achievement",
+      "name": "Let's count to ten",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/4",
+      "kind": "achievement",
+      "name": "A to Z",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/5",
+      "kind": "achievement",
+      "name": "Tech lab?",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/6",
+      "kind": "achievement",
+      "name": "Boost!",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/7",
+      "kind": "achievement",
+      "name": "Multi Process",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/8",
+      "kind": "achievement",
+      "name": "Larger Memory",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/9",
+      "kind": "achievement",
+      "name": "Power of Science",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/10",
+      "kind": "achievement",
+      "name": "Sacrifice",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/11",
+      "kind": "achievement",
+      "name": "A to z",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/12",
+      "kind": "achievement",
+      "name": "Sacrifice II",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/13",
+      "kind": "achievement",
+      "name": "Rich",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/14",
+      "kind": "achievement",
+      "name": "Ultimate Science",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/15",
+      "kind": "achievement",
+      "name": "New Age",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/16",
+      "kind": "achievement",
+      "name": "2^10",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/17",
+      "kind": "achievement",
+      "name": "Skilled",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/18",
+      "kind": "achievement",
+      "name": "Lab Town",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/19",
+      "kind": "achievement",
+      "name": "2^50",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/20",
+      "kind": "achievement",
+      "name": "Richer",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/21",
+      "kind": "achievement",
+      "name": "A to Œ",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/22",
+      "kind": "achievement",
+      "name": "Infinity Research",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/23",
+      "kind": "achievement",
+      "name": "Infinity Boost",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/24",
+      "kind": "achievement",
+      "name": "2 more?",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/25",
+      "kind": "achievement",
+      "name": "Singularity",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/26",
+      "kind": "achievement",
+      "name": "Second Singularity",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/27",
+      "kind": "achievement",
+      "name": "Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/28",
+      "kind": "achievement",
+      "name": "Bulk QL Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/29",
+      "kind": "achievement",
+      "name": "More Challenges",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/30",
+      "kind": "achievement",
+      "name": "Mastered",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/31",
+      "kind": "achievement",
+      "name": "Give me more QUBIT!",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/32",
+      "kind": "achievement",
+      "name": "Grid Lab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/33",
+      "kind": "achievement",
+      "name": "Singularity at light speed",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/34",
+      "kind": "achievement",
+      "name": "Singularit ies",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/35",
+      "kind": "achievement",
+      "name": "Broken Machine",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/36",
+      "kind": "achievement",
+      "name": "Tricky",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/37",
+      "kind": "achievement",
+      "name": "Bugged Reality",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/38",
+      "kind": "achievement",
+      "name": "Inf..",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/achievement/39",
+      "kind": "achievement",
+      "name": "GG",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/11",
+      "kind": "upgrade",
+      "name": "Base 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/12",
+      "kind": "upgrade",
+      "name": "Base 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/13",
+      "kind": "upgrade",
+      "name": "Base 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/14",
+      "kind": "upgrade",
+      "name": "Base 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/15",
+      "kind": "upgrade",
+      "name": "Base 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/16",
+      "kind": "upgrade",
+      "name": "Base 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/17",
+      "kind": "upgrade",
+      "name": "Base 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/21",
+      "kind": "upgrade",
+      "name": "Research 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/22",
+      "kind": "upgrade",
+      "name": "Research 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/23",
+      "kind": "upgrade",
+      "name": "Research 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/24",
+      "kind": "upgrade",
+      "name": "Research 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/25",
+      "kind": "upgrade",
+      "name": "Research 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/26",
+      "kind": "upgrade",
+      "name": "Research 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/27",
+      "kind": "upgrade",
+      "name": "Research 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/31",
+      "kind": "upgrade",
+      "name": "Quantum 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/32",
+      "kind": "upgrade",
+      "name": "Quantum 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/33",
+      "kind": "upgrade",
+      "name": "Quantum 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/34",
+      "kind": "upgrade",
+      "name": "Quantum 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/35",
+      "kind": "upgrade",
+      "name": "Quantum 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/36",
+      "kind": "upgrade",
+      "name": "Quantum 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/37",
+      "kind": "upgrade",
+      "name": "Quantum 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/41",
+      "kind": "upgrade",
+      "name": "QoL 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/42",
+      "kind": "upgrade",
+      "name": "QoL 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/43",
+      "kind": "upgrade",
+      "name": "QoL 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/44",
+      "kind": "upgrade",
+      "name": "QoL 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/45",
+      "kind": "upgrade",
+      "name": "QoL 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/46",
+      "kind": "upgrade",
+      "name": "QoL 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/47",
+      "kind": "upgrade",
+      "name": "QoL 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/51",
+      "kind": "automation",
+      "name": "Automate 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/52",
+      "kind": "automation",
+      "name": "Automate 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/53",
+      "kind": "automation",
+      "name": "Automate 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/54",
+      "kind": "automation",
+      "name": "Automate 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/55",
+      "kind": "automation",
+      "name": "Automate 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/56",
+      "kind": "automation",
+      "name": "Automate 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/57",
+      "kind": "automation",
+      "name": "Automate 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/61",
+      "kind": "upgrade",
+      "name": "Keep 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/62",
+      "kind": "upgrade",
+      "name": "Keep 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/63",
+      "kind": "upgrade",
+      "name": "Keep 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/64",
+      "kind": "upgrade",
+      "name": "Keep 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/65",
+      "kind": "upgrade",
+      "name": "Keep 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/66",
+      "kind": "upgrade",
+      "name": "Keep 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/67",
+      "kind": "upgrade",
+      "name": "Keep 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/71",
+      "kind": "upgrade",
+      "name": "Singularity 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/72",
+      "kind": "upgrade",
+      "name": "Singularity 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/73",
+      "kind": "upgrade",
+      "name": "Singularity 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/74",
+      "kind": "upgrade",
+      "name": "Singularity 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/75",
+      "kind": "upgrade",
+      "name": "Singularity 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/76",
+      "kind": "upgrade",
+      "name": "Singularity 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/quantum/77",
+      "kind": "upgrade",
+      "name": "Singularity 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/0",
+      "kind": "research",
+      "name": "Bonus CPU Level",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/1",
+      "kind": "research",
+      "name": "Multi Process",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/2",
+      "kind": "research",
+      "name": "Extra Digit",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/3",
+      "kind": "research",
+      "name": "Overclock Boost",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/4",
+      "kind": "research",
+      "name": "Durability Speed",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/5",
+      "kind": "research",
+      "name": "Max Durability",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/6",
+      "kind": "research",
+      "name": "RP Gain",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/research/7",
+      "kind": "research",
+      "name": "Reboot Cooldown",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/0",
+      "kind": "generator",
+      "name": "Increment.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/1",
+      "kind": "generator",
+      "name": "Mine.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/2",
+      "kind": "generator",
+      "name": "Memory.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/3",
+      "kind": "generator",
+      "name": "Base_Increaser.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/4",
+      "kind": "generator",
+      "name": "Data_Holder.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/5",
+      "kind": "automation",
+      "name": "Auto_Upgrader.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/program/6",
+      "kind": "generator",
+      "name": "Overclocker.exe",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/0",
+      "kind": "challenge",
+      "name": "Base Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/1",
+      "kind": "challenge",
+      "name": "Digit Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/2",
+      "kind": "challenge",
+      "name": "Money Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/3",
+      "kind": "challenge",
+      "name": "RP Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/4",
+      "kind": "challenge",
+      "name": "R.Speed Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/5",
+      "kind": "challenge",
+      "name": "Speed Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/6",
+      "kind": "challenge",
+      "name": "Qubit Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/challenge/7",
+      "kind": "challenge",
+      "name": "Booster Challenge",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/BaseBoost",
+      "kind": "game_specific",
+      "name": "Base",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/DigitBoost",
+      "kind": "game_specific",
+      "name": "Digit",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/MoneyBoost",
+      "kind": "game_specific",
+      "name": "Money",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/RpBoost",
+      "kind": "game_specific",
+      "name": "RP",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/ResearchSpeedBoost",
+      "kind": "game_specific",
+      "name": "R.Speed",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/SpeedBoost",
+      "kind": "game_specific",
+      "name": "Speed",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/QubitBoost",
+      "kind": "game_specific",
+      "name": "Qubit",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/Incrementer",
+      "kind": "game_specific",
+      "name": "Incrementer",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/Booster",
+      "kind": "game_specific",
+      "name": "Booster",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/Merger",
+      "kind": "game_specific",
+      "name": "Merger",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/machine/Output",
+      "kind": "game_specific",
+      "name": "Output",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip/0",
+      "kind": "upgrade",
+      "name": "IP CPU",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip/1",
+      "kind": "upgrade",
+      "name": "IP RP",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip/2",
+      "kind": "upgrade",
+      "name": "IP Qubit",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip/3",
+      "kind": "upgrade",
+      "name": "IP SP",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip/4",
+      "kind": "upgrade",
+      "name": "IP IP",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/1",
+      "kind": "upgrade",
+      "name": "Infinity Passive 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/2",
+      "kind": "upgrade",
+      "name": "Infinity Passive 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/3",
+      "kind": "upgrade",
+      "name": "Infinity Passive 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/4",
+      "kind": "upgrade",
+      "name": "Infinity Passive 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/5",
+      "kind": "upgrade",
+      "name": "Infinity Passive 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/6",
+      "kind": "upgrade",
+      "name": "Infinity Passive 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/ip-passive/7",
+      "kind": "upgrade",
+      "name": "Infinity Passive 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/number",
+      "kind": "currency",
+      "name": "Number",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/money",
+      "kind": "currency",
+      "name": "Money",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/rp",
+      "kind": "currency",
+      "name": "Research Point",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/ql",
+      "kind": "currency",
+      "name": "Quantum Lab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/qubit",
+      "kind": "currency",
+      "name": "Qubit",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/sp",
+      "kind": "currency",
+      "name": "Singularity Power",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/currency/ip",
+      "kind": "currency",
+      "name": "Infinity Point",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/prestige/reboot",
+      "kind": "prestige",
+      "name": "Reboot",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/prestige/quantum",
+      "kind": "prestige",
+      "name": "Quantum",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/prestige/singularity",
+      "kind": "prestige",
+      "name": "Singularity",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/prestige/infinity",
+      "kind": "prestige",
+      "name": "Infinity",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/unlock/reboot",
+      "kind": "unlock",
+      "name": "reboot tab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/unlock/quantum",
+      "kind": "unlock",
+      "name": "quantum tab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/unlock/singularity",
+      "kind": "unlock",
+      "name": "singularity tab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/unlock/infinity",
+      "kind": "unlock",
+      "name": "infinity tab",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/1",
+      "kind": "milestone",
+      "name": "Keep 1",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/2",
+      "kind": "milestone",
+      "name": "Keep 2",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/3",
+      "kind": "milestone",
+      "name": "Keep 3",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/4",
+      "kind": "milestone",
+      "name": "Keep 4",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/5",
+      "kind": "milestone",
+      "name": "Keep 5",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/6",
+      "kind": "milestone",
+      "name": "Keep 6",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/keep/7",
+      "kind": "milestone",
+      "name": "Keep 7",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/time/tick",
+      "kind": "time",
+      "name": "Game tick",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/limit/process",
+      "kind": "limiter",
+      "name": "Singularity Process Scaling",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/limit/digit",
+      "kind": "limiter",
+      "name": "Digit cap",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/limit/base",
+      "kind": "limiter",
+      "name": "Base cap",
+      "detail": "partial"
+    },
+    {
+      "id": "ce/formula/calcShopCost",
+      "kind": "formula",
+      "name": "calcShopCost",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcRPGain",
+      "kind": "formula",
+      "name": "calcRPGain",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcQuantumLabGain",
+      "kind": "formula",
+      "name": "calcQuantumLabGain",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcSingularityPowerGain",
+      "kind": "formula",
+      "name": "calcSingularityPowerGain",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcIpGain",
+      "kind": "formula",
+      "name": "calcIpGain",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcChallengeGoal",
+      "kind": "formula",
+      "name": "calcChallengeGoal",
+      "detail": "runtime_sample"
+    },
+    {
+      "id": "ce/formula/calcMoneyGain",
+      "kind": "formula",
+      "name": "calcMoneyGain",
+      "detail": "runtime_sample"
+    }
+  ],
+  "caveats": [
+    "정적 배열과 시스템 입구 중심의 인벤토리. 효과 분기와 저장 보정·고유 격자 동작의 전수 여부는 미확정.",
+    "VERIFIED는 기재된 데이터가 해시 고정 소스 또는 지정 런타임 표본에 부합한다는 뜻이며 개별 콘텐츠 완료와 무관하다."
+  ]
+}
