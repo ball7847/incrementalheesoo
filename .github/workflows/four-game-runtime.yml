@@ -34,5 +34,5 @@ jobs:
             tpt) node --expose-internals games/tpt/test.cjs ;;
             dd) node --expose-internals games/dd/test.cjs ;;
             shark) node games/shark/analyze.cjs ;;
-            imr) node games/imr/analyze.cjs ;;
+            imr) node games/imr/analyze.cjs; node games/imr/verify-cost-snapshots.cjs ;;
           esac
