@@ -116,3 +116,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD Fire 강화 구매·일괄 구매 정책
 
 [Fire 6강화 × 16잔액의 96개 원본 실행](reports/dd-fire-native-purchase-20261210.md). 1개 구매 레벨 불일치와 34개 잔여 Fire 문자열 차이를 기록했으며, 연속 생산과 최적 전략은 별도 검증한다.
+
+## DD Dragon Gold 보유 요구와 지출 분리
+
+[Dragon 10단계·해금 함수 37개 원본 실행](reports/dd-dragon-threshold-audit-20261210.md). 1~4 단계 강화에서 요구 Gold를 소비하고 5~10에서는 보유 문턱만 확인하는 정책을 재현했다.
