@@ -95,3 +95,8 @@ python -m unittest discover -s tests -v
 - [원본 보상 곡선](reports/shark-prestige-core-gain-20261210.md): `node games/shark/prestige-core-gain-probe.cjs --check`로 고정 원본 58개 지급 및 해금 상태 대조.
 - Prestige 48개(누적 Fish 지수 16 × 기본/p4/Shark Lv.20), Core 10개(누적 Shard 지수). 원본 함수 결과는 [스냅샷](games/shark/prestige-core-gain-samples.json)으로 유지한다.
 - 주입 상태의 보상 곡선과 실제 진행 시각·해금 도달 가능성은 구분한다. 다음은 비용/생산 상태까지 연결한 시간 궤적 비교다.
+
+## DD 광부 구매 확장 실험
+
+- [Gold 0~2,000 / Platinum index3 0·1·2, 6,003상태](reports/dd-miner-bulk-expanded-20261210.md) 실험. `node --expose-internals games/dd/miner-bulk-sweep.cjs` 및 `node --expose-internals games/dd/miner-bulk-extended.cjs --check`를 실행한다.
+- 추가 4,500상태에서 개별/일괄 광부 수 차이 358개가 모두 일괄 구매 -1개였으며 조건별 불일치 105/108/145. 전체 범위 기존+신규 불일치 503/6003. 시간 전략 결과는 별도로 검사한다.
