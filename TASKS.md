@@ -25,3 +25,6 @@
 
 - [x] DD 실제 `buyMiner`/`buyMaxMiners`와 `produceGold`로 300초·9정책 시간축 비교 및 270개 체크포인트 고정
 - [ ] DD 배포 UI 업데이트/생산 계산 주기를 재현하고 Fire·Dragon 해금, Platinum 조달 비용을 포함한 장기 정책 비교
+
+- [x] DD 공식 배포 150ms 생산 갱신 / 500ms Gold 적립을 단일 고정 시계로 대조하고 기존 9개 성장 궤적과 범위 한정 동치 확인
+- [ ] DD 타이머 지연·이벤트 순서 민감도, Fire 및 Dragon 단계의 실제 동작·정책 효과 검증

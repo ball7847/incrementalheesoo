@@ -1,0 +1,3142 @@
+{
+  "game_id": "dd",
+  "source_reference": "web-1.0.0-2026-12-10",
+  "scope": "deterministic_150ms_small_500ms_large_update_native_purchase",
+  "methodology": "pinned updateSmall base Gold/s cache every 150ms, pinned updateLarge Gold accrual every 500ms with fixed elapsed .5s; manual click every 1s and source buyMiner/buyMaxMiners after each 500ms accrual. No full browser UI or other game systems.",
+  "scenarios": [
+    {
+      "platinum": 0,
+      "policy": "single",
+      "firstMiner": 20,
+      "firstFive": 51.5,
+      "firstTen": 76,
+      "ending": {
+        "miners": "36",
+        "gold": "343.5",
+        "nextCost": "618"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "22"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "22"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "4",
+          "nextCost": "26"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "22",
+          "nextCost": "29"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "22.5",
+          "nextCost": "35"
+        },
+        {
+          "second": 70,
+          "miners": 8,
+          "gold": "30.5",
+          "nextCost": "42"
+        },
+        {
+          "second": 80,
+          "miners": 10,
+          "gold": "44",
+          "nextCost": "51"
+        },
+        {
+          "second": 90,
+          "miners": 12,
+          "gold": "59.5",
+          "nextCost": "62"
+        },
+        {
+          "second": 100,
+          "miners": 14,
+          "gold": "72.5",
+          "nextCost": "75"
+        },
+        {
+          "second": 110,
+          "miners": 16,
+          "gold": "78.5",
+          "nextCost": "91"
+        },
+        {
+          "second": 120,
+          "miners": 18,
+          "gold": "69",
+          "nextCost": "111"
+        },
+        {
+          "second": 130,
+          "miners": 20,
+          "gold": "35",
+          "nextCost": "134"
+        },
+        {
+          "second": 140,
+          "miners": 21,
+          "gold": "116",
+          "nextCost": "148"
+        },
+        {
+          "second": 150,
+          "miners": 23,
+          "gold": "35.5",
+          "nextCost": "179"
+        },
+        {
+          "second": 160,
+          "miners": 24,
+          "gold": "100.5",
+          "nextCost": "196"
+        },
+        {
+          "second": 170,
+          "miners": 25,
+          "gold": "160.5",
+          "nextCost": "216"
+        },
+        {
+          "second": 180,
+          "miners": 26,
+          "gold": "212",
+          "nextCost": "238"
+        },
+        {
+          "second": 190,
+          "miners": 27,
+          "gold": "253",
+          "nextCost": "262"
+        },
+        {
+          "second": 200,
+          "miners": 28,
+          "gold": "280.5",
+          "nextCost": "288"
+        },
+        {
+          "second": 210,
+          "miners": 29,
+          "gold": "292",
+          "nextCost": "317"
+        },
+        {
+          "second": 220,
+          "miners": 30,
+          "gold": "284",
+          "nextCost": "348"
+        },
+        {
+          "second": 230,
+          "miners": 31,
+          "gold": "253.5",
+          "nextCost": "383"
+        },
+        {
+          "second": 240,
+          "miners": 32,
+          "gold": "196",
+          "nextCost": "422"
+        },
+        {
+          "second": 250,
+          "miners": 33,
+          "gold": "107",
+          "nextCost": "464"
+        },
+        {
+          "second": 260,
+          "miners": 33,
+          "gold": "447",
+          "nextCost": "464"
+        },
+        {
+          "second": 270,
+          "miners": 34,
+          "gold": "332",
+          "nextCost": "510"
+        },
+        {
+          "second": 280,
+          "miners": 35,
+          "gold": "176.5",
+          "nextCost": "562"
+        },
+        {
+          "second": 290,
+          "miners": 35,
+          "gold": "536.5",
+          "nextCost": "562"
+        },
+        {
+          "second": 300,
+          "miners": 36,
+          "gold": "343.5",
+          "nextCost": "618"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "0"
+        },
+        {
+          "second": 39,
+          "before": 2,
+          "after": 3,
+          "gold": "0"
+        },
+        {
+          "second": 46,
+          "before": 3,
+          "after": 4,
+          "gold": "2"
+        },
+        {
+          "second": 51.5,
+          "before": 4,
+          "after": 5,
+          "gold": "0"
+        },
+        {
+          "second": 57,
+          "before": 5,
+          "after": 6,
+          "gold": "1.5"
+        },
+        {
+          "second": 62,
+          "before": 6,
+          "after": 7,
+          "gold": "1.5"
+        },
+        {
+          "second": 67,
+          "before": 7,
+          "after": 8,
+          "gold": "3.5"
+        },
+        {
+          "second": 71.5,
+          "before": 8,
+          "after": 9,
+          "gold": "1.5"
+        },
+        {
+          "second": 76,
+          "before": 9,
+          "after": 10,
+          "gold": "0"
+        },
+        {
+          "second": 81,
+          "before": 10,
+          "after": 11,
+          "gold": "4"
+        },
+        {
+          "second": 85.5,
+          "before": 11,
+          "after": 12,
+          "gold": "0.5"
+        },
+        {
+          "second": 90.5,
+          "before": 12,
+          "after": 13,
+          "gold": "3.5"
+        },
+        {
+          "second": 95.5,
+          "before": 13,
+          "after": 14,
+          "gold": "4.5"
+        },
+        {
+          "second": 100.5,
+          "before": 14,
+          "after": 15,
+          "gold": "4.5"
+        },
+        {
+          "second": 105.5,
+          "before": 15,
+          "after": 16,
+          "gold": "1.5"
+        },
+        {
+          "second": 111,
+          "before": 16,
+          "after": 17,
+          "gold": "4.5"
+        },
+        {
+          "second": 116.5,
+          "before": 17,
+          "after": 18,
+          "gold": "2"
+        },
+        {
+          "second": 122.5,
+          "before": 18,
+          "after": 19,
+          "gold": "5"
+        },
+        {
+          "second": 128.5,
+          "before": 19,
+          "after": 20,
+          "gold": "3"
+        },
+        {
+          "second": 135,
+          "before": 20,
+          "after": 21,
+          "gold": "6"
+        },
+        {
+          "second": 141.5,
+          "before": 21,
+          "after": 22,
+          "gold": "0.5"
+        },
+        {
+          "second": 149,
+          "before": 22,
+          "after": 23,
+          "gold": "11.5"
+        },
+        {
+          "second": 156,
+          "before": 23,
+          "after": 24,
+          "gold": "0.5"
+        },
+        {
+          "second": 164,
+          "before": 24,
+          "after": 25,
+          "gold": "4.5"
+        },
+        {
+          "second": 172.5,
+          "before": 25,
+          "after": 26,
+          "gold": "9"
+        },
+        {
+          "second": 181,
+          "before": 26,
+          "after": 27,
+          "gold": "1"
+        },
+        {
+          "second": 190.5,
+          "before": 27,
+          "after": 28,
+          "gold": "4.5"
+        },
+        {
+          "second": 200.5,
+          "before": 28,
+          "after": 29,
+          "gold": "6.5"
+        },
+        {
+          "second": 211,
+          "before": 29,
+          "after": 30,
+          "gold": "5"
+        },
+        {
+          "second": 222.5,
+          "before": 30,
+          "after": 31,
+          "gold": "13"
+        },
+        {
+          "second": 234.5,
+          "before": 31,
+          "after": 32,
+          "gold": "14"
+        },
+        {
+          "second": 247,
+          "before": 32,
+          "after": 33,
+          "gold": "5"
+        },
+        {
+          "second": 261,
+          "before": 33,
+          "after": 34,
+          "gold": "17"
+        },
+        {
+          "second": 275.5,
+          "before": 34,
+          "after": 35,
+          "gold": "14"
+        },
+        {
+          "second": 291,
+          "before": 35,
+          "after": 36,
+          "gold": "10.5"
+        }
+      ]
+    },
+    {
+      "platinum": 0,
+      "policy": "bulk",
+      "firstMiner": 20,
+      "firstFive": 52,
+      "firstTen": 77,
+      "ending": {
+        "miners": "36",
+        "gold": "293.96389342585474",
+        "nextCost": "618"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "22"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "22"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "3.299999999999997",
+          "nextCost": "26"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "20.67999999999999",
+          "nextCost": "29"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "19.687799999999967",
+          "nextCost": "35"
+        },
+        {
+          "second": 70,
+          "miners": 8,
+          "gold": "25.28223799999993",
+          "nextCost": "42"
+        },
+        {
+          "second": 80,
+          "miners": 10,
+          "gold": "36.25150797999988",
+          "nextCost": "51"
+        },
+        {
+          "second": 90,
+          "miners": 12,
+          "gold": "49.3143246557998",
+          "nextCost": "62"
+        },
+        {
+          "second": 100,
+          "miners": 14,
+          "gold": "60.00033283351769",
+          "nextCost": "75"
+        },
+        {
+          "second": 110,
+          "miners": 16,
+          "gold": "62.505402728556305",
+          "nextCost": "91"
+        },
+        {
+          "second": 120,
+          "miners": 18,
+          "gold": "50.01653730155303",
+          "nextCost": "111"
+        },
+        {
+          "second": 130,
+          "miners": 20,
+          "gold": "13.500010134878991",
+          "nextCost": "134"
+        },
+        {
+          "second": 140,
+          "miners": 21,
+          "gold": "92.9500111483668",
+          "nextCost": "148"
+        },
+        {
+          "second": 150,
+          "miners": 23,
+          "gold": "9.139513489523637",
+          "nextCost": "179"
+        },
+        {
+          "second": 160,
+          "miners": 24,
+          "gold": "72.55346483847589",
+          "nextCost": "196"
+        },
+        {
+          "second": 170,
+          "miners": 25,
+          "gold": "130.55881132232332",
+          "nextCost": "216"
+        },
+        {
+          "second": 180,
+          "miners": 26,
+          "gold": "180.36469245455555",
+          "nextCost": "238"
+        },
+        {
+          "second": 190,
+          "miners": 27,
+          "gold": "219.50116170001093",
+          "nextCost": "262"
+        },
+        {
+          "second": 200,
+          "miners": 28,
+          "gold": "245.30127787001175",
+          "nextCost": "288"
+        },
+        {
+          "second": 210,
+          "miners": 29,
+          "gold": "254.88140565701275",
+          "nextCost": "317"
+        },
+        {
+          "second": 220,
+          "miners": 30,
+          "gold": "245.11954622271378",
+          "nextCost": "348"
+        },
+        {
+          "second": 230,
+          "miners": 31,
+          "gold": "212.63150084498488",
+          "nextCost": "383"
+        },
+        {
+          "second": 240,
+          "miners": 32,
+          "gold": "153.24465092948316",
+          "nextCost": "422"
+        },
+        {
+          "second": 250,
+          "miners": 33,
+          "gold": "62.469116022431194",
+          "nextCost": "464"
+        },
+        {
+          "second": 260,
+          "miners": 33,
+          "gold": "402.4691160224312",
+          "nextCost": "464"
+        },
+        {
+          "second": 270,
+          "miners": 34,
+          "gold": "285.96602762467387",
+          "nextCost": "510"
+        },
+        {
+          "second": 280,
+          "miners": 35,
+          "gold": "128.51263038714103",
+          "nextCost": "562"
+        },
+        {
+          "second": 290,
+          "miners": 35,
+          "gold": "488.51263038714103",
+          "nextCost": "562"
+        },
+        {
+          "second": 300,
+          "miners": 36,
+          "gold": "293.96389342585474",
+          "nextCost": "618"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "0"
+        },
+        {
+          "second": 39.5,
+          "before": 2,
+          "after": 3,
+          "gold": "0.7999999999999972"
+        },
+        {
+          "second": 46,
+          "before": 3,
+          "after": 4,
+          "gold": "0.6799999999999891"
+        },
+        {
+          "second": 52,
+          "before": 4,
+          "after": 5,
+          "gold": "1.397999999999982"
+        },
+        {
+          "second": 57.5,
+          "before": 5,
+          "after": 6,
+          "gold": "1.6877999999999673"
+        },
+        {
+          "second": 62.5,
+          "before": 6,
+          "after": 7,
+          "gold": "1.2565799999999498"
+        },
+        {
+          "second": 67.5,
+          "before": 7,
+          "after": 8,
+          "gold": "2.2822379999999285"
+        },
+        {
+          "second": 72,
+          "before": 8,
+          "after": 9,
+          "gold": "0.41046179999990784"
+        },
+        {
+          "second": 77,
+          "before": 9,
+          "after": 10,
+          "gold": "3.2515079799998787"
+        },
+        {
+          "second": 81.5,
+          "before": 10,
+          "after": 11,
+          "gold": "0.37665877799984315"
+        },
+        {
+          "second": 86.5,
+          "before": 11,
+          "after": 12,
+          "gold": "3.314324655799801"
+        },
+        {
+          "second": 91.5,
+          "before": 12,
+          "after": 13,
+          "gold": "5.545757121379744"
+        },
+        {
+          "second": 96,
+          "before": 13,
+          "after": 14,
+          "gold": "0.0003328335176888686"
+        },
+        {
+          "second": 101.5,
+          "before": 14,
+          "after": 15,
+          "gold": "6.050366116869412"
+        },
+        {
+          "second": 106.5,
+          "before": 15,
+          "after": 16,
+          "gold": "2.505402728556305"
+        },
+        {
+          "second": 112,
+          "before": 16,
+          "after": 17,
+          "gold": "4.605943001411887"
+        },
+        {
+          "second": 117.5,
+          "before": 17,
+          "after": 18,
+          "gold": "2.0165373015530292"
+        },
+        {
+          "second": 123.5,
+          "before": 18,
+          "after": 19,
+          "gold": "4.818191031708238"
+        },
+        {
+          "second": 129.5,
+          "before": 19,
+          "after": 20,
+          "gold": "2.500010134878991"
+        },
+        {
+          "second": 136,
+          "before": 20,
+          "after": 21,
+          "gold": "4.950011148366798"
+        },
+        {
+          "second": 143,
+          "before": 21,
+          "after": 22,
+          "gold": "10.945012263203381"
+        },
+        {
+          "second": 150,
+          "before": 22,
+          "after": 23,
+          "gold": "9.139513489523637"
+        },
+        {
+          "second": 157.5,
+          "before": 23,
+          "after": 24,
+          "gold": "9.55346483847589"
+        },
+        {
+          "second": 165,
+          "before": 24,
+          "after": 25,
+          "gold": "0.5588113223233222"
+        },
+        {
+          "second": 173.5,
+          "before": 25,
+          "after": 26,
+          "gold": "4.364692454555552"
+        },
+        {
+          "second": 182.5,
+          "before": 26,
+          "after": 27,
+          "gold": "9.001161700010925"
+        },
+        {
+          "second": 192,
+          "before": 27,
+          "after": 28,
+          "gold": "13.301277870011745"
+        },
+        {
+          "second": 202,
+          "before": 28,
+          "after": 29,
+          "gold": "14.881405657012749"
+        },
+        {
+          "second": 212.5,
+          "before": 29,
+          "after": 30,
+          "gold": "12.11954622271378"
+        },
+        {
+          "second": 223.5,
+          "before": 30,
+          "after": 31,
+          "gold": "4.131500844984885"
+        },
+        {
+          "second": 235.5,
+          "before": 31,
+          "after": 32,
+          "gold": "4.244650929483157"
+        },
+        {
+          "second": 248.5,
+          "before": 32,
+          "after": 33,
+          "gold": "10.969116022431194"
+        },
+        {
+          "second": 262,
+          "before": 33,
+          "after": 34,
+          "gold": "5.96602762467387"
+        },
+        {
+          "second": 276.5,
+          "before": 34,
+          "after": 35,
+          "gold": "2.01263038714103"
+        },
+        {
+          "second": 292.5,
+          "before": 35,
+          "after": 36,
+          "gold": "15.963893425854735"
+        }
+      ]
+    },
+    {
+      "platinum": 0,
+      "policy": "none",
+      "firstMiner": null,
+      "firstFive": null,
+      "firstTen": null,
+      "ending": {
+        "miners": "0",
+        "gold": "300",
+        "nextCost": "20"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 0,
+          "gold": "20",
+          "nextCost": "20"
+        },
+        {
+          "second": 30,
+          "miners": 0,
+          "gold": "30",
+          "nextCost": "20"
+        },
+        {
+          "second": 40,
+          "miners": 0,
+          "gold": "40",
+          "nextCost": "20"
+        },
+        {
+          "second": 50,
+          "miners": 0,
+          "gold": "50",
+          "nextCost": "20"
+        },
+        {
+          "second": 60,
+          "miners": 0,
+          "gold": "60",
+          "nextCost": "20"
+        },
+        {
+          "second": 70,
+          "miners": 0,
+          "gold": "70",
+          "nextCost": "20"
+        },
+        {
+          "second": 80,
+          "miners": 0,
+          "gold": "80",
+          "nextCost": "20"
+        },
+        {
+          "second": 90,
+          "miners": 0,
+          "gold": "90",
+          "nextCost": "20"
+        },
+        {
+          "second": 100,
+          "miners": 0,
+          "gold": "100",
+          "nextCost": "20"
+        },
+        {
+          "second": 110,
+          "miners": 0,
+          "gold": "110",
+          "nextCost": "20"
+        },
+        {
+          "second": 120,
+          "miners": 0,
+          "gold": "120",
+          "nextCost": "20"
+        },
+        {
+          "second": 130,
+          "miners": 0,
+          "gold": "130",
+          "nextCost": "20"
+        },
+        {
+          "second": 140,
+          "miners": 0,
+          "gold": "140",
+          "nextCost": "20"
+        },
+        {
+          "second": 150,
+          "miners": 0,
+          "gold": "150",
+          "nextCost": "20"
+        },
+        {
+          "second": 160,
+          "miners": 0,
+          "gold": "160",
+          "nextCost": "20"
+        },
+        {
+          "second": 170,
+          "miners": 0,
+          "gold": "170",
+          "nextCost": "20"
+        },
+        {
+          "second": 180,
+          "miners": 0,
+          "gold": "180",
+          "nextCost": "20"
+        },
+        {
+          "second": 190,
+          "miners": 0,
+          "gold": "190",
+          "nextCost": "20"
+        },
+        {
+          "second": 200,
+          "miners": 0,
+          "gold": "200",
+          "nextCost": "20"
+        },
+        {
+          "second": 210,
+          "miners": 0,
+          "gold": "210",
+          "nextCost": "20"
+        },
+        {
+          "second": 220,
+          "miners": 0,
+          "gold": "220",
+          "nextCost": "20"
+        },
+        {
+          "second": 230,
+          "miners": 0,
+          "gold": "230",
+          "nextCost": "20"
+        },
+        {
+          "second": 240,
+          "miners": 0,
+          "gold": "240",
+          "nextCost": "20"
+        },
+        {
+          "second": 250,
+          "miners": 0,
+          "gold": "250",
+          "nextCost": "20"
+        },
+        {
+          "second": 260,
+          "miners": 0,
+          "gold": "260",
+          "nextCost": "20"
+        },
+        {
+          "second": 270,
+          "miners": 0,
+          "gold": "270",
+          "nextCost": "20"
+        },
+        {
+          "second": 280,
+          "miners": 0,
+          "gold": "280",
+          "nextCost": "20"
+        },
+        {
+          "second": 290,
+          "miners": 0,
+          "gold": "290",
+          "nextCost": "20"
+        },
+        {
+          "second": 300,
+          "miners": 0,
+          "gold": "300",
+          "nextCost": "20"
+        }
+      ],
+      "events": []
+    },
+    {
+      "platinum": 1,
+      "policy": "single",
+      "firstMiner": 20,
+      "firstFive": 51,
+      "firstTen": 74.5,
+      "ending": {
+        "miners": "38",
+        "gold": "193.5",
+        "nextCost": "629"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "21"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "21"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "6.5",
+          "nextCost": "26"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "25.5",
+          "nextCost": "28"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "29.5",
+          "nextCost": "34"
+        },
+        {
+          "second": 70,
+          "miners": 9,
+          "gold": "1",
+          "nextCost": "45"
+        },
+        {
+          "second": 80,
+          "miners": 11,
+          "gold": "13.5",
+          "nextCost": "54"
+        },
+        {
+          "second": 90,
+          "miners": 13,
+          "gold": "29",
+          "nextCost": "65"
+        },
+        {
+          "second": 100,
+          "miners": 15,
+          "gold": "42.5",
+          "nextCost": "78"
+        },
+        {
+          "second": 110,
+          "miners": 17,
+          "gold": "49.5",
+          "nextCost": "93"
+        },
+        {
+          "second": 120,
+          "miners": 19,
+          "gold": "44",
+          "nextCost": "112"
+        },
+        {
+          "second": 130,
+          "miners": 21,
+          "gold": "17",
+          "nextCost": "134"
+        },
+        {
+          "second": 140,
+          "miners": 22,
+          "gold": "107.5",
+          "nextCost": "147"
+        },
+        {
+          "second": 150,
+          "miners": 24,
+          "gold": "39",
+          "nextCost": "176"
+        },
+        {
+          "second": 160,
+          "miners": 25,
+          "gold": "117.5",
+          "nextCost": "193"
+        },
+        {
+          "second": 170,
+          "miners": 26,
+          "gold": "191.5",
+          "nextCost": "211"
+        },
+        {
+          "second": 180,
+          "miners": 28,
+          "gold": "29.5",
+          "nextCost": "253"
+        },
+        {
+          "second": 190,
+          "miners": 29,
+          "gold": "68.5",
+          "nextCost": "277"
+        },
+        {
+          "second": 200,
+          "miners": 30,
+          "gold": "94.5",
+          "nextCost": "304"
+        },
+        {
+          "second": 210,
+          "miners": 31,
+          "gold": "103.5",
+          "nextCost": "333"
+        },
+        {
+          "second": 220,
+          "miners": 32,
+          "gold": "93",
+          "nextCost": "364"
+        },
+        {
+          "second": 230,
+          "miners": 33,
+          "gold": "60.5",
+          "nextCost": "399"
+        },
+        {
+          "second": 240,
+          "miners": 34,
+          "gold": "1.5",
+          "nextCost": "437"
+        },
+        {
+          "second": 250,
+          "miners": 34,
+          "gold": "351.5",
+          "nextCost": "437"
+        },
+        {
+          "second": 260,
+          "miners": 35,
+          "gold": "272",
+          "nextCost": "479"
+        },
+        {
+          "second": 270,
+          "miners": 36,
+          "gold": "157",
+          "nextCost": "524"
+        },
+        {
+          "second": 280,
+          "miners": 37,
+          "gold": "3",
+          "nextCost": "574"
+        },
+        {
+          "second": 290,
+          "miners": 37,
+          "gold": "383",
+          "nextCost": "574"
+        },
+        {
+          "second": 300,
+          "miners": 38,
+          "gold": "193.5",
+          "nextCost": "629"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "1"
+        },
+        {
+          "second": 38.5,
+          "before": 2,
+          "after": 3,
+          "gold": "0"
+        },
+        {
+          "second": 45,
+          "before": 3,
+          "after": 4,
+          "gold": "0.5"
+        },
+        {
+          "second": 51,
+          "before": 4,
+          "after": 5,
+          "gold": "2.5"
+        },
+        {
+          "second": 56,
+          "before": 5,
+          "after": 6,
+          "gold": "1.5"
+        },
+        {
+          "second": 61,
+          "before": 6,
+          "after": 7,
+          "gold": "2.5"
+        },
+        {
+          "second": 65.5,
+          "before": 7,
+          "after": 8,
+          "gold": "1"
+        },
+        {
+          "second": 70,
+          "before": 8,
+          "after": 9,
+          "gold": "1"
+        },
+        {
+          "second": 74.5,
+          "before": 9,
+          "after": 10,
+          "gold": "0.5"
+        },
+        {
+          "second": 79,
+          "before": 10,
+          "after": 11,
+          "gold": "1.5"
+        },
+        {
+          "second": 83.5,
+          "before": 11,
+          "after": 12,
+          "gold": "1"
+        },
+        {
+          "second": 88,
+          "before": 12,
+          "after": 13,
+          "gold": "1"
+        },
+        {
+          "second": 93,
+          "before": 13,
+          "after": 14,
+          "gold": "6"
+        },
+        {
+          "second": 97.5,
+          "before": 14,
+          "after": 15,
+          "gold": "2"
+        },
+        {
+          "second": 102.5,
+          "before": 15,
+          "after": 16,
+          "gold": "4"
+        },
+        {
+          "second": 107.5,
+          "before": 16,
+          "after": 17,
+          "gold": "4"
+        },
+        {
+          "second": 112.5,
+          "before": 17,
+          "after": 18,
+          "gold": "1"
+        },
+        {
+          "second": 118,
+          "before": 18,
+          "after": 19,
+          "gold": "4"
+        },
+        {
+          "second": 123.5,
+          "before": 19,
+          "after": 20,
+          "gold": "1.5"
+        },
+        {
+          "second": 129.5,
+          "before": 20,
+          "after": 21,
+          "gold": "5.5"
+        },
+        {
+          "second": 135.5,
+          "before": 21,
+          "after": 22,
+          "gold": "3.5"
+        },
+        {
+          "second": 142,
+          "before": 22,
+          "after": 23,
+          "gold": "6.5"
+        },
+        {
+          "second": 148.5,
+          "before": 23,
+          "after": 24,
+          "gold": "1"
+        },
+        {
+          "second": 155.5,
+          "before": 24,
+          "after": 25,
+          "gold": "0"
+        },
+        {
+          "second": 163,
+          "before": 25,
+          "after": 26,
+          "gold": "2.5"
+        },
+        {
+          "second": 171,
+          "before": 26,
+          "after": 27,
+          "gold": "7.5"
+        },
+        {
+          "second": 179,
+          "before": 27,
+          "after": 28,
+          "gold": "0.5"
+        },
+        {
+          "second": 188,
+          "before": 28,
+          "after": 29,
+          "gold": "8.5"
+        },
+        {
+          "second": 197,
+          "before": 29,
+          "after": 30,
+          "gold": "1.5"
+        },
+        {
+          "second": 207,
+          "before": 30,
+          "after": 31,
+          "gold": "7.5"
+        },
+        {
+          "second": 217.5,
+          "before": 31,
+          "after": 32,
+          "gold": "10"
+        },
+        {
+          "second": 228.5,
+          "before": 32,
+          "after": 33,
+          "gold": "9"
+        },
+        {
+          "second": 240,
+          "before": 33,
+          "after": 34,
+          "gold": "1.5"
+        },
+        {
+          "second": 252.5,
+          "before": 34,
+          "after": 35,
+          "gold": "1.5"
+        },
+        {
+          "second": 266,
+          "before": 35,
+          "after": 36,
+          "gold": "9"
+        },
+        {
+          "second": 280,
+          "before": 36,
+          "after": 37,
+          "gold": "3"
+        },
+        {
+          "second": 295.5,
+          "before": 37,
+          "after": 38,
+          "gold": "17.5"
+        }
+      ]
+    },
+    {
+      "platinum": 1,
+      "policy": "bulk",
+      "firstMiner": 20,
+      "firstFive": 51.5,
+      "firstTen": 76,
+      "ending": {
+        "miners": "38",
+        "gold": "120.70681225204476",
+        "nextCost": "629"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "21"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "21"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "4.1194999999999915",
+          "nextCost": "26"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "21.86085249999998",
+          "nextCost": "28"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "23.122858668812437",
+          "nextCost": "34"
+        },
+        {
+          "second": 70,
+          "miners": 8,
+          "gold": "32.39599811537277",
+          "nextCost": "41"
+        },
+        {
+          "second": 80,
+          "miners": 10,
+          "gold": "48.794186640284735",
+          "nextCost": "49"
+        },
+        {
+          "second": 90,
+          "miners": 13,
+          "gold": "10.527312351822076",
+          "nextCost": "65"
+        },
+        {
+          "second": 100,
+          "miners": 15,
+          "gold": "21.195385692643256",
+          "nextCost": "78"
+        },
+        {
+          "second": 110,
+          "miners": 17,
+          "gold": "24.72999733012132",
+          "nextCost": "93"
+        },
+        {
+          "second": 120,
+          "miners": 19,
+          "gold": "15.23091004874837",
+          "nextCost": "112"
+        },
+        {
+          "second": 130,
+          "miners": 20,
+          "gold": "108.05534650337928",
+          "nextCost": "122"
+        },
+        {
+          "second": 140,
+          "miners": 22,
+          "gold": "72.72179934121388",
+          "nextCost": "147"
+        },
+        {
+          "second": 150,
+          "miners": 24,
+          "gold": "0.6724429550983473",
+          "nextCost": "176"
+        },
+        {
+          "second": 160,
+          "miners": 25,
+          "gold": "76.58132503583235",
+          "nextCost": "193"
+        },
+        {
+          "second": 170,
+          "miners": 26,
+          "gold": "148.2140509142361",
+          "nextCost": "211"
+        },
+        {
+          "second": 180,
+          "miners": 27,
+          "gold": "213.97688575108813",
+          "nextCost": "231"
+        },
+        {
+          "second": 190,
+          "miners": 29,
+          "gold": "17.746535437697617",
+          "nextCost": "277"
+        },
+        {
+          "second": 200,
+          "miners": 30,
+          "gold": "40.749956304278385",
+          "nextCost": "304"
+        },
+        {
+          "second": 210,
+          "miners": 31,
+          "gold": "47.343702153184324",
+          "nextCost": "333"
+        },
+        {
+          "second": 220,
+          "miners": 32,
+          "gold": "35.01885385773613",
+          "nextCost": "364"
+        },
+        {
+          "second": 230,
+          "miners": 33,
+          "gold": "0.028144974220367658",
+          "nextCost": "399"
+        },
+        {
+          "second": 240,
+          "miners": 33,
+          "gold": "340.02814497422037",
+          "nextCost": "399"
+        },
+        {
+          "second": 250,
+          "miners": 34,
+          "gold": "288.3633187467705",
+          "nextCost": "437"
+        },
+        {
+          "second": 260,
+          "miners": 35,
+          "gold": "206.23033402771284",
+          "nextCost": "479"
+        },
+        {
+          "second": 270,
+          "miners": 36,
+          "gold": "89.02221576034452",
+          "nextCost": "524"
+        },
+        {
+          "second": 280,
+          "miners": 36,
+          "gold": "459.0222157603445",
+          "nextCost": "524"
+        },
+        {
+          "second": 290,
+          "miners": 37,
+          "gold": "312.28932625757625",
+          "nextCost": "574"
+        },
+        {
+          "second": 300,
+          "miners": 38,
+          "gold": "120.70681225204476",
+          "nextCost": "629"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "0.09999999999999787"
+        },
+        {
+          "second": 39,
+          "before": 2,
+          "after": 3,
+          "gold": "0.1194999999999915"
+        },
+        {
+          "second": 46,
+          "before": 3,
+          "after": 4,
+          "gold": "1.8608524999999787"
+        },
+        {
+          "second": 51.5,
+          "before": 4,
+          "after": 5,
+          "gold": "0.10763348749996027"
+        },
+        {
+          "second": 57,
+          "before": 5,
+          "after": 6,
+          "gold": "2.1228586688124373"
+        },
+        {
+          "second": 62,
+          "before": 6,
+          "after": 7,
+          "gold": "2.6470302423495937"
+        },
+        {
+          "second": 66.5,
+          "before": 7,
+          "after": 8,
+          "gold": "0.39599811537276963"
+        },
+        {
+          "second": 71,
+          "before": 8,
+          "after": 9,
+          "gold": "0.0586179363331496"
+        },
+        {
+          "second": 76,
+          "before": 9,
+          "after": 10,
+          "gold": "4.794186640284735"
+        },
+        {
+          "second": 80.5,
+          "before": 10,
+          "after": 11,
+          "gold": "4.229634371111736"
+        },
+        {
+          "second": 85,
+          "before": 11,
+          "after": 12,
+          "gold": "4.4564496363672745"
+        },
+        {
+          "second": 89.5,
+          "before": 12,
+          "after": 13,
+          "gold": "3.0273123518220757"
+        },
+        {
+          "second": 94,
+          "before": 13,
+          "after": 14,
+          "gold": "1.4524070252450798"
+        },
+        {
+          "second": 99,
+          "before": 14,
+          "after": 15,
+          "gold": "5.1953856926432564"
+        },
+        {
+          "second": 104,
+          "before": 15,
+          "after": 16,
+          "gold": "7.168947333444251"
+        },
+        {
+          "second": 109,
+          "before": 16,
+          "after": 17,
+          "gold": "6.729997330121321"
+        },
+        {
+          "second": 114,
+          "before": 17,
+          "after": 18,
+          "gold": "3.1743470764827038"
+        },
+        {
+          "second": 119.5,
+          "before": 18,
+          "after": 19,
+          "gold": "4.73091004874837"
+        },
+        {
+          "second": 125,
+          "before": 19,
+          "after": 20,
+          "gold": "3.0553465033792833"
+        },
+        {
+          "second": 131,
+          "before": 20,
+          "after": 21,
+          "gold": "6.223104421200119"
+        },
+        {
+          "second": 137,
+          "before": 21,
+          "after": 22,
+          "gold": "3.721799341213881"
+        },
+        {
+          "second": 143.5,
+          "before": 22,
+          "after": 23,
+          "gold": "5.442870278628931"
+        },
+        {
+          "second": 150,
+          "before": 23,
+          "after": 24,
+          "gold": "0.6724429550983473"
+        },
+        {
+          "second": 157.5,
+          "before": 24,
+          "after": 25,
+          "gold": "11.08132503583235"
+        },
+        {
+          "second": 165,
+          "before": 25,
+          "after": 26,
+          "gold": "13.214050914236111"
+        },
+        {
+          "second": 172.5,
+          "before": 26,
+          "after": 27,
+          "gold": "3.4768857510881332"
+        },
+        {
+          "second": 181,
+          "before": 27,
+          "after": 28,
+          "gold": "10.124689897441158"
+        },
+        {
+          "second": 189.5,
+          "before": 28,
+          "after": 29,
+          "gold": "2.2465354376976165"
+        },
+        {
+          "second": 199,
+          "before": 29,
+          "after": 30,
+          "gold": "9.749956304278385"
+        },
+        {
+          "second": 209,
+          "before": 30,
+          "after": 31,
+          "gold": "15.343702153184324"
+        },
+        {
+          "second": 219,
+          "before": 31,
+          "after": 32,
+          "gold": "2.018853857736133"
+        },
+        {
+          "second": 230,
+          "before": 32,
+          "after": 33,
+          "gold": "0.028144974220367658"
+        },
+        {
+          "second": 242,
+          "before": 33,
+          "after": 34,
+          "gold": "8.363318746770517"
+        },
+        {
+          "second": 254.5,
+          "before": 34,
+          "after": 35,
+          "gold": "7.730334027712843"
+        },
+        {
+          "second": 268,
+          "before": 35,
+          "after": 36,
+          "gold": "15.022215760344523"
+        },
+        {
+          "second": 282,
+          "before": 36,
+          "after": 37,
+          "gold": "8.28932625757625"
+        },
+        {
+          "second": 297,
+          "before": 37,
+          "after": 38,
+          "gold": "3.706812252044756"
+        }
+      ]
+    },
+    {
+      "platinum": 1,
+      "policy": "none",
+      "firstMiner": null,
+      "firstFive": null,
+      "firstTen": null,
+      "ending": {
+        "miners": "0",
+        "gold": "300",
+        "nextCost": "20"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 0,
+          "gold": "20",
+          "nextCost": "20"
+        },
+        {
+          "second": 30,
+          "miners": 0,
+          "gold": "30",
+          "nextCost": "20"
+        },
+        {
+          "second": 40,
+          "miners": 0,
+          "gold": "40",
+          "nextCost": "20"
+        },
+        {
+          "second": 50,
+          "miners": 0,
+          "gold": "50",
+          "nextCost": "20"
+        },
+        {
+          "second": 60,
+          "miners": 0,
+          "gold": "60",
+          "nextCost": "20"
+        },
+        {
+          "second": 70,
+          "miners": 0,
+          "gold": "70",
+          "nextCost": "20"
+        },
+        {
+          "second": 80,
+          "miners": 0,
+          "gold": "80",
+          "nextCost": "20"
+        },
+        {
+          "second": 90,
+          "miners": 0,
+          "gold": "90",
+          "nextCost": "20"
+        },
+        {
+          "second": 100,
+          "miners": 0,
+          "gold": "100",
+          "nextCost": "20"
+        },
+        {
+          "second": 110,
+          "miners": 0,
+          "gold": "110",
+          "nextCost": "20"
+        },
+        {
+          "second": 120,
+          "miners": 0,
+          "gold": "120",
+          "nextCost": "20"
+        },
+        {
+          "second": 130,
+          "miners": 0,
+          "gold": "130",
+          "nextCost": "20"
+        },
+        {
+          "second": 140,
+          "miners": 0,
+          "gold": "140",
+          "nextCost": "20"
+        },
+        {
+          "second": 150,
+          "miners": 0,
+          "gold": "150",
+          "nextCost": "20"
+        },
+        {
+          "second": 160,
+          "miners": 0,
+          "gold": "160",
+          "nextCost": "20"
+        },
+        {
+          "second": 170,
+          "miners": 0,
+          "gold": "170",
+          "nextCost": "20"
+        },
+        {
+          "second": 180,
+          "miners": 0,
+          "gold": "180",
+          "nextCost": "20"
+        },
+        {
+          "second": 190,
+          "miners": 0,
+          "gold": "190",
+          "nextCost": "20"
+        },
+        {
+          "second": 200,
+          "miners": 0,
+          "gold": "200",
+          "nextCost": "20"
+        },
+        {
+          "second": 210,
+          "miners": 0,
+          "gold": "210",
+          "nextCost": "20"
+        },
+        {
+          "second": 220,
+          "miners": 0,
+          "gold": "220",
+          "nextCost": "20"
+        },
+        {
+          "second": 230,
+          "miners": 0,
+          "gold": "230",
+          "nextCost": "20"
+        },
+        {
+          "second": 240,
+          "miners": 0,
+          "gold": "240",
+          "nextCost": "20"
+        },
+        {
+          "second": 250,
+          "miners": 0,
+          "gold": "250",
+          "nextCost": "20"
+        },
+        {
+          "second": 260,
+          "miners": 0,
+          "gold": "260",
+          "nextCost": "20"
+        },
+        {
+          "second": 270,
+          "miners": 0,
+          "gold": "270",
+          "nextCost": "20"
+        },
+        {
+          "second": 280,
+          "miners": 0,
+          "gold": "280",
+          "nextCost": "20"
+        },
+        {
+          "second": 290,
+          "miners": 0,
+          "gold": "290",
+          "nextCost": "20"
+        },
+        {
+          "second": 300,
+          "miners": 0,
+          "gold": "300",
+          "nextCost": "20"
+        }
+      ],
+      "events": []
+    },
+    {
+      "platinum": 2,
+      "policy": "single",
+      "firstMiner": 20,
+      "firstFive": 50.5,
+      "firstTen": 73.5,
+      "ending": {
+        "miners": "40",
+        "gold": "131.5",
+        "nextCost": "628"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "21"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "21"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "6.5",
+          "nextCost": "25"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "26.5",
+          "nextCost": "28"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "32.5",
+          "nextCost": "33"
+        },
+        {
+          "second": 70,
+          "miners": 9,
+          "gold": "10",
+          "nextCost": "43"
+        },
+        {
+          "second": 80,
+          "miners": 11,
+          "gold": "28.5",
+          "nextCost": "51"
+        },
+        {
+          "second": 90,
+          "miners": 13,
+          "gold": "53",
+          "nextCost": "61"
+        },
+        {
+          "second": 100,
+          "miners": 16,
+          "gold": "8",
+          "nextCost": "79"
+        },
+        {
+          "second": 110,
+          "miners": 18,
+          "gold": "19.5",
+          "nextCost": "94"
+        },
+        {
+          "second": 120,
+          "miners": 20,
+          "gold": "20",
+          "nextCost": "112"
+        },
+        {
+          "second": 130,
+          "miners": 22,
+          "gold": "1.5",
+          "nextCost": "133"
+        },
+        {
+          "second": 140,
+          "miners": 23,
+          "gold": "102.5",
+          "nextCost": "145"
+        },
+        {
+          "second": 150,
+          "miners": 25,
+          "gold": "49",
+          "nextCost": "172"
+        },
+        {
+          "second": 160,
+          "miners": 26,
+          "gold": "142",
+          "nextCost": "187"
+        },
+        {
+          "second": 170,
+          "miners": 28,
+          "gold": "30",
+          "nextCost": "223"
+        },
+        {
+          "second": 180,
+          "miners": 29,
+          "gold": "100",
+          "nextCost": "243"
+        },
+        {
+          "second": 190,
+          "miners": 30,
+          "gold": "162",
+          "nextCost": "265"
+        },
+        {
+          "second": 200,
+          "miners": 31,
+          "gold": "213.5",
+          "nextCost": "289"
+        },
+        {
+          "second": 210,
+          "miners": 32,
+          "gold": "252",
+          "nextCost": "315"
+        },
+        {
+          "second": 220,
+          "miners": 33,
+          "gold": "275",
+          "nextCost": "343"
+        },
+        {
+          "second": 230,
+          "miners": 34,
+          "gold": "280",
+          "nextCost": "374"
+        },
+        {
+          "second": 240,
+          "miners": 35,
+          "gold": "263",
+          "nextCost": "408"
+        },
+        {
+          "second": 250,
+          "miners": 36,
+          "gold": "220.5",
+          "nextCost": "445"
+        },
+        {
+          "second": 260,
+          "miners": 37,
+          "gold": "149",
+          "nextCost": "485"
+        },
+        {
+          "second": 270,
+          "miners": 38,
+          "gold": "45",
+          "nextCost": "528"
+        },
+        {
+          "second": 280,
+          "miners": 38,
+          "gold": "435",
+          "nextCost": "528"
+        },
+        {
+          "second": 290,
+          "miners": 39,
+          "gold": "304.5",
+          "nextCost": "576"
+        },
+        {
+          "second": 300,
+          "miners": 40,
+          "gold": "131.5",
+          "nextCost": "628"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "1"
+        },
+        {
+          "second": 38.5,
+          "before": 2,
+          "after": 3,
+          "gold": "0"
+        },
+        {
+          "second": 45,
+          "before": 3,
+          "after": 4,
+          "gold": "1.5"
+        },
+        {
+          "second": 50.5,
+          "before": 4,
+          "after": 5,
+          "gold": "0.5"
+        },
+        {
+          "second": 55.5,
+          "before": 5,
+          "after": 6,
+          "gold": "0.5"
+        },
+        {
+          "second": 60.5,
+          "before": 6,
+          "after": 7,
+          "gold": "2.5"
+        },
+        {
+          "second": 65,
+          "before": 7,
+          "after": 8,
+          "gold": "3"
+        },
+        {
+          "second": 69,
+          "before": 8,
+          "after": 9,
+          "gold": "0"
+        },
+        {
+          "second": 73.5,
+          "before": 9,
+          "after": 10,
+          "gold": "1.5"
+        },
+        {
+          "second": 78,
+          "before": 10,
+          "after": 11,
+          "gold": "4.5"
+        },
+        {
+          "second": 82,
+          "before": 11,
+          "after": 12,
+          "gold": "1.5"
+        },
+        {
+          "second": 86.5,
+          "before": 12,
+          "after": 13,
+          "gold": "3.5"
+        },
+        {
+          "second": 91,
+          "before": 13,
+          "after": 14,
+          "gold": "6"
+        },
+        {
+          "second": 95,
+          "before": 14,
+          "after": 15,
+          "gold": "0"
+        },
+        {
+          "second": 100,
+          "before": 15,
+          "after": 16,
+          "gold": "8"
+        },
+        {
+          "second": 104.5,
+          "before": 16,
+          "after": 17,
+          "gold": "5"
+        },
+        {
+          "second": 109,
+          "before": 17,
+          "after": 18,
+          "gold": "0.5"
+        },
+        {
+          "second": 114,
+          "before": 18,
+          "after": 19,
+          "gold": "1.5"
+        },
+        {
+          "second": 119.5,
+          "before": 19,
+          "after": 20,
+          "gold": "9"
+        },
+        {
+          "second": 124.5,
+          "before": 20,
+          "after": 21,
+          "gold": "2"
+        },
+        {
+          "second": 130,
+          "before": 21,
+          "after": 22,
+          "gold": "1.5"
+        },
+        {
+          "second": 136,
+          "before": 22,
+          "after": 23,
+          "gold": "6.5"
+        },
+        {
+          "second": 142,
+          "before": 23,
+          "after": 24,
+          "gold": "5.5"
+        },
+        {
+          "second": 148.5,
+          "before": 24,
+          "after": 25,
+          "gold": "9.5"
+        },
+        {
+          "second": 155,
+          "before": 25,
+          "after": 26,
+          "gold": "7"
+        },
+        {
+          "second": 162,
+          "before": 26,
+          "after": 27,
+          "gold": "9"
+        },
+        {
+          "second": 169,
+          "before": 27,
+          "after": 28,
+          "gold": "1"
+        },
+        {
+          "second": 177,
+          "before": 28,
+          "after": 29,
+          "gold": "10"
+        },
+        {
+          "second": 185,
+          "before": 29,
+          "after": 30,
+          "gold": "7"
+        },
+        {
+          "second": 193.5,
+          "before": 30,
+          "after": 31,
+          "gold": "5"
+        },
+        {
+          "second": 202.5,
+          "before": 31,
+          "after": 32,
+          "gold": "4"
+        },
+        {
+          "second": 212,
+          "before": 32,
+          "after": 33,
+          "gold": "3"
+        },
+        {
+          "second": 222,
+          "before": 33,
+          "after": 34,
+          "gold": "0"
+        },
+        {
+          "second": 233,
+          "before": 34,
+          "after": 35,
+          "gold": "11"
+        },
+        {
+          "second": 244.5,
+          "before": 35,
+          "after": 36,
+          "gold": "16.5"
+        },
+        {
+          "second": 256.5,
+          "before": 36,
+          "after": 37,
+          "gold": "15.5"
+        },
+        {
+          "second": 269,
+          "before": 37,
+          "after": 38,
+          "gold": "6"
+        },
+        {
+          "second": 282.5,
+          "before": 38,
+          "after": 39,
+          "gold": "4"
+        },
+        {
+          "second": 297,
+          "before": 39,
+          "after": 40,
+          "gold": "8.5"
+        }
+      ]
+    },
+    {
+      "platinum": 2,
+      "policy": "bulk",
+      "firstMiner": 20,
+      "firstFive": 51.5,
+      "firstTen": 75,
+      "ending": {
+        "miners": "40",
+        "gold": "55.351099113482974",
+        "nextCost": "628"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 1,
+          "gold": "0",
+          "nextCost": "21"
+        },
+        {
+          "second": 30,
+          "miners": 1,
+          "gold": "20",
+          "nextCost": "21"
+        },
+        {
+          "second": 40,
+          "miners": 3,
+          "gold": "4.437999999999992",
+          "nextCost": "25"
+        },
+        {
+          "second": 50,
+          "miners": 4,
+          "gold": "23.03741999999998",
+          "nextCost": "28"
+        },
+        {
+          "second": 60,
+          "miners": 6,
+          "gold": "26.03330870199996",
+          "nextCost": "33"
+        },
+        {
+          "second": 70,
+          "miners": 8,
+          "gold": "38.430524068846125",
+          "nextCost": "39"
+        },
+        {
+          "second": 80,
+          "miners": 11,
+          "gold": "13.294132154353669",
+          "nextCost": "51"
+        },
+        {
+          "second": 90,
+          "miners": 13,
+          "gold": "33.93230841258754",
+          "nextCost": "61"
+        },
+        {
+          "second": 100,
+          "miners": 15,
+          "gold": "57.281675624995174",
+          "nextCost": "72"
+        },
+        {
+          "second": 110,
+          "miners": 17,
+          "gold": "78.02590881005666",
+          "nextCost": "86"
+        },
+        {
+          "second": 120,
+          "miners": 19,
+          "gold": "90.63083225722818",
+          "nextCost": "102"
+        },
+        {
+          "second": 130,
+          "miners": 21,
+          "gold": "88.70939180481268",
+          "nextCost": "122"
+        },
+        {
+          "second": 140,
+          "miners": 23,
+          "gold": "63.86122840329779",
+          "nextCost": "145"
+        },
+        {
+          "second": 150,
+          "miners": 25,
+          "gold": "6.982075465957877",
+          "nextCost": "172"
+        },
+        {
+          "second": 160,
+          "miners": 26,
+          "gold": "98.02046225789391",
+          "nextCost": "187"
+        },
+        {
+          "second": 170,
+          "miners": 27,
+          "gold": "186.53730386110422",
+          "nextCost": "204"
+        },
+        {
+          "second": 180,
+          "miners": 29,
+          "gold": "48.79287071737767",
+          "nextCost": "243"
+        },
+        {
+          "second": 190,
+          "miners": 30,
+          "gold": "108.34922908194147",
+          "nextCost": "265"
+        },
+        {
+          "second": 200,
+          "miners": 31,
+          "gold": "157.49565969931604",
+          "nextCost": "289"
+        },
+        {
+          "second": 210,
+          "miners": 32,
+          "gold": "193.76026907225418",
+          "nextCost": "315"
+        },
+        {
+          "second": 220,
+          "miners": 33,
+          "gold": "214.4936932887568",
+          "nextCost": "343"
+        },
+        {
+          "second": 230,
+          "miners": 34,
+          "gold": "216.8531256847446",
+          "nextCost": "374"
+        },
+        {
+          "second": 240,
+          "miners": 35,
+          "gold": "197.28490699637132",
+          "nextCost": "408"
+        },
+        {
+          "second": 250,
+          "miners": 36,
+          "gold": "153.0055486260444",
+          "nextCost": "445"
+        },
+        {
+          "second": 260,
+          "miners": 37,
+          "gold": "79.98104800238792",
+          "nextCost": "485"
+        },
+        {
+          "second": 270,
+          "miners": 37,
+          "gold": "459.9810480023879",
+          "nextCost": "485"
+        },
+        {
+          "second": 280,
+          "miners": 38,
+          "gold": "363.90434232260236",
+          "nextCost": "528"
+        },
+        {
+          "second": 290,
+          "miners": 39,
+          "gold": "230.6707331316362",
+          "nextCost": "576"
+        },
+        {
+          "second": 300,
+          "miners": 40,
+          "gold": "55.351099113482974",
+          "nextCost": "628"
+        }
+      ],
+      "events": [
+        {
+          "second": 20,
+          "before": 0,
+          "after": 1,
+          "gold": "0"
+        },
+        {
+          "second": 31,
+          "before": 1,
+          "after": 2,
+          "gold": "0.1999999999999993"
+        },
+        {
+          "second": 39,
+          "before": 2,
+          "after": 3,
+          "gold": "0.43799999999999173"
+        },
+        {
+          "second": 45.5,
+          "before": 3,
+          "after": 4,
+          "gold": "0.03741999999997958"
+        },
+        {
+          "second": 51.5,
+          "before": 4,
+          "after": 5,
+          "gold": "1.805787799999969"
+        },
+        {
+          "second": 56.5,
+          "before": 5,
+          "after": 6,
+          "gold": "1.0333087019999603"
+        },
+        {
+          "second": 61.5,
+          "before": 6,
+          "after": 7,
+          "gold": "2.4913064851799405"
+        },
+        {
+          "second": 66,
+          "before": 7,
+          "after": 8,
+          "gold": "2.4305240688461254"
+        },
+        {
+          "second": 70.5,
+          "before": 8,
+          "after": 9,
+          "gold": "2.5792712350422633"
+        },
+        {
+          "second": 75,
+          "before": 9,
+          "after": 10,
+          "gold": "4.641405646196041"
+        },
+        {
+          "second": 79,
+          "before": 10,
+          "after": 11,
+          "gold": "1.2941321543536688"
+        },
+        {
+          "second": 83.5,
+          "before": 11,
+          "after": 12,
+          "gold": "3.185604048245473"
+        },
+        {
+          "second": 88,
+          "before": 12,
+          "after": 13,
+          "gold": "5.932308412587538"
+        },
+        {
+          "second": 92,
+          "before": 13,
+          "after": 14,
+          "gold": "0.6162161697203672"
+        },
+        {
+          "second": 96.5,
+          "before": 14,
+          "after": 15,
+          "gold": "0.7816756249951737"
+        },
+        {
+          "second": 101,
+          "before": 15,
+          "after": 16,
+          "gold": "0.43202643124469375"
+        },
+        {
+          "second": 106,
+          "before": 16,
+          "after": 17,
+          "gold": "6.025908810056663"
+        },
+        {
+          "second": 111,
+          "before": 17,
+          "after": 18,
+          "gold": "9.473240602961695"
+        },
+        {
+          "second": 115.5,
+          "before": 18,
+          "after": 19,
+          "gold": "0.13083225722817815"
+        },
+        {
+          "second": 121,
+          "before": 19,
+          "after": 20,
+          "gold": "7.797607160378661"
+        },
+        {
+          "second": 126,
+          "before": 20,
+          "after": 21,
+          "gold": "0.7093918048126824"
+        },
+        {
+          "second": 132,
+          "before": 21,
+          "after": 22,
+          "gold": "10.53323706724575"
+        },
+        {
+          "second": 137.5,
+          "before": 22,
+          "after": 23,
+          "gold": "3.361228403297787"
+        },
+        {
+          "second": 143.5,
+          "before": 23,
+          "after": 24,
+          "gold": "2.2037389595944887"
+        },
+        {
+          "second": 150,
+          "before": 24,
+          "after": 25,
+          "gold": "6.982075465957877"
+        },
+        {
+          "second": 156.5,
+          "before": 25,
+          "after": 26,
+          "gold": "3.020462257893911"
+        },
+        {
+          "second": 163.5,
+          "before": 26,
+          "after": 27,
+          "gold": "4.0373038611042205"
+        },
+        {
+          "second": 171,
+          "before": 27,
+          "after": 28,
+          "gold": "9.635661208603466"
+        },
+        {
+          "second": 178.5,
+          "before": 28,
+          "after": 29,
+          "gold": "3.2928707173776672"
+        },
+        {
+          "second": 187,
+          "before": 29,
+          "after": 30,
+          "gold": "15.349229081941473"
+        },
+        {
+          "second": 195.5,
+          "before": 30,
+          "after": 31,
+          "gold": "12.995659699316036"
+        },
+        {
+          "second": 204.5,
+          "before": 31,
+          "after": 32,
+          "gold": "11.760269072254175"
+        },
+        {
+          "second": 214,
+          "before": 32,
+          "after": 33,
+          "gold": "10.493693288756788"
+        },
+        {
+          "second": 224,
+          "before": 33,
+          "after": 34,
+          "gold": "6.853125684744612"
+        },
+        {
+          "second": 235,
+          "before": 34,
+          "after": 35,
+          "gold": "17.28490699637132"
+        },
+        {
+          "second": 246,
+          "before": 35,
+          "after": 36,
+          "gold": "5.005548626044401"
+        },
+        {
+          "second": 258,
+          "before": 36,
+          "after": 37,
+          "gold": "3.9810480023879222"
+        },
+        {
+          "second": 271,
+          "before": 37,
+          "after": 38,
+          "gold": "12.90434232260236"
+        },
+        {
+          "second": 284.5,
+          "before": 38,
+          "after": 39,
+          "gold": "10.170733131636212"
+        },
+        {
+          "second": 299,
+          "before": 39,
+          "after": 40,
+          "gold": "14.351099113482974"
+        }
+      ]
+    },
+    {
+      "platinum": 2,
+      "policy": "none",
+      "firstMiner": null,
+      "firstFive": null,
+      "firstTen": null,
+      "ending": {
+        "miners": "0",
+        "gold": "300",
+        "nextCost": "20"
+      },
+      "points": [
+        {
+          "second": 10,
+          "miners": 0,
+          "gold": "10",
+          "nextCost": "20"
+        },
+        {
+          "second": 20,
+          "miners": 0,
+          "gold": "20",
+          "nextCost": "20"
+        },
+        {
+          "second": 30,
+          "miners": 0,
+          "gold": "30",
+          "nextCost": "20"
+        },
+        {
+          "second": 40,
+          "miners": 0,
+          "gold": "40",
+          "nextCost": "20"
+        },
+        {
+          "second": 50,
+          "miners": 0,
+          "gold": "50",
+          "nextCost": "20"
+        },
+        {
+          "second": 60,
+          "miners": 0,
+          "gold": "60",
+          "nextCost": "20"
+        },
+        {
+          "second": 70,
+          "miners": 0,
+          "gold": "70",
+          "nextCost": "20"
+        },
+        {
+          "second": 80,
+          "miners": 0,
+          "gold": "80",
+          "nextCost": "20"
+        },
+        {
+          "second": 90,
+          "miners": 0,
+          "gold": "90",
+          "nextCost": "20"
+        },
+        {
+          "second": 100,
+          "miners": 0,
+          "gold": "100",
+          "nextCost": "20"
+        },
+        {
+          "second": 110,
+          "miners": 0,
+          "gold": "110",
+          "nextCost": "20"
+        },
+        {
+          "second": 120,
+          "miners": 0,
+          "gold": "120",
+          "nextCost": "20"
+        },
+        {
+          "second": 130,
+          "miners": 0,
+          "gold": "130",
+          "nextCost": "20"
+        },
+        {
+          "second": 140,
+          "miners": 0,
+          "gold": "140",
+          "nextCost": "20"
+        },
+        {
+          "second": 150,
+          "miners": 0,
+          "gold": "150",
+          "nextCost": "20"
+        },
+        {
+          "second": 160,
+          "miners": 0,
+          "gold": "160",
+          "nextCost": "20"
+        },
+        {
+          "second": 170,
+          "miners": 0,
+          "gold": "170",
+          "nextCost": "20"
+        },
+        {
+          "second": 180,
+          "miners": 0,
+          "gold": "180",
+          "nextCost": "20"
+        },
+        {
+          "second": 190,
+          "miners": 0,
+          "gold": "190",
+          "nextCost": "20"
+        },
+        {
+          "second": 200,
+          "miners": 0,
+          "gold": "200",
+          "nextCost": "20"
+        },
+        {
+          "second": 210,
+          "miners": 0,
+          "gold": "210",
+          "nextCost": "20"
+        },
+        {
+          "second": 220,
+          "miners": 0,
+          "gold": "220",
+          "nextCost": "20"
+        },
+        {
+          "second": 230,
+          "miners": 0,
+          "gold": "230",
+          "nextCost": "20"
+        },
+        {
+          "second": 240,
+          "miners": 0,
+          "gold": "240",
+          "nextCost": "20"
+        },
+        {
+          "second": 250,
+          "miners": 0,
+          "gold": "250",
+          "nextCost": "20"
+        },
+        {
+          "second": 260,
+          "miners": 0,
+          "gold": "260",
+          "nextCost": "20"
+        },
+        {
+          "second": 270,
+          "miners": 0,
+          "gold": "270",
+          "nextCost": "20"
+        },
+        {
+          "second": 280,
+          "miners": 0,
+          "gold": "280",
+          "nextCost": "20"
+        },
+        {
+          "second": 290,
+          "miners": 0,
+          "gold": "290",
+          "nextCost": "20"
+        },
+        {
+          "second": 300,
+          "miners": 0,
+          "gold": "300",
+          "nextCost": "20"
+        }
+      ],
+      "events": []
+    }
+  ],
+  "provenance": {
+    "run": "https://github.com/ball7847/incrementalheesoo/actions/runs/48560397647",
+    "source": "SHA-256 pinned deployed script.js/gold.js source expression",
+    "observed": "2026-12-10"
+  }
+}

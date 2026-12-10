@@ -55,3 +55,7 @@ node --expose-internals games/dd/test.cjs
 ## 300초 구매 전략별 시간 궤적
 
 [정책별 비교](../../reports/dd-native-time-policy-20261210.md) · [고정 원본 함수 궤적](native-time-policy-samples.json). 초기 Gold 0, Fire 0, 0.5초 생산, 1초당 클릭, 틱당 native single/bulk/none 구매에 대한 Platinum index3 0·1·2의 9개 반사실 정책이다. `node --expose-internals games/dd/native-time-policy-probe.cjs --check`로 대조한다.
+
+## 배포 시간 갱신 원형 150ms / 500ms
+
+배포 `script.js`의 생산율 갱신 150ms, Gold 적립 500ms 코드를 검증하는 [9개 정책 시계 실험](../../reports/dd-update-cadence-equivalence-20261210.md) · [고정 관측값](large-tick-policy-samples.json). 기존 500ms 즉시 생산 모델과 지정 정책에서는 일치했다. `node --expose-internals games/dd/large-tick-policy-probe.cjs --check`로 재검증한다.
