@@ -1,0 +1,195 @@
+{
+  "mode": "partial_upstream_vm",
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "assumptions": {
+    "initial_state": "getPlayerData + four temp refreshes",
+    "ticks_per_second": 30,
+    "seconds": 24,
+    "offline": false,
+    "policy": "매 틱마다 방치, 레벨 1회 구매, 레벨 구매 후 s1 1회 구매의 세 정책. 플레이 타이밍 추정에는 반응시간이 포함되지 않는다."
+  },
+  "strategies": [
+    {
+      "strategy": "idle",
+      "points": [
+        {
+          "seconds": 4,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        },
+        {
+          "seconds": 24,
+          "fish": "1",
+          "fish_gain": "1.9286549331065737e-16",
+          "shark_level": "0",
+          "s1": "0"
+        }
+      ],
+      "events": []
+    },
+    {
+      "strategy": "level-only",
+      "points": [
+        {
+          "seconds": 4,
+          "fish": "7.933333333333326",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "23.533333333333317",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "55.5333333333332",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "87.53333333333309",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 24,
+          "fish": "154.4666666666664",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        }
+      ],
+      "events": [
+        {
+          "kind": "shark-level",
+          "seconds": 0.03333333333333333,
+          "level": "1"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 5.066666666666666,
+          "level": "2"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 17.566666666666666,
+          "level": "3"
+        }
+      ]
+    },
+    {
+      "strategy": "level-and-s1",
+      "points": [
+        {
+          "seconds": 4,
+          "fish": "7.933333333333326",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "23.533333333333317",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "55.5333333333332",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "87.53333333333309",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 24,
+          "fish": "108.86666666666596",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        }
+      ],
+      "events": [
+        {
+          "kind": "shark-level",
+          "seconds": 0.03333333333333333,
+          "level": "1"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 5.066666666666666,
+          "level": "2"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 17.566666666666666,
+          "level": "3"
+        },
+        {
+          "kind": "s1",
+          "seconds": 21.733333333333334,
+          "level": "1"
+        }
+      ]
+    }
+  ]
+}

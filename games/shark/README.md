@@ -1,0 +1,24 @@
+# Shark Incremental
+
+분석 기준은 기존 배포 대조에서 확인한 `7c4003568bc62e070cb35e612674efce9ee2ef90`다. 저장 형식 번호는 3이다. 공개 HTML의 동일 사이트 JavaScript를 고정 SHA-256과 대조한 뒤 Node VM에 HTML 순서대로 로드했다. 게임 초기화에서 재화 등록과 영문 언어 데이터 초기화를 실행하며, UI 호출과 타이머 등록을 스텁으로 연결한다. [공식 배포](https://mrredshark77.github.io/shark-incremental/) · [고정 소스](https://github.com/MrRedShark77/shark-incremental/tree/7c4003568bc62e070cb35e612674efce9ee2ef90)
+
+## 조사 자료
+
+- `inventory.json`은 1차 정적 목록에 더해 배포 코드가 동적으로 등록한 Exploration, 광석, Constellation, Galactic Exploration 재화를 포함한다. 재화 등록과 레벨 성장 부류에서 후보가 중복될 수 있고 일부 개체 목록은 함수 안에서 조건부로 만들어지므로 이 수치는 전체 콘텐츠 분모로 사용할 수 없다.
+- `records.json`은 Shark 레벨 및 s1 구매 비용과 역산, 초기 Fish 생산, 첫 Prestige 보상과 리셋, 소프트캡, overflow, 스케일과 역스케일 실행 대조를 담는다.
+- `simulation.json`은 초기 저장에서 원본 `updateTemp`, `calc`, 구매 처리 함수를 30Hz 고정 틱에 사용한 초기 24초 궤적이다. 입력 정책은 방치, 레벨만 구매, 레벨과 s1 구매이며 UI 반응시간이나 오프라인 진행은 포함하지 않았다.
+
+## 시스템 관계와 수치 특징
+
+- 첫 Shark 레벨 비용은 Fish 1이다. 일반 상태 초기 레벨 비용은 `10^l`에서 시작하지만 레벨 10부터 첫 스케일이 적용된다. 스케일이 적용되는 레벨 20 비용은 `1e40`이며 역산 함수의 대상 레벨은 21이다. [Shark 레벨 구매](https://mrredshark77.github.io/shark-incremental/js/features/shark.js) · [스케일 규칙](https://mrredshark77.github.io/shark-incremental/js/modules/scalings.js)
+- Shark 레벨에 따라 Fish 생산 기반이 올라가고, s1은 초기 Fish 생산의 곱셈 항이다. 후반에는 곱셈 묶음 뒤 제곱·루트·expPow·overflow를 거쳐 slog10 공간에서 추가 수정 후 테트레이션한다. DNA 마일스톤 획득 여부에 따라 생산 하드캡과 slog 소프트캡의 동작이 바뀐다. [Fish 생산](https://mrredshark77.github.io/shark-incremental/js/modules/currency.js)
+- 첫 Prestige의 조건은 누적 Fish `1e36`이다. 기본 입력에서 보상은 1이며 누적 Fish `1e40`에서는 17이다. 보상을 크레딧으로 반영한 뒤 Fish는 1, 누적 Fish와 Shark 레벨은 0으로 돌아가고 Fish 업그레이드 s1~s4가 초기화된다. Core 리셋은 Prestige 및 탐험 상태 일부를 초기화한 뒤 Prestige 초기화를 연쇄 호출한다. [프레스티지 지급 및 초기화](https://mrredshark77.github.io/shark-incremental/js/features/resets.js)
+- 일반 자동화의 틱 간격 하한은 `1/FPS`다. 원본 `calc`는 누적 경과 시간이 임계에 도달하면 한 차례만 실행하고 나머지 시간을 저장한다. 오프라인 모드는 `max(12,time/5)` 속도로 여러 압축 틱을 실행한다. 오프라인 전략에는 자동화 횟수를 그대로 선형 확대할 수 없다. [자동화 처리](https://mrredshark77.github.io/shark-incremental/js/calc.js) · [오프라인 루프](https://mrredshark77.github.io/shark-incremental/js/features/offline.js)
+
+- 24초 후 레벨만 구매한 정책은 약 154.47 Fish를 보유하고 초당 24 Fish를 생산한다. s1도 구매한 정책은 약 108.87 Fish를 보유하고 초당 48 Fish를 생산한다. 두 정책에서 세 번째 레벨을 17.57초에 구매했고, s1 구매 시점은 21.73초다. 단기 보유량과 다음 구간 생산량을 별도로 비교한 결과다.
+
+## 검증 및 미해결 범위
+
+저장소 루트에서 `node games/shark/analyze.cjs`를 실행해 스냅샷, 대조 수식, 궤적을 다시 확인할 수 있다. `--write`는 관측 기준에 맞는 JSON을 다시 생성한다. 기본 캐시는 인접한 `../work`다. 캐시가 없으면 `python tools/fetch_evidence.py shark`로 기준 해시와 일치하는 배포 파일을 다시 확보할 수 있다.
+
+후반부 레지스트리의 인게임 노출, 업그레이드·연구의 모든 효과식 및 해금 분기, 동적 초기화와 보존 조건, 오프라인 시뮬레이션, 장기 궤적·민감도는 후속 검토 대상이다.

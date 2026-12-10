@@ -1,0 +1,513 @@
+[
+  {
+    "id": "imr/formula/mass-upgrade-cost",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Mass upgrade cost"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/buildings.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "780549019c5916ca79363c4ad677d2e38728586001454a18c3322f128decbcfa",
+        "path": "js/buildings.js",
+        "locator": "getMassUpgradeCost L908–928"
+      }
+    ],
+    "data": {
+      "expression": "i≤3: start_i × inc_i^S_massUpg(level/fp). i=4: 10^(start_4 × inc_4^(S_massUpg4(level)^1.5)).",
+      "original_symbol": "getMassUpgradeCost",
+      "inputs": [
+        "i",
+        "level",
+        "tmp.massFP",
+        "rank",
+        "tier",
+        "Infinity upgrade 2",
+        "scaling state"
+      ],
+      "output": "mass cost",
+      "domain": "i=1..4, level≥0, positive fp; cases cover fresh-state levels below scaling",
+      "order": [
+        "rank and Tier 3 each adjust inc by a power of 0.8 where applicable",
+        "divide level by fp, then scale (i≤3)",
+        "exponentiate, then multiply start for i≤3; for i=4 use exponent chain"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Muscler initial cost",
+            "actual": 10,
+            "expected": 10,
+            "status": "passed"
+          },
+          {
+            "test": "Muscler level 2 exponent",
+            "actual": 22.5,
+            "expected": 22.5,
+            "status": "passed"
+          },
+          {
+            "test": "Booster level 2 exponent",
+            "actual": 1600,
+            "expected": 1600,
+            "status": "passed"
+          },
+          {
+            "test": "Rank 2 discount",
+            "actual": 19.131367509386862,
+            "expected": 19.131367509386862,
+            "status": "passed"
+          },
+          {
+            "test": "Mass upgrade 4 tower baseline",
+            "actual": true,
+            "expected": true,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/mass-upgrade-bulk",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Mass upgrade bulk"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/buildings.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "780549019c5916ca79363c4ad677d2e38728586001454a18c3322f128decbcfa",
+        "path": "js/buildings.js",
+        "locator": "getMassUpgradeBulk L930–951"
+      }
+    ],
+    "data": {
+      "expression": "i≤3 and mass≥start: floor(1 + fp × S_massUpg^-1(log_inc(max(1,mass/start)))); below start: 0. i=4 inverses log10, start division, log_inc, 1.5 power and scaling before rounding.",
+      "original_symbol": "getMassUpgradeBulk",
+      "inputs": [
+        "i",
+        "player.mass",
+        "tmp.massFP",
+        "rank",
+        "tier",
+        "scaling state"
+      ],
+      "output": "affordable target level",
+      "domain": "i=1..4, non-negative mass",
+      "order": [
+        "check minimum cost",
+        "apply inverse in reverse order",
+        "offset +1 and floor; the target is used to derive the last price, not a geometric sum"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Below starting cost",
+            "actual": 0,
+            "expected": 0,
+            "status": "passed"
+          },
+          {
+            "test": "At starting cost",
+            "actual": 1,
+            "expected": 1,
+            "status": "passed"
+          },
+          {
+            "test": "Within fourth price",
+            "actual": 4,
+            "expected": 4,
+            "status": "passed"
+          },
+          {
+            "test": "Hyper-value starting cost",
+            "actual": 1,
+            "expected": 1,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/exact-price-purchase",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Building purchase charging"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/buildings.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "780549019c5916ca79363c4ad677d2e38728586001454a18c3322f128decbcfa",
+        "path": "js/buildings.js",
+        "locator": "BUILDINGS.buy L832–851"
+      }
+    ],
+    "data": {
+      "expression": "Reject resource<cost; increase level (or target bulk). Subtract price iff noSpend is false and resource>price.",
+      "original_symbol": "BUILDINGS.buy",
+      "inputs": [
+        "existing resource",
+        "building price",
+        "bulk",
+        "noSpend",
+        "allowPurchase"
+      ],
+      "output": "building level and resource",
+      "domain": "Unlocked Muscler with no noSpend upgrade in cases",
+      "order": [
+        "check first cost",
+        "update levels",
+        "for bulk reprice at last acquired level",
+        "apply strict > before subtraction"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Exact price remains in resource",
+            "actual": [
+              10,
+              1
+            ],
+            "expected": [
+              10,
+              1
+            ],
+            "status": "passed"
+          },
+          {
+            "test": "Above price subtracts price",
+            "actual": [
+              1,
+              2
+            ],
+            "expected": [
+              1,
+              2
+            ],
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/rank-cost",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Rank requirement"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/ranks.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "28d8d88430bd22866e920641503467bf1fcf5847aae0f6a623bb24a25a975fd0",
+        "path": "js/ranks.js",
+        "locator": "updateRanksTemp L623–643"
+      }
+    ],
+    "data": {
+      "expression": "10 × 10^((S_rank(rank/ffp2)^rooted_fp / fp)^1.15). Affordability additionally rejects specified challenges/Fermion.",
+      "original_symbol": "updateRanksTemp",
+      "inputs": [
+        "current rank",
+        "fragment factors",
+        "Galaxy Prestige effect 3",
+        "mass",
+        "challenge"
+      ],
+      "output": "next rank mass requirement and can",
+      "domain": "rank≥0; unmodified and pre-scaling in cases",
+      "order": [
+        "normalize rank and apply scaleEvery",
+        "Galaxy Prestige exponent, divide fp",
+        "use 1.15 exponent then exponential"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "First Rank not affordable below 10",
+            "actual": [
+              10,
+              false
+            ],
+            "expected": [
+              10,
+              false
+            ],
+            "status": "passed"
+          },
+          {
+            "test": "First Rank threshold",
+            "actual": [
+              10,
+              true
+            ],
+            "expected": [
+              10,
+              true
+            ],
+            "status": "passed"
+          },
+          {
+            "test": "Third Rank threshold formula",
+            "actual": 1656.2997798534343,
+            "expected": 1656.2997798534343,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/rage-power-base",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Rage Power gain"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/main.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "902de803f2c98c70d19e3d3271efca9f3e555f6a3162a558297d04497b0de468",
+        "path": "js/main.js",
+        "locator": "FORMS.rp.gain L385–412"
+      }
+    ],
+    "data": {
+      "expression": "Rage base is (mass/1e15)^(1/3); floor after modifiers. Under 1e15 or in C16, C7 or C10, return 0.",
+      "original_symbol": "FORMS.rp.gain",
+      "inputs": [
+        "player.mass",
+        "Rank",
+        "Tier",
+        "particles",
+        "elements",
+        "challenge",
+        "darkness"
+      ],
+      "output": "integer Rage Power gain",
+      "domain": "tested with fresh modifiers except explicit Rank 14",
+      "order": [
+        "cutoff",
+        "multipliers including Rank 14 ×2",
+        "effects may switch from multiply to power",
+        "challenge/primordium and dilation transforms",
+        "floor"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Below threshold",
+            "actual": 0,
+            "expected": 0,
+            "status": "passed"
+          },
+          {
+            "test": "Threshold",
+            "actual": 1,
+            "expected": 1,
+            "status": "passed"
+          },
+          {
+            "test": "Decimal rounding at exactly eight times threshold",
+            "actual": 1,
+            "expected": 1,
+            "status": "passed"
+          },
+          {
+            "test": "Above rounded boundary",
+            "actual": 2,
+            "expected": 2,
+            "status": "passed"
+          },
+          {
+            "test": "Rank 14 multiplier",
+            "actual": 4,
+            "expected": 4,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/overflow",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Iterated logarithm overflow"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/saves.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "51dc9a48e8780bc3408105971865697bb419dfd418a420f9ba81e72a7b4a9caf",
+        "path": "js/saves.js",
+        "locator": "overflow L636–646"
+      }
+    ],
+    "data": {
+      "expression": "s=max(start, iteratedexp10(meta−1,1.0001)); if x≥s, return E_meta((L_meta(x)/L_meta(s))^power × L_meta(s)); else x.",
+      "original_symbol": "overflow",
+      "inputs": [
+        "x",
+        "start",
+        "power",
+        "meta"
+      ],
+      "output": "adjusted value",
+      "domain": "tested with positive x and meta 1 or 2",
+      "order": [
+        "NaN mag → 0",
+        "normalize threshold",
+        "compress ratio in iterated-log space",
+        "reconstruct via iterated exponentiation"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Just below threshold",
+            "actual": 99,
+            "expected": 99,
+            "status": "passed"
+          },
+          {
+            "test": "At threshold",
+            "actual": 100,
+            "expected": 100,
+            "status": "passed"
+          },
+          {
+            "test": "Power in log space",
+            "actual": 200,
+            "expected": 200,
+            "status": "passed"
+          },
+          {
+            "test": "Power in two-fold log space",
+            "actual": 200,
+            "expected": 200,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "imr/formula/rank-scaling",
+    "game_id": "imr",
+    "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+    "kind": "formula",
+    "name": {
+      "original": "Scaling order and inverse"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "url": "https://mrredshark77.github.io/incremental-mass-rewritten/js/saves.js",
+        "method": "runtime_observation",
+        "commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+        "sha256": "51dc9a48e8780bc3408105971865697bb419dfd418a420f9ba81e72a7b4a9caf",
+        "path": "js/saves.js",
+        "locator": "Decimal.prototype.scale, scaleName, scaleEvery L28–69"
+      }
+    ],
+    "data": {
+      "expression": "At x≥s, power mode gives s(x/s)^p; exp gives s p^(x−s); dil gives 10^[log10(s)(log10(x)/log10(s))^p]; alt_exp gives s p^(x/s−1). Runtime applies strongest listed tier first; reverse visits tiers in ascending order.",
+      "original_symbol": "Decimal.prototype.scaleEvery",
+      "inputs": [
+        "x",
+        "resource",
+        "start table",
+        "power table",
+        "exclusion state",
+        "per-stage factors"
+      ],
+      "output": "scaled value or inverse",
+      "domain": "positive fixed factors; source picks the mode from tier index",
+      "order": [
+        "read thresholds from tmp",
+        "effective exponent = baseExponent ^ modifier",
+        "apply stage and divide its factor",
+        "inverse multiplies factor before undoing stage"
+      ],
+      "number_engine": "break_eternity.js (배포 사본)",
+      "verification": {
+        "cases": [
+          {
+            "test": "Just before Rank Super",
+            "actual": 49,
+            "expected": 49,
+            "status": "passed"
+          },
+          {
+            "test": "Rank Super threshold",
+            "actual": 50,
+            "expected": 50,
+            "status": "passed"
+          },
+          {
+            "test": "Rank Super power",
+            "actual": 141.42135623730948,
+            "expected": 141.4213562373095,
+            "status": "passed"
+          },
+          {
+            "test": "Multi-tier inverse",
+            "actual": 150,
+            "expected": 150,
+            "status": "passed"
+          }
+        ]
+      }
+    }
+  }
+]
