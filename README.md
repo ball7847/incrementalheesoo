@@ -92,3 +92,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD 고정 시간 갱신 대조
 
 [공식 배포 150ms 생산 캐시 / 500ms Gold 적립 검증](reports/dd-update-cadence-equivalence-20261210.md). 9개 300초 제한 모형에서 기존 결과와 일치하나 브라우저 이벤트 큐·고급 콘텐츠는 포함하지 않는다.
+
+## TPT 계층 콜백 AST 지도
+
+[TPT 원본에서 계층 선언 31개와 함수 2,116개, 헬퍼 참조 1,165건](reports/tpt-callback-dependency-audit-20261210.md)의 위치를 추출했다. 이 수는 실제 실행 완료 수나 게임 콘텐츠 수가 아닌 정적 소스 호출 지점 수다.
