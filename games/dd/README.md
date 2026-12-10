@@ -51,3 +51,7 @@ node --expose-internals games/dd/test.cjs
 ## Miner 개별/최대 구매 확장 비교
 
 [Gold 0~2,000 / 6,003개 시작 상태의 결과](../../reports/dd-miner-bulk-expanded-20261210.md) · [Gold 501~2,000 추가 4,500상태](miner-bulk-extended-summary.json). 조건별 불일치 합계는 140·161·202개다. `node --expose-internals games/dd/miner-bulk-extended.cjs --check`로 고정 원본 실행을 대조한다. 나머지 경제·실제 플레이 시간은 이 테스트에 포함하지 않는다.
+
+## 300초 구매 전략별 시간 궤적
+
+[정책별 비교](../../reports/dd-native-time-policy-20261210.md) · [고정 원본 함수 궤적](native-time-policy-samples.json). 초기 Gold 0, Fire 0, 0.5초 생산, 1초당 클릭, 틱당 native single/bulk/none 구매에 대한 Platinum index3 0·1·2의 9개 반사실 정책이다. `node --expose-internals games/dd/native-time-policy-probe.cjs --check`로 대조한다.

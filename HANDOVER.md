@@ -100,3 +100,9 @@ python -m unittest discover -s tests -v
 
 - [Gold 0~2,000 / Platinum index3 0·1·2, 6,003상태](reports/dd-miner-bulk-expanded-20261210.md) 실험. `node --expose-internals games/dd/miner-bulk-sweep.cjs` 및 `node --expose-internals games/dd/miner-bulk-extended.cjs --check`를 실행한다.
 - 추가 4,500상태에서 개별/일괄 광부 수 차이 358개가 모두 일괄 구매 -1개였으며 조건별 불일치 105/108/145. 전체 범위 기존+신규 불일치 503/6003. 시간 전략 결과는 별도로 검사한다.
+
+## DD 원본 Miner 시간축 구매 정책 (2026-12-10)
+
+- [300초·9정책 비교](reports/dd-native-time-policy-20261210.md), [고정 궤적](games/dd/native-time-policy-samples.json), 재실행 `node --expose-internals games/dd/native-time-policy-probe.cjs --check`.
+- Fire=0, Gold 0, 광부 0, 클릭 1회/초, 생산 0.5초 적립, 매 틱 구매 1회. 원본 `buyMiner` 및 `buyMaxMiners`를 사용하되 UI 갱신 타이밍은 모델의 가정이다.
+- 300초 single/bulk의 광부 수는 index3=0/1/2에서 각각 36/38/40으로 같고, 잔여 Gold와 5·10개 도달 시각은 다르다. 다음은 브라우저 갱신/실제 해금/Fire를 결합하는 단계다.
