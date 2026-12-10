@@ -7,7 +7,7 @@ const { source } = require('../tpt/source-audit.cjs');
 const context = createContext({
   document: {
     getElementById: () => ({ textContent: '', style: {} }),
-    getElementsByClassName: () => [{ textContent: '', style: {} }],
+    getElementsByClassName: () => Array.from({length: 128}, () => ({textContent: '', style: {}})),
   },
   format: value => String(value),
 });
