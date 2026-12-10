@@ -107,7 +107,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 
 ## TPT 리셋 보존 정책 1,040개 실행 상태
 
-[5개 원본 doReset 콜백 × 13개 리셋 주체 × 16개 마일스톤·업적 조건](reports/tpt-reset-retention-matrix-20261210.md). 직접 `layerDataReset` 호출 560건, 보존 165건. 주체 ID와 마일스톤의 복합 조건을 검증했다.
+[5개 원본 doReset 콜백 × 13개 리셋 주체 × 16개 마일스톤·업적 조건](reports/tpt-reset-retention-matrix-20261210.md). 직접 `layerDataReset` 호출 560건, 보존 187건. 주체 ID와 마일스톤의 복합 조건을 검증했다.
 
 ## TPT Space 저장 상태 리셋 함수 결합 실행
 
