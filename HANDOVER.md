@@ -106,3 +106,8 @@ python -m unittest discover -s tests -v
 - [300초·9정책 비교](reports/dd-native-time-policy-20261210.md), [고정 궤적](games/dd/native-time-policy-samples.json), 재실행 `node --expose-internals games/dd/native-time-policy-probe.cjs --check`.
 - Fire=0, Gold 0, 광부 0, 클릭 1회/초, 생산 0.5초 적립, 매 틱 구매 1회. 원본 `buyMiner` 및 `buyMaxMiners`를 사용하되 UI 갱신 타이밍은 모델의 가정이다.
 - 300초 single/bulk의 광부 수는 index3=0/1/2에서 각각 36/38/40으로 같고, 잔여 Gold와 5·10개 도달 시각은 다르다. 다음은 브라우저 갱신/실제 해금/Fire를 결합하는 단계다.
+
+## DD 배포 코드의 150ms/500ms 스케줄 후속
+
+- [배포 갱신 주기와 9개 정책 비교](reports/dd-update-cadence-equivalence-20261210.md) · [관측값](games/dd/large-tick-policy-samples.json) · `node --expose-internals games/dd/large-tick-policy-probe.cjs --check`.
+- 배포 `script.js`의 `updateSmall 150ms` / `updateLarge 500ms` 및 실제 Gold 적립 문장을 고정했다. 이번 300초, 9개 시나리오에서 즉시 생산 500ms 모델과 일치. 전체 브라우저 시간루프를 구현했다는 뜻은 아니다.
