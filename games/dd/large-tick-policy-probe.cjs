@@ -1,5 +1,5 @@
 'use strict';
-// Original-deployed script expression anchored. Artificially deterministic 1s scheduling.
+// Original-deployed script expressions anchored. Deterministic 150ms / 500ms two-clock scheduling.
 const assert=require('node:assert/strict');
 const {createContext,runInContext}=require('node:vm');
 const {source}=require('../tpt/source-audit.cjs');
@@ -9,7 +9,7 @@ const nativeGain='if (game.unlocks < 35 || game.nuclearPastaUpgradesBought[3] ||
 assert.ok(upstream.includes(baseProduction),'deployed initial Gold production expression changed');
 assert.ok(upstream.includes(nativeGain),'deployed large tick gold gain changed');
 assert.ok(upstream.includes('setInterval(updateSmall, 150)'),'deployed small update cadence changed');
-assert.ok(upstream.includes('setInterval(updateLarge, 1000)'),'deployed large update cadence changed');
+assert.ok(upstream.includes('setInterval(updateLarge, 500)'),'deployed large update cadence changed');
 const ctx=createContext({
  document:{getElementById:()=>({textContent:'',style:{}}),
  getElementsByClassName:()=>Array.from({length:128},()=>({textContent:'',style:{}}))},
@@ -27,13 +27,16 @@ const result=JSON.parse(runInContext(`JSON.stringify((()=>{
    minerCost:new Decimal(20),platinumUpgradesBought:[0,0,0,platinum],
    fire:new Decimal(0),unlocks:0,nuclearPastaUpgradesBought:[0,0,0,0],nuclearPastaState:0};
   const events=[],points=[];
+  eval(production); // initial small update before first 500ms large tick
   let firstMiner=null,firstFive=null,firstTen=null;
-  for(let second=1;second<=300;second++){
-   // This minimal pre-large tick production is the pinned updateSmall's initial expression.
-   eval(production);
-   const timeDivider=1; // (1000 ms)/(elapsed 1000 ms)
+  for(let ms=50;ms<=300000;ms+=50){
+   // Small 150ms and large 500ms ticks are modeled on a shared 50ms integer clock.
+   if(ms%150===0)eval(production);
+   if(ms%500!==0)continue;
+   const second=ms/1000;
+   const timeDivider=2; // 1000ms / 500ms; exact fixed elapsed
    eval(accrual);
-   produceGold(); // one explicit manual user click per modeled second
+   if(ms%1000===0)produceGold(); // one explicit manual user click each second
    if(policy!=='none'){
     const before=game.miners.toNumber();
     if(policy==='single')buyMiner();else buyMaxMiners();
@@ -45,7 +48,7 @@ const result=JSON.parse(runInContext(`JSON.stringify((()=>{
      if(firstTen===null && after>=10)firstTen=second;
     }
    }
-   if(second%10===0)points.push({second,miners:game.miners.toNumber(),
+   if(ms%10000===0)points.push({second,miners:game.miners.toNumber(),
     gold:game.gold.toString(),nextCost:game.minerCost.toString()});
   }
   rows.push({platinum,policy,firstMiner,firstFive,firstTen,
@@ -60,8 +63,8 @@ for(const x of result){
  if(x.policy==='none'){assert.equal(x.ending.miners,'0');assert.equal(x.ending.gold,'300');}
 }
 const output={game_id:'dd',source_reference:require('./inventory.json').version_id,
- scope:'deterministic_1s_original_large_tick_initial_production_branch_native_purchase',
- methodology:'source-pinned updateSmall base Gold/s and updateLarge Gold accrual; explicit constant 1s elapsed and manual click; source buyMiner/buyMaxMiners once after each 1s accrual. No full browser UI or other game systems.',
+ scope:'deterministic_150ms_small_500ms_large_update_native_purchase',
+ methodology:'pinned updateSmall base Gold/s cache every 150ms, pinned updateLarge Gold accrual every 500ms with fixed elapsed .5s; manual click every 1s and source buyMiner/buyMaxMiners after each 500ms accrual. No full browser UI or other game systems.',
  scenarios:result};
 if(process.argv.includes('--check')){
  const saved=require('./large-tick-policy-samples.json');
