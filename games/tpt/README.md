@@ -47,3 +47,7 @@ node --expose-internals games/tpt/test.cjs
 ## 전체 31개 layerShown 실행
 
 [31계층×17조건=527개 결과](../../reports/tpt-all-layer-visibility-20261210.md) · [고정 JSON](all-layer-shown-samples.json) · `node --expose-internals games/tpt/all-layer-shown-probe.cjs --check`. 기존 15계층 실험과 교차 대조했다. 계층 UI 표시 판정만을 검증하며 리셋 가능·정상 플레이 도달을 주장하지 않는다.
+
+## 보존·초기화 콜백 직접 실행
+
+[p/t/e/s/m 원본 doReset 1,040회 보존 행렬](../../reports/tpt-reset-retention-matrix-20261210.md) · [고정 결과](five-layer-reset-samples.json) · `node --expose-internals games/tpt/five-layer-reset-probe.cjs --check`. 이는 `layerDataReset` 호출/keep 목록을 기록한 실험이며 전체 저장 상태 변화는 미검증이다.
