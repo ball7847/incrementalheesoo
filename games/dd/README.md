@@ -1,0 +1,49 @@
+# DodecaDragons 웹 1.0.0 계열
+
+분석 기준은 2026-12-10의 [공식 웹 배포](https://demonin.com/games/dodecaDragons/)와 [파일별 SHA-256](../../sources/deployment-evidence.json)이다. [비교한 원본 커밋](https://github.com/DemoninCG/DodecaDragons/tree/0ed545495bc779077a41832b24b164e6d85eeaa1)과 Magic Score 계산 일부가 다르다. 배포에는 해금 단계 12 이후 Indigo Sigils의 개수 (I)에 대해 Magic Score를 `(I+1)^4`배로 만드는 분기가 있다. 배포 코드의 해당 분기를 VM에서 추출 실행했으며, 점수 10과 Sigils 2로 단계 11의 10과 단계 12의 810을 확인했다. [Magic Score 계산](https://demonin.com/games/dodecaDragons/scripts/script.js)
+
+## 발견 범위
+
+[콘텐츠 후보](inventory.json) 820건에는 비용 테이블의 업그레이드 정의 141건, 보스·Hell 항목 21건, 업적 300건, 초기 저장 키와 시스템 함수 358건이 포함된다. 최초 키와 동작은 동일 시스템을 다른 관점에서 참조할 수 있으므로 이 수를 게임 전체 콘텐츠 수 또는 완료율로 사용하지 않는다. 함수 내부 상수와 동적 단계 전이를 전체 감사하기 전까지 전체 모집단은 미확정이다.
+
+[검증 레코드](records.json) 13건 중 5건이 수학 공식이다. 여덟 원본 수치 검증으로 클리커·광부·Gold 생산, Indigo 효과, Finality Cube 획득을 검증했다. 모든 업적 보상 및 일괄 구매와 시그널 리셋 경로는 아직 검증하지 않았다.
+
+## 초반 경제와 비용
+
+| 단계 | 조건 및 지불량 |
+|---|---:|
+| 첫 Miner | Gold 20 |
+| Dragon | Gold 200 |
+| Fire 업그레이드 탭 | Gold 5,000 |
+| Alchemy | Gold 20,000,000 |
+| Magic | Gold 10¹⁵ |
+
+Dragon은 Fire 자원과 연결된다. Gold 생산의 출발점은 `Miner × [1+2·log10(1+Fire/10)]`이며, 이후 구매·해금·챌린지 조건에 따라 배율과 지수가 더해진다. Alchemy의 Platinum 변환은 현재 Gold를 0으로 만들고 Platinum을 적립한다. Sigil 리셋은 색별 보상을 먼저 더하고 Magic을 리셋한다. Platinum과 Uranium 업그레이드, Magic Score는 리셋을 호출한 계층과 업적에 따라 조건부로 보존된다. [생산 루프](https://demonin.com/games/dodecaDragons/scripts/script.js) · [Alchemy](https://demonin.com/games/dodecaDragons/scripts/alchemy.js) · [Sigils](https://demonin.com/games/dodecaDragons/scripts/sigils.js)
+
+광부 개별 비용은 각 항목에 내림을 적용한다. 일괄 계산은 내림 없는 기하급수로 가능 수량과 지불 총액을 계산한 뒤 다음 표시 비용을 내림한다. Gold 66을 주었을 때 개별 구매는 광부 3개, 일괄 구매는 2개였다. 비용 표시와 일괄 구매 공식을 동치로 가정한 최적화는 이 경계에서 경로를 바꾼다. [Gold 구매 함수](https://demonin.com/games/dodecaDragons/scripts/gold.js)
+
+후기의 Finality Cube는 획득할 때 Gold를 차감하지 않는 임계값 생산시설이다. 다음 임계값은 현재 큐브 수 (n)에 대해 `10^(10^(7.5e9+2.5e9·n))`이다. `ee1.26e10` Gold에서는 개별 획득과 이중 로그 일괄 획득이 모두 3개였다. 이 테스트는 광부 일괄 구매 불일치와 별개다. [Finality Cube 구현](https://demonin.com/games/dodecaDragons/scripts/essence.js)
+
+## 부분 시뮬레이션과 민감도
+
+Gold·Miner만 포함한 온라인 모델이다. 수동 정책은 매초 1회 클릭하고 구매 가능한 이벤트마다 Miner 1개를 산다. 생산 적립 간격은 500ms, 같은 시각의 순서는 생산 → 클릭 → 구매다. 계산에 필요한 원본 생산율 캐시는 즉시 갱신되는 것으로 모형화했다. 실제 배포의 별도 150ms 갱신 루프와 타이머 스케줄은 제외했다.
+
+| 조건 | 첫 Miner | 두 번째 | 세 번째 |
+|---|---:|---:|---:|
+| 기준 수동 정책 | 20초 | 31초 | 39초 |
+| 초기 가격 10% 증가 | 22초 | 34초 | 43초 |
+| 비용 증가 기수 1.10 → 1.21 | 20초 | 32초 | 42초 |
+| 두 변경 동시 적용 | 22초 | 35초 | 46초 |
+| 처음부터 방치 정책 | 60초 내 미도달 | 미도달 | 미도달 |
+
+가격 10%와 기수 변화는 민감도 탐색용 실험 입력이다. 이 세 번의 구매에서는 동시 변경으로 세 번째 구매가 7초 지연됐으며 이는 각 변경의 지연 4초와 3초의 합과 일치한다. 다른 콘텐츠와 매개변수 범위에서도 가산적으로 설명된다는 근거는 확보되지 않았다.
+
+```sh
+python tools/fetch_evidence.py dd
+node --expose-internals games/dd/source-audit.cjs
+node --expose-internals games/dd/verify.cjs
+node --expose-internals games/dd/simulate.cjs '{"strategy":"manual","costScale":1.1,"growthBase":1.21}'
+node --expose-internals games/dd/test.cjs
+```
+
+소스 캐시는 형제 `work` 또는 `MINING_SOURCE_DIR`에 저장한다. 예를 들어 `scripts/script.js`는 `dd-live-scripts_script.js`다. 파일은 기존 출처 해시로 확인되며 원본 전체 코드는 이 저장소에 포함되지 않는다.

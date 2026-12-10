@@ -1,0 +1,478 @@
+[
+  {
+    "id": "dd/currency/gold",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "currency",
+    "name": {
+      "original": "Gold"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/script.js",
+        "locator": "L117–L150",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/script.js",
+        "sha256": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      }
+    ],
+    "data": {
+      "initial": "0",
+      "initial_per_click": "1",
+      "initial_passive_rate": "0"
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "dd/formula/gold-rate"
+      }
+    ]
+  },
+  {
+    "id": "dd/generator/miner",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "generator",
+    "name": {
+      "original": "Miner"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/gold.js",
+        "locator": "L5–L28",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/gold.js",
+        "sha256": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc"
+      }
+    ],
+    "data": {
+      "initial": "0",
+      "initial_cost": "20",
+      "input_currency": "Gold",
+      "purchases": "single or geometric bulk"
+    },
+    "links": [
+      {
+        "relation": "consumes",
+        "target_id": "dd/currency/gold"
+      },
+      {
+        "relation": "produces",
+        "target_id": "dd/currency/gold"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "dd/formula/miner-cost"
+      },
+      {
+        "relation": "uses_formula",
+        "target_id": "dd/formula/miner-bulk"
+      }
+    ]
+  },
+  {
+    "id": "dd/time/online",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "time",
+    "name": {
+      "original": "updateSmall/updateLarge"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/script.js",
+        "locator": "L2191–L2361",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/script.js",
+        "sha256": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      }
+    ],
+    "data": {
+      "small_interval_ms": 150,
+      "large_interval_ms": 500,
+      "gold_integration": "Gold/sec × min(경과 초, 10000). Nuclear Pasta 상태별 적립 제약 적용"
+    }
+  },
+  {
+    "id": "dd/prestige/sigil",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "prestige",
+    "name": {
+      "original": "Sigil reset"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/sigils.js",
+        "locator": "L12–L83",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/sigils.js",
+        "sha256": "921d00f239a1f80bc5e4324122fcc949785c872ccbe301f09a2ab19a3d17ee71"
+      }
+    ],
+    "data": {
+      "award": "해당 색의 SigilsToGet을 더하고 업적 처리 뒤 Magic Reset 호출",
+      "reset_examples": [
+        "Magic 초기화",
+        "Platinum 및 Uranium 업그레이드는 조건별 초기화 또는 유지",
+        "Holy Polyhedron 경로와 Cyan/Blue/Indigo 업적이 보존 분기에 관여"
+      ],
+      "scope": "전체 효과 감사 예정"
+    }
+  },
+  {
+    "id": "dd/unlock/dragon",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "unlock",
+    "name": {
+      "original": "Dragon"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/dragon.js",
+        "locator": "L1–L10",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/dragon.js",
+        "sha256": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f"
+      }
+    ],
+    "data": {
+      "currency": "Gold",
+      "affordability": "200",
+      "payment": "200",
+      "expected_progression_stage": 1,
+      "stage_update": "addUnlock()이 현재 단계에 1을 더함. 해당 UI 경로의 정상 순서에서의 단계"
+    },
+    "links": [
+      {
+        "relation": "consumes",
+        "target_id": "dd/currency/gold"
+      }
+    ]
+  },
+  {
+    "id": "dd/unlock/fire-upgrades",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "unlock",
+    "name": {
+      "original": "Fire upgrades"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/fire.js",
+        "locator": "L1–L10",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/fire.js",
+        "sha256": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd"
+      }
+    ],
+    "data": {
+      "currency": "Gold",
+      "affordability": "5000",
+      "payment": "5000",
+      "expected_progression_stage": 2,
+      "stage_update": "addUnlock()이 현재 단계에 1을 더함. 해당 UI 경로의 정상 순서에서의 단계"
+    },
+    "links": [
+      {
+        "relation": "consumes",
+        "target_id": "dd/currency/gold"
+      }
+    ]
+  },
+  {
+    "id": "dd/unlock/alchemy",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "unlock",
+    "name": {
+      "original": "Alchemy"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/alchemy.js",
+        "locator": "L1–L10",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/alchemy.js",
+        "sha256": "0eced6502850a2a2b16cc09a7030d9250ce7b76ca612e783f357a3c19ba65321"
+      }
+    ],
+    "data": {
+      "currency": "Gold",
+      "affordability": "2e7",
+      "payment": "2e7",
+      "expected_progression_stage": 3,
+      "stage_update": "addUnlock()이 현재 단계에 1을 더함. 해당 UI 경로의 정상 순서에서의 단계"
+    },
+    "links": [
+      {
+        "relation": "consumes",
+        "target_id": "dd/currency/gold"
+      }
+    ]
+  },
+  {
+    "id": "dd/unlock/magic",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "unlock",
+    "name": {
+      "original": "Magic"
+    },
+    "status": "VERIFIED",
+    "basis": "deployed_code",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "source_review",
+        "path": "scripts/magic.js",
+        "locator": "L1–L10",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/magic.js",
+        "sha256": "32f062dcc1da1aeb426d13447d71be0a54a7aa9863fc6a548cc78d7c3077d745"
+      }
+    ],
+    "data": {
+      "currency": "Gold",
+      "affordability": "1e15",
+      "payment": "1e15",
+      "expected_progression_stage": 4,
+      "stage_update": "addUnlock()이 현재 단계에 1을 더함. 해당 UI 경로의 정상 순서에서의 단계"
+    },
+    "links": [
+      {
+        "relation": "consumes",
+        "target_id": "dd/currency/gold"
+      }
+    ]
+  },
+  {
+    "id": "dd/formula/miner-cost",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "formula",
+    "name": {
+      "original": "Miner single purchase cost"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/gold.js",
+        "locator": "L5–L13",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/gold.js",
+        "sha256": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc"
+      }
+    ],
+    "data": {
+      "expression": "floor(20·(1.1−0.005·p)^n), 개별 구매 성공 뒤 n을 늘려 다음 가격 재계산",
+      "original_symbol": "buyMiner",
+      "inputs": [
+        "n: 광부 수",
+        "p: Platinum 업그레이드 인덱스 3의 레벨"
+      ],
+      "output": "다음 광부 가격",
+      "domain": "보유 Gold≥표시 가격. 지불 시 Gold≥e1e9이면 차감 생략",
+      "order": [
+        "구매 가능 검사",
+        "현재 가격 차감",
+        "수량 증가",
+        "다음 비용 floor"
+      ],
+      "number_engine": "break_eternity.js",
+      "verification": [
+        "Gold 19/20 경계",
+        "업그레이드 0에서 다음 가격 22, 레벨 2에서 21"
+      ]
+    }
+  },
+  {
+    "id": "dd/formula/miner-bulk",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "formula",
+    "name": {
+      "original": "Miner geometric bulk purchase"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/gold.js",
+        "locator": "L16–L28",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/gold.js",
+        "sha256": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc"
+      }
+    ],
+    "data": {
+      "expression": "r=1.1−0.005·p; k=affordGeometricSeries(g,20,r,n); C=sumGeometricSeries(k,20,r,n)",
+      "original_symbol": "buyMaxMiners",
+      "inputs": [
+        "g: Gold",
+        "n: 광부 수",
+        "p: Platinum 업그레이드 인덱스 3 레벨"
+      ],
+      "output": "구매 수량 k와 차감 금액 C",
+      "domain": "Gold≥현재 표시 가격. C≥e1e9이면 차감 생략",
+      "order": [
+        "원본 수치 엔진의 기하급수 역산",
+        "기하급수 합 차감",
+        "수량 증가",
+        "다음 개별 가격 floor"
+      ],
+      "number_engine": "break_eternity.js",
+      "verification": [
+        "Gold 66에서 개별 구매 3개, 일괄 구매는 2개이며 Gold 24 유지"
+      ]
+    }
+  },
+  {
+    "id": "dd/formula/gold-rate",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "formula",
+    "name": {
+      "original": "Base Gold per second"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/script.js",
+        "locator": "L1313–L1343",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/script.js",
+        "sha256": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      }
+    ],
+    "data": {
+      "expression": "n·(1+2·log10(1+F/10)); 이후 해금·업그레이드·챌린지에 따라 보정",
+      "original_symbol": "updateSmall",
+      "inputs": [
+        "n: 광부 수",
+        "F: Fire"
+      ],
+      "output": "초당 기본 Gold",
+      "domain": "기본 생산식만, F≥0, n≥0",
+      "order": [
+        "Fire의 로그 보너스",
+        "Miner 수를 곱함",
+        "이후 Gold/sec 보정은 별도"
+      ],
+      "number_engine": "break_eternity.js",
+      "verification": [
+        "n=3, F=0에서 3/s",
+        "n=3, F=90에서 9/s"
+      ]
+    }
+  },
+  {
+    "id": "dd/formula/magic-score-indigo",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "formula",
+    "name": {
+      "original": "Indigo Sigils effect on Magic Score"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/script.js",
+        "locator": "L1523–L1539",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/script.js",
+        "sha256": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      }
+    ],
+    "data": {
+      "expression": "unlock≥12일 때 현재 Magic Score × (Indigo Sigils + 1)^4",
+      "original_symbol": "updateSmall",
+      "inputs": [
+        "현재 Magic Score",
+        "Indigo Sigils",
+        "해금 단계"
+      ],
+      "output": "배율 적용 후 Magic Score",
+      "domain": "공식 배포판 기준. 비교한 Git HEAD에 해당 분기가 없음",
+      "order": [
+        "기본 점수 및 앞선 Cyan/Blue 효과",
+        "Indigo 배율",
+        "이후 Violet 등 보정"
+      ],
+      "number_engine": "break_eternity.js",
+      "verification": [
+        "score=10, sigils=2에서 unlock 11은 10, unlock 12는 810"
+      ]
+    }
+  },
+  {
+    "id": "dd/formula/finality-cube",
+    "game_id": "dd",
+    "version_id": "web-1.0.0-2026-12-10",
+    "kind": "formula",
+    "name": {
+      "original": "Finality Cube threshold and bulk"
+    },
+    "status": "VERIFIED",
+    "basis": "runtime",
+    "observed_on": "2026-12-10",
+    "evidence": [
+      {
+        "method": "runtime_observation",
+        "path": "scripts/essence.js",
+        "locator": "L137–L158",
+        "url": "https://demonin.com/games/dodecaDragons/scripts/essence.js",
+        "sha256": "b159bb1d838a57e4c88829abbba863c79fc21ad3c68375c6cf5aadd5d22e4d52"
+      }
+    ],
+    "data": {
+      "expression": "C(n)=10^(10^(7.5e9+2.5e9*n)); bulk=floor(log10(log10(G))/2.5e9−n−2)",
+      "original_symbol": "gainFinalityCube/gainMaxFinalityCubes",
+      "inputs": [
+        "n: 현재 Finality Cubes 수",
+        "G: 보유 Gold"
+      ],
+      "output": "다음 Gold 요구량과 일괄 증가량",
+      "domain": "G≥C(n). Gold는 판정 자원으로 쓰이며 구매로 차감하지 않음",
+      "order": [
+        "초대형 비용 경계 비교",
+        "이중 로그로 획득 가능 수량 계산",
+        "다음 요구량 갱신"
+      ],
+      "number_engine": "break_eternity.js",
+      "verification": [
+        "초기 C=ee7.5e9의 경계 양쪽",
+        "ee1.26e10에서 순차·일괄 3개 일치"
+      ]
+    }
+  }
+]
