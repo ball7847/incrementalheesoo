@@ -1,0 +1,179 @@
+{
+  "game_id": "ad",
+  "strategy": "tier2-priority",
+  "duration_ms": 300000,
+  "update_ms": 33,
+  "rows": [
+    {
+      "costFactor": 0.9,
+      "productionFactor": 0.9,
+      "first_purchase_ms": [
+        0,
+        32241
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "22559.635382626002",
+        "first_tier_amount": "457.34492",
+        "second_tier_amount": "10",
+        "bought": [
+          20,
+          10
+        ],
+        "antimatter_per_second": "1646.4417119999998"
+      }
+    },
+    {
+      "costFactor": 0.9,
+      "productionFactor": 1,
+      "first_purchase_ms": [
+        0,
+        29040
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "81008.85054520001",
+        "first_tier_amount": "517.3007",
+        "second_tier_amount": "10",
+        "bought": [
+          20,
+          10
+        ],
+        "antimatter_per_second": "2069.2028"
+      }
+    },
+    {
+      "costFactor": 0.9,
+      "productionFactor": 1.1,
+      "first_purchase_ms": [
+        0,
+        26367
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "146717.123666464",
+        "first_tier_amount": "577.33271",
+        "second_tier_amount": "10",
+        "bought": [
+          20,
+          10
+        ],
+        "antimatter_per_second": "2540.2639240000003"
+      }
+    },
+    {
+      "costFactor": 1,
+      "productionFactor": 0.9,
+      "first_purchase_ms": [
+        0,
+        37059
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "5395.870546298",
+        "first_tier_amount": "443.68084000000005",
+        "second_tier_amount": "10",
+        "bought": [
+          19,
+          10
+        ],
+        "antimatter_per_second": "798.6255120000001"
+      }
+    },
+    {
+      "costFactor": 1,
+      "productionFactor": 1,
+      "first_purchase_ms": [
+        0,
+        33363
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "47711.415342399996",
+        "first_tier_amount": "504.67490000000004",
+        "second_tier_amount": "10",
+        "bought": [
+          20,
+          10
+        ],
+        "antimatter_per_second": "2018.6996000000001"
+      }
+    },
+    {
+      "costFactor": 1,
+      "productionFactor": 1.1,
+      "first_purchase_ms": [
+        0,
+        30327
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "111869.275394866",
+        "first_tier_amount": "564.66038",
+        "second_tier_amount": "10",
+        "bought": [
+          20,
+          10
+        ],
+        "antimatter_per_second": "2484.5056720000007"
+      }
+    },
+    {
+      "costFactor": 1.1,
+      "productionFactor": 0.9,
+      "first_purchase_ms": [
+        null,
+        null
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "10",
+        "first_tier_amount": "0",
+        "second_tier_amount": "0",
+        "bought": [
+          0,
+          0
+        ],
+        "antimatter_per_second": "0"
+      }
+    },
+    {
+      "costFactor": 1.1,
+      "productionFactor": 1,
+      "first_purchase_ms": [
+        null,
+        null
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "10",
+        "first_tier_amount": "0",
+        "second_tier_amount": "0",
+        "bought": [
+          0,
+          0
+        ],
+        "antimatter_per_second": "0"
+      }
+    },
+    {
+      "costFactor": 1.1,
+      "productionFactor": 1.1,
+      "first_purchase_ms": [
+        null,
+        null
+      ],
+      "final": {
+        "time_ms": 300000,
+        "antimatter": "10",
+        "first_tier_amount": "0",
+        "second_tier_amount": "0",
+        "bought": [
+          0,
+          0
+        ],
+        "antimatter_per_second": "0"
+      }
+    }
+  ]
+}

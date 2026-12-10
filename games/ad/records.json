@@ -1,0 +1,966 @@
+[
+  {
+    "id": "ad/exponential-cost",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Exponential Cost Scaling"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "첫 임계 가격에는 추가 지수 없음. 소스의 일괄 구매는 마지막 세트 가격으로 근사하므로 단품 가격과 별도 검증해야 한다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/math.js#L377",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/math.js",
+        "locator": "L377 calculateCost(currentPurchases)"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimensions/antimatter-dimension.js#L350",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimensions/antimatter-dimension.js",
+        "locator": "L350 get costScale()"
+      }
+    ],
+    "data": {
+      "expression": "n=floor(bought/10)+costBumps; k=ceil((log10(T)-log10(B))/log10(C)); d=max(0,n-k); cost=B*C^n*S^(d*(d+1)/2)",
+      "original_symbol": "calculateCost",
+      "inputs": {
+        "B": "기본 가격",
+        "C": "세트별 기본 배수",
+        "S": "추가 스케일링 배수",
+        "T": "Number.MAX_VALUE",
+        "n": "가격 세트 인덱스"
+      },
+      "output": "다음 한 개 가격",
+      "domain": "B,C,S,T 양수, C>1, n>=0. 수식의 세트 인덱스는 Antimatter Dimensions에서 적용된다.",
+      "order": [
+        "챌린지에 따라 B,C 선택",
+        "B와 C로 k 산정",
+        "d 지수 추가",
+        "Decimal 10의 거듭제곱으로 반환"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 56,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/am-production",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Antimatter Dimension Production"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "런타임 비교는 처음 두 티어의 기본 배율만 고정하여 정방향 틱 전파 순서를 비교했다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimensions/antimatter-dimension.js#L579",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimensions/antimatter-dimension.js",
+        "locator": "L579 get productionPerSecond()"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimensions/antimatter-dimension.js#L651",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimensions/antimatter-dimension.js",
+        "locator": "L651 tick(diff)"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimensions/dimension.js#L35",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimensions/dimension.js",
+        "locator": "L35 productionForDiff(diff)"
+      }
+    ],
+    "data": {
+      "expression": "기본 조건 P_i=amount_i*multiplier_i*1000/currentTickspeed; Δamount_(i-1)=P_i*diff/10000; ΔAM=P_1*diff/1000",
+      "original_symbol": "get productionPerSecond",
+      "inputs": {
+        "amount_i": "해당 차원의 유효 수량",
+        "diff": "틱의 게임 시간(ms)",
+        "multiplier_i": "적용 순서가 정해진 차원 배율",
+        "currentTickspeed": "현재 틱속도(ms)"
+      },
+      "output": "하위 차원 수량 및 Antimatter 증가",
+      "domain": "기본 연결은 8→7→…→1→Antimatter. Laitela·EC3·NC12·지속 효과는 분기한다.",
+      "order": [
+        "구매·자동화 처리 후 차원 틱",
+        "높은 티어부터 처리",
+        "갱신된 1차원에서 AM 생산",
+        "Big Crunch 목표까지 제한 가능"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "isolated_runtime_for_tick_only",
+        "executed_cases": 50,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/ip-gain",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Infinity Point Gain"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "Pelle이 IPMults를 비활성화하면 별도 vacuum·glyph 경로로 조기 반환한다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/game.js#L89",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/game.js",
+        "locator": "L89 function gainedInfinityPoints()"
+      }
+    ],
+    "data": {
+      "expression": "d=min(308,activeAchievement103,activeStudy111); base = break ? 10^(log10(maxAM)/d-0.75) : 308/d; 기본 보상=floor(base*totalIPMult)",
+      "original_symbol": "function gainedInfinityPoints",
+      "inputs": {
+        "maxAM": "Infinity 구간 최고 Antimatter",
+        "d": "활성 효과 중 최솟값",
+        "totalIPMult": "IP 배율 캐시"
+      },
+      "output": "Infinity Points",
+      "domain": "maxAM>0, d>0. 이 표현은 Pelle 비활성화 분기와 Celestial 변형이 없는 기본 상태.",
+      "order": [
+        "보상 밑 계산",
+        "Effarig Eternity 구간 상한",
+        "IP 배율",
+        "Teresa/V/Laitela 지수·dilation",
+        "Glyph 변형",
+        "내림"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 16,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/ep-gain",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Eternity Point Gain"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "실행 비교에서는 recursion=0과 기본 상태를 검증했다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/game.js#L138",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/game.js",
+        "locator": "L138 function gainedEternityPoints()"
+      }
+    ],
+    "data": {
+      "expression": "base=5^(log10(maxIP+pendingIP)/(308-recursion)-0.7); 기본 보상=floor(base*totalEPMult)",
+      "original_symbol": "function gainedEternityPoints",
+      "inputs": {
+        "maxIP": "Eternity 구간 최고 Infinity Points",
+        "pendingIP": "현재 Infinity의 IP 보상",
+        "recursion": "Pelle recursion 효과",
+        "totalEPMult": "EP 배율"
+      },
+      "output": "Eternity Points",
+      "domain": "maxIP+pendingIP>0, 분모>0. Celestial과 Glyph의 후처리는 상태별 적용.",
+      "order": [
+        "최고 IP와 현재 IP 보상 합산",
+        "분모와 지수 적용",
+        "EP 배율",
+        "Celestial 제한과 Glyph 지수",
+        "내림"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 32,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/dilation-penalty",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Dilation Penalty"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "로그 공간 압축으로 범위가 크더라도 값을 고정 상한에 가두지 않는다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dilation.js#L216",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dilation.js",
+        "locator": "L216 function dilatedValueOf"
+      }
+    ],
+    "data": {
+      "expression": "v→10^(sign(log10(v))*abs(log10(v))^(0.75*product(active penalties)))",
+      "original_symbol": "function dilatedValueOf",
+      "inputs": {
+        "v": "변형 입력 Decimal",
+        "penalties": "DilationUpgrade.dilationPenalty"
+      },
+      "output": "dilated Decimal",
+      "domain": "양수 입력의 로그 변환",
+      "order": [
+        "로그",
+        "부호 보존",
+        "절댓값에 지수 적용",
+        "10의 거듭제곱"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 8,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/rm-gain",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Reality Machine Gain"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "제시 보상 상한과 지갑 상한은 각각 MachineHandler와 Currency.set에서 적용된다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/machines.js#L19",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/machines.js",
+        "locator": "L19 get uncappedRM()"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/machines.js#L6",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/machines.js",
+        "locator": "L6 get hardcapRM()"
+      }
+    ],
+    "data": {
+      "expression": "L=log10(maxEP+pendingEP); 첫 Reality 이전 L=min(L,8000), L>6000이면 L=6000+0.25*(L-6000); R=1000^(L/4000-1); 1≤R<10이면 R=(27/4000)*L-26; 제시 보상=min(floor(R*M),hardcapRM)",
+      "original_symbol": "get uncappedRM",
+      "inputs": {
+        "L": "EP의 log10",
+        "M": "RM 보상 배율",
+        "hardcapRM": "1e1000 × ImaginaryUpgrade(6)"
+      },
+      "output": "Reality Machines",
+      "domain": "maxEP+pendingEP>0. 첫 Reality이후 L 전처리는 해제된다.",
+      "order": [
+        "첫 Reality 이전 구간 압축",
+        "지수식",
+        "1~10 구간 분기",
+        "보상 배율",
+        "내림",
+        "hardcap"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_review"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/im-gap",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Imaginary Machine Gap"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "목표가 cap 이상이면 원본의 estimateIMTimer는 Infinity를 반환한다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/machines.js#L69",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/machines.js",
+        "locator": "L69 gainedImaginaryMachines(diff)"
+      }
+    ],
+    "data": {
+      "expression": "gain=(cap-current)*(1-2^(-diff/(1000*h))); h=60/ImaginaryUpgrade(20)",
+      "original_symbol": "gainedImaginaryMachines",
+      "inputs": {
+        "cap": "현재 IM cap",
+        "current": "보유 IM",
+        "diff": "ms",
+        "h": "간극 반감기(초)"
+      },
+      "output": "Imaginary Machines 증가량",
+      "domain": "diff>=0, h>0, 0<=current<=cap인 기본 진행.",
+      "order": [
+        "현재 cap 계산",
+        "보유량과의 차이",
+        "지수 수렴",
+        "증가량 가산"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 36,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/am",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "currency",
+    "name": {
+      "original": "Antimatter"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/player.js#L12",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/player.js",
+        "locator": "L12 antimatter: DC.E1"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/currency.js#L199",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/currency.js",
+        "locator": "L199 Currency.antimatter ="
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimensions/antimatter-dimension.js#L651",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimensions/antimatter-dimension.js",
+        "locator": "L651 tick(diff)"
+      }
+    ],
+    "data": {
+      "start": "10",
+      "number_encoding": "decimal_string",
+      "sources": [
+        "1st Antimatter Dimension",
+        "NC12에서는 2nd도 생산"
+      ],
+      "sinks": [
+        "Antimatter Dimensions",
+        "Tickspeed",
+        "일부 확장 구매"
+      ],
+      "reset": "구간과 유지 조건에 의존"
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/am-production"
+      }
+    ]
+  },
+  {
+    "id": "ad/dimboost",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "prestige",
+    "name": {
+      "original": "Dimension Boost"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/dimboost.js#L177",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/dimboost.js",
+        "locator": "L177 function softReset"
+      }
+    ],
+    "data": {
+      "resets": [
+        "Antimatter Dimensions",
+        "sacrifice",
+        "tickspeed",
+        "Antimatter"
+      ],
+      "preservation": [
+        "Antimatter 유지: Achievement 111 또는 지정 Perk",
+        "Dimboost 유지 효과는 Pelle 진입 시 전용 Upgrade 조건으로 대체"
+      ],
+      "forced_reset_overrides": true
+    },
+    "links": []
+  },
+  {
+    "id": "ad/galaxy",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "prestige",
+    "name": {
+      "original": "Antimatter Galaxy"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/galaxy.js#L42",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/galaxy.js",
+        "locator": "L42 static requirementAt"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/galaxy.js#L122",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/galaxy.js",
+        "locator": "L122 function galaxyReset"
+      }
+    ],
+    "data": {
+      "base_requirements": "Galaxy.baseCost + galaxies*Galaxy.costMult",
+      "scaling": [
+        "distant: 제곱+선형 보정",
+        "remote: distant 처리 후 1.002 지수 배율"
+      ],
+      "order": [
+        "기본 선형",
+        "Distant",
+        "Remote",
+        "구매 감소 효과 차감",
+        "Glyph 배율",
+        "내림"
+      ],
+      "resets": [
+        "Dimension Boost가 감소할 수 있음",
+        "softReset 호출"
+      ]
+    },
+    "links": []
+  },
+  {
+    "id": "ad/infinity",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "prestige",
+    "name": {
+      "original": "Big Crunch"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/big-crunch.js#L49",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/big-crunch.js",
+        "locator": "L49 function bigCrunchReset("
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/big-crunch.js#L154",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/big-crunch.js",
+        "locator": "L154 function secondSoftReset"
+      }
+    ],
+    "data": {
+      "reward_currency": "Infinity Points",
+      "resets": [
+        "boosts",
+        "galaxies",
+        "maxAM",
+        "Antimatter",
+        "Infinity Dimension amount",
+        "Replicanti",
+        "Infinity clocks"
+      ],
+      "preserve_exception": [
+        "Achievement 95",
+        "Time Study 33",
+        "PelleUpgrade.replicantiGalaxyNoReset"
+      ]
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/ip-gain"
+      }
+    ]
+  },
+  {
+    "id": "ad/eternity",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "prestige",
+    "name": {
+      "original": "Eternity"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/eternity.js#L5",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/eternity.js",
+        "locator": "L5 function giveEternityRewards"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/eternity.js#L67",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/eternity.js",
+        "locator": "L67 function eternity("
+      }
+    ],
+    "data": {
+      "reward_currency": "Eternity Points",
+      "order": [
+        "Eternity 보상",
+        "승계 및 초기화",
+        "마일스톤 분기"
+      ]
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/ep-gain"
+      }
+    ]
+  },
+  {
+    "id": "ad/reality",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "prestige",
+    "name": {
+      "original": "Reality"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/reality.js#L586",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/reality.js",
+        "locator": "L586 function finishProcessReality"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/machines.js#L32",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/machines.js",
+        "locator": "L32 get gainedRealityMachines()"
+      }
+    ],
+    "data": {
+      "reward_currency": "Reality Machines",
+      "other_rewards": [
+        "Glyph",
+        "Perk Point",
+        "Reality count"
+      ],
+      "reset_implementation": "finishProcessReality"
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/rm-gain"
+      }
+    ]
+  },
+  {
+    "id": "ad/offline",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "time",
+    "name": {
+      "original": "Offline Simulation"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/game.js#L895",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/game.js",
+        "locator": "L895 function simulateTime("
+      }
+    ],
+    "data": {
+      "base_tick_ms": 50,
+      "fast_tick_cap": 50,
+      "formula": "floor(seconds*20), 실시간/빠른 진행 및 설정에 따라 틱 수 제한",
+      "fidelity": "처리 틱 수가 줄면 한 틱당 진행량이 증가하여 상태 전이 순서에 영향을 줄 수 있음"
+    },
+    "links": []
+  },
+  {
+    "id": "ad/ip-mult-cost",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Infinity Point Multiplier Price"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/infinity-upgrades.js#L136",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/infinity-upgrades.js",
+        "locator": "L136 class InfinityIPMultUpgrade"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/secret-formula/infinity/infinity-upgrades.js#L220",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/secret-formula/infinity/infinity-upgrades.js",
+        "locator": "L220 id: \"ipMult\""
+      }
+    ],
+    "data": {
+      "expression": "n<2999999이면 C=10^(n+1), 그 외 C=10^(3000000+10*(n-2999999)); C≥1e6000000이면 구매 불가",
+      "original_symbol": "class InfinityIPMultUpgrade",
+      "inputs": {
+        "n": "기구매 수"
+      },
+      "output": "다음 IP 배율 업그레이드 비용",
+      "domain": "n≥0의 정수",
+      "order": [
+        "기구매 수로 가격 구간 선택",
+        "가격 계산",
+        "상한 비교",
+        "일괄 구매는 두 구간으로 분리"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 16,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/replicanti-galaxy-cap-cost",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "formula",
+    "name": {
+      "original": "Replicanti Galaxy Cap Base Cost"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "비용에 작용하는 외부 효과와 일괄 구매의 누적 비용은 이 기본 비용 식의 범위 밖이다.",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/replicanti.js#L472",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/replicanti.js",
+        "locator": "L472 baseCostAfterCount(count)"
+      }
+    ],
+    "data": {
+      "expression": "D=max(0,n-100-G); R=max(0,n-1000-G); log10(C)=170+n*a+n*(n-1)*b/2+25*D*(D+9)+5*R*(R+1)*(2*R+1)/6",
+      "original_symbol": "baseCostAfterCount",
+      "inputs": {
+        "n": "기구매 수",
+        "G": "GlyphSacrifice.replication 효과",
+        "a": "보통 25, EC6은 2",
+        "b": "보통 5, EC6은 2"
+      },
+      "output": "다음 구매 기본 비용",
+      "domain": "n은 음이 아닌 정수. Distant와 Remote 활성 조건은 각각 n>100+G, n>1000+G.",
+      "order": [
+        "기본 항 계산",
+        "Distant 보정",
+        "Remote 보정",
+        "Decimal 거듭제곱"
+      ],
+      "number_engine": "break_infinity.js 2.0.0 + JavaScript Number for scalar operations",
+      "verification": {
+        "method": "source_and_isolated_runtime",
+        "executed_cases": 32,
+        "test": "verify.cjs"
+      }
+    },
+    "links": []
+  },
+  {
+    "id": "ad/ip-mult",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "upgrade",
+    "name": {
+      "original": "Infinity Point Multiplier"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/infinity-upgrades.js#L136",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/infinity-upgrades.js",
+        "locator": "L136 class InfinityIPMultUpgrade"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/secret-formula/infinity/infinity-upgrades.js#L220",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/secret-formula/infinity/infinity-upgrades.js",
+        "locator": "L220 id: \"ipMult\""
+      }
+    ],
+    "data": {
+      "currency": "Infinity Points",
+      "requires": "Achievement 41",
+      "repeatable": true,
+      "pelle": "Doomed 중 구매 제한",
+      "autobuyer_effect": "Time Study 181을 구매하지 않았으면 Big Crunch Autobuyer 기준량을 구매량에 맞춰 높임"
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/ip-mult-cost"
+      },
+      {
+        "relation": "modifies",
+        "target_id": "ad/ip-gain"
+      }
+    ]
+  },
+  {
+    "id": "ad/dim-scaling-upgrade",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "upgrade",
+    "name": {
+      "original": "Post-Infinity Antimatter Dimension Cost Multiplier Scaling"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/secret-formula/infinity/break-infinity-upgrades.js#L116",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/secret-formula/infinity/break-infinity-upgrades.js",
+        "locator": "L116 dimCostMult: rebuyable"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/cache.js#L65",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/cache.js",
+        "locator": "L65 dimensionMultDecrease: new Lazy"
+      }
+    ],
+    "data": {
+      "currency": "Infinity Points",
+      "base_cost": "1e7",
+      "cost_multiplier": "5000",
+      "purchase_cap": 7,
+      "effect_order": "S=10−Break Infinity 업그레이드 감소량−EC6 보상 감소량"
+    },
+    "links": [
+      {
+        "relation": "modifies",
+        "target_id": "ad/exponential-cost"
+      }
+    ]
+  },
+  {
+    "id": "ad/replicanti-unlock",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "unlock",
+    "name": {
+      "original": "Replicanti Unlock"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/replicanti.js#L517",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/replicanti.js",
+        "locator": "L517 unlock(freeUnlock = false)"
+      }
+    ],
+    "data": {
+      "price": "1e140 IP / Pelle Vacuum Milestone 1의 활성 효과",
+      "free_path": "Eternity Milestone으로 해금 가능",
+      "initial_unlocked_amount": "1",
+      "initial_chance": 0.01,
+      "initial_interval_ms": 1000
+    },
+    "links": [
+      {
+        "relation": "unlocks",
+        "target_id": "ad/replicanti-cap-upgrade"
+      }
+    ]
+  },
+  {
+    "id": "ad/replicanti-cap-upgrade",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "upgrade",
+    "name": {
+      "original": "Replicanti Galaxy Cap Upgrade"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/replicanti.js#L472",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/replicanti.js",
+        "locator": "L472 baseCostAfterCount(count)"
+      }
+    ],
+    "data": {
+      "currency": "Infinity Points",
+      "base_cost": "1e170",
+      "scaling": [
+        "일반",
+        "Distant",
+        "Remote"
+      ],
+      "threshold_modifier": "GlyphSacrifice.replication"
+    },
+    "links": [
+      {
+        "relation": "uses_formula",
+        "target_id": "ad/replicanti-galaxy-cap-cost"
+      }
+    ]
+  },
+  {
+    "id": "ad/endgame",
+    "game_id": "ad",
+    "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+    "kind": "game_specific",
+    "name": {
+      "original": "Pelle Game End"
+    },
+    "status": "VERIFIED",
+    "basis": "pinned_source",
+    "observed_on": "2026-12-10",
+    "notes": "",
+    "evidence": [
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/celestials/pelle/game-end.js#L18",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/celestials/pelle/game-end.js",
+        "locator": "L18 get endState()"
+      },
+      {
+        "url": "https://github.com/IvarK/AntimatterDimensionsSourceCode/blob/0b70035ab849f3d79c3a873e94171c62b3d08cf5/src/core/celestials/pelle/game-end.js#L3",
+        "method": "source_review",
+        "commit": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+        "path": "src/core/celestials/pelle/game-end.js",
+        "locator": "L3 GAME_END: 1"
+      }
+    ],
+    "data": {
+      "progress": "max((log10(log10(totalAM+1)+1)-8.7)/(log10(9e15)-8.7)+additionalEnd,0)",
+      "condition": "endState>=1 및 UI 진행 모달 비활성",
+      "effects": [
+        "게임 종료 플래그",
+        "저장 및 상호작용 제한",
+        "크레딧 상태"
+      ]
+    },
+    "links": []
+  }
+]
