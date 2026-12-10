@@ -71,3 +71,7 @@ node --expose-internals games/dd/test.cjs
 ## Gold·Fire·Dragon 초기 30분 정책 분석
 
 [8정책×1800초·480관측](../../reports/dd-gold-fire-dragon-1800s-20261211.md) · [정밀 JSON](gold-fire-dragon-policy-samples.json) · `node --expose-internals games/dd/gold-fire-dragon-policy-probe.cjs --check`. 정상 UI 반복 호출이 아닌 명시한 스케줄에서 원본 구매/해금/초기 생산 함수를 조합했다. 30분에 Gold250만 미달로 Dragon 성체 구간은 미검증.
+
+## Adult Dragon까지 저축하는 4시간 원본 함수 궤적
+
+[광부 구매 중단 후 Gold 250만 도달 정책 4개](../../reports/dd-adult-dragon-savings-14400s-20261211.md) · [480개 체크포인트](adult-dragon-savings-samples.json) · `node --expose-internals games/dd/adult-dragon-savings-probe.cjs --check`. 구매 정책/Fire1 정책별 Stage2 해금 시간 7,112~7,659.5초와 Fire/s ×100를 검증했다. 전체 게임 엔진 진행은 아님.
