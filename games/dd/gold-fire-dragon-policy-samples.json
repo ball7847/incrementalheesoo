@@ -1,0 +1,5766 @@
+{
+  "game_id": "dd",
+  "source_reference": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+    "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+    "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+  },
+  "scope": "eight_1800s_source_callback_early_gold_fire_dragon_trajectories_partial_scheduler",
+  "methodology": "150ms original base Gold/Fire production cache, 500ms original accrual (timeDivider=2), one manual click/second; unlockDragon and buyFireUpgrades priority; optional Fire upgrade1 and adult Dragon before 500ms native Miner single/bulk buy. All other modifiers and browser UI excluded.",
+  "model_assumptions": {
+    "goldClickPerSecond": 1,
+    "minerPurchasesEveryMs": 500,
+    "fireUpgrade1EnabledByUnlocks": 2,
+    "adultDragonEnabledByUnlocks": 2
+  },
+  "scenarios": [
+    {
+      "config": {
+        "minerPolicy": "single",
+        "fireUpgrades": false,
+        "adultDragon": false
+      },
+      "first": {
+        "dragon": 164,
+        "fireTab": 501,
+        "adult": null,
+        "fire1": null,
+        "miner10": 76,
+        "miner50": 350.5
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "26927.217075184024",
+        "miners": "82",
+        "fire": "1636",
+        "fireUpgrade1": "0",
+        "goldPerSecond": "445.4728534073844",
+        "firePerSecond": "1"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "22.5",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "59.5",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "69",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "35.5",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "23",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "190.3943353828916",
+          "miners": "26",
+          "fire": "16",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "47.14008938256567",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "327.8729367043631",
+          "miners": "32",
+          "fire": "46",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "79.63475091985129",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "603.3836182891433",
+          "miners": "37",
+          "fire": "76",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "105.96549248988478",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "44.84656952162845",
+          "miners": "42",
+          "fire": "106",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "128.13172270670938",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "649.5434547833892",
+          "miners": "45",
+          "fire": "136",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "149.65766939897335",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "605.9310110953694",
+          "miners": "48",
+          "fire": "166",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "167.45060359697692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1801.3645924462855",
+          "miners": "50",
+          "fire": "196",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "181.2811826212088",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2581.1445542730517",
+          "miners": "52",
+          "fire": "226",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "194.68705479235115",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2730.0404232460423",
+          "miners": "54",
+          "fire": "256",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "207.7989687450887",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1992.6786324205832",
+          "miners": "56",
+          "fire": "286",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "220.70243834433472",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "62.58397318949392",
+          "miners": "58",
+          "fire": "316",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "229.43081319108",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2164.972517442589",
+          "miners": "58",
+          "fire": "346",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "237.89739418763105",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4437.698978366415",
+          "miners": "59",
+          "fire": "376",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "246.15087712166311",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "400.23325214794096",
+          "miners": "61",
+          "fire": "406",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "258.4656654306558",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1566.7869301291157",
+          "miners": "62",
+          "fire": "436",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "266.4571158382388",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2311.371922753328",
+          "miners": "63",
+          "fire": "466",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "274.3209656804525",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2557.1691464218334",
+          "miners": "64",
+          "fire": "496",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "282.07630847065855",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2217.1835884174698",
+          "miners": "65",
+          "fire": "526",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "289.73873177182367",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1197.705460639383",
+          "miners": "66",
+          "fire": "556",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "297.32110442251457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10192.91156109356",
+          "miners": "66",
+          "fire": "586",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "300.2843930880811",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8614.80406607478",
+          "miners": "67",
+          "fire": "616",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "307.6944600799448",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6139.327478377664",
+          "miners": "68",
+          "fire": "646",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "315.05388665955",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2645.885348658153",
+          "miners": "69",
+          "fire": "676",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "322.3690293593234",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12386.379322507113",
+          "miners": "69",
+          "fire": "706",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "324.93613005721966",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7954.44285283163",
+          "miners": "70",
+          "fire": "736",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "332.14267069046184",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2222.583581944693",
+          "miners": "71",
+          "fire": "766",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "339.3206159052466",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12468.119640326506",
+          "miners": "71",
+          "fire": "796",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "341.66130735524365",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5483.513808076486",
+          "miners": "72",
+          "fire": "826",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "348.76028940903507",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16010.161077053597",
+          "miners": "72",
+          "fire": "856",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "350.9664583984434",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7593.610194960348",
+          "miners": "73",
+          "fire": "886",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "358.00157616701733",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18395.692621289385",
+          "miners": "73",
+          "fire": "916",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "360.09095777098275",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8347.812777009858",
+          "miners": "74",
+          "fire": "946",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "367.0741423258727",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19420.492912083228",
+          "miners": "74",
+          "fire": "976",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "369.0611810350884",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7524.467440412516",
+          "miners": "75",
+          "fire": "1006",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "376.00198916112384",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18863.58852110837",
+          "miners": "75",
+          "fire": "1036",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "377.89860557305366",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4885.011542154668",
+          "miners": "76",
+          "fire": "1066",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "384.8047830379692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16486.976145826546",
+          "miners": "76",
+          "fire": "1096",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "386.6209295310394",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "161.67692396780694",
+          "miners": "77",
+          "fire": "1126",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "388.3884450604746",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12023.35226167024",
+          "miners": "77",
+          "fire": "1156",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "395.2428907899157",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23936.668054018613",
+          "miners": "77",
+          "fire": "1186",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "396.9426353895762",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5185.982923315105",
+          "miners": "78",
+          "fire": "1216",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "403.77687723174313",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17354.375873414574",
+          "miners": "78",
+          "fire": "1246",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "405.41540785963485",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "29571.33003863546",
+          "miners": "78",
+          "fire": "1276",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "407.0152446327052",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8080.733773981555",
+          "miners": "79",
+          "fire": "1306",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "413.8163546826321",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20548.907483779058",
+          "miners": "79",
+          "fire": "1336",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "415.3636249317642",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "33062.97514909708",
+          "miners": "79",
+          "fire": "1366",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "416.87677396666095",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8484.72798965655",
+          "miners": "80",
+          "fire": "1396",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "423.65293599095355",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "21246.774062080272",
+          "miners": "80",
+          "fire": "1426",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "425.120511493204",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "34052.38130899801",
+          "miners": "80",
+          "fire": "1456",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "426.5577316439127",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6004.826140064807",
+          "miners": "81",
+          "fire": "1486",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "433.3153996135086",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19055.667519860617",
+          "miners": "81",
+          "fire": "1516",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "434.712778340505",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "32148.012563810913",
+          "miners": "81",
+          "fire": "1546",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "436.082942502045",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "217.0608439631833",
+          "miners": "82",
+          "fire": "1576",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "437.42693191082344",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13552.30125305158",
+          "miners": "82",
+          "fire": "1606",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "444.1623418260007",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26927.217075184024",
+          "miners": "82",
+          "fire": "1636",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "445.4728534073844",
+          "firePerSecond": "1"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 164,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 501,
+          "action": "buyFireUpgrades"
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "single",
+        "fireUpgrades": false,
+        "adultDragon": true
+      },
+      "first": {
+        "dragon": 164,
+        "fireTab": 501,
+        "adult": null,
+        "fire1": null,
+        "miner10": 76,
+        "miner50": 350.5
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "26927.217075184024",
+        "miners": "82",
+        "fire": "1636",
+        "fireUpgrade1": "0",
+        "goldPerSecond": "445.4728534073844",
+        "firePerSecond": "1"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "22.5",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "59.5",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "69",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "35.5",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "23",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "190.3943353828916",
+          "miners": "26",
+          "fire": "16",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "47.14008938256567",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "327.8729367043631",
+          "miners": "32",
+          "fire": "46",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "79.63475091985129",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "603.3836182891433",
+          "miners": "37",
+          "fire": "76",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "105.96549248988478",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "44.84656952162845",
+          "miners": "42",
+          "fire": "106",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "128.13172270670938",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "649.5434547833892",
+          "miners": "45",
+          "fire": "136",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "149.65766939897335",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "605.9310110953694",
+          "miners": "48",
+          "fire": "166",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "167.45060359697692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1801.3645924462855",
+          "miners": "50",
+          "fire": "196",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "181.2811826212088",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2581.1445542730517",
+          "miners": "52",
+          "fire": "226",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "194.68705479235115",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2730.0404232460423",
+          "miners": "54",
+          "fire": "256",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "207.7989687450887",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1992.6786324205832",
+          "miners": "56",
+          "fire": "286",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "220.70243834433472",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "62.58397318949392",
+          "miners": "58",
+          "fire": "316",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "229.43081319108",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2164.972517442589",
+          "miners": "58",
+          "fire": "346",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "237.89739418763105",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4437.698978366415",
+          "miners": "59",
+          "fire": "376",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "246.15087712166311",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "400.23325214794096",
+          "miners": "61",
+          "fire": "406",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "258.4656654306558",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1566.7869301291157",
+          "miners": "62",
+          "fire": "436",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "266.4571158382388",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2311.371922753328",
+          "miners": "63",
+          "fire": "466",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "274.3209656804525",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2557.1691464218334",
+          "miners": "64",
+          "fire": "496",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "282.07630847065855",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2217.1835884174698",
+          "miners": "65",
+          "fire": "526",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "289.73873177182367",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1197.705460639383",
+          "miners": "66",
+          "fire": "556",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "297.32110442251457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10192.91156109356",
+          "miners": "66",
+          "fire": "586",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "300.2843930880811",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8614.80406607478",
+          "miners": "67",
+          "fire": "616",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "307.6944600799448",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6139.327478377664",
+          "miners": "68",
+          "fire": "646",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "315.05388665955",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2645.885348658153",
+          "miners": "69",
+          "fire": "676",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "322.3690293593234",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12386.379322507113",
+          "miners": "69",
+          "fire": "706",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "324.93613005721966",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7954.44285283163",
+          "miners": "70",
+          "fire": "736",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "332.14267069046184",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2222.583581944693",
+          "miners": "71",
+          "fire": "766",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "339.3206159052466",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12468.119640326506",
+          "miners": "71",
+          "fire": "796",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "341.66130735524365",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5483.513808076486",
+          "miners": "72",
+          "fire": "826",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "348.76028940903507",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16010.161077053597",
+          "miners": "72",
+          "fire": "856",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "350.9664583984434",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7593.610194960348",
+          "miners": "73",
+          "fire": "886",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "358.00157616701733",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18395.692621289385",
+          "miners": "73",
+          "fire": "916",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "360.09095777098275",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8347.812777009858",
+          "miners": "74",
+          "fire": "946",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "367.0741423258727",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19420.492912083228",
+          "miners": "74",
+          "fire": "976",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "369.0611810350884",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7524.467440412516",
+          "miners": "75",
+          "fire": "1006",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "376.00198916112384",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18863.58852110837",
+          "miners": "75",
+          "fire": "1036",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "377.89860557305366",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4885.011542154668",
+          "miners": "76",
+          "fire": "1066",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "384.8047830379692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16486.976145826546",
+          "miners": "76",
+          "fire": "1096",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "386.6209295310394",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "161.67692396780694",
+          "miners": "77",
+          "fire": "1126",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "388.3884450604746",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12023.35226167024",
+          "miners": "77",
+          "fire": "1156",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "395.2428907899157",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23936.668054018613",
+          "miners": "77",
+          "fire": "1186",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "396.9426353895762",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5185.982923315105",
+          "miners": "78",
+          "fire": "1216",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "403.77687723174313",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17354.375873414574",
+          "miners": "78",
+          "fire": "1246",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "405.41540785963485",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "29571.33003863546",
+          "miners": "78",
+          "fire": "1276",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "407.0152446327052",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8080.733773981555",
+          "miners": "79",
+          "fire": "1306",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "413.8163546826321",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20548.907483779058",
+          "miners": "79",
+          "fire": "1336",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "415.3636249317642",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "33062.97514909708",
+          "miners": "79",
+          "fire": "1366",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "416.87677396666095",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8484.72798965655",
+          "miners": "80",
+          "fire": "1396",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "423.65293599095355",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "21246.774062080272",
+          "miners": "80",
+          "fire": "1426",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "425.120511493204",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "34052.38130899801",
+          "miners": "80",
+          "fire": "1456",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "426.5577316439127",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6004.826140064807",
+          "miners": "81",
+          "fire": "1486",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "433.3153996135086",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19055.667519860617",
+          "miners": "81",
+          "fire": "1516",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "434.712778340505",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "32148.012563810913",
+          "miners": "81",
+          "fire": "1546",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "436.082942502045",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "217.0608439631833",
+          "miners": "82",
+          "fire": "1576",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "437.42693191082344",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13552.30125305158",
+          "miners": "82",
+          "fire": "1606",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "444.1623418260007",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26927.217075184024",
+          "miners": "82",
+          "fire": "1636",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "445.4728534073844",
+          "firePerSecond": "1"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 164,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 501,
+          "action": "buyFireUpgrades"
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "single",
+        "fireUpgrades": true,
+        "adultDragon": false
+      },
+      "first": {
+        "dragon": 164,
+        "fireTab": 501,
+        "adult": null,
+        "fire1": 501,
+        "miner10": 76,
+        "miner50": 350.5
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "16288.3346911617",
+        "miners": "82",
+        "fire": "4682.638593992334",
+        "fireUpgrade1": "8",
+        "goldPerSecond": "520.0275488440147",
+        "firePerSecond": "11.174994786133873"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "22.5",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "59.5",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "69",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "35.5",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "23",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "190.3943353828916",
+          "miners": "26",
+          "fire": "16",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "47.14008938256567",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "327.8729367043631",
+          "miners": "32",
+          "fire": "46",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "79.63475091985129",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "603.3836182891433",
+          "miners": "37",
+          "fire": "76",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "105.96549248988478",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "44.84656952162845",
+          "miners": "42",
+          "fire": "106",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "128.13172270670938",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "649.5434547833892",
+          "miners": "45",
+          "fire": "136",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "149.65766939897335",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "605.9310110953694",
+          "miners": "48",
+          "fire": "166",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "167.45060359697692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1801.3645924462855",
+          "miners": "50",
+          "fire": "196",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "181.2811826212088",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2581.1445542730517",
+          "miners": "52",
+          "fire": "226",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "194.68705479235115",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2730.0404232460423",
+          "miners": "54",
+          "fire": "256",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "207.7989687450887",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1992.6786324205832",
+          "miners": "56",
+          "fire": "286",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "220.70243834433472",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "62.58397318949392",
+          "miners": "58",
+          "fire": "316",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "229.43081319108",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1442.7742079052166",
+          "miners": "58",
+          "fire": "67.98143142381254",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "160.2220466603355",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2092.7741466621496",
+          "miners": "59",
+          "fire": "182.5504089724905",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "210.06550438691085",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3091.1524754968655",
+          "miners": "60",
+          "fire": "7.764486814521055",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "82.1855742623972",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2077.402301704317",
+          "miners": "61",
+          "fire": "155.235470230253",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "208.81455286905538",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2285.0018489543777",
+          "miners": "62",
+          "fire": "302.70645364598477",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "246.97201965253478",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2738.5887658868755",
+          "miners": "63",
+          "fire": "450.17743706171655",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "272.23553671337385",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1133.132363465167",
+          "miners": "64",
+          "fire": "91.91378161650893",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "191.34356751717178",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7950.68805634673",
+          "miners": "64",
+          "fire": "277.1751673889176",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "250.04186761637988",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7136.049964110593",
+          "miners": "65",
+          "fire": "462.43655316132646",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "282.2944501638636",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6223.075613430231",
+          "miners": "66",
+          "fire": "647.6979389337329",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "305.7097296967444",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4935.12905973388",
+          "miners": "67",
+          "fire": "832.9593247061383",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "324.844530481765",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "895.695775145346",
+          "miners": "68",
+          "fire": "91.57929671422686",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "202.66695631447655",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8301.151625565046",
+          "miners": "68",
+          "fire": "320.23714807584",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "273.87475835334646",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4071.3416372292045",
+          "miners": "69",
+          "fire": "548.8949994374532",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "309.72150567613096",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13726.060376790198",
+          "miners": "69",
+          "fire": "777.5528507990664",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "330.3958820030784",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9690.304607115451",
+          "miners": "70",
+          "fire": "1006.2107021606796",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "350.74928337153585",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4708.333975781868",
+          "miners": "71",
+          "fire": "1234.8685535222928",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "368.31845473042443",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15951.330320191802",
+          "miners": "71",
+          "fire": "1463.526404883906",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "378.7471224737845",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10249.57555737897",
+          "miners": "72",
+          "fire": "1692.1842562455192",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "393.12477384035174",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17295.112750995995",
+          "miners": "72",
+          "fire": "268.0918406162643",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "278.9108638384491",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7428.282893248795",
+          "miners": "73",
+          "fire": "546.486253040123",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "327.3054530223809",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17698.76064219283",
+          "miners": "73",
+          "fire": "824.8806654639817",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "353.2037913241658",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7697.475117156393",
+          "miners": "74",
+          "fire": "1103.2750778878403",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "376.628720539862",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19253.992469549055",
+          "miners": "74",
+          "fire": "1381.669490311699",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "391.0286871634704",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8182.3995251811",
+          "miners": "75",
+          "fire": "1660.0639027355578",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "408.22872266927106",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20616.711716747486",
+          "miners": "75",
+          "fire": "1938.4583151594165",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "418.29835359755646",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7999.261854849441",
+          "miners": "76",
+          "fire": "2216.8527275832753",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "432.7114186266417",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "21131.722614184677",
+          "miners": "76",
+          "fire": "2495.247140007134",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "440.5029134255264",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6588.986449928556",
+          "miners": "77",
+          "fire": "2773.6415524309928",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "453.35887580683107",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20318.65172112083",
+          "miners": "77",
+          "fire": "3052.0359648548515",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "459.7441619984817",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "28064.462015593956",
+          "miners": "77",
+          "fire": "324.3906274001959",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "310.6081352387475",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7528.6107216392265",
+          "miners": "78",
+          "fire": "659.6404709842108",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "362.26362522240913",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18876.9832878142",
+          "miners": "78",
+          "fire": "994.8903145682237",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "389.95274943296516",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30918.611423254828",
+          "miners": "78",
+          "fire": "1330.140158152243",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "409.55237161764796",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9739.230523101505",
+          "miners": "79",
+          "fire": "1665.3900017362628",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "430.1810870744471",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "22871.861373728985",
+          "miners": "79",
+          "fire": "2000.6398453202826",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "442.7358630757011",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "36349.82399854825",
+          "miners": "79",
+          "fire": "2335.889688904291",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "453.34496641007405",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13042.81875080233",
+          "miners": "80",
+          "fire": "2671.139532488297",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "468.3861442731517",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "27251.918585055624",
+          "miners": "80",
+          "fire": "3006.389376072303",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "476.5891485365213",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "731.4518914863531",
+          "miners": "81",
+          "fire": "3341.6392196563093",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "489.9742892792663",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15564.732077430139",
+          "miners": "81",
+          "fire": "3676.8890632403154",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "496.6922260800032",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30590.347647794006",
+          "miners": "81",
+          "fire": "4012.1389068243216",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "502.82423946679864",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "734.4937924172766",
+          "miners": "82",
+          "fire": "4347.388750408328",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "514.7417246742766",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16288.3346911617",
+          "miners": "82",
+          "fire": "4682.638593992334",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "520.0275488440147",
+          "firePerSecond": "11.174994786133873"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 164,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 501,
+          "action": "buyFireUpgrades"
+        },
+        {
+          "seconds": 501,
+          "action": "fireUpgrade1",
+          "level": 1
+        },
+        {
+          "seconds": 501.5,
+          "action": "fireUpgrade1",
+          "level": 2
+        },
+        {
+          "seconds": 502,
+          "action": "fireUpgrade1",
+          "level": 3
+        },
+        {
+          "seconds": 568.5,
+          "action": "fireUpgrade1",
+          "level": 4
+        },
+        {
+          "seconds": 675.5,
+          "action": "fireUpgrade1",
+          "level": 5
+        },
+        {
+          "seconds": 828,
+          "action": "fireUpgrade1",
+          "level": 6
+        },
+        {
+          "seconds": 1051.5,
+          "action": "fireUpgrade1",
+          "level": 7
+        },
+        {
+          "seconds": 1381,
+          "action": "fireUpgrade1",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "single",
+        "fireUpgrades": true,
+        "adultDragon": true
+      },
+      "first": {
+        "dragon": 164,
+        "fireTab": 501,
+        "adult": null,
+        "fire1": 501,
+        "miner10": 76,
+        "miner50": 350.5
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "16288.3346911617",
+        "miners": "82",
+        "fire": "4682.638593992334",
+        "fireUpgrade1": "8",
+        "goldPerSecond": "520.0275488440147",
+        "firePerSecond": "11.174994786133873"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "22.5",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "59.5",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "69",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "35.5",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "23",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "190.3943353828916",
+          "miners": "26",
+          "fire": "16",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "47.14008938256567",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "327.8729367043631",
+          "miners": "32",
+          "fire": "46",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "79.63475091985129",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "603.3836182891433",
+          "miners": "37",
+          "fire": "76",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "105.96549248988478",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "44.84656952162845",
+          "miners": "42",
+          "fire": "106",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "128.13172270670938",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "649.5434547833892",
+          "miners": "45",
+          "fire": "136",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "149.65766939897335",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "605.9310110953694",
+          "miners": "48",
+          "fire": "166",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "167.45060359697692",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1801.3645924462855",
+          "miners": "50",
+          "fire": "196",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "181.2811826212088",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2581.1445542730517",
+          "miners": "52",
+          "fire": "226",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "194.68705479235115",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "2730.0404232460423",
+          "miners": "54",
+          "fire": "256",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "207.7989687450887",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1992.6786324205832",
+          "miners": "56",
+          "fire": "286",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "220.70243834433472",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "62.58397318949392",
+          "miners": "58",
+          "fire": "316",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "229.43081319108",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1442.7742079052166",
+          "miners": "58",
+          "fire": "67.98143142381254",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "160.2220466603355",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2092.7741466621496",
+          "miners": "59",
+          "fire": "182.5504089724905",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "210.06550438691085",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3091.1524754968655",
+          "miners": "60",
+          "fire": "7.764486814521055",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "82.1855742623972",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2077.402301704317",
+          "miners": "61",
+          "fire": "155.235470230253",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "208.81455286905538",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2285.0018489543777",
+          "miners": "62",
+          "fire": "302.70645364598477",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "246.97201965253478",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2738.5887658868755",
+          "miners": "63",
+          "fire": "450.17743706171655",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "272.23553671337385",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1133.132363465167",
+          "miners": "64",
+          "fire": "91.91378161650893",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "191.34356751717178",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7950.68805634673",
+          "miners": "64",
+          "fire": "277.1751673889176",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "250.04186761637988",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7136.049964110593",
+          "miners": "65",
+          "fire": "462.43655316132646",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "282.2944501638636",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6223.075613430231",
+          "miners": "66",
+          "fire": "647.6979389337329",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "305.7097296967444",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4935.12905973388",
+          "miners": "67",
+          "fire": "832.9593247061383",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "324.844530481765",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "895.695775145346",
+          "miners": "68",
+          "fire": "91.57929671422686",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "202.66695631447655",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8301.151625565046",
+          "miners": "68",
+          "fire": "320.23714807584",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "273.87475835334646",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4071.3416372292045",
+          "miners": "69",
+          "fire": "548.8949994374532",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "309.72150567613096",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13726.060376790198",
+          "miners": "69",
+          "fire": "777.5528507990664",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "330.3958820030784",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9690.304607115451",
+          "miners": "70",
+          "fire": "1006.2107021606796",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "350.74928337153585",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4708.333975781868",
+          "miners": "71",
+          "fire": "1234.8685535222928",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "368.31845473042443",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15951.330320191802",
+          "miners": "71",
+          "fire": "1463.526404883906",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "378.7471224737845",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10249.57555737897",
+          "miners": "72",
+          "fire": "1692.1842562455192",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "393.12477384035174",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17295.112750995995",
+          "miners": "72",
+          "fire": "268.0918406162643",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "278.9108638384491",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7428.282893248795",
+          "miners": "73",
+          "fire": "546.486253040123",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "327.3054530223809",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17698.76064219283",
+          "miners": "73",
+          "fire": "824.8806654639817",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "353.2037913241658",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7697.475117156393",
+          "miners": "74",
+          "fire": "1103.2750778878403",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "376.628720539862",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19253.992469549055",
+          "miners": "74",
+          "fire": "1381.669490311699",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "391.0286871634704",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8182.3995251811",
+          "miners": "75",
+          "fire": "1660.0639027355578",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "408.22872266927106",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20616.711716747486",
+          "miners": "75",
+          "fire": "1938.4583151594165",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "418.29835359755646",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7999.261854849441",
+          "miners": "76",
+          "fire": "2216.8527275832753",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "432.7114186266417",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "21131.722614184677",
+          "miners": "76",
+          "fire": "2495.247140007134",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "440.5029134255264",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6588.986449928556",
+          "miners": "77",
+          "fire": "2773.6415524309928",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "453.35887580683107",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20318.65172112083",
+          "miners": "77",
+          "fire": "3052.0359648548515",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "459.7441619984817",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "28064.462015593956",
+          "miners": "77",
+          "fire": "324.3906274001959",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "310.6081352387475",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7528.6107216392265",
+          "miners": "78",
+          "fire": "659.6404709842108",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "362.26362522240913",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18876.9832878142",
+          "miners": "78",
+          "fire": "994.8903145682237",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "389.95274943296516",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30918.611423254828",
+          "miners": "78",
+          "fire": "1330.140158152243",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "409.55237161764796",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9739.230523101505",
+          "miners": "79",
+          "fire": "1665.3900017362628",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "430.1810870744471",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "22871.861373728985",
+          "miners": "79",
+          "fire": "2000.6398453202826",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "442.7358630757011",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "36349.82399854825",
+          "miners": "79",
+          "fire": "2335.889688904291",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "453.34496641007405",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13042.81875080233",
+          "miners": "80",
+          "fire": "2671.139532488297",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "468.3861442731517",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "27251.918585055624",
+          "miners": "80",
+          "fire": "3006.389376072303",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "476.5891485365213",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "731.4518914863531",
+          "miners": "81",
+          "fire": "3341.6392196563093",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "489.9742892792663",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15564.732077430139",
+          "miners": "81",
+          "fire": "3676.8890632403154",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "496.6922260800032",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30590.347647794006",
+          "miners": "81",
+          "fire": "4012.1389068243216",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "502.82423946679864",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "734.4937924172766",
+          "miners": "82",
+          "fire": "4347.388750408328",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "514.7417246742766",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16288.3346911617",
+          "miners": "82",
+          "fire": "4682.638593992334",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "520.0275488440147",
+          "firePerSecond": "11.174994786133873"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 164,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 501,
+          "action": "buyFireUpgrades"
+        },
+        {
+          "seconds": 501,
+          "action": "fireUpgrade1",
+          "level": 1
+        },
+        {
+          "seconds": 501.5,
+          "action": "fireUpgrade1",
+          "level": 2
+        },
+        {
+          "seconds": 502,
+          "action": "fireUpgrade1",
+          "level": 3
+        },
+        {
+          "seconds": 568.5,
+          "action": "fireUpgrade1",
+          "level": 4
+        },
+        {
+          "seconds": 675.5,
+          "action": "fireUpgrade1",
+          "level": 5
+        },
+        {
+          "seconds": 828,
+          "action": "fireUpgrade1",
+          "level": 6
+        },
+        {
+          "seconds": 1051.5,
+          "action": "fireUpgrade1",
+          "level": 7
+        },
+        {
+          "seconds": 1381,
+          "action": "fireUpgrade1",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "bulk",
+        "fireUpgrades": false,
+        "adultDragon": false
+      },
+      "first": {
+        "dragon": 173,
+        "fireTab": 508,
+        "adult": null,
+        "fire1": null,
+        "miner10": 77,
+        "miner50": 357
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "23532.470126394794",
+        "miners": "82",
+        "fire": "1627",
+        "fireUpgrade1": "0",
+        "goldPerSecond": "445.0822255816198",
+        "firePerSecond": "1"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "19.687799999999967",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "49.3143246557998",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "50.01653730155303",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "9.139513489523637",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "22",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "14.843970615763453",
+          "miners": "26",
+          "fire": "7",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "35.874197210695314",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "274.1113382394057",
+          "miners": "31",
+          "fire": "37",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "72.38208307917715",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "579.6796648991233",
+          "miners": "36",
+          "fire": "67",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "99.62362333106047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "223.98631099302855",
+          "miners": "41",
+          "fire": "97",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "125.24266783753004",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1001.8220869181414",
+          "miners": "44",
+          "fire": "127",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "143.8916733211562",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1260.87443095859",
+          "miners": "47",
+          "fire": "157",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "161.81293835717983",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "570.0298604640088",
+          "miners": "50",
+          "fire": "187",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "179.33625547114457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1241.6225018255593",
+          "miners": "52",
+          "fire": "217",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "192.92709346028047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1285.20960380264",
+          "miners": "54",
+          "fire": "247",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "206.1814359003662",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "446.1593208581487",
+          "miners": "56",
+          "fire": "277",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "219.19795814598177",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "3019.6554656755015",
+          "miners": "57",
+          "fire": "307",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "228.04260343628462",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "478.2543999377294",
+          "miners": "58",
+          "fire": "337",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "236.60557571794774",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2681.797385457297",
+          "miners": "59",
+          "fire": "367",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "244.9402677033329",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4660.228361356066",
+          "miners": "60",
+          "fire": "397",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "253.08726599161042",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6352.61187989213",
+          "miners": "61",
+          "fire": "427",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "261.07807826107376",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "329.3987139506994",
+          "miners": "63",
+          "fire": "457",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "273.27530765839737",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "511.4847694783708",
+          "miners": "64",
+          "fire": "487",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "281.0776643624192",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "108.19675613859181",
+          "miners": "65",
+          "fire": "517",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "284.33899206675267",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8849.79614197497",
+          "miners": "65",
+          "fire": "547",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "291.9104719271946",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7994.991651945065",
+          "miners": "66",
+          "fire": "577",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "299.4113781716043",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6356.7405733311225",
+          "miners": "67",
+          "fire": "607",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "306.85103284485456",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3823.1572805191217",
+          "miners": "68",
+          "fire": "637",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "314.23731997343214",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "270.09843983450435",
+          "miners": "69",
+          "fire": "667",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "321.5769565288426",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9987.347111719495",
+          "miners": "69",
+          "fire": "697",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "324.1774789334717",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5499.863310996216",
+          "miners": "70",
+          "fire": "727",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "331.404185165011",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15509.250727659257",
+          "miners": "70",
+          "fire": "757",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "333.8317022866552",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9933.897423517365",
+          "miners": "71",
+          "fire": "787",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "340.96838077947535",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2892.142349463127",
+          "miners": "72",
+          "fire": "817",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "348.08297153867517",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13398.83417155074",
+          "miners": "72",
+          "fire": "847",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "350.3127408914203",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4925.359422326652",
+          "miners": "73",
+          "fire": "877",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "357.36109603079274",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15708.549056965945",
+          "miners": "73",
+          "fire": "907",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "359.4713405175424",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5605.117593695135",
+          "miners": "74",
+          "fire": "937",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "366.46585150837274",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16659.835579287985",
+          "miners": "74",
+          "fire": "967",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "368.4714926483332",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4710.922853021707",
+          "miners": "75",
+          "fire": "997",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "375.422066883701",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16032.903576440098",
+          "miners": "75",
+          "fire": "1027",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "377.33539596448196",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1998.8066860185677",
+          "miners": "76",
+          "fire": "1057",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "384.250050687388",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13584.361917761247",
+          "miners": "76",
+          "fire": "1087",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "386.0813126740583",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "25224.09439599347",
+          "miners": "76",
+          "fire": "1117",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "387.86314180109713",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9050.017586867682",
+          "miners": "77",
+          "fire": "1147",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "394.72442811442227",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20947.98032383415",
+          "miners": "77",
+          "fire": "1177",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "396.4372323532171",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2142.6446115067442",
+          "miners": "78",
+          "fire": "1207",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "403.2774896696266",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "14296.240019116613",
+          "miners": "78",
+          "fire": "1237",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "404.9279961230076",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26498.747261462613",
+          "miners": "78",
+          "fire": "1267",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "406.53924778588197",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4951.29039402178",
+          "miners": "79",
+          "fire": "1297",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "413.3452874220084",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17405.493989937968",
+          "miners": "79",
+          "fire": "1327",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "414.9030961686239",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "29905.90058549344",
+          "miners": "79",
+          "fire": "1357",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "416.42632249253137",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5271.293545790934",
+          "miners": "80",
+          "fire": "1387",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "423.20655040592385",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18020.091755084246",
+          "miners": "80",
+          "fire": "1417",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "424.6834841588952",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30812.72596499813",
+          "miners": "80",
+          "fire": "1447",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "426.1296782341898",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2712.3453308180738",
+          "miners": "81",
+          "fire": "1477",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "432.89071599363496",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15750.574777012882",
+          "miners": "81",
+          "fire": "1507",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "434.29647117276255",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "28830.554191334093",
+          "miners": "81",
+          "fire": "1537",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "435.67468774295",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "41951.47370943988",
+          "miners": "81",
+          "fire": "1567",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "437.0264239635956",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10169.379764049914",
+          "miners": "82",
+          "fire": "1597",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "443.764439701556",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23532.470126394794",
+          "miners": "82",
+          "fire": "1627",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "445.0822255816198",
+          "firePerSecond": "1"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 173,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 508,
+          "action": "buyFireUpgrades"
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "bulk",
+        "fireUpgrades": false,
+        "adultDragon": true
+      },
+      "first": {
+        "dragon": 173,
+        "fireTab": 508,
+        "adult": null,
+        "fire1": null,
+        "miner10": 77,
+        "miner50": 357
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "23532.470126394794",
+        "miners": "82",
+        "fire": "1627",
+        "fireUpgrade1": "0",
+        "goldPerSecond": "445.0822255816198",
+        "firePerSecond": "1"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "19.687799999999967",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "49.3143246557998",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "50.01653730155303",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "9.139513489523637",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "22",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "14.843970615763453",
+          "miners": "26",
+          "fire": "7",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "35.874197210695314",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "274.1113382394057",
+          "miners": "31",
+          "fire": "37",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "72.38208307917715",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "579.6796648991233",
+          "miners": "36",
+          "fire": "67",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "99.62362333106047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "223.98631099302855",
+          "miners": "41",
+          "fire": "97",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "125.24266783753004",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1001.8220869181414",
+          "miners": "44",
+          "fire": "127",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "143.8916733211562",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1260.87443095859",
+          "miners": "47",
+          "fire": "157",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "161.81293835717983",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "570.0298604640088",
+          "miners": "50",
+          "fire": "187",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "179.33625547114457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1241.6225018255593",
+          "miners": "52",
+          "fire": "217",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "192.92709346028047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1285.20960380264",
+          "miners": "54",
+          "fire": "247",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "206.1814359003662",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "446.1593208581487",
+          "miners": "56",
+          "fire": "277",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "219.19795814598177",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "3019.6554656755015",
+          "miners": "57",
+          "fire": "307",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "228.04260343628462",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "478.2543999377294",
+          "miners": "58",
+          "fire": "337",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "236.60557571794774",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2681.797385457297",
+          "miners": "59",
+          "fire": "367",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "244.9402677033329",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4660.228361356066",
+          "miners": "60",
+          "fire": "397",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "253.08726599161042",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6352.61187989213",
+          "miners": "61",
+          "fire": "427",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "261.07807826107376",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "329.3987139506994",
+          "miners": "63",
+          "fire": "457",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "273.27530765839737",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "511.4847694783708",
+          "miners": "64",
+          "fire": "487",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "281.0776643624192",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "108.19675613859181",
+          "miners": "65",
+          "fire": "517",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "284.33899206675267",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "8849.79614197497",
+          "miners": "65",
+          "fire": "547",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "291.9104719271946",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7994.991651945065",
+          "miners": "66",
+          "fire": "577",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "299.4113781716043",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6356.7405733311225",
+          "miners": "67",
+          "fire": "607",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "306.85103284485456",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3823.1572805191217",
+          "miners": "68",
+          "fire": "637",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "314.23731997343214",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "270.09843983450435",
+          "miners": "69",
+          "fire": "667",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "321.5769565288426",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9987.347111719495",
+          "miners": "69",
+          "fire": "697",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "324.1774789334717",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5499.863310996216",
+          "miners": "70",
+          "fire": "727",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "331.404185165011",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15509.250727659257",
+          "miners": "70",
+          "fire": "757",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "333.8317022866552",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9933.897423517365",
+          "miners": "71",
+          "fire": "787",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "340.96838077947535",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2892.142349463127",
+          "miners": "72",
+          "fire": "817",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "348.08297153867517",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13398.83417155074",
+          "miners": "72",
+          "fire": "847",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "350.3127408914203",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4925.359422326652",
+          "miners": "73",
+          "fire": "877",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "357.36109603079274",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15708.549056965945",
+          "miners": "73",
+          "fire": "907",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "359.4713405175424",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5605.117593695135",
+          "miners": "74",
+          "fire": "937",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "366.46585150837274",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16659.835579287985",
+          "miners": "74",
+          "fire": "967",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "368.4714926483332",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4710.922853021707",
+          "miners": "75",
+          "fire": "997",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "375.422066883701",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16032.903576440098",
+          "miners": "75",
+          "fire": "1027",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "377.33539596448196",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1998.8066860185677",
+          "miners": "76",
+          "fire": "1057",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "384.250050687388",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13584.361917761247",
+          "miners": "76",
+          "fire": "1087",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "386.0813126740583",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "25224.09439599347",
+          "miners": "76",
+          "fire": "1117",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "387.86314180109713",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9050.017586867682",
+          "miners": "77",
+          "fire": "1147",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "394.72442811442227",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "20947.98032383415",
+          "miners": "77",
+          "fire": "1177",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "396.4372323532171",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2142.6446115067442",
+          "miners": "78",
+          "fire": "1207",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "403.2774896696266",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "14296.240019116613",
+          "miners": "78",
+          "fire": "1237",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "404.9279961230076",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26498.747261462613",
+          "miners": "78",
+          "fire": "1267",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "406.53924778588197",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4951.29039402178",
+          "miners": "79",
+          "fire": "1297",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "413.3452874220084",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17405.493989937968",
+          "miners": "79",
+          "fire": "1327",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "414.9030961686239",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "29905.90058549344",
+          "miners": "79",
+          "fire": "1357",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "416.42632249253137",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5271.293545790934",
+          "miners": "80",
+          "fire": "1387",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "423.20655040592385",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "18020.091755084246",
+          "miners": "80",
+          "fire": "1417",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "424.6834841588952",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "30812.72596499813",
+          "miners": "80",
+          "fire": "1447",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "426.1296782341898",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2712.3453308180738",
+          "miners": "81",
+          "fire": "1477",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "432.89071599363496",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15750.574777012882",
+          "miners": "81",
+          "fire": "1507",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "434.29647117276255",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "28830.554191334093",
+          "miners": "81",
+          "fire": "1537",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "435.67468774295",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "41951.47370943988",
+          "miners": "81",
+          "fire": "1567",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "437.0264239635956",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "10169.379764049914",
+          "miners": "82",
+          "fire": "1597",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "443.764439701556",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23532.470126394794",
+          "miners": "82",
+          "fire": "1627",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "445.0822255816198",
+          "firePerSecond": "1"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 173,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 508,
+          "action": "buyFireUpgrades"
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "bulk",
+        "fireUpgrades": true,
+        "adultDragon": false
+      },
+      "first": {
+        "dragon": 173,
+        "fireTab": 508,
+        "adult": null,
+        "fire1": 508,
+        "miner10": 77,
+        "miner50": 357
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "12409.159826049958",
+        "miners": "82",
+        "fire": "4598.735616055477",
+        "fireUpgrade1": "8",
+        "goldPerSecond": "518.7410117526048",
+        "firePerSecond": "11.174994786133873"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "19.687799999999967",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "49.3143246557998",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "50.01653730155303",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "9.139513489523637",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "22",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "14.843970615763453",
+          "miners": "26",
+          "fire": "7",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "35.874197210695314",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "274.1113382394057",
+          "miners": "31",
+          "fire": "37",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "72.38208307917715",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "579.6796648991233",
+          "miners": "36",
+          "fire": "67",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "99.62362333106047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "223.98631099302855",
+          "miners": "41",
+          "fire": "97",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "125.24266783753004",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1001.8220869181414",
+          "miners": "44",
+          "fire": "127",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "143.8916733211562",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1260.87443095859",
+          "miners": "47",
+          "fire": "157",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "161.81293835717983",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "570.0298604640088",
+          "miners": "50",
+          "fire": "187",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "179.33625547114457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1241.6225018255593",
+          "miners": "52",
+          "fire": "217",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "192.92709346028047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1285.20960380264",
+          "miners": "54",
+          "fire": "247",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "206.1814359003662",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "446.1593208581487",
+          "miners": "56",
+          "fire": "277",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "219.19795814598177",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "3019.6554656755015",
+          "miners": "57",
+          "fire": "307",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "228.04260343628462",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "360.00420033729887",
+          "miners": "58",
+          "fire": "39.248669995787694",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "136.32561227210476",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "585.997143999054",
+          "miners": "59",
+          "fire": "153.8176475444655",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "201.69371245125356",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1610.4654479614594",
+          "miners": "60",
+          "fire": "268.3866250931437",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "232.99910779713676",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "594.723081820383",
+          "miners": "61",
+          "fire": "118.27720733546465",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "195.16919054750124",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "494.57352771819944",
+          "miners": "62",
+          "fire": "265.74819075119643",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "240.14141103989624",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "750.3363353126765",
+          "miners": "63",
+          "fire": "413.2191741669282",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "267.62851249876246",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7952.296124447731",
+          "miners": "63",
+          "fire": "45.507918132551495",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "153.65686248694024",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6144.825564907838",
+          "miners": "64",
+          "fire": "230.76930390496003",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "240.1274352875454",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5073.609985784659",
+          "miners": "65",
+          "fire": "416.03068967736885",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "276.41663938101954",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3978.6853768246033",
+          "miners": "66",
+          "fire": "601.2920754497761",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "301.49454026517066",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2543.7543175425653",
+          "miners": "67",
+          "fire": "786.5534612221816",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "321.5367783834994",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11434.94645258294",
+          "miners": "67",
+          "fire": "34.32431683296817",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "148.418156695356",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6315.494953184683",
+          "miners": "68",
+          "fire": "262.98216819458133",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "262.4838892079786",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1799.6554878207062",
+          "miners": "69",
+          "fire": "491.64001955619455",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "303.1970731528588",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11292.363824083126",
+          "miners": "69",
+          "fire": "720.2978709178077",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "325.849435231949",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7100.293890365352",
+          "miners": "70",
+          "fire": "948.9557222794209",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "347.20968752179687",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1983.3126397598664",
+          "miners": "71",
+          "fire": "1177.613573641034",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "365.4056595989846",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13146.374361598857",
+          "miners": "71",
+          "fire": "1406.2714250026472",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "376.29663451487636",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7335.189519866669",
+          "miners": "72",
+          "fire": "1634.9292763642604",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "390.9801443785575",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15289.022060593845",
+          "miners": "72",
+          "fire": "198.40272046944443",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "260.51398974976746",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5026.093573002746",
+          "miners": "73",
+          "fire": "476.79713289330283",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "318.7455472586661",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15091.979501595653",
+          "miners": "73",
+          "fire": "755.1915453171615",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "347.64479111469115",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4910.039512922427",
+          "miners": "74",
+          "fire": "1033.5859577410201",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "372.455763500441",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16355.466307973675",
+          "miners": "74",
+          "fire": "1311.9803701648789",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "387.7153087023395",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5152.566034093334",
+          "miners": "75",
+          "fire": "1590.3747825887376",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "405.4441105354181",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17509.854180485985",
+          "miners": "75",
+          "fire": "1868.7691950125964",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "415.91993215473536",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4782.361370485356",
+          "miners": "76",
+          "fire": "2147.163607436455",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "430.60808718276394",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17855.486379499896",
+          "miners": "76",
+          "fire": "2425.558019860314",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "438.63709010004453",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3214.983735012462",
+          "miners": "77",
+          "fire": "2703.9524322841726",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "451.66030213717",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16896.15341628375",
+          "miners": "77",
+          "fire": "2982.3468447080313",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "458.2020513191105",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "25818.49321391787",
+          "miners": "77",
+          "fire": "240.48764946333634",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "290.9043144390622",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4859.838217739669",
+          "miners": "78",
+          "fire": "575.737493047352",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "353.1122857589942",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15989.515713035515",
+          "miners": "78",
+          "fire": "910.987336631365",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "384.011289764057",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "27878.730388912118",
+          "miners": "78",
+          "fire": "1246.2371802153825",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "405.15316565892863",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6540.700191997893",
+          "miners": "79",
+          "fire": "1581.4870237994023",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "426.6435557682763",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19576.986431881243",
+          "miners": "79",
+          "fire": "1916.7368673834221",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "439.8026589685137",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "32973.816395080685",
+          "miners": "79",
+          "fire": "2251.9867109674337",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "450.83971847073326",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9552.279096696131",
+          "miners": "80",
+          "fire": "2587.23655455144",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "466.1721907333472",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23698.92316480048",
+          "miners": "80",
+          "fire": "2922.486398135446",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "474.6252354468442",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "38084.63648039154",
+          "miners": "80",
+          "fire": "3257.736241719452",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "482.16060155176797",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11862.681974212312",
+          "miners": "81",
+          "fire": "3592.9860853034584",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "495.07014669536306",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26841.782080548495",
+          "miners": "81",
+          "fire": "3928.2359288874645",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "501.33898998300504",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "42000.90271734288",
+          "miners": "81",
+          "fire": "4263.485772471471",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "507.0946776407752",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12409.159826049958",
+          "miners": "82",
+          "fire": "4598.735616055477",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "518.7410117526048",
+          "firePerSecond": "11.174994786133873"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 173,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 508,
+          "action": "buyFireUpgrades"
+        },
+        {
+          "seconds": 508,
+          "action": "fireUpgrade1",
+          "level": 1
+        },
+        {
+          "seconds": 508.5,
+          "action": "fireUpgrade1",
+          "level": 2
+        },
+        {
+          "seconds": 509,
+          "action": "fireUpgrade1",
+          "level": 3
+        },
+        {
+          "seconds": 576,
+          "action": "fireUpgrade1",
+          "level": 4
+        },
+        {
+          "seconds": 683,
+          "action": "fireUpgrade1",
+          "level": 5
+        },
+        {
+          "seconds": 835.5,
+          "action": "fireUpgrade1",
+          "level": 6
+        },
+        {
+          "seconds": 1059,
+          "action": "fireUpgrade1",
+          "level": 7
+        },
+        {
+          "seconds": 1388.5,
+          "action": "fireUpgrade1",
+          "level": 8
+        }
+      ]
+    },
+    {
+      "config": {
+        "minerPolicy": "bulk",
+        "fireUpgrades": true,
+        "adultDragon": true
+      },
+      "first": {
+        "dragon": 173,
+        "fireTab": 508,
+        "adult": null,
+        "fire1": 508,
+        "miner10": 77,
+        "miner50": 357
+      },
+      "final": {
+        "seconds": 1800,
+        "unlocks": 2,
+        "dragonStage": 1,
+        "gold": "12409.159826049958",
+        "miners": "82",
+        "fire": "4598.735616055477",
+        "fireUpgrade1": "8",
+        "goldPerSecond": "518.7410117526048",
+        "firePerSecond": "11.174994786133873"
+      },
+      "checkpoints": [
+        {
+          "seconds": 30,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "20",
+          "miners": "1",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "1",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 60,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "19.687799999999967",
+          "miners": "6",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "6",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 90,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "49.3143246557998",
+          "miners": "12",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "12",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 120,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "50.01653730155303",
+          "miners": "18",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "18",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 150,
+          "unlocks": 0,
+          "dragonStage": 1,
+          "gold": "9.139513489523637",
+          "miners": "23",
+          "fire": "0",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "22",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 180,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "14.843970615763453",
+          "miners": "26",
+          "fire": "7",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "35.874197210695314",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 210,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "274.1113382394057",
+          "miners": "31",
+          "fire": "37",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "72.38208307917715",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 240,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "579.6796648991233",
+          "miners": "36",
+          "fire": "67",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "99.62362333106047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 270,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "223.98631099302855",
+          "miners": "41",
+          "fire": "97",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "125.24266783753004",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 300,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1001.8220869181414",
+          "miners": "44",
+          "fire": "127",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "143.8916733211562",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 330,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1260.87443095859",
+          "miners": "47",
+          "fire": "157",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "161.81293835717983",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 360,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "570.0298604640088",
+          "miners": "50",
+          "fire": "187",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "179.33625547114457",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 390,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1241.6225018255593",
+          "miners": "52",
+          "fire": "217",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "192.92709346028047",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 420,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "1285.20960380264",
+          "miners": "54",
+          "fire": "247",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "206.1814359003662",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 450,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "446.1593208581487",
+          "miners": "56",
+          "fire": "277",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "219.19795814598177",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 480,
+          "unlocks": 1,
+          "dragonStage": 1,
+          "gold": "3019.6554656755015",
+          "miners": "57",
+          "fire": "307",
+          "fireUpgrade1": "0",
+          "goldPerSecond": "228.04260343628462",
+          "firePerSecond": "1"
+        },
+        {
+          "seconds": 510,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "360.00420033729887",
+          "miners": "58",
+          "fire": "39.248669995787694",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "136.32561227210476",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 540,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "585.997143999054",
+          "miners": "59",
+          "fire": "153.8176475444655",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "201.69371245125356",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 570,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1610.4654479614594",
+          "miners": "60",
+          "fire": "268.3866250931437",
+          "fireUpgrade1": "3",
+          "goldPerSecond": "232.99910779713676",
+          "firePerSecond": "3.8189659182892615"
+        },
+        {
+          "seconds": 600,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "594.723081820383",
+          "miners": "61",
+          "fire": "118.27720733546465",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "195.16919054750124",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 630,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "494.57352771819944",
+          "miners": "62",
+          "fire": "265.74819075119643",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "240.14141103989624",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 660,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "750.3363353126765",
+          "miners": "63",
+          "fire": "413.2191741669282",
+          "fireUpgrade1": "4",
+          "goldPerSecond": "267.62851249876246",
+          "firePerSecond": "4.915699447191073"
+        },
+        {
+          "seconds": 690,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7952.296124447731",
+          "miners": "63",
+          "fire": "45.507918132551495",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "153.65686248694024",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 720,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6144.825564907838",
+          "miners": "64",
+          "fire": "230.76930390496003",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "240.1274352875454",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 750,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5073.609985784659",
+          "miners": "65",
+          "fire": "416.03068967736885",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "276.41663938101954",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 780,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3978.6853768246033",
+          "miners": "66",
+          "fire": "601.2920754497761",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "301.49454026517066",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 810,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "2543.7543175425653",
+          "miners": "67",
+          "fire": "786.5534612221816",
+          "fireUpgrade1": "5",
+          "goldPerSecond": "321.5367783834994",
+          "firePerSecond": "6.175379525746947"
+        },
+        {
+          "seconds": 840,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11434.94645258294",
+          "miners": "67",
+          "fire": "34.32431683296817",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "148.418156695356",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 870,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6315.494953184683",
+          "miners": "68",
+          "fire": "262.98216819458133",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "262.4838892079786",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 900,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1799.6554878207062",
+          "miners": "69",
+          "fire": "491.64001955619455",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "303.1970731528588",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 930,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11292.363824083126",
+          "miners": "69",
+          "fire": "720.2978709178077",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "325.849435231949",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 960,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7100.293890365352",
+          "miners": "70",
+          "fire": "948.9557222794209",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "347.20968752179687",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 990,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "1983.3126397598664",
+          "miners": "71",
+          "fire": "1177.613573641034",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "365.4056595989846",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1020,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "13146.374361598857",
+          "miners": "71",
+          "fire": "1406.2714250026472",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "376.29663451487636",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1050,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "7335.189519866669",
+          "miners": "72",
+          "fire": "1634.9292763642604",
+          "fireUpgrade1": "6",
+          "goldPerSecond": "390.9801443785575",
+          "firePerSecond": "7.621928378720438"
+        },
+        {
+          "seconds": 1080,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15289.022060593845",
+          "miners": "72",
+          "fire": "198.40272046944443",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "260.51398974976746",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1110,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5026.093573002746",
+          "miners": "73",
+          "fire": "476.79713289330283",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "318.7455472586661",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1140,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15091.979501595653",
+          "miners": "73",
+          "fire": "755.1915453171615",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "347.64479111469115",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1170,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4910.039512922427",
+          "miners": "74",
+          "fire": "1033.5859577410201",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "372.455763500441",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1200,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16355.466307973675",
+          "miners": "74",
+          "fire": "1311.9803701648789",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "387.7153087023395",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1230,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "5152.566034093334",
+          "miners": "75",
+          "fire": "1590.3747825887376",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "405.4441105354181",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1260,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17509.854180485985",
+          "miners": "75",
+          "fire": "1868.7691950125964",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "415.91993215473536",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1290,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4782.361370485356",
+          "miners": "76",
+          "fire": "2147.163607436455",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "430.60808718276394",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1320,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "17855.486379499896",
+          "miners": "76",
+          "fire": "2425.558019860314",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "438.63709010004453",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1350,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "3214.983735012462",
+          "miners": "77",
+          "fire": "2703.9524322841726",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "451.66030213717",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1380,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "16896.15341628375",
+          "miners": "77",
+          "fire": "2982.3468447080313",
+          "fireUpgrade1": "7",
+          "goldPerSecond": "458.2020513191105",
+          "firePerSecond": "9.279813747461914"
+        },
+        {
+          "seconds": 1410,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "25818.49321391787",
+          "miners": "77",
+          "fire": "240.48764946333634",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "290.9043144390622",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1440,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "4859.838217739669",
+          "miners": "78",
+          "fire": "575.737493047352",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "353.1122857589942",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1470,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "15989.515713035515",
+          "miners": "78",
+          "fire": "910.987336631365",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "384.011289764057",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1500,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "27878.730388912118",
+          "miners": "78",
+          "fire": "1246.2371802153825",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "405.15316565892863",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1530,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "6540.700191997893",
+          "miners": "79",
+          "fire": "1581.4870237994023",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "426.6435557682763",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1560,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "19576.986431881243",
+          "miners": "79",
+          "fire": "1916.7368673834221",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "439.8026589685137",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1590,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "32973.816395080685",
+          "miners": "79",
+          "fire": "2251.9867109674337",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "450.83971847073326",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1620,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "9552.279096696131",
+          "miners": "80",
+          "fire": "2587.23655455144",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "466.1721907333472",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1650,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "23698.92316480048",
+          "miners": "80",
+          "fire": "2922.486398135446",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "474.6252354468442",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1680,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "38084.63648039154",
+          "miners": "80",
+          "fire": "3257.736241719452",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "482.16060155176797",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1710,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "11862.681974212312",
+          "miners": "81",
+          "fire": "3592.9860853034584",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "495.07014669536306",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1740,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "26841.782080548495",
+          "miners": "81",
+          "fire": "3928.2359288874645",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "501.33898998300504",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1770,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "42000.90271734288",
+          "miners": "81",
+          "fire": "4263.485772471471",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "507.0946776407752",
+          "firePerSecond": "11.174994786133873"
+        },
+        {
+          "seconds": 1800,
+          "unlocks": 2,
+          "dragonStage": 1,
+          "gold": "12409.159826049958",
+          "miners": "82",
+          "fire": "4598.735616055477",
+          "fireUpgrade1": "8",
+          "goldPerSecond": "518.7410117526048",
+          "firePerSecond": "11.174994786133873"
+        }
+      ],
+      "events": [
+        {
+          "seconds": 173,
+          "action": "unlockDragon"
+        },
+        {
+          "seconds": 508,
+          "action": "buyFireUpgrades"
+        },
+        {
+          "seconds": 508,
+          "action": "fireUpgrade1",
+          "level": 1
+        },
+        {
+          "seconds": 508.5,
+          "action": "fireUpgrade1",
+          "level": 2
+        },
+        {
+          "seconds": 509,
+          "action": "fireUpgrade1",
+          "level": 3
+        },
+        {
+          "seconds": 576,
+          "action": "fireUpgrade1",
+          "level": 4
+        },
+        {
+          "seconds": 683,
+          "action": "fireUpgrade1",
+          "level": 5
+        },
+        {
+          "seconds": 835.5,
+          "action": "fireUpgrade1",
+          "level": 6
+        },
+        {
+          "seconds": 1059,
+          "action": "fireUpgrade1",
+          "level": 7
+        },
+        {
+          "seconds": 1388.5,
+          "action": "fireUpgrade1",
+          "level": 8
+        }
+      ]
+    }
+  ]
+}
