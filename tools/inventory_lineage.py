@@ -41,6 +41,10 @@ def audit(root=ROOT):
         base = root / "games" / game
         inventory = json.loads((base / "inventory.json").read_text(encoding="utf-8"))
         records = json.loads((base / "records.json").read_text(encoding="utf-8"))
+        for extra in ("formulas.json", "cost-records.json", "achievement-records.json"):
+            supplemental = base / extra
+            if supplemental.is_file():
+                records.extend(json.loads(supplemental.read_text(encoding="utf-8")))
         result[game] = summarize(inventory, records)
     return result
 
