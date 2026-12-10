@@ -25,6 +25,11 @@ def build():
             "data": {
                 "scope": "runtime_registry_cost_snapshot",
                 "cost_decimal": value["value"],
+                "cost_value_class": "nonfinite_engine_output" if "Infinity" in value["value"]
+                                    else "layered_exponent" if "ee" in value["value"].lower()
+                                    else "standard_numeric",
+                "finite_source_value": "Infinity" not in value["value"],
+                "numeric_simulation_ready": False,
                 "registry_symbol": candidate["symbol"],
                 "source_fields": fields,
                 "effect_verified": False, "dynamic_cost_formula_verified": False,
