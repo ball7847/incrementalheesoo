@@ -35,3 +35,14 @@ python -m unittest discover -s tests -v
 - IMR: 기존 7개 대표 수식 + 955개 런타임 Decimal 비용. 그중 **368개 비유한 엔진 출력**을 구매 가능 금액으로 오해하지 않는다. `numeric_simulation_ready: false`를 유지한다.
 - 마이닝된 전체 2,430개 레코드 중 *자동 밸런싱 적용 가능* 여부는 `tools/design_readiness_audit.py`의 명시적 세 가지 검증 플래그 기준으로 판단하며 현재 0개다. 이는 전체 레코드의 가치 또는 원본 공식 표본검증의 부재를 의미하지 않는다.
 - 향후에는 동적 비용/효과/해금/초기화의 실제 실행 샘플을 늘리고 해당 테스트를 원본 코드 SHA와 연결하라. 검증 성공을 근거 없이 100% 콘텐츠 완료로 표시하지 않는다.
+
+
+## 2026-12-10 원본 실행 CI 재개 지침
+
+- 최신 GitHub `main`을 동기화하고 [원본 회귀 보고서](reports/runtime-regression-20261210.md)를 읽는다.
+- GitHub Actions `ce-runtime.yml`, `four-game-runtime.yml`, `ad-pinned-runtime.yml`, `python-validation.yml`의 통과 상태를 확인한다.
+- DD 광부 구매 1,503상태 회귀는 `games/dd/miner-bulk-sweep.cjs` 및 고정 결과 `games/dd/miner-bulk-sweep-summary.json`에 있다. 구매 정책과 반올림 연산을 섞지 말고 시뮬레이션을 검증한다.
+- IMR `games/imr/analyze.cjs --verify-source`는 등록 1,469개, 공식 7개, 비용 955개를 원본 기준으로 비교한다. 4개의 특수 가수 변동과 368개 비유한 값은 아직 원인을 규명하지 않았으며 자동 밸런스 모델에 사용하지 않는다.
+- Shark `games/shark/analyze.cjs --verify-source`는 대표 공식·등록객체를 검증하며 원래 3×720틱 모델의 느린 전체 재생은 별도 실행한다.
+- AD의 `ad-pinned-runtime.yml`은 커밋 고정 원본의 산출물과 수치 원형 테스트를 실행한다. 게임 전체 후반·엔드게임을 검증한 것이 아니다.
+- 다음 마이닝 작업은 기본 공식의 실행 결과를 게임 상태·업그레이드·해금·리셋과 직접 연결하여 재현 가능 영역을 넓히는 것. 반올림 불일치와 원본 버전 차이를 설계 오류로 섣불리 수정하지 않는다.

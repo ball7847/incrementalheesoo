@@ -40,3 +40,13 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 - 총합 **2,430개**, 신규 **1,730개**(기존 700 + TPT 531 + DD 244 + IMR 955). 전체 47개 수식은 기존 값 유지. 6개 게임 콘텐츠 모집단과 전수 검증률은 여전히 **미확정**이다.
 - 재생성·테스트·감사: `tools/normalize_source_candidates.py`, `games/imr/normalize_costs.py`, `tools/design_readiness_audit.py`.
 - [정적 선언 배치](reports/static-declaration-batch-20261210.md) · [IMR 값의 분류](reports/imr-runtime-costs-20261210.md) · [AI 밸런싱 준비 감사](reports/design-readiness-20261210.md).
+
+
+## 2026-12-10 원본 런타임 CI 강화 (PR #9)
+
+- [원본 실행·정밀도 감사](reports/runtime-regression-20261210.md)에 6종 게임의 고정 배포 버전/원본 커밋 회귀 테스트 범위를 명시했다.
+- 기존 CE·Python CI 외에 TPT, DD, Shark, IMR, AD를 포함하는 GitHub Actions를 추가했다. 신규 테스트는 PR에서 모두 성공했다.
+- DD: Gold 0~500의 정수 501개 × Platinum 설정 3개 = 1,503개 원본 광부 구매 상태를 재현했다. 개별 구매와 일괄 구매량이 다른 상태는 35·53·57개였다.
+- IMR: 원본 런타임에서 955개 고정 비용 스냅샷을 대조하고, 함수형 비용 58개는 검증 전 단계로 구분했다. `ELEMENTS.upgs` 79·81·108·255는 같은 고정 원본을 다시 실행해도 초대형 가수의 차이를 관측했다. 원인 불확실·직접 시뮬레이션 투입 금지.
+- Shark/IMR의 느린 전체 초기 궤적은 CI에서 기본 제외하며 대표 공식·등록객체·가격 스냅샷을 대조한다. 기존 궤적 산출물은 보존했다.
+- 정규화 데이터 2,430개와 공식 47개의 합계는 이번 작업에서 변경하지 않았다. **게임 전체 전수 완료율은 여전히 미확정**이다.
