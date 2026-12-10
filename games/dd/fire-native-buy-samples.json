@@ -1,0 +1,1641 @@
+{
+  "game_id": "dd",
+  "source_reference": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd"
+  },
+  "scope": "six native Fire upgrade buyFireUpgrade vs fireBuyMax x 16 isolated Fire balances; initial level0 and other modifiers absent",
+  "inputs": {
+    "funds": [
+      0,
+      49,
+      50,
+      99,
+      100,
+      149,
+      150,
+      499,
+      500,
+      999,
+      1000,
+      2000,
+      10000,
+      100000,
+      1000000,
+      100000000
+    ],
+    "upgrades": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "observations": [
+    {
+      "upgrade": 1,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "50",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "50"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "50",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "50"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 50,
+      "single": {
+        "level": 1,
+        "fire": "0",
+        "next": "90",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "0",
+        "next": "90"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 99,
+      "single": {
+        "level": 1,
+        "fire": "49",
+        "next": "90",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "49",
+        "next": "90"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 100,
+      "single": {
+        "level": 1,
+        "fire": "50",
+        "next": "90",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "50",
+        "next": "90"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 149,
+      "single": {
+        "level": 2,
+        "fire": "9",
+        "next": "162",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "8.999999999999972",
+        "next": "162"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 150,
+      "single": {
+        "level": 2,
+        "fire": "10",
+        "next": "162",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "9.999999999999972",
+        "next": "162"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 499,
+      "single": {
+        "level": 3,
+        "fire": "197",
+        "next": "291",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "197",
+        "next": "291"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 500,
+      "single": {
+        "level": 3,
+        "fire": "198",
+        "next": "291",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "198",
+        "next": "291"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 999,
+      "single": {
+        "level": 4,
+        "fire": "406",
+        "next": "524",
+        "calls": 5
+      },
+      "bulk": {
+        "level": 4,
+        "fire": "405.4",
+        "next": "524"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 1000,
+      "single": {
+        "level": 4,
+        "fire": "407",
+        "next": "524",
+        "calls": 5
+      },
+      "bulk": {
+        "level": 4,
+        "fire": "406.4",
+        "next": "524"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 2000,
+      "single": {
+        "level": 5,
+        "fire": "883",
+        "next": "944",
+        "calls": 6
+      },
+      "bulk": {
+        "level": 5,
+        "fire": "881.5200000000002",
+        "next": "944"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 10000,
+      "single": {
+        "level": 8,
+        "fire": "3178",
+        "next": "5509",
+        "calls": 9
+      },
+      "bulk": {
+        "level": 8,
+        "fire": "3175.0246400000005",
+        "next": "5509"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 100000,
+      "single": {
+        "level": 12,
+        "fire": "27766",
+        "next": "57841",
+        "calls": 13
+      },
+      "bulk": {
+        "level": 12,
+        "fire": "27760.538660863967",
+        "next": "57841"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 1000000,
+      "single": {
+        "level": 16,
+        "fire": "241073",
+        "next": "607197",
+        "calls": 17
+      },
+      "bulk": {
+        "level": 16,
+        "fire": "241065.430646286",
+        "next": "607197"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 1,
+      "initialFire": 100000000,
+      "single": {
+        "level": 24,
+        "fire": "16358897",
+        "next": "66912942",
+        "calls": 25
+      },
+      "bulk": {
+        "level": 24,
+        "fire": "16358884.684225261",
+        "next": "66912942"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 50,
+      "single": {
+        "level": 0,
+        "fire": "50",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "50",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 99,
+      "single": {
+        "level": 0,
+        "fire": "99",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "99",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 100,
+      "single": {
+        "level": 1,
+        "fire": "0",
+        "next": "200",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "0",
+        "next": "200"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 149,
+      "single": {
+        "level": 1,
+        "fire": "49",
+        "next": "200",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "49",
+        "next": "200"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 150,
+      "single": {
+        "level": 1,
+        "fire": "50",
+        "next": "200",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "50",
+        "next": "200"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 499,
+      "single": {
+        "level": 2,
+        "fire": "199",
+        "next": "400",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "199",
+        "next": "400"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 500,
+      "single": {
+        "level": 2,
+        "fire": "200",
+        "next": "400",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "200",
+        "next": "400"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 999,
+      "single": {
+        "level": 3,
+        "fire": "299",
+        "next": "799",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "299.0000000000001",
+        "next": "799"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 1000,
+      "single": {
+        "level": 3,
+        "fire": "300",
+        "next": "799",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "300.0000000000001",
+        "next": "799"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 2000,
+      "single": {
+        "level": 4,
+        "fire": "501",
+        "next": "1600",
+        "calls": 5
+      },
+      "bulk": {
+        "level": 4,
+        "fire": "500",
+        "next": "1600"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 10000,
+      "single": {
+        "level": 6,
+        "fire": "3701",
+        "next": "6399",
+        "calls": 7
+      },
+      "bulk": {
+        "level": 6,
+        "fire": "3700.000000000002",
+        "next": "6399"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 100000,
+      "single": {
+        "level": 9,
+        "fire": "48903",
+        "next": "51200",
+        "calls": 10
+      },
+      "bulk": {
+        "level": 9,
+        "fire": "48899.999999999985",
+        "next": "51200"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 1000000,
+      "single": {
+        "level": 13,
+        "fire": "180904",
+        "next": "819199",
+        "calls": 14
+      },
+      "bulk": {
+        "level": 13,
+        "fire": "180900.00000000023",
+        "next": "819199"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 2,
+      "initialFire": 100000000,
+      "single": {
+        "level": 19,
+        "fire": "47571306",
+        "next": "52428800",
+        "calls": 20
+      },
+      "bulk": {
+        "level": 19,
+        "fire": "47571299.99999998",
+        "next": "52428800"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 50,
+      "single": {
+        "level": 0,
+        "fire": "50",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "50",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 99,
+      "single": {
+        "level": 0,
+        "fire": "99",
+        "next": "100",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "99",
+        "next": "100"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 100,
+      "single": {
+        "level": 1,
+        "fire": "0",
+        "next": "140",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "0",
+        "next": "140"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 149,
+      "single": {
+        "level": 1,
+        "fire": "49",
+        "next": "140",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "49",
+        "next": "140"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 150,
+      "single": {
+        "level": 1,
+        "fire": "50",
+        "next": "140",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "50",
+        "next": "140"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 499,
+      "single": {
+        "level": 3,
+        "fire": "64",
+        "next": "274",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "63.000000000000114",
+        "next": "274"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 500,
+      "single": {
+        "level": 3,
+        "fire": "65",
+        "next": "274",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "64.00000000000011",
+        "next": "274"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 999,
+      "single": {
+        "level": 4,
+        "fire": "290",
+        "next": "384",
+        "calls": 5
+      },
+      "bulk": {
+        "level": 4,
+        "fire": "288.60000000000025",
+        "next": "384"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 1000,
+      "single": {
+        "level": 4,
+        "fire": "291",
+        "next": "384",
+        "calls": 5
+      },
+      "bulk": {
+        "level": 4,
+        "fire": "289.60000000000025",
+        "next": "384"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 2000,
+      "single": {
+        "level": 6,
+        "fire": "370",
+        "next": "752",
+        "calls": 7
+      },
+      "bulk": {
+        "level": 6,
+        "fire": "367.61600000000044",
+        "next": "752"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 10000,
+      "single": {
+        "level": 11,
+        "fire": "131",
+        "next": "4049",
+        "calls": 12
+      },
+      "bulk": {
+        "level": 11,
+        "fire": "126.08707584001058",
+        "next": "4049"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 100000,
+      "single": {
+        "level": 17,
+        "fire": "24029",
+        "next": "30491",
+        "calls": 18
+      },
+      "bulk": {
+        "level": 17,
+        "fire": "24021.633176672098",
+        "next": "30491"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 1000000,
+      "single": {
+        "level": 24,
+        "fire": "196711",
+        "next": "321419",
+        "calls": 25
+      },
+      "bulk": {
+        "level": 24,
+        "fire": "196700.0748955662",
+        "next": "321419"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 3,
+      "initialFire": 100000000,
+      "single": {
+        "level": 38,
+        "fire": "10709746",
+        "next": "35716209",
+        "calls": 39
+      },
+      "bulk": {
+        "level": 38,
+        "fire": "10709727.475629076",
+        "next": "35716209"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 50,
+      "single": {
+        "level": 0,
+        "fire": "50",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "50",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 99,
+      "single": {
+        "level": 0,
+        "fire": "99",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "99",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 100,
+      "single": {
+        "level": 0,
+        "fire": "100",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "100",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 149,
+      "single": {
+        "level": 0,
+        "fire": "149",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "149",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 150,
+      "single": {
+        "level": 0,
+        "fire": "150",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "150",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 499,
+      "single": {
+        "level": 0,
+        "fire": "499",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "499",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 500,
+      "single": {
+        "level": 1,
+        "fire": "0",
+        "next": "750",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "500",
+        "next": "500"
+      },
+      "levelDiff": 1
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 999,
+      "single": {
+        "level": 1,
+        "fire": "499",
+        "next": "750",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "499",
+        "next": "750"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 1000,
+      "single": {
+        "level": 1,
+        "fire": "500",
+        "next": "750",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "500",
+        "next": "750"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 2000,
+      "single": {
+        "level": 2,
+        "fire": "750",
+        "next": "1125",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "750",
+        "next": "1125"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 10000,
+      "single": {
+        "level": 5,
+        "fire": "3407",
+        "next": "3796",
+        "calls": 6
+      },
+      "bulk": {
+        "level": 5,
+        "fire": "3406.25",
+        "next": "3796"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 100000,
+      "single": {
+        "level": 11,
+        "fire": "14507",
+        "next": "43248",
+        "calls": 12
+      },
+      "bulk": {
+        "level": 11,
+        "fire": "14502.44140625003",
+        "next": "43248"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 1000000,
+      "single": {
+        "level": 17,
+        "fire": "15747",
+        "next": "492630",
+        "calls": 18
+      },
+      "bulk": {
+        "level": 17,
+        "fire": "15738.74664306629",
+        "next": "492630"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 4,
+      "initialFire": 100000000,
+      "single": {
+        "level": 28,
+        "fire": "14778321",
+        "next": "42611346",
+        "calls": 29
+      },
+      "bulk": {
+        "level": 28,
+        "fire": "14778307.007607192",
+        "next": "42611346"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 50,
+      "single": {
+        "level": 0,
+        "fire": "50",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "50",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 99,
+      "single": {
+        "level": 0,
+        "fire": "99",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "99",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 100,
+      "single": {
+        "level": 0,
+        "fire": "100",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "100",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 149,
+      "single": {
+        "level": 0,
+        "fire": "149",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "149",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 150,
+      "single": {
+        "level": 0,
+        "fire": "150",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "150",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 499,
+      "single": {
+        "level": 0,
+        "fire": "499",
+        "next": "500",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "499",
+        "next": "500"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 500,
+      "single": {
+        "level": 1,
+        "fire": "0",
+        "next": "1250",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "0",
+        "next": "1250"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 999,
+      "single": {
+        "level": 1,
+        "fire": "499",
+        "next": "1250",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "499",
+        "next": "1250"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 1000,
+      "single": {
+        "level": 1,
+        "fire": "500",
+        "next": "1250",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "500",
+        "next": "1250"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 2000,
+      "single": {
+        "level": 2,
+        "fire": "250",
+        "next": "3125",
+        "calls": 3
+      },
+      "bulk": {
+        "level": 2,
+        "fire": "250",
+        "next": "3125"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 10000,
+      "single": {
+        "level": 3,
+        "fire": "5125",
+        "next": "7812",
+        "calls": 4
+      },
+      "bulk": {
+        "level": 3,
+        "fire": "5124.999999999999",
+        "next": "7812"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 100000,
+      "single": {
+        "level": 6,
+        "fire": "18954",
+        "next": "122070",
+        "calls": 7
+      },
+      "bulk": {
+        "level": 6,
+        "fire": "18953.12499999997",
+        "next": "122070"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 1000000,
+      "single": {
+        "level": 8,
+        "fire": "491709",
+        "next": "762939",
+        "calls": 9
+      },
+      "bulk": {
+        "level": 8,
+        "fire": "491707.03125",
+        "next": "762939"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 5,
+      "initialFire": 100000000,
+      "single": {
+        "level": 13,
+        "fire": "50329801",
+        "next": "74505805",
+        "calls": 14
+      },
+      "bulk": {
+        "level": 13,
+        "fire": "50329796.02050778",
+        "next": "74505805"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 0,
+      "single": {
+        "level": 0,
+        "fire": "0",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "0",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 49,
+      "single": {
+        "level": 0,
+        "fire": "49",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "49",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 50,
+      "single": {
+        "level": 0,
+        "fire": "50",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "50",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 99,
+      "single": {
+        "level": 0,
+        "fire": "99",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "99",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 100,
+      "single": {
+        "level": 0,
+        "fire": "100",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "100",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 149,
+      "single": {
+        "level": 0,
+        "fire": "149",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "149",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 150,
+      "single": {
+        "level": 0,
+        "fire": "150",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "150",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 499,
+      "single": {
+        "level": 0,
+        "fire": "499",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "499",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 500,
+      "single": {
+        "level": 0,
+        "fire": "500",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "500",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 999,
+      "single": {
+        "level": 0,
+        "fire": "999",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "999",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 1000,
+      "single": {
+        "level": 0,
+        "fire": "1000",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "1000",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 2000,
+      "single": {
+        "level": 0,
+        "fire": "2000",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "2000",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 10000,
+      "single": {
+        "level": 0,
+        "fire": "10000",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "10000",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 100000,
+      "single": {
+        "level": 0,
+        "fire": "100000",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "100000",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 1000000,
+      "single": {
+        "level": 0,
+        "fire": "1000000",
+        "next": "20000000",
+        "calls": 1
+      },
+      "bulk": {
+        "level": 0,
+        "fire": "1000000",
+        "next": "20000000"
+      },
+      "levelDiff": 0
+    },
+    {
+      "upgrade": 6,
+      "initialFire": 100000000,
+      "single": {
+        "level": 1,
+        "fire": "80000000",
+        "next": "100000000",
+        "calls": 2
+      },
+      "bulk": {
+        "level": 1,
+        "fire": "80000000",
+        "next": "100000000"
+      },
+      "levelDiff": 0
+    }
+  ],
+  "perUpgrade": [
+    {
+      "upgrade": 1,
+      "samples": 16,
+      "differentLevels": 0,
+      "firstMismatch": null,
+      "maxSingleMinusBulk": 0,
+      "minSingleMinusBulk": 0
+    },
+    {
+      "upgrade": 2,
+      "samples": 16,
+      "differentLevels": 0,
+      "firstMismatch": null,
+      "maxSingleMinusBulk": 0,
+      "minSingleMinusBulk": 0
+    },
+    {
+      "upgrade": 3,
+      "samples": 16,
+      "differentLevels": 0,
+      "firstMismatch": null,
+      "maxSingleMinusBulk": 0,
+      "minSingleMinusBulk": 0
+    },
+    {
+      "upgrade": 4,
+      "samples": 16,
+      "differentLevels": 1,
+      "firstMismatch": {
+        "upgrade": 4,
+        "initialFire": 500,
+        "single": {
+          "level": 1,
+          "fire": "0",
+          "next": "750",
+          "calls": 2
+        },
+        "bulk": {
+          "level": 0,
+          "fire": "500",
+          "next": "500"
+        },
+        "levelDiff": 1
+      },
+      "maxSingleMinusBulk": 1,
+      "minSingleMinusBulk": 0
+    },
+    {
+      "upgrade": 5,
+      "samples": 16,
+      "differentLevels": 0,
+      "firstMismatch": null,
+      "maxSingleMinusBulk": 0,
+      "minSingleMinusBulk": 0
+    },
+    {
+      "upgrade": 6,
+      "samples": 16,
+      "differentLevels": 0,
+      "firstMismatch": null,
+      "maxSingleMinusBulk": 0,
+      "minSingleMinusBulk": 0
+    }
+  ]
+}
