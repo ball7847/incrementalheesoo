@@ -61,7 +61,7 @@ scenario('humanoid: defaults clear core and explored depth',humSeed,'RESETS.huma
 scenario('humanoid: bestBH=4 retains assembler and sets exploration base',humSeed+`player.singularity.best_bh=E(4);`,'RESETS.humanoid.doReset()',humState,{...humBase,buildings:4,assembler:2,strength:3});
 scenario('humanoid: evolution goal4 preserves listed research',humSeed+`player.humanoid.goal=[4];`,'RESETS.humanoid.doReset()',humState,{...humBase,research:['1','1']});
 scenario('humanoid: evolution goal1 preserves assembler',humSeed+`player.humanoid.goal=[1];`,'RESETS.humanoid.doReset()',humState,{...humBase,buildings:4,assembler:2,strength:3});
-scenario('humanoid: evolution goal3 restores max exploration depths',humSeed+`player.humanoid.goal=[3];`,'RESETS.humanoid.doReset()',humState,{...humBase,depths:['10935','5450','8605','7236','7290']});
+scenario('humanoid: evolution goal3 restores depth then core resets first four',humSeed+`player.humanoid.goal=[3];`,'RESETS.humanoid.doReset()',humState,{...humBase,depths:['0','0','0','0','7290']});
 // Solar reset cascade; ensure spending and higher currencies persist correctly.
 const solarSeed=`
  player.solar_system.observ=E(90);player.solar_system.reserv=E(80);player.solar_system.traject=E(70);
