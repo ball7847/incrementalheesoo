@@ -1,0 +1,792 @@
+{
+  "game_id": "shark",
+  "scope": "fresh_state_cost_function_probe_not_final_purchase_price",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "candidate_count": 23,
+  "observations": 69,
+  "error_count": 0,
+  "records": [
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/s1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"s1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "110.00000000000001"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "121.00000000000001"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/s2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"s2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "239008986.34043777"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/s3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"s3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e21"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e24"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.3653458984157978e28"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/s4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"s4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e135"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e140"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "7.79957879770099e146"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/s5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"s5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"s5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1.0000000008041685e800000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.0000000021444495e880000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9.999999997319438e967999"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/p1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"p1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "5"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/p2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"p2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "239008.98634043775"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/p3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"p3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"p3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e33"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e39"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e57"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "90"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "90"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "40"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "160"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "300"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "900"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m7",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m7\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m7\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m8",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m8\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m8\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "90"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/m9",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"m9\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"m9\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/os1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"os1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1023.2929922807516"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/os2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"os2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "10000000"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/os3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"os3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e18"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.9952623149688828e21"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/os4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"os4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"os4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e1000000000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.7782794100389228e2000000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e4027822200226867"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/t1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"t1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"t1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4.027822200226872"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    },
+    {
+      "id": "shark/inventory/SHARK_UPGRADES/t2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "name": "SHARK_UPGRADES[\"t2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/shark.js",
+        "sha256": "f812d2659b08e44dd5cb44d55334f5d007df388644bb3302a7880c7603337b93",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/shark.js",
+        "locator": "SHARK_UPGRADES[\"t2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "test_environment": "pinned original runtime, fresh default player, four temp refreshes",
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1023292.9922807516"
+        }
+      ],
+      "effect_verified": false,
+      "purchase_rule_verified": false,
+      "unlocked_at_level_verified": false
+    }
+  ]
+}
