@@ -138,4 +138,4 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 ## TPT Space 실제 layerDataReset 저장 필드 검증
 
 - 원본 `s.doReset`, `layerDataReset`, `resetBuyables`, `layOver`를 결합한 **8개 독립 저장 상태**를 실행했다. q2 마일스톤과 q/h 리셋에 따라 `spent` 및 `buyables`이 보존되지만 `spentOnBuyables`은 다시 0이 되는 점을 확인했다. [결과](reports/tpt-space-integrated-reset-20261210.md).
-- 미검증: getStartBuyables/getStartChallenges/alwaysKeepTheseVariables의 실제 상황별 값, 전체 rowReset/저장. 정규화 2,551·대표 수식 47 유지.
+- 실제 mod.js의 항상 보존 목록 및 utils.js의 초기화 함수까지 통합했고 auto/autoBld/pseudoUpgs 유지도 검증했다. 레이어 등록의 전체 구매 목록, 전체 rowReset/저장은 미검증. 정규화 2,551·대표 수식 47 유지.
