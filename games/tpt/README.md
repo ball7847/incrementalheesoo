@@ -54,4 +54,4 @@ node --expose-internals games/tpt/test.cjs
 
 ## Space 실제 필드 보존 경계
 
-[원본 4개 함수 결합 8개 상태](../../reports/tpt-space-integrated-reset-20261210.md) · [고정 JSON](space-real-reset-samples.json). q2 보유+q/h 리셋에서 `spent`와 `buyables`은 보존되지만 `spentOnBuyables`은 0으로 초기화된다. 모사된 초기화 헬퍼의 범위를 보고서에 명시했다.
+[원본 4개 함수 결합 8개 상태](../../reports/tpt-space-integrated-reset-20261210.md) · [고정 JSON](space-real-reset-samples.json). q2 보유+q/h 리셋에서 `spent`와 `buyables`은 보존되지만 `spentOnBuyables`은 0으로 초기화된다. 고정 원본의 alwaysKeep 목록과 초기화 함수를 실행했고 구매 레지스트리는 축소해 주입했다.
