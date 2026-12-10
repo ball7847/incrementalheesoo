@@ -122,3 +122,8 @@ python -m unittest discover -s tests -v
 
 - [원본 15종 표시 함수×7개 주입 상태](reports/tpt-layer-shown-runtime-20261210.md), [스냅샷](games/tpt/layer-shown-runtime-samples.json), `node --expose-internals games/tpt/layer-shown-runtime-probe.cjs --check`.
 - `layerShown`은 UI 표시 조건만 검증한다. `canReset`·`onPrestige`·`doReset`과 실제 해금 경로는 검증되지 않았다. p만 해금하면 b/g가 표시되고, q와 ss만 주입하면 ba가 표시되지만 실제 진행에서 해당 주입 상태의 도달 가능성은 별개다.
+
+## TPT 계층 전체 31개 표시 판정 (2026-12-10)
+
+- [원본 layerShown 전체 31×17=527건](reports/tpt-all-layer-visibility-20261210.md) · [고정 JSON](games/tpt/all-layer-shown-samples.json) · `node --expose-internals games/tpt/all-layer-shown-probe.cjs --check`.
+- 최초 31계층에서 p와 a가 표시됨. 업적 a21+player.scShown 모두 필요할 때 sc 표시, t 또는 s 하나면 ab 표시. 초기 15계층 실험과 중복 상태는 교차 회귀한다. 다음 단계는 `doReset`과 `canReset`의 실제 조건·보존 규칙 대조.

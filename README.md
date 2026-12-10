@@ -100,3 +100,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 초반 표시 조건 직접 실행
 
 [15개 layerShown 원본 함수 × 7개 주입 상태 = 105개 실행 결과](reports/tpt-layer-shown-runtime-20261210.md). 표시 여부는 실제 도달 및 구매 가능 여부와 분리했다.
+
+## TPT 전체 31계층 표시 판정
+
+[31개 원본 layerShown 메서드 × 17개 조건 = 527개 직접 실행](reports/tpt-all-layer-visibility-20261210.md). 초기 상태에서 p+a 표시, a21과 scShown의 AND, t/s의 OR 분기 확인. 전체 게임 해금 경로는 미검증.

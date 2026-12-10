@@ -1,0 +1,534 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+  "scope": "31 original layerShown predicates x 17 synthetic save/unlock vectors; all direct function calls in pinned source VM",
+  "selectors": [
+    {
+      "layer": "p",
+      "line": 37
+    },
+    {
+      "layer": "b",
+      "line": 305
+    },
+    {
+      "layer": "g",
+      "line": 576
+    },
+    {
+      "layer": "t",
+      "line": 1035
+    },
+    {
+      "layer": "e",
+      "line": 1353
+    },
+    {
+      "layer": "s",
+      "line": 1666
+    },
+    {
+      "layer": "sb",
+      "line": 2477
+    },
+    {
+      "layer": "sg",
+      "line": 2556
+    },
+    {
+      "layer": "h",
+      "line": 2665
+    },
+    {
+      "layer": "q",
+      "line": 2962
+    },
+    {
+      "layer": "o",
+      "line": 3581
+    },
+    {
+      "layer": "ss",
+      "line": 3988
+    },
+    {
+      "layer": "m",
+      "line": 4179
+    },
+    {
+      "layer": "ba",
+      "line": 4552
+    },
+    {
+      "layer": "ps",
+      "line": 4883
+    },
+    {
+      "layer": "hn",
+      "line": 5225
+    },
+    {
+      "layer": "n",
+      "line": 5816
+    },
+    {
+      "layer": "hs",
+      "line": 6037
+    },
+    {
+      "layer": "i",
+      "line": 6466
+    },
+    {
+      "layer": "ma",
+      "line": 6734
+    },
+    {
+      "layer": "ge",
+      "line": 6979
+    },
+    {
+      "layer": "mc",
+      "line": 7297
+    },
+    {
+      "layer": "en",
+      "line": 7637
+    },
+    {
+      "layer": "ne",
+      "line": 7809
+    },
+    {
+      "layer": "id",
+      "line": 8038
+    },
+    {
+      "layer": "r",
+      "line": 8186
+    },
+    {
+      "layer": "ai",
+      "line": 8502
+    },
+    {
+      "layer": "c",
+      "line": 8976
+    },
+    {
+      "layer": "a",
+      "line": 9141
+    },
+    {
+      "layer": "sc",
+      "line": 9662
+    },
+    {
+      "layer": "ab",
+      "line": 9685
+    }
+  ],
+  "observations": 527,
+  "cases": [
+    {
+      "name": "fresh",
+      "unlocked": [],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "a"
+      ]
+    },
+    {
+      "name": "p_only",
+      "unlocked": [
+        "p"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "b",
+        "g",
+        "a"
+      ]
+    },
+    {
+      "name": "b_only",
+      "unlocked": [
+        "b"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "t",
+        "a"
+      ]
+    },
+    {
+      "name": "b_and_g",
+      "unlocked": [
+        "p",
+        "b",
+        "g"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "a"
+      ]
+    },
+    {
+      "name": "six_early",
+      "unlocked": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "sb",
+        "q",
+        "a",
+        "ab"
+      ]
+    },
+    {
+      "name": "q_and_ss",
+      "unlocked": [
+        "q",
+        "ss"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "ba",
+        "a"
+      ]
+    },
+    {
+      "name": "unlock_t_only",
+      "unlocked": [
+        "t"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "a",
+        "ab"
+      ]
+    },
+    {
+      "name": "unlock_s_only",
+      "unlocked": [
+        "s"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "a",
+        "ab"
+      ]
+    },
+    {
+      "name": "post_hn",
+      "unlocked": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "q",
+        "h",
+        "ss",
+        "o",
+        "m",
+        "ba",
+        "ps",
+        "hn"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "sb",
+        "h",
+        "q",
+        "o",
+        "ss",
+        "m",
+        "ba",
+        "ps",
+        "hn",
+        "n",
+        "hs",
+        "i",
+        "a",
+        "ab"
+      ]
+    },
+    {
+      "name": "post_ma",
+      "unlocked": [
+        "ma",
+        "ps",
+        "i",
+        "mc"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "ma",
+        "ge",
+        "mc",
+        "en",
+        "ne",
+        "a"
+      ]
+    },
+    {
+      "name": "post_en_ne",
+      "unlocked": [
+        "en",
+        "ne",
+        "mc",
+        "ma"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "ge",
+        "mc",
+        "en",
+        "ne",
+        "id",
+        "a"
+      ]
+    },
+    {
+      "name": "post_id_r_ai",
+      "unlocked": [
+        "id",
+        "r",
+        "ai"
+      ],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "r",
+        "ai",
+        "c",
+        "a"
+      ]
+    },
+    {
+      "name": "sc_ach_only",
+      "unlocked": [],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [
+        "a:21"
+      ],
+      "selectionActive": false,
+      "scShown": false,
+      "visible": [
+        "p",
+        "a"
+      ]
+    },
+    {
+      "name": "sc_shown_only",
+      "unlocked": [],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [],
+      "selectionActive": false,
+      "scShown": true,
+      "visible": [
+        "p",
+        "a"
+      ]
+    },
+    {
+      "name": "sc_both",
+      "unlocked": [],
+      "milestones": [],
+      "upgrades": [],
+      "achievements": [
+        "a:21"
+      ],
+      "selectionActive": false,
+      "scShown": true,
+      "visible": [
+        "p",
+        "a",
+        "sc"
+      ]
+    },
+    {
+      "name": "q33_selection",
+      "unlocked": [
+        "q"
+      ],
+      "milestones": [],
+      "upgrades": [
+        "q:33"
+      ],
+      "achievements": [],
+      "selectionActive": true,
+      "scShown": false,
+      "visible": [
+        "p",
+        "sg",
+        "a"
+      ]
+    },
+    {
+      "name": "all_unlocked",
+      "unlocked": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "sb",
+        "sg",
+        "h",
+        "q",
+        "o",
+        "ss",
+        "m",
+        "ba",
+        "ps",
+        "hn",
+        "n",
+        "hs",
+        "i",
+        "ma",
+        "ge",
+        "mc",
+        "en",
+        "ne",
+        "id",
+        "r",
+        "ai",
+        "c",
+        "a",
+        "sc",
+        "ab"
+      ],
+      "milestones": [
+        "q:4"
+      ],
+      "upgrades": [
+        "q:33"
+      ],
+      "achievements": [
+        "a:21"
+      ],
+      "selectionActive": true,
+      "scShown": true,
+      "visible": [
+        "p",
+        "b",
+        "g",
+        "t",
+        "e",
+        "s",
+        "sb",
+        "sg",
+        "h",
+        "q",
+        "o",
+        "ss",
+        "m",
+        "ba",
+        "ps",
+        "hn",
+        "n",
+        "hs",
+        "i",
+        "ma",
+        "ge",
+        "mc",
+        "en",
+        "ne",
+        "id",
+        "r",
+        "ai",
+        "c",
+        "a",
+        "sc",
+        "ab"
+      ]
+    }
+  ]
+}
