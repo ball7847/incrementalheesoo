@@ -23,3 +23,5 @@ jobs:
       - run: python tools/fetch_evidence.py shark --directory ../work
       - name: Probe pinned original cost functions
         run: node games/shark/upgrade-cost-probe.cjs --check
+      - name: Inspect extended 94 cost function signatures and defaults
+        run: node games/shark/extended-cost-probe.cjs --check

@@ -8,13 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SharkOriginalCostSamplesTest(unittest.TestCase):
-    def test_all_23_records_match_original_runtime_snapshot(self):
+    def test_all_117_records_match_original_runtime_snapshot(self):
         records = build()
         original = json.loads((ROOT / "games/shark/cost-records.json").read_text(encoding="utf-8"))
         self.assertEqual(records, original)
-        self.assertEqual(len(records), 23)
-        self.assertEqual(len({r["id"] for r in records}), 23)
-        self.assertEqual(sum(len(r["data"]["sampled_cost_levels"]) for r in records), 69)
+        self.assertEqual(len(records), 117)
+        self.assertEqual(len({r["id"] for r in records}), 117)
+        self.assertEqual(sum(len(r["data"]["sampled_cost_levels"]) for r in records), 351)
         self.assertTrue(all(r["status"] == "VERIFIED" and r["basis"] == "runtime"
                             for r in records))
         for record in records:
