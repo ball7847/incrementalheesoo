@@ -49,3 +49,6 @@
 
 - [x] DD Dragon 업그레이드 10단계 및 Dragon/Fire 해금 37개 원본 구매·비차감 경계 검사
 - [ ] DD 실제 UI 단계별 해금 흐름, Fire 생산 및 Dragon 레벨 시간 성장과 연결된 정상 플레이 시뮬레이터 확장
+
+- [x] DD native Gold/Miner/Fire/Dragon 초기 해금 8정책 × 1800초를 결합한 480개 시각 체크포인트 검증
+- [ ] DD 광부 구매 중단 저축 경로에서 실제 Adult Dragon 진입 및 Fire/Gold 생산 분기 원본 실행, 이후 다양한 Fire 강화 정책 비교
