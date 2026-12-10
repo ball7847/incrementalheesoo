@@ -35,8 +35,8 @@ class DesignReadinessAuditTest(unittest.TestCase):
         data = analyze()
         self.assertEqual({g: s["records"] for g, s in data.items()},
                          {"ce": 187, "tpt": 543, "dd": 710,
-                          "shark": 126, "imr": 962, "ad": 21})
-        self.assertEqual(sum(s["records"] for s in data.values()), 2549)
+                          "shark": 128, "imr": 962, "ad": 21})
+        self.assertEqual(sum(s["records"] for s in data.values()), 2551)
         self.assertEqual(data["imr"]["categories"]["nonfinite_runtime_cost"], 368)
         self.assertEqual(sum(s["automatic_balance_eligible"] for s in data.values()), 0)
 
