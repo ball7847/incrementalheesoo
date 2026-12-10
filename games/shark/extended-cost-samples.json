@@ -1,0 +1,3049 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "default_state_partial_cost_function_probe_no_unlock_or_purchase",
+  "candidate_count": 94,
+  "sample_count": 282,
+  "group_counts": {
+    "AUTOMATION": {
+      "entities": 23,
+      "successful": 69,
+      "errors": 0
+    },
+    "REMNANT_UPGS": {
+      "entities": 20,
+      "successful": 60,
+      "errors": 0
+    },
+    "SPACEBASE_UPGS": {
+      "entities": 22,
+      "successful": 66,
+      "errors": 0
+    },
+    "UNDEAD.upgrades": {
+      "entities": 8,
+      "successful": 24,
+      "errors": 0
+    },
+    "DECAY_CHAIN": {
+      "entities": 17,
+      "successful": 51,
+      "errors": 0
+    },
+    "RUNE_UPGS": {
+      "entities": 4,
+      "successful": 12,
+      "errors": 0
+    }
+  },
+  "records": [
+    {
+      "id": "shark/inventory/AUTOMATION/shark",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"shark\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"shark\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "3000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/su",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"su\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"su\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/spu",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"spu\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"spu\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e125"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e130"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e135"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/eu",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"eu\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"eu\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "200"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/core_reactor",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"core_reactor\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"core_reactor\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e110"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e210"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/core_radiation",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"core_radiation\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"core_radiation\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e110"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e210"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/radioactive_boosts",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"radioactive_boosts\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"radioactive_boosts\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "9.999999999994765e1099"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9.999999999979059e2099"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/mining_upgs",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"mining_upgs\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"mining_upgs\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e72"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e92"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e112"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/humanoid",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"humanoid\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"humanoid\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e23"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/research",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"research\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"research\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e39"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e69"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/mining_tier",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"mining_tier\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"mining_tier\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e18"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e48"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e78"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/remnant",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"remnant\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"remnant\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e66"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e126"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e186"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/faith",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"faith\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"faith\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e18"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e48"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e78"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/sing_research",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"sing_research\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"sing_research\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e21"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/evolution_tree",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"evolution_tree\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"evolution_tree\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e21"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/rocket_part",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"rocket_part\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"rocket_part\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e21"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/mining_ascend",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"mining_ascend\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"mining_ascend\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e21"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/nucleobase",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"nucleobase\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"nucleobase\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.000000017155596e11000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.0000000343111923e21000000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/gal_eu",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"gal_eu\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"gal_eu\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "ee110"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "ee210"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/osu",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"osu\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"osu\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/ostu",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"ostu\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"ostu\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e300"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e315"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e330"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/ue",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"ue\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"ue\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e33"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e63"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/AUTOMATION/nucleus",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "automation",
+      "group": "AUTOMATION",
+      "name": "AUTOMATION[\"nucleus\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/automation.js",
+        "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/automation.js",
+        "locator": "AUTOMATION[\"nucleus\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e500"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "9.999999999994765e999"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.0000000000010472e1500"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/0",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"0\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"0\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "239.00898634043776"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "8876.096983711583"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2599.824485500185"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "7717.97322463216"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "239008.98634043775"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "8876096.983711584"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "919327391.8045065"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "11500554258.705172"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "57125.29555148356"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "78785097.66425386"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "23900898.634043775"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "887609698.3711582"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "571252955.5148356"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "787850976642.5386"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/7",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"7\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"7\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "919.3273918045065"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "11500.554258705171"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/8",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"8\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"8\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e60"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "7.79957879770099e66"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "5.509474715234541e74"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/9",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"9\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"9\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e70"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "3.1622776601683795e75"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "3.5481338923358474e81"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/10",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"10\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"10\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "7.79957879770099e106"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "5.509474715234541e114"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/11",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"11\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"11\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e125"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2.88639491085174e159"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "5.0763431457769235e198"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/12",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"12\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"12\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e250"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.3653458984157978e254"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "6.99304167739144e258"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/13",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"13\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"13\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e265"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "3.1622776601683795e281"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4.466835921509982e299"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/14",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"14\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"14\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e750"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "6.083342942154681e763"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "3.035431163780872e779"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/15",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"15\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"15\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "9.999999999989528e1199"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.0000000000010472e1440"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/16",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"16\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"16\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.000000000012565e10500"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "2.780347008422408e11230"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/17",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"17\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"17\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.0000000001340281e105000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.0000000002345493e110250"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/18",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"18\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"18\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "ee45.00000000000012"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "ee45.770865325321004"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "ee46.558464276387824"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/REMNANT_UPGS/19",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "REMNANT_UPGS",
+      "name": "REMNANT_UPGS[\"19\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/singularity.js",
+        "sha256": "32c8ff92a5108c4939662fa053cf76a1c23aec068d099cc574d12ef01178ae4f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/singularity.js",
+        "locator": "REMNANT_UPGS[\"19\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "ee100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "ee101"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "ee102.01"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/o1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"o1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"o1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "95.08205776945829"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/o2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"o2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"o2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "200"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/o3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"o3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"o3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "5000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "25000000.000000007"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/o4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"o4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"o4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e30"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e31"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e32"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/o5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"o5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"o5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e105"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.7782794100389228e110"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "251188643150957.2"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "251188643150957.2"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "251188643150957.2"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e60"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e61"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.122018454301956e62"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e30"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e33"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.4125375446227497e36"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/e6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"e6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"e6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e180"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e181"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.1220184543019929e182"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/r1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"r1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"r1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4.141059695365507"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/r2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"r2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"r2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "5"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "15"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "47.541028884729144"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/r3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"r3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"r3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/r4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"r4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"r4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "5000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "25000000.000000007"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/r5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"r5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"r5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e105"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1.7782794100389228e110"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "112.20184543019607"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "95.08205776945829"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "400"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1714.8375400580665"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "40000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e16"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e17"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/SPACEBASE_UPGS/t6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "SPACEBASE_UPGS",
+      "name": "SPACEBASE_UPGS[\"t6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/solar-system.js",
+        "sha256": "530510f429cf05a4508198496d5d7ef5fd8f8a1f192fff46651d4533fea5df64",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/solar-system.js",
+        "locator": "SPACEBASE_UPGS[\"t6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e90"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "3.162277660168276e110"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/0",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"0\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"0\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "6"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "18"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "5"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "80"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "10"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "100"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1024"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e350"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e400"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e455"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e110"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e121"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "10000000000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "100000000000000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/UNDEAD.upgrades/7",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "UNDEAD.upgrades",
+      "name": "UNDEAD.upgrades[\"7\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/undead.js",
+        "sha256": "1276e3a7ef250a91b024f24ed433de149bf0249b422b088040aaeba7d85fc374",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/undead.js",
+        "locator": "UNDEAD.upgrades[\"7\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e80"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e90"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "2.7032808444787673e110"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/0",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"0\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"0\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "3000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e20"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "3.000000000000001e20"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9.000000000000007e20"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1000000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "4000000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "16000000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/4",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"4\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"4\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e27"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e30"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e33"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/5",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"5\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"5\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e48"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e52"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e56"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/6",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"6\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"6\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e64"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e66"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e68"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/7",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"7\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"7\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e110"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e120"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/8",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"8\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"8\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e300"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e310"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e320"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/9",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"9\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"9\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e500"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e550"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e600"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/10",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"10\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"10\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e1500"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e1510"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e1520"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/11",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"11\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"11\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e900"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e1000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e1100"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/12",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"12\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"12\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e2000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e2100"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e2200"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/13",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"13\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"13\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e1600"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e1700"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e1800"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/14",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"14\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"14\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e2800"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e2900"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e3000"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/15",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"15\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"15\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e9800"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1e10000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "1e10200"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/DECAY_CHAIN/16",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "game_specific",
+      "group": "DECAY_CHAIN",
+      "name": "DECAY_CHAIN[\"16\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/decay-series.js",
+        "sha256": "6d821abfaaf0b96c0c51ff4f656a80ed180ed422c083ada35a27e936f9180c73",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/decay-series.js",
+        "locator": "DECAY_CHAIN[\"16\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e18000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "9.99999999966493e18899"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "9.999999999916232e19844"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/RUNE_UPGS/0",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "RUNE_UPGS",
+      "name": "RUNE_UPGS[\"0\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/rune.js",
+        "sha256": "53ac0ff84be41926b96799d7c37ecf830af5e5bee412da47803cf74b901d9f5f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/rune.js",
+        "locator": "RUNE_UPGS[\"0\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "ee100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "ee120"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "ee144.26278252358398"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/RUNE_UPGS/1",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "RUNE_UPGS",
+      "name": "RUNE_UPGS[\"1\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/rune.js",
+        "sha256": "53ac0ff84be41926b96799d7c37ecf830af5e5bee412da47803cf74b901d9f5f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/rune.js",
+        "locator": "RUNE_UPGS[\"1\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "ee100"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "ee130"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "ee169.44397777178094"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/RUNE_UPGS/2",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "RUNE_UPGS",
+      "name": "RUNE_UPGS[\"2\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/rune.js",
+        "sha256": "53ac0ff84be41926b96799d7c37ecf830af5e5bee412da47803cf74b901d9f5f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/rune.js",
+        "locator": "RUNE_UPGS[\"2\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1e10000"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "1.0000000000083769e15000"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "2.599272118208551e22591"
+        }
+      ]
+    },
+    {
+      "id": "shark/inventory/RUNE_UPGS/3",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "kind": "upgrade",
+      "group": "RUNE_UPGS",
+      "name": "RUNE_UPGS[\"3\"]",
+      "source": {
+        "url": "https://mrredshark77.github.io/shark-incremental/js/features/omni/rune.js",
+        "sha256": "53ac0ff84be41926b96799d7c37ecf830af5e5bee412da47803cf74b901d9f5f",
+        "commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+        "path": "js/features/omni/rune.js",
+        "locator": "RUNE_UPGS[\"3\"] (runtime own property)",
+        "method": "runtime_observation"
+      },
+      "observations": [
+        {
+          "level": 0,
+          "kind": "object",
+          "value": "1"
+        },
+        {
+          "level": 1,
+          "kind": "object",
+          "value": "2"
+        },
+        {
+          "level": 2,
+          "kind": "object",
+          "value": "5"
+        }
+      ]
+    }
+  ]
+}
