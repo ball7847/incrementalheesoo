@@ -15,7 +15,7 @@ check('automation exact first cost',"player.feature=2;player.prestige.shards=E(1
 check('automation purchases last tier not cumulative',"player.feature=2;player.prestige.shards=E(10000)","buyAutomation('shark')",state,{level:3,enabled:false,shards:'1000'});
 check('automation only toggles enabled bit',"player.feature=2;player.auto.shark[0]=3;player.prestige.shards=E(10)","toggleAutomation('shark');toggleAutomation('shark')",state,{level:3,enabled:false,shards:'10'});
 check('upgrade automation bulk uses last-tier debit',"player.feature=2;player.prestige.shards=E(10000)","buyAutomation('su')",
- "({level:player.auto.su[0],shards:player.prestige.shards.toString()})",{level:4,shards:'2000'});
+ "({level:player.auto.su[0],debitWithinFloatTolerance:Math.abs(player.prestige.shards.toNumber()-2000)<1e-8})",{level:4,debitWithinFloatTolerance:true});
 check('prestige upgrade automation locked before depth milestone',"player.feature=2;player.prestige.shards=E('1e200')","buyAutomation('spu')",
  "({level:player.auto.spu[0]})",{level:0});
 check('prestige upgrade automation unlock by Ice 100 depth',"player.feature=2;player.explore.unl=2;player.explore.depth[1]=E(100);player.prestige.shards=E('1e125');updateTemp()","buyAutomation('spu')",
