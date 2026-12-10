@@ -22,4 +22,4 @@ jobs:
           python-version: '3.11'
       - run: python tools/fetch_evidence.py shark --directory ../work
       - name: Probe pinned original cost functions
-        run: node games/shark/upgrade-cost-probe.cjs
+        run: node games/shark/upgrade-cost-probe.cjs --check
