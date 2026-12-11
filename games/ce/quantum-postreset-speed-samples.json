@@ -1,0 +1,107 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "source": "SHA-256 checked original CE 1.1.37 js via games/ce/runtime.cjs",
+  "scope": "conditional injected Money/RP and q36; actual quantum() vs quantumReset(); native calcQubitSpeed before/after, not full time progression",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "cases": [
+    {
+      "policy": {
+        "id": "raw-reset-only",
+        "money": "1e100",
+        "rp": "1e11",
+        "q36": false,
+        "action": "quantumReset"
+      },
+      "before": {
+        "gain": "1",
+        "labs": "0",
+        "qubitsPerSecond": "0"
+      },
+      "after": {
+        "labs": "0",
+        "qubitsPerSecond": "0",
+        "money": "0",
+        "rp": "0",
+        "q36": false
+      }
+    },
+    {
+      "policy": {
+        "id": "first-native-quantum",
+        "money": "1e100",
+        "rp": "1e11",
+        "q36": false,
+        "action": "quantum"
+      },
+      "before": {
+        "gain": "1",
+        "labs": "0",
+        "qubitsPerSecond": "0"
+      },
+      "after": {
+        "labs": "1",
+        "qubitsPerSecond": "7.2",
+        "money": "0",
+        "rp": "0",
+        "q36": false
+      }
+    },
+    {
+      "policy": {
+        "id": "bulk-native-q36",
+        "money": "1e120",
+        "rp": "1e13",
+        "q36": true,
+        "action": "quantum"
+      },
+      "before": {
+        "gain": "3",
+        "labs": "0",
+        "qubitsPerSecond": "0"
+      },
+      "after": {
+        "labs": "3",
+        "qubitsPerSecond": "19363.216473849139657",
+        "money": "0",
+        "rp": "0",
+        "q36": true
+      }
+    }
+  ],
+  "controlled_native_effect_cases": [
+    {
+      "labs": 1,
+      "q36": false,
+      "qubitsPerSecond": "7.2",
+      "provenance": "injected original effect function only"
+    },
+    {
+      "labs": 1,
+      "q36": true,
+      "qubitsPerSecond": "7.2",
+      "provenance": "injected original effect function only"
+    },
+    {
+      "labs": 3,
+      "q36": false,
+      "qubitsPerSecond": "19363.216473849139657",
+      "provenance": "injected original effect function only"
+    },
+    {
+      "labs": 3,
+      "q36": true,
+      "qubitsPerSecond": "19363.216473849139657",
+      "provenance": "injected original effect function only"
+    }
+  ],
+  "interpretation": {
+    "nativeAction3LabQ36VsAction1LabNoQ36": 2689.3356213679363,
+    "lab3Vs1WithoutQ36": 2689.3356213679363,
+    "lab3Vs1WithQ36": 2689.3356213679363,
+    "q36WithLab1": 1,
+    "q36WithLab3": 1
+  }
+}
