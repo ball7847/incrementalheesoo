@@ -63,3 +63,5 @@
 ## 원본 근거 6게임 공통 설계 패턴 인덱스 (2026-12-11)
 
 [원본 부분 실험 6게임에서 자동 재계산하는 설계 인덱스](design-pattern-evidence.json) · [기획 활용과 정확성 범위](../reports/cross-game-design-patterns-20261211.md). `python growth-models/build_design_pattern_index.py --check`로 신뢰 가능한 원본 동결 수치만 집계한다. 총 6개 패턴: 환생 보상 즉시 소비, 비선형 보상 생산, 단계 해금/재화 유동성, 목표 시간별 투자 역전, Decimal 1틱 오차, 구매 조건/리셋 자격 분리. 각 패턴은 원본 근거 파일·시작 조건·정량 지표·한계를 포함하며 **M3·자동 밸런스 적격 증가가 아니다**. 게임별 통화량을 직접 순위화하거나 신규 게임 수치를 임의 확정하지 않는다.
+
+기존 원본 기반 **설계 패턴 조회**: `python growth-models/query_design_patterns.py --game dd` 또는 `python growth-models/query_design_patterns.py --pattern prestige-reward-spend-vs-save`. 관측 범위를 넘는 `--require-automatic-ready`는 오류로 차단하며 사용자 경제의 자동 밸런싱이 아니다.
