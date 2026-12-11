@@ -1,0 +1,24 @@
+name: Six-game evidence-bounded design pattern index
+on:
+  pull_request:
+    paths:
+      - 'growth-models/build_design_pattern_index.py'
+      - 'growth-models/design-pattern-evidence.json'
+      - '.github/workflows/design-pattern-index.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'growth-models/build_design_pattern_index.py'
+      - 'growth-models/design-pattern-evidence.json'
+      - '.github/workflows/design-pattern-index.yml'
+  workflow_dispatch:
+jobs:
+  source-derived-patterns:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python growth-models/build_design_pattern_index.py
