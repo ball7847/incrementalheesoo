@@ -21,3 +21,5 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Audit inventory provenance
         run: python tools/inventory_lineage.py --json
+      - name: Verify six-game policy metric comparisons
+        run: python growth-models/compare_policies.py --check
