@@ -56,7 +56,93 @@
         "prestigeTotal": "1",
         "prestigeTimes": 1,
         "feature": 1
-      }
+      },
+      "checkpoints": [
+        {
+          "elapsedSeconds": 10,
+          "totalFish": "47.79999999999996",
+          "fishRate": "8.000000000000004",
+          "sharkLevel": "2",
+          "s1": "0"
+        },
+        {
+          "elapsedSeconds": 20,
+          "totalFish": "162.99999999999986",
+          "fishRate": "23.999999999999993",
+          "sharkLevel": "3",
+          "s1": "0"
+        },
+        {
+          "elapsedSeconds": 30,
+          "totalFish": "928.5999999999993",
+          "fishRate": "167.99999999999932",
+          "sharkLevel": "3",
+          "s1": "6"
+        },
+        {
+          "elapsedSeconds": 40,
+          "totalFish": "3729.3999999999933",
+          "fishRate": "383.9999999999997",
+          "sharkLevel": "3",
+          "s1": "16"
+        },
+        {
+          "elapsedSeconds": 50,
+          "totalFish": "8666.199999999972",
+          "fishRate": "575.9999999999991",
+          "sharkLevel": "3",
+          "s1": "23"
+        },
+        {
+          "elapsedSeconds": 60,
+          "totalFish": "24826.19999999993",
+          "fishRate": "2175.9999999999964",
+          "sharkLevel": "4",
+          "s1": "33"
+        },
+        {
+          "elapsedSeconds": 70,
+          "totalFish": "49146.19999999992",
+          "fishRate": "2624.0000000000045",
+          "sharkLevel": "4",
+          "s1": "40"
+        },
+        {
+          "elapsedSeconds": 80,
+          "totalFish": "77203.79999999983",
+          "fishRate": "2943.999999999998",
+          "sharkLevel": "4",
+          "s1": "45"
+        },
+        {
+          "elapsedSeconds": 90,
+          "totalFish": "107846.99999999949",
+          "fishRate": "3199.999999999999",
+          "sharkLevel": "4",
+          "s1": "49"
+        },
+        {
+          "elapsedSeconds": 100,
+          "totalFish": "176166.9999999995",
+          "fishRate": "8639.99999999998",
+          "sharkLevel": "5",
+          "s1": "53"
+        },
+        {
+          "elapsedSeconds": 110,
+          "totalFish": "266598.9999999995",
+          "fishRate": "9439.999999999947",
+          "sharkLevel": "5",
+          "s1": "58"
+        },
+        {
+          "elapsedSeconds": 120,
+          "totalFish": "363318.9999999995",
+          "fishRate": "9920.000000000067",
+          "sharkLevel": "5",
+          "s1": "61"
+        }
+      ]
     },
     {
       "policy": "buy-p1",
@@ -106,7 +192,95 @@
         "prestigeTotal": "1",
         "prestigeTimes": 1,
         "feature": 1
-      }
+      },
+      "checkpoints": [
+        {
+          "elapsedSeconds": 10,
+          "totalFish": "830.9999999999984",
+          "fishRate": "432.0000000000003",
+          "sharkLevel": "3",
+          "s1": "5"
+        },
+        {
+          "elapsedSeconds": 20,
+          "totalFish": "22910.99999999999",
+          "fishRate": "6335.999999999956",
+          "sharkLevel": "4",
+          "s1": "32"
+        },
+        {
+          "elapsedSeconds": 30,
+          "totalFish": "104856.60000000008",
+          "fishRate": "9407.999999999976",
+          "sharkLevel": "4",
+          "s1": "48"
+        },
+        {
+          "elapsedSeconds": 40,
+          "totalFish": "370959.0000000001",
+          "fishRate": "29759.999999999996",
+          "sharkLevel": "5",
+          "s1": "61"
+        },
+        {
+          "elapsedSeconds": 50,
+          "totalFish": "687039.0000000001",
+          "fishRate": "33119.999999999854",
+          "sharkLevel": "5",
+          "s1": "68"
+        },
+        {
+          "elapsedSeconds": 60,
+          "totalFish": "1028463.0000000001",
+          "fishRate": "35039.99999999982",
+          "sharkLevel": "5",
+          "s1": "72"
+        },
+        {
+          "elapsedSeconds": 70,
+          "totalFish": "1704398.9999999977",
+          "fishRate": "89855.9999999995",
+          "sharkLevel": "6",
+          "s1": "77"
+        },
+        {
+          "elapsedSeconds": 80,
+          "totalFish": "2630722.199999989",
+          "fishRate": "95615.99999999935",
+          "sharkLevel": "6",
+          "s1": "82"
+        },
+        {
+          "elapsedSeconds": 90,
+          "totalFish": "3603816.5999999894",
+          "fishRate": "99071.9999999997",
+          "sharkLevel": "6",
+          "s1": "85"
+        },
+        {
+          "elapsedSeconds": 100,
+          "totalFish": "4611355.799999976",
+          "fishRate": "102527.99999999923",
+          "sharkLevel": "6",
+          "s1": "88"
+        },
+        {
+          "elapsedSeconds": 110,
+          "totalFish": "5646773.399999973",
+          "fishRate": "104831.99999999959",
+          "sharkLevel": "6",
+          "s1": "90"
+        },
+        {
+          "elapsedSeconds": 120,
+          "totalFish": "6704885.399999994",
+          "fishRate": "107135.99999999945",
+          "sharkLevel": "6",
+          "s1": "92"
+        }
+      ]
     }
-  ]
+  ],
+  "original_full_run_artifact_id": 16533747777,
+  "full_run_reference_note": "Full 24 checkpoints and native UI states are retained in source GitHub Actions artifact 16533747777, with selected state and numeric invariants frozen here"
 }
