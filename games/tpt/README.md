@@ -67,3 +67,7 @@ node --expose-internals games/tpt/test.cjs
 ## 나머지 13개 doReset 콜백도 직접 실행 (2026-12-11)
 
 [원본 13개 콜백 × 12개 리셋 주체 × 6조건 = 936회](../../reports/tpt-remaining-reset-runtime-20261211.md) · [전후 필드 관측 JSON](remaining-reset-callbacks-samples.json) · `node --expose-internals games/tpt/remaining-reset-callbacks-probe.cjs --check`. 전체 소스 선언 doReset 28개 모두를 이제 한 번 이상의 원본 VM 직접 호출로 검증했으나 `layerDataReset`은 해당 테스트에서 스파이로 대체한다. 따라서 UI·rowReset·전체 저장 파일로 전달되는 최종 상태는 별도 검증 대상이다.
+
+## 초기 8계층 rowReset·최종 필드 원본 통합 (2026-12-11)
+
+[원본 rowReset→8개 계층 doReset→실제 layerDataReset 연쇄 24개 상태](../../reports/tpt-early-integrated-rowreset-20261211.md) · [원본 전후 24개 JSON](early-integrated-rowreset-samples.json) · `node --expose-internals games/tpt/early-integrated-rowreset-probe.cjs --check`. 원본 rowReset 72회, 원본 개별 doReset 192회, 실제 layerDataReset 162회. **최종 필드 값**까지 기록하지만, 정상 플레이·전체 doReset 진입·28개 계층 전체 rowReset·저장 복귀는 미검증.

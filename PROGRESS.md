@@ -189,3 +189,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 - 기존 DD 두 구간 및 CE/TPT/Shark/IMR/AD 각 한 구간을 **원본 증거 출처·시작 상태 주입 여부·정책·목표 이벤트·시간·미포함 규칙**에 따라 분리했다. **6게임·7구간·33정책**. 목표 도달 시각 기록27, 목표 미관측6. [레지스트리](growth-models/segment-registry.json).
 - [동일 구간 11쌍 정책 비교](growth-models/policy-comparisons.json) 중 양쪽 시간 값이 있는9쌍만 절대·상대 시간 개선을 계산하고 나머지 2쌍은 null 처리했다. [계산 보고서](reports/growth-segment-portfolio-20261211.md).
 - 모든 기존 모델을 **M2(부분 상태 전이), E1/E2(증거 한계)**로 분리 표시했다. 이는 **기존 자산의 보수적 재분류**이며 완성된 M3 구간, 원본 게임 전체 실제 플레이 측정, 사용자의 게임 자동 밸런스 입력 준비를 인증한 결과가 아니다. 원래 정규화2,551개·대표 수식47개 유지.
+
+## TPT 초기 8계층의 원본 리셋 연쇄 통합 (2026-12-11)
+
+- [24개 가상 주입 상태의 실제 `rowReset` + 8계층 `doReset` + 실제 `layerDataReset` 실행](reports/tpt-early-integrated-rowreset-20261211.md). 원본 rowReset 72회·계층 doReset 192회·layerDataReset 162회. 수치 엔진과 모듈 초기화·항상 보존 배열의 고정 원본을 사용했고, 각 계층 저장 필드의 전후 값을 기록했다.
+- q2 + q/h 주체에서는 Space의 buyables/spent 유지, ma 주체에서는 upgrades만 유지, 일반 리셋 이후 spentOnBuyables 초기화를 기존 부분실험과 교차 확인했다. **가상 시작 상태·초기8계층 레지스트리**, 정상 해금/전체 `doReset`/저장 파일·프레스티지 회복 시간은 미검증. 기존 7구간·33정책의 M2 판정과 자동 밸런스 게이트는 변경하지 않았다.
