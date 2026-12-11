@@ -28,3 +28,8 @@
 ## Rank/Muscler 원본 180초·7정책 확장 (2026-12-11)
 
 [20Hz·180초 실제 원본 VM 7정책 보고서](../../reports/imr-rank-muscler-180s-20261211.md) · [원본 고정 JSON](rank-muscler-investment-180s-samples.json) · `node games/imr/rank-muscler-investment-180s-probe.cjs --check`. 기존 90초 5정책과 10초 간격 체크포인트·구매 이벤트 전체를 동등 비교하고 신규 Muscler 2/5회 투자 포함. 180초 Mass 잔액은 Rank-only174.95, 1회329.90, 2회472.30, 3회599.70, 5회788.125. 동일 초기 Rank의 제한적 M2이며 새 게임 모델/브라우저 정상 플레이 인증은 아님.
+
+## 동일 Rank 이후 목표 시각별 Muscler 최적 잔액 정책 (2026-12-11)
+
+[90초 원본 20Hz 실험의 1초 관측 파생 정책 경계](../../reports/imr-muscler-horizon-frontier-20261211.md) · [재현 JSON](muscler-horizon-frontier.json) · `node games/imr/muscler-horizon-frontier.cjs --check`. 공통 첫 Rank5.05초 조건에서 목표 시각 1~25초는 미구매, 26~45초는 1회, 46~90초는 3회가 같은 시각의 Mass 잔액 최대. 단순 재분석이며 원본 게임 새 실행/M3/자동 밸런싱 승격 아님.
+
