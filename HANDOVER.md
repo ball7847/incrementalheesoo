@@ -163,4 +163,4 @@ python -m unittest discover -s tests -v
 
 - [28개 doReset 함수의 원본 AST 효과 지도](reports/tpt-all-reset-effect-map-20261211.md) · [고정 JSON](games/tpt/all-reset-effect-map.json) · `node --expose-internals games/tpt/all-reset-effect-map.cjs --check`. 28개 모두 layerDataReset 호출 구문, 18개 keep.push, 13개 플레이어 직접 쓰기. AST 분석은 실행 검증이 아님.
 - [추가 10개 원본 doReset×리셋 주체9×조건7=630회](reports/tpt-other-reset-callbacks-20261211.md) · [고정 결과](games/tpt/other-reset-callbacks-samples.json) · `node --expose-internals games/tpt/other-reset-callbacks-probe.cjs --check`. layerDataReset 호출238회, 보존 목록51회, id의 조건부 addPoints4회.
-- 기존 5개 실행 테스트(1040회)에 더해 **15개 doReset 콜백에서 총 1670개 직접 호출**. 나머지 13개는 AST만 감사. 다음 순서는 직접 player 필드 변형이 많은 r/n/ge/h과 전체 rowReset·저장 연쇄 검증.
+- 기존 5개 1,040회, 추가 10개 630회에 이어 **나머지 13개까지 936회 원본 실행**하여 총 28개 doReset 메서드의 **2,606회 격리 직접 호출**을 확보했다. [나머지 13개 보고서](reports/tpt-remaining-reset-runtime-20261211.md) · [고정 JSON](games/tpt/remaining-reset-callbacks-samples.json) · `node --expose-internals games/tpt/remaining-reset-callbacks-probe.cjs --check`. 이는 전체 rowReset/실제 저장·정상 진행 완료와 별개. 후속은 원본 layerDataReset까지 통합해 r/n/ge/h의 최종 저장 필드를 검증한다.
