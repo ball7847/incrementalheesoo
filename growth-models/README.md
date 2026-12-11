@@ -27,8 +27,8 @@
 
 ## 최초 6게임 데이터 기반 성장 구간 등록 (2026-12-11)
 
-- [기계 판독 구간 레지스트리](segment-registry.json): **6개 게임, 8개 구간, 36개 실험 정책**, 목표 시간 기록 30개·미도달/미관측 6개. E/M은 기존 근거 범위 내에 보수적으로 분류한다.
-- [동일 구간 정책 비교](policy-comparisons.json): **11쌍**, 양쪽 도달 9쌍·비교 불가 2쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
+- [기계 판독 구간 레지스트리](segment-registry.json): **6개 게임, 10개 구간, 46개 실험 정책**, 목표 시간 기록 36개·미도달/미관측 10개. E/M은 기존 근거 범위 내에 보수적으로 분류한다.
+- [동일 구간 정책 비교](policy-comparisons.json): **16쌍**, 양쪽 도달 12쌍·비교 불가 4쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
 - 생성/재현: `node --expose-internals growth-models/build_registry.cjs --check`(TPT 원본 Decimal 캐시 필요)와 `python growth-models/compare_policies.py --check`; Python/Node CI에 연결한다.
 - **중요:** 이들은 **기존 실험의 표준화**, 정상 플레이 재생 또는 독립 실행 모델 정확성 인증이 아니다. 모두 M2 이하로 기록하고 자동 밸런싱 투입 플래그는 끈 상태를 유지한다.
 
@@ -42,7 +42,7 @@
 
 ## Shark 원본 실행 구간 확대 (2026-12-11)
 
-[42초 원본 VM에서 s1 구매 0·1·18회 정책](../reports/shark-s1-investment-42s-20261211.md)을 추가해 **생산량과 잔고의 정책별 시간차**를 검증했다. 1회 s1 구매는 21.7333초, 기준선 Fish 잔액 첫 역전은 25.9333초다. 초당 생산 배율과 재화 잔고를 혼동하지 않고 비교한다. 이번 원본 구간을 최신 레지스트리의 **8번째 구간**으로 등록해 전체가 8구간·36정책이 됐으며, 전체 Prestige/Core 종단은 미검증이다.
+[42초 원본 VM에서 s1 구매 0·1·18회 정책](../reports/shark-s1-investment-42s-20261211.md)을 추가해 **생산량과 잔고의 정책별 시간차**를 검증했다. 1회 s1 구매는 21.7333초, 기준선 Fish 잔액 첫 역전은 25.9333초다. 초당 생산 배율과 재화 잔고를 혼동하지 않고 비교한다. 이번 원본 구간을 최신 레지스트리의 **8번째 구간**으로 등록해 당시 전체가 8구간·36정책이 됐으며, 전체 Prestige/Core 종단은 미검증이다.
 
 ## TPT 최초 P→p11 구매→다음 P 연속 전이 (2026-12-11)
 

@@ -23,6 +23,11 @@ PAIR_SPECS = (
     ("imr-first-rank-60s", "idle", "first-rank-and-muscler", "rank-policy-versus-idle"),
     ("ad-second-dimension-300s", "cost-1-production-1", "cost-0.9-production-1", "cost-minus10pct"),
     ("ad-second-dimension-300s", "cost-1-production-1", "cost-1.1-production-1", "cost-plus10pct"),
+    ("tpt-first-p11-two-prestige-25s", "first0_buy2", "first0_buy0", "tpt-native-immediate-p11-versus-delay2"),
+    ("tpt-first-p11-two-prestige-25s", "first0_buy5", "first0_buy0", "tpt-native-immediate-p11-versus-delay5"),
+    ("tpt-first-p11-two-prestige-25s", "first0_no_buy", "first0_buy0", "tpt-native-p11-buy-versus-never"),
+    ("imr-muscler-level3-90s", "rank-delayed10-three", "rank-three-muscler", "imr-rank-immediate-versus-delay10"),
+    ("imr-muscler-level3-90s", "rank-only", "rank-three-muscler", "imr-muscler3-versus-rank-only"),
 )
 
 

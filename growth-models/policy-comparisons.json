@@ -4,9 +4,9 @@
   "normal_play_verified": false,
   "automatic_balance_ready": false,
   "summary": {
-    "within_segment_pairs": 11,
-    "both_reached": 9,
-    "unreached_pair_count": 2
+    "within_segment_pairs": 16,
+    "both_reached": 12,
+    "unreached_pair_count": 4
   },
   "comparisons": [
     {
@@ -249,6 +249,121 @@
       "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
       "source_artifacts": [
         "games/ad/sensitivity.json"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "tpt-native-immediate-p11-versus-delay2",
+      "segment_id": "tpt-first-p11-two-prestige-25s",
+      "game_id": "tpt",
+      "goal_event": "second_prestige",
+      "baseline_policy": "first0_buy2",
+      "candidate_policy": "first0_buy0",
+      "baseline_seconds": 12,
+      "candidate_seconds": 10,
+      "delta_seconds": 2,
+      "improvement_fraction": 0.166666667,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/tpt/first-p11-two-prestige-samples.json",
+        "games/tpt/first-p11-two-prestige-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "tpt-native-immediate-p11-versus-delay5",
+      "segment_id": "tpt-first-p11-two-prestige-25s",
+      "game_id": "tpt",
+      "goal_event": "second_prestige",
+      "baseline_policy": "first0_buy5",
+      "candidate_policy": "first0_buy0",
+      "baseline_seconds": 15,
+      "candidate_seconds": 10,
+      "delta_seconds": 5,
+      "improvement_fraction": 0.333333333,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/tpt/first-p11-two-prestige-samples.json",
+        "games/tpt/first-p11-two-prestige-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "tpt-native-p11-buy-versus-never",
+      "segment_id": "tpt-first-p11-two-prestige-25s",
+      "game_id": "tpt",
+      "goal_event": "second_prestige",
+      "baseline_policy": "first0_no_buy",
+      "candidate_policy": "first0_buy0",
+      "baseline_seconds": null,
+      "candidate_seconds": 10,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/tpt/first-p11-two-prestige-samples.json",
+        "games/tpt/first-p11-two-prestige-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "imr-rank-immediate-versus-delay10",
+      "segment_id": "imr-muscler-level3-90s",
+      "game_id": "imr",
+      "goal_event": "muscler_level_3",
+      "baseline_policy": "rank-delayed10-three",
+      "candidate_policy": "rank-three-muscler",
+      "baseline_seconds": 35.05,
+      "candidate_seconds": 30.1,
+      "delta_seconds": 4.95,
+      "improvement_fraction": 0.141226819,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/imr/rank-muscler-investment-90s-samples.json",
+        "games/imr/rank-muscler-investment-90s-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "imr-muscler3-versus-rank-only",
+      "segment_id": "imr-muscler-level3-90s",
+      "game_id": "imr",
+      "goal_event": "muscler_level_3",
+      "baseline_policy": "rank-only",
+      "candidate_policy": "rank-three-muscler",
+      "baseline_seconds": null,
+      "candidate_seconds": 30.1,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/imr/rank-muscler-investment-90s-samples.json",
+        "games/imr/rank-muscler-investment-90s-probe.cjs"
       ],
       "start_state_provenance": "injected",
       "model_level": "M2",

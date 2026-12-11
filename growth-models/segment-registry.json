@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 8,
-    "policy_variants": 36,
-    "observed_goals": 30
+    "segments": 10,
+    "policy_variants": 46,
+    "observed_goals": 36
   },
   "segments": [
     {
@@ -943,6 +943,225 @@
       ]
     },
     {
+      "segment_id": "tpt-first-p11-two-prestige-25s",
+      "game_id": "tpt",
+      "version_id": "1.3.1",
+      "source_artifacts": [
+        "games/tpt/first-p11-two-prestige-samples.json",
+        "games/tpt/first-p11-two-prestige-probe.cjs"
+      ],
+      "source_sha256": {
+        "game": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
+        "layers": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+        "utils": "b445cf9285d6f236cccadbaf2970c0343f57f6358c728af6bf5ee8b1100e6cb1",
+        "mod": "f8201f134dbba44c2c67987c355f6d6813ae527cc6daa366b85a0aa43e003824",
+        "sc": "2bcc9f0dffe5c1dbebda90446ee39e36ac1e444032b83d6debe37baba573b44f",
+        "decimal": "91c8461ee0fb286545c9ba3c3b884eb471f85ce827c8a7c63fa01a07b0bb4f99"
+      },
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "original initial points/Prestige/p11 cost/buyUpg/getPointGen/doReset, reduced other layer predicates",
+      "omitted_systems": [
+        "full browser clock and updateTemp",
+        "achievement/milestone effects",
+        "other unlocked layers",
+        "side row",
+        "save/offline",
+        "original normal-play checkpoint"
+      ],
+      "scheduler": "fixed 0.5s experimental accrual, 25s; first Prestige time and p11 buy delay policies",
+      "goal_event": "second_prestige",
+      "policies": [
+        {
+          "policy_id": "first0_buy0",
+          "policy_params": {
+            "name": "first0_buy0",
+            "firstAt": 0,
+            "buyDelay": 0
+          },
+          "goal_predicate": "second source doReset(p) successful",
+          "time_to_event": {
+            "metric_value": 10,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 25,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "p11_purchase": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "points": "15",
+            "p": "1",
+            "p11": true,
+            "pointsPerSecond": "1"
+          },
+          "checkpoint_count": 14
+        },
+        {
+          "policy_id": "first0_buy2",
+          "policy_params": {
+            "name": "first0_buy2",
+            "firstAt": 0,
+            "buyDelay": 2
+          },
+          "goal_predicate": "second source doReset(p) successful",
+          "time_to_event": {
+            "metric_value": 12,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 25,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "p11_purchase": {
+              "metric_value": 2,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "points": "13",
+            "p": "1",
+            "p11": true,
+            "pointsPerSecond": "1"
+          },
+          "checkpoint_count": 14
+        },
+        {
+          "policy_id": "first0_buy5",
+          "policy_params": {
+            "name": "first0_buy5",
+            "firstAt": 0,
+            "buyDelay": 5
+          },
+          "goal_predicate": "second source doReset(p) successful",
+          "time_to_event": {
+            "metric_value": 15,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 25,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "p11_purchase": {
+              "metric_value": 5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "points": "10",
+            "p": "1",
+            "p11": true,
+            "pointsPerSecond": "1"
+          },
+          "checkpoint_count": 14
+        },
+        {
+          "policy_id": "first0_no_buy",
+          "policy_params": {
+            "name": "first0_no_buy",
+            "firstAt": 0,
+            "buyDelay": null
+          },
+          "goal_predicate": "second source doReset(p) successful",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 25,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "p11_purchase": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "policy_never_purchases_p11"
+            }
+          },
+          "final_state": {
+            "points": "0",
+            "p": "1",
+            "p11": false,
+            "pointsPerSecond": "0"
+          },
+          "checkpoint_count": 14
+        },
+        {
+          "policy_id": "first5_buy0",
+          "policy_params": {
+            "name": "first5_buy0",
+            "firstAt": 5,
+            "buyDelay": 0
+          },
+          "goal_predicate": "second source doReset(p) successful",
+          "time_to_event": {
+            "metric_value": 15,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 25,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "p11_purchase": {
+              "metric_value": 5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "points": "10",
+            "p": "1",
+            "p11": true,
+            "pointsPerSecond": "1"
+          },
+          "checkpoint_count": 14
+        }
+      ]
+    },
+    {
       "segment_id": "shark-early-level-24s",
       "game_id": "shark",
       "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
@@ -1300,6 +1519,242 @@
             "rank": "1"
           },
           "checkpoint_count": 12
+        }
+      ]
+    },
+    {
+      "segment_id": "imr-muscler-level3-90s",
+      "game_id": "imr",
+      "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+      "source_artifacts": [
+        "games/imr/rank-muscler-investment-90s-samples.json",
+        "games/imr/rank-muscler-investment-90s-probe.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "source getPlayerData/updateTemp/calc/RANKS.reset/BUILDINGS.buy with quotes.push(1) injected",
+      "omitted_systems": [
+        "original browser event timing",
+        "offline/save",
+        "rank beyond first",
+        "other Mass buildings",
+        "automation"
+      ],
+      "scheduler": "90s and 20fps, one Rank reset and at most three Muscler purchases",
+      "goal_event": "muscler_level_3",
+      "policies": [
+        {
+          "policy_id": "idle",
+          "policy_params": {
+            "policy": "idle"
+          },
+          "goal_predicate": "player.build.mass_1.amt>=3",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 90,
+          "milestones": {
+            "first_rank": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "first_muscler": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "mass_balance_crossover_vs_rank_only": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_observed_or_not_comparable_with_rank_only"
+            }
+          },
+          "final_state": {
+            "seconds": 90,
+            "mass": "179.99999999999406",
+            "mass_gain": "2",
+            "rank": "0",
+            "muscler": "0"
+          },
+          "checkpoint_count": 90
+        },
+        {
+          "policy_id": "rank-only",
+          "policy_params": {
+            "policy": "rank-only"
+          },
+          "goal_predicate": "player.build.mass_1.amt>=3",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 90,
+          "milestones": {
+            "first_rank": {
+              "metric_value": 5.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_muscler": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "mass_balance_crossover_vs_rank_only": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": true,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "seconds": 90,
+            "mass": "84.94999999999732",
+            "mass_gain": "1",
+            "rank": "1",
+            "muscler": "0"
+          },
+          "checkpoint_count": 90
+        },
+        {
+          "policy_id": "rank-one-muscler",
+          "policy_params": {
+            "policy": "rank-one-muscler"
+          },
+          "goal_predicate": "player.build.mass_1.amt>=3",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 90,
+          "milestones": {
+            "first_rank": {
+              "metric_value": 5.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_muscler": {
+              "metric_value": 15.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "mass_balance_crossover_vs_rank_only": {
+              "metric_value": 25.1,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "seconds": 90,
+            "mass": "149.89999999999577",
+            "mass_gain": "2",
+            "rank": "1",
+            "muscler": "1"
+          },
+          "checkpoint_count": 90
+        },
+        {
+          "policy_id": "rank-three-muscler",
+          "policy_params": {
+            "policy": "rank-three-muscler"
+          },
+          "goal_predicate": "player.build.mass_1.amt>=3",
+          "time_to_event": {
+            "metric_value": 30.1,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 90,
+          "milestones": {
+            "first_rank": {
+              "metric_value": 5.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_muscler": {
+              "metric_value": 15.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "mass_balance_crossover_vs_rank_only": {
+              "metric_value": 38.45,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "seconds": 90,
+            "mass": "239.69999999999487",
+            "mass_gain": "4",
+            "rank": "1",
+            "muscler": "3"
+          },
+          "checkpoint_count": 90
+        },
+        {
+          "policy_id": "rank-delayed10-three",
+          "policy_params": {
+            "policy": "rank-delayed10-three"
+          },
+          "goal_predicate": "player.build.mass_1.amt>=3",
+          "time_to_event": {
+            "metric_value": 35.05,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 90,
+          "milestones": {
+            "first_rank": {
+              "metric_value": 10,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_muscler": {
+              "metric_value": 20,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "mass_balance_crossover_vs_rank_only": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_observed_or_not_comparable_with_rank_only"
+            }
+          },
+          "final_state": {
+            "seconds": 90,
+            "mass": "219.899999999996",
+            "mass_gain": "4",
+            "rank": "1",
+            "muscler": "3"
+          },
+          "checkpoint_count": 90
         }
       ]
     },
