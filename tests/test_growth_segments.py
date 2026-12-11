@@ -117,7 +117,7 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
     def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
         self.assertEqual(growth_compare.build(self.registry), self.comparisons)
         self.assertEqual(self.comparisons["summary"], {
-            "within_segment_pairs": 29, "both_reached": 20, "unreached_pair_count": 9})
+            "within_segment_pairs": 31, "both_reached": 21, "unreached_pair_count": 10})
         self.assertFalse(self.comparisons["automatic_balance_ready"])
         self.assertFalse(self.comparisons["normal_play_verified"])
         for x in self.comparisons["comparisons"]:
