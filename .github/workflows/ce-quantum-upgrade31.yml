@@ -1,0 +1,34 @@
+name: CE first Qubit upgrade31 investment policy
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ce-quantum-upgrade31.yml'
+      - 'games/ce/quantum-upgrade31-policy-probe.cjs'
+      - 'games/ce/quantum-upgrade31-policy-summary.json'
+      - 'games/ce/quantum-upgrade31-policy-summary.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-q31:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py ce --directory ../work
+      - name: Execute original purchase and natural Qubit accrual
+        run: node games/ce/quantum-upgrade31-policy-probe.cjs --check --write | tee ce-quantum-upgrade31.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-q31-60sec-policy
+          path: |
+            ce-quantum-upgrade31.log
+            games/ce/quantum-upgrade31-policy-samples.json
+          if-no-files-found: warn
