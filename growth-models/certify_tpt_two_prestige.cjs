@@ -19,7 +19,7 @@ assert.equal(ui.source_exception.length,1);
 assert.equal(ui.source_exception[0].path,'index.html');
 assert.equal(ui.source_exception[0].pinned,'5264d5f5849befaaa4cccf1a5de4230a57934fd833dcdc1d2732ebda4bf7d4b4');
 assert.equal(ui.source_exception[0].deployed,'7b9354798edd239ec7f9e0feae73cf0e630a98e5c537382c704bcedffd3f994c');
-assert.deepEqual(ui.source_exception,pinnedUI.source_exception);
+assert.deepEqual(ui.source_exception.map(x=>({path:x.path,live_sha256:x.deployed,github_pinned_sha256:x.pinned})),pinnedUI.source_exception,'original index SHA exception mapping differs');
 assert.equal(ref.source_files_sha_checked,14);
 assert.equal(ui.original_html_vue_interface,true);
 assert.equal(ui.source_native_50ms,true);
