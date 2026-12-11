@@ -102,6 +102,7 @@ console.log('SHARK_PRESTIGE_120S_RESULT='+JSON.stringify({game_id:output.game_id
  scope:output.scope,start_state_provenance:output.start_state_provenance,model_level:output.model_level,
  normal_play_verified:false,automatic_balance_ready:false,
  summary:outcomes.map(x=>({policy:x.id,times:x.times,levelBuys:x.levelBuys,s1Buys:x.s1Buys,prestigeResets:x.prestigeResets,final:x.final}))}));
+if(process.argv.includes('--emit-json'))console.log('SHARK_NATIVE_JSON='+JSON.stringify(output));
 if(process.argv.includes('--check')){
  const stored=require('./prestige-continuation-120s-samples.json');
  assert.deepEqual(output,stored,'source-native 120s Prestige trajectories drifted');
