@@ -23,3 +23,6 @@ jobs:
         run: python tools/inventory_lineage.py --json
       - name: Verify six-game policy metric comparisons
         run: python growth-models/compare_policies.py --check
+
+      - name: Verify bounded two-goal policy frontiers
+        run: python growth-models/multi_goal_frontiers.py --check
