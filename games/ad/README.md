@@ -66,3 +66,7 @@ node games/ad/model.cjs --sensitivity | cmp - games/ad/sensitivity.json
 ## Dimension Boost·Galaxy 원본 요구/구매 조건 경계 (2026-12-11)
 
 [고정 원본 두 클래스 660개 경계 실행](../../reports/ad-boost-galaxy-native-gates-20261211.md) · [원본 JSON](boost-galaxy-native-gates-samples.json) · `NODE_PATH=../work/ad-deps/node_modules node games/ad/boost-galaxy-native-gates.cjs ../work/ad-pin --check`. 첫 Boost 요구 4차원 20개, 첫 Galaxy 8차원 80개; Boost 4회 후 8차원 요구 수량이 증가하고 Galaxy 100/800부터 Distant/Remote 수량 스케일링. NC8/EC6/IC7 등의 구매 제한을 소스 Getter VM으로 검증. 분리된 주입 상태 E2/M1이며 정상 플레이·전체 구매/리셋·M3 아님.
+
+## 원본 Boost·Galaxy 요청→리셋 함수 통합 (2026-12-11)
+
+[공식 버전 고정 Boost/Galaxy 진입·초기화 8조건](../../reports/ad-boost-galaxy-native-reset-20261211.md) · [관측 JSON](boost-galaxy-native-reset-samples.json). 원본 4차원20개 첫 Boost는 Boost1/AM10, 원본 8차원80개 첫 Galaxy는 Galaxy1/기존 Boost0/AM10으로 전이한다. Ra·NC8 차단 시 초기화 이벤트 없음. 원본 요청 및 reset 본문은 실행했지만 Currency/Dimensions.reset/도전/UI는 중립 스텁이므로 E3/M1이며 정상 게임 경과시간·전체 저장/브라우저·M3 증거는 아니다.
