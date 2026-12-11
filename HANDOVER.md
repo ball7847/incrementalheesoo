@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-11 목표 시간 기반 정책 선택 도구 (PR #48 예정)
+
+- [실용 1차 의사결정 도구](growth-models/goal_policy_selector.py), [사용/한계 보고서](reports/goal-policy-selector-20261211.md), [회귀 테스트](tests/test_goal_policy_selector.py).
+- CE CPU/Base, DD Gold 2천만/10억, Shark Lv.4/Lv.5/Prestige 관측 목표를 허용한 M2 원본 부분 증거 선택기로서, 목표 마감시간·초기 조건 코호트·명시적 스크립트 행동 예산을 입력받는다.
+- DD Fire1 서로 다른 주입 시작 상태 교차 비교 금지, null 목표는 비교 제외, 인간 입력 횟수 대신 스크립트 실행 횟수 사용 여부를 명시. 새 게임 경제 계수 생성 기능이 아님.
+- `python -m unittest discover -s tests -v` 및 `.github/workflows/python-validation.yml`에 CE/DD/Shark CLI 재현 검증을 연결. 첫 M3는 여전히 0; 이후 게임 하나의 정상 플레이 독립 참조 및 사용자 게임 `balance fit` 실제 목표 검증을 우선한다.
+
+
 ## 2026-12-11 Shark 120초 원본 성장 이어붙이기 (PR #47)
 
 - [120초 4정책 보고서](reports/shark-prestige-continuation-120s-20261211.md), [원본 스냅샷](games/shark/prestige-continuation-120s-samples.json), `node games/shark/prestige-continuation-120s-probe.cjs --check`.
