@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 11,
-    "policy_variants": 60,
-    "observed_goals": 46
+    "segments": 12,
+    "policy_variants": 65,
+    "observed_goals": 48
   },
   "segments": [
     {
@@ -1648,6 +1648,322 @@
           },
           "input_variation": true,
           "checkpoint_count": 0
+        }
+      ]
+    },
+    {
+      "segment_id": "ce-cpu-base-reserve-240s",
+      "game_id": "ce",
+      "version_id": "1.1.37-web",
+      "source_artifacts": [
+        "games/ce/cpu-base-purchase-order-samples.json",
+        "games/ce/cpu-base-purchase-order-probe.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "SHA-pinned fresh CE original calcAll, shopBuy(0,5) and calcShopCost with controlled 33ms Memory/Mine scheduler",
+      "omitted_systems": [
+        "full source browser event loop",
+        "manual programme optimization",
+        "Reboot/Quantum",
+        "save/offline",
+        "human purchase timing"
+      ],
+      "scheduler": "33ms per original calcAll, controlled Memory/Mine policy; reserve Money for first unbought CPU or Base item",
+      "goal_event": "first_cpu_and_base_both_purchased",
+      "policies": [
+        {
+          "policy_id": "cpu-first",
+          "policy_params": {
+            "order": [
+              5,
+              0
+            ],
+            "reserveFundsForFirstUnbought": true
+          },
+          "goal_predicate": "first CPU and first Base purchased",
+          "time_to_event": {
+            "metric_value": 136.983,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 240,
+          "milestones": {
+            "first_cpu": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_base": {
+              "metric_value": 136.983,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_affordable": {
+              "metric_value": 136.983,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "elapsed_ms": 239976,
+            "money": "0.4326745",
+            "number": "63",
+            "digits": "6",
+            "cpu_level": 1,
+            "base_level": 1,
+            "active_program": 1,
+            "money_per_second": "0.0042"
+          },
+          "checkpoint_count": 49,
+          "purchases": {
+            "cpu": 1,
+            "base": 1
+          }
+        },
+        {
+          "policy_id": "base-first",
+          "policy_params": {
+            "order": [
+              0,
+              5
+            ],
+            "reserveFundsForFirstUnbought": true
+          },
+          "goal_predicate": "first CPU and first Base purchased",
+          "time_to_event": {
+            "metric_value": 144.111,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 240,
+          "milestones": {
+            "first_cpu": {
+              "metric_value": 144.111,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_base": {
+              "metric_value": 134.574,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_affordable": {
+              "metric_value": 134.574,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "elapsed_ms": 239976,
+            "money": "0.4026676",
+            "number": "63",
+            "digits": "6",
+            "cpu_level": 1,
+            "base_level": 1,
+            "active_program": 1,
+            "money_per_second": "0.0042"
+          },
+          "checkpoint_count": 49,
+          "purchases": {
+            "cpu": 1,
+            "base": 1
+          }
+        },
+        {
+          "policy_id": "cpu-only",
+          "policy_params": {
+            "order": [
+              5
+            ],
+            "reserveFundsForFirstUnbought": true
+          },
+          "goal_predicate": "first CPU and first Base purchased",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 240,
+          "milestones": {
+            "first_cpu": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_base": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_affordable": {
+              "metric_value": 136.983,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "elapsed_ms": 239976,
+            "money": "0.4626745",
+            "number": "63",
+            "digits": "6",
+            "cpu_level": 1,
+            "base_level": 0,
+            "active_program": 1,
+            "money_per_second": "0.0042"
+          },
+          "checkpoint_count": 49,
+          "purchases": {
+            "cpu": 1,
+            "base": 0
+          }
+        },
+        {
+          "policy_id": "base-only",
+          "policy_params": {
+            "order": [
+              0
+            ],
+            "reserveFundsForFirstUnbought": true
+          },
+          "goal_predicate": "first CPU and first Base purchased",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 240,
+          "milestones": {
+            "first_cpu": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "first_base": {
+              "metric_value": 134.574,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_affordable": {
+              "metric_value": 134.574,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "elapsed_ms": 239976,
+            "money": "0.2213511",
+            "number": "63",
+            "digits": "6",
+            "cpu_level": 0,
+            "base_level": 1,
+            "active_program": 1,
+            "money_per_second": "0.0021"
+          },
+          "checkpoint_count": 49,
+          "purchases": {
+            "cpu": 0,
+            "base": 1
+          }
+        },
+        {
+          "policy_id": "no-buy",
+          "policy_params": {
+            "order": [],
+            "reserveFundsForFirstUnbought": true
+          },
+          "goal_predicate": "first CPU and first Base purchased",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 240,
+          "milestones": {
+            "first_cpu": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "first_base": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_affordable": {
+              "metric_value": 134.574,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "elapsed_ms": 239976,
+            "money": "0.2513511",
+            "number": "63",
+            "digits": "6",
+            "cpu_level": 0,
+            "base_level": 0,
+            "active_program": 1,
+            "money_per_second": "0.0021"
+          },
+          "checkpoint_count": 49,
+          "purchases": {
+            "cpu": 0,
+            "base": 0
+          }
         }
       ]
     },
