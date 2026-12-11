@@ -23,6 +23,7 @@ const dd1=data('games/dd/gold-fire-dragon-policy-samples.json');
 const dd2=data('games/dd/adult-dragon-savings-samples.json');
 const ce=data('games/ce/sensitivity.json');
 const shark=data('games/shark/simulation.json');
+const shark42=data('games/shark/early-s1-extended-samples.json');
 const imr=data('games/imr/simulation.json');
 const ad=data('games/ad/sensitivity.json');
 const tptSim=require('../games/tpt/simulate.cjs');
@@ -99,6 +100,24 @@ const models=[
       first_s1:metric(s.events.find(e=>e.kind==='s1')?.seconds??null,'game_seconds')},
     final_state:s.points[s.points.length-1],checkpoint_count:s.points.length
    }))},
+ {segment_id:'shark-s1-investment-42s',game_id:'shark',version_id:shark42.version_id,
+  source_artifacts:['games/shark/early-s1-extended-samples.json','games/shark/early-s1-extended-probe.cjs'],
+  source_sha256:null,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
+  original_execution_scope:'pinned original getPlayerData, updateTemp/calc, Shark and s1 purchase at 30FPS',
+  omitted_systems:['real user response time','first Prestige','Core','other upgrade strategies','offline and save/load'],
+  scheduler:'42 seconds at 30fps, level purchase before optional s1 purchase, no automatic full-game progression',
+  goal_event:'shark_level_3',
+  policies:shark42.summary.map(r=>policy(r.strategy,{strategy:r.strategy},
+   'first Shark level3 purchase',r.first_level3,42,{
+    milestones:{first_s1:metric(r.first_s1,'game_seconds',r.first_s1===null?'policy_did_not_buy_s1':null)},
+    fish_balance_crossover_against_level_only:r.strategy==='level-only'
+     ? {metric_value:null,unit:'game_seconds',not_applicable:true,missing_reason:null}
+     : metric(r.fish_balance_crossover_against_level_only_seconds,'game_seconds',
+       'not_observed_within_42_seconds'),
+    final_state:r.final,checkpoint_count:42,
+    actions:{shark_level_purchases:r.level_purchase_count,s1_purchases:r.s1_purchase_count}
+   }))},
  {segment_id:'imr-first-rank-60s',game_id:'imr',version_id:imr.version_id,
   source_artifacts:['games/imr/simulation.json'],source_sha256:null,
   evidence_level:'E2',model_level:'M2',start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
@@ -123,9 +142,9 @@ const models=[
    'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
     final_state:r.final,checkpoint_count:0,input_variation:true}))}
 ];
-assert.equal(models.length,7);
+assert.equal(models.length,8);
 const policies=models.reduce((n,s)=>n+s.policies.length,0);
-assert.equal(policies,8+4+4+3+3+2+9);
+assert.equal(policies,8+4+4+3+3+3+2+9);
 for(const m of models){
  assert.ok(m.policies.length>=2);
  assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));
@@ -135,7 +154,7 @@ for(const m of models){
   if(p.time_to_event.metric_value!==null)assert.ok(p.time_to_event.metric_value<=p.observation_horizon_seconds);
  }
 }
-const output={schema_version:'1.0.0',scope:'legacy partial experiment metadata and measurement normalization; NOT fresh source game execution',
+const output={schema_version:'1.0.0',scope:'source bounded partial policy metadata and metric normalization; not independently validated normal browser gameplay',
  model_assertions:{normal_play_verified:0,independent_reference_crosschecked:0,automatic_balance_ready:0},
  counts:{game_ids:new Set(models.map(m=>m.game_id)).size,segments:models.length,policy_variants:policies,
   observed_goals:models.reduce((n,m)=>n+m.policies.filter(p=>p.time_to_event.metric_value!==null).length,0)},
