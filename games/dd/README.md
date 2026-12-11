@@ -83,3 +83,9 @@ node --expose-internals games/dd/test.cjs
 ## 성체 Dragon 이후 16시간 Fire 투자·Stage3 접근 (2026-12-11)
 
 [공식 고정 원본 함수 16시간·4정책/128개 체크포인트](../../reports/dd-stage3-16h-native-20261211.md) · [원본 관측 고정 JSON](stage3-long-horizon-samples.json) · `node --expose-internals games/dd/stage3-long-horizon-probe.cjs --check`. 기존 4시간 원본 32개 겹침 체크포인트와 구매 이벤트 동일성 검증. Fire1 보유+Fire2/4/5 정책 Gold 3833.7억/16시간, Stage3 Gold1조 미도달. 주입 이전 상태와 전체 UI/Alchemy 제외, M2 및 자동 밸런스 불가 유지.
+
+## 원본 Stage3 실제 구매 48시간 정책 (2026-12-11)
+
+[Stage2 이후 48시간 고정 원본 구매·생산 전이](../../reports/dd-stage3-48h-native-20261211.md) · [관측 JSON](stage3-48h-native-samples.json) · `node --expose-internals games/dd/stage3-48h-native-probe.cjs --check`. 기존 Stage2 16시간 결과 32개 체크포인트·이벤트 재현, Fire1 보유+2/4/5 정책에서 **119,709초에 Stage3 진입**, Gold 1조 차감 후 Gold 약102,912; 48시간 종료 Stage3과 Gold 약1.2724조 확인. 이전 4시간 축소 종료 상태 주입·Alchemy/전체 원본 루프 제외로 M2 유지.
+
+
