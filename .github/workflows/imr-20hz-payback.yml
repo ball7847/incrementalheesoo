@@ -1,0 +1,26 @@
+name: IMR source-native 20Hz exact Muscler payback matrix
+on:
+  pull_request:
+    paths:
+      - 'games/imr/muscler-20hz-payback*'
+      - '.github/workflows/imr-20hz-payback.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/imr/muscler-20hz-payback*'
+      - '.github/workflows/imr-20hz-payback.yml'
+  workflow_dispatch:
+jobs:
+  source-payback-five-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py imr --directory ../work
+      - run: node games/imr/muscler-20hz-payback-probe.cjs
