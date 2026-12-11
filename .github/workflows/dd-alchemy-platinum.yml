@@ -1,0 +1,30 @@
+name: DD native Alchemy and Platinum boundaries
+on:
+  pull_request:
+    paths:
+      - 'games/dd/alchemy-platinum-native-boundaries-probe.cjs'
+      - '.github/workflows/dd-alchemy-platinum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-boundaries:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch hash-pinned DD source
+        run: python tools/fetch_evidence.py dd --directory ../work
+      - name: Execute original Alchemy and Platinum boundary operations
+        run: node --expose-internals games/dd/alchemy-platinum-native-boundaries-probe.cjs | tee dd-alchemy-platinum-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dd-alchemy-platinum-boundaries
+          path: dd-alchemy-platinum-result.json
+          if-no-files-found: warn
