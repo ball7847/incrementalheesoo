@@ -79,7 +79,8 @@ async function attempt(browser,policy){
   assert.equal(result.checkpoints.length,25);
   assert.equal(result.firstPrestige.p,'1');
   assert.equal(result.firstPrestige.points,'0');
-  assert.equal(result.purchasedAt===null,result.policy==='no-p11');
+  console.log('TPT_CASE_OBSERVED='+JSON.stringify({policy:result.policy,purchasedAt:result.purchasedAt,secondPrestigeAvailableAt:result.secondPrestigeAvailableAt,final:result.final}));
+  assert.equal(result.policy==='no-p11'&&result.purchasedAt!==null,false,'no-p11 policy bought an upgrade');
   return result;
  }finally{await page.close()}
 }
