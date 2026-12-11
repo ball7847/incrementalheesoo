@@ -112,6 +112,12 @@ async function run(browser,hz){
   const result={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',browserVersion:browser.version(),scope:'fresh official HTML and original loop, synthetic integer-ms clock and DOM click policy, 320s prefix',model_level:'M2',automatic_balance_ready:false,normal_play_verified:false,reference,nativeCadence,comparison};
   fs.writeFileSync('shark-browser-reference-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('SHARK_BROWSER_REFERENCE_SUMMARY='+JSON.stringify({comparison,reference:{firstS2:reference.firstS2,firstLevel5:reference.firstLevel5,final:reference.final,actions:reference.actions},nativeCadence:{firstS2:nativeCadence.firstS2,firstLevel5:nativeCadence.firstLevel5,final:nativeCadence.final,actions:nativeCadence.actions}}));
-  // A mismatch is a diagnostic outcome, not a certification or silent tolerance change.
+  assert.equal(comparison.withinExistingTolerance,true,'independent browser differs from pinned 10Hz source-VM fixture');
+  assert.equal(reference.firstS2,188.2);
+  assert.equal(nativeCadence.firstS2,188.2);
+  assert.deepEqual(reference.actions,nativeCadence.actions,'30Hz action budget diverged');
+  for(const key of ['sharkLevel','s1','s2','s3','prestigeReady']) assert.equal(reference.final[key],nativeCadence.final[key],key+' differs by cadence');
+  for(const key of ['fish','totalFish','fishRate']) assert.ok(rel(nativeCadence.final[key],reference.final[key])<=1e-8,key+' cadence mismatch');
+  console.log('SHARK_BROWSER_INDEPENDENT_REFERENCE_OK');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
