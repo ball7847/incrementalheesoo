@@ -50,8 +50,7 @@ function experiment(){
     if(prestigeResets===1)times.firstPrestige=t;else times.secondPrestige=t;
     emit('prestige',t,{gained,shardsBefore:prior,shardsAfter:player.prestige.shards.toString(),
       totalFishAfter:player.total_fish.toString(),levelAfter:player.shark_level.toString()});
-    assert.equal(player.total_fish.eq(0),true);
-    assert.equal(player.shark_level.eq(0),true);
+    if(!player.total_fish.eq(0)||!player.shark_level.eq(0))throw Error('native Prestige reset did not clear Fish progress');
    }
   }
   if(tick===42*FPS || tick% (10*FPS)===0 || tick===horizon*FPS){
