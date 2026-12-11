@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-11 Shark 120초 원본 성장 이어붙이기 (PR #47)
+
+- [120초 4정책 보고서](reports/shark-prestige-continuation-120s-20261211.md), [원본 스냅샷](games/shark/prestige-continuation-120s-samples.json), `node games/shark/prestige-continuation-120s-probe.cjs --check`.
+- 원본 42초와 일치 검증 후 Shark Lv.5는 s1 반복 정책 두 개에서만 93.4666667초 관측. 레벨만/1회 s1 정책은 120초 미도달. Prestige 누적 Fish 1e36 조건은 **네 정책 모두 미도달**(모든 리셋 0회).
+- 240초 최초 시도는 Node VM 실행 제한 210,000ms 초과로 **실패**. 120초 실행은 기존 원본 CI에서 성공했고 스냅샷을 고정한 뒤 --check 강제. 장기 원본 VM 비용이 크므로 다음은 중간 상태를 **원본에서 검증한 단위로 연결**하고 정책·첫 Prestige 해금까지 선행 연구/업그레이드를 포함하라.
+- 현재 포트폴리오 13구간·69정책(50 도달,19 미도달)·동일 이벤트 31쌍(21 양쪽 도달,10 한쪽 이상 미도달). 신규 M3/E4/자동 밸런스 승격 없음.
+
+
 ## 2026-12-11 다중 목표 정책 경계 추가
 
 - [CE/DD 2목표 Pareto 보고서](reports/multi-goal-policy-frontiers-20261211.md), [고정 결과](growth-models/multi-goal-frontiers.json), `python growth-models/multi_goal_frontiers.py --check`를 사용한다.
