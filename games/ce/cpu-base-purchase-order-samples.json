@@ -7,7 +7,7 @@
   "scheduler": {
     "step_ms": 33,
     "horizon_ms": 240000,
-    "policy_decision": "if initial Number cap, switch to Memory when available; otherwise Mine; purchase at most one CPU and one Base in fixed policy order"
+    "policy_decision": "if initial Number cap, switch to Memory when available; otherwise Mine; reserve funds for first unbought item in policy ordering, then next item; one each"
   },
   "included_actions": [
     "original game calcAll",
@@ -40,8 +40,8 @@
         "base": 1
       },
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4118845",
+        "elapsed_ms": 239976,
+        "money": "0.4326745",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -55,17 +55,17 @@
       "first": {
         "numberCap": 1023,
         "cpuAffordable": 129822,
-        "baseAffordable": 136983,
-        "cpuBought": 129822,
-        "baseBought": 136983
+        "baseAffordable": 134574,
+        "cpuBought": 144111,
+        "baseBought": 134574
       },
       "buys": {
         "cpu": 1,
         "base": 1
       },
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4118845",
+        "elapsed_ms": 239976,
+        "money": "0.4026676",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -88,8 +88,8 @@
         "base": 0
       },
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4418845",
+        "elapsed_ms": 239976,
+        "money": "0.4626745",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -112,8 +112,8 @@
         "base": 1
       },
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.2109561",
+        "elapsed_ms": 239976,
+        "money": "0.2213511",
         "number": "63",
         "digits": "6",
         "cpu_level": 0,
@@ -136,8 +136,8 @@
         "base": 0
       },
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.2409561",
+        "elapsed_ms": 239976,
+        "money": "0.2513511",
         "number": "63",
         "digits": "6",
         "cpu_level": 0,
@@ -665,11 +665,21 @@
           "base_level": 1,
           "active_program": 1,
           "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 239976,
+          "money": "0.4326745",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
         }
       ],
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4118845",
+        "elapsed_ms": 239976,
+        "money": "0.4326745",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -687,9 +697,9 @@
       "first": {
         "numberCap": 1023,
         "cpuAffordable": 129822,
-        "baseAffordable": 136983,
-        "cpuBought": 129822,
-        "baseBought": 136983
+        "baseAffordable": 134574,
+        "cpuBought": 144111,
+        "baseBought": 134574
       },
       "buys": {
         "cpu": 1,
@@ -697,22 +707,22 @@
       },
       "events": [
         {
-          "at_ms": 129822,
-          "name": "shopBuy",
-          "item": "cpu",
-          "from_level": 0,
-          "to_level": 1,
-          "money_before": "0.0200277",
-          "money_after": "0.0000277"
-        },
-        {
-          "at_ms": 136983,
+          "at_ms": 134574,
           "name": "shopBuy",
           "item": "base",
           "from_level": 0,
           "to_level": 1,
-          "money_before": "0.0301039",
-          "money_after": "0.0001039"
+          "money_before": "0.0300069",
+          "money_after": "0.0000069"
+        },
+        {
+          "at_ms": 144111,
+          "name": "shopBuy",
+          "item": "cpu",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0200346",
+          "money_after": "0.0000346"
         }
       ],
       "checkpoints": [
@@ -978,37 +988,37 @@
         },
         {
           "elapsed_ms": 130020,
-          "money": "0.0008593",
+          "money": "0.0204435",
           "number": "63",
           "digits": "6",
-          "cpu_level": 1,
+          "cpu_level": 0,
           "base_level": 0,
           "active_program": 1,
-          "money_per_second": "0.0042"
+          "money_per_second": "0.0021"
         },
         {
           "elapsed_ms": 135003,
-          "money": "0.0217879",
+          "money": "0.0009078",
           "number": "63",
           "digits": "6",
-          "cpu_level": 1,
-          "base_level": 0,
+          "cpu_level": 0,
+          "base_level": 1,
           "active_program": 1,
-          "money_per_second": "0.0042"
+          "money_per_second": "0.0021"
         },
         {
           "elapsed_ms": 140019,
-          "money": "0.0128551",
+          "money": "0.0114414",
           "number": "63",
           "digits": "6",
-          "cpu_level": 1,
+          "cpu_level": 0,
           "base_level": 1,
           "active_program": 1,
-          "money_per_second": "0.0042"
+          "money_per_second": "0.0021"
         },
         {
           "elapsed_ms": 145002,
-          "money": "0.0337837",
+          "money": "0.0037768",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1018,7 +1028,7 @@
         },
         {
           "elapsed_ms": 150018,
-          "money": "0.0548509",
+          "money": "0.024844",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1028,7 +1038,7 @@
         },
         {
           "elapsed_ms": 155001,
-          "money": "0.0757795",
+          "money": "0.0457726",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1038,7 +1048,7 @@
         },
         {
           "elapsed_ms": 160017,
-          "money": "0.0968467",
+          "money": "0.0668398",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1048,7 +1058,7 @@
         },
         {
           "elapsed_ms": 165000,
-          "money": "0.1177753",
+          "money": "0.0877684",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1058,7 +1068,7 @@
         },
         {
           "elapsed_ms": 170016,
-          "money": "0.1388425",
+          "money": "0.1088356",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1068,7 +1078,7 @@
         },
         {
           "elapsed_ms": 175032,
-          "money": "0.1599097",
+          "money": "0.1299028",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1078,7 +1088,7 @@
         },
         {
           "elapsed_ms": 180015,
-          "money": "0.1808383",
+          "money": "0.1508314",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1088,7 +1098,7 @@
         },
         {
           "elapsed_ms": 185031,
-          "money": "0.2019055",
+          "money": "0.1718986",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1098,7 +1108,7 @@
         },
         {
           "elapsed_ms": 190014,
-          "money": "0.2228341",
+          "money": "0.1928272",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1108,7 +1118,7 @@
         },
         {
           "elapsed_ms": 195030,
-          "money": "0.2439013",
+          "money": "0.2138944",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1118,7 +1128,7 @@
         },
         {
           "elapsed_ms": 200013,
-          "money": "0.2648299",
+          "money": "0.234823",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1128,7 +1138,7 @@
         },
         {
           "elapsed_ms": 205029,
-          "money": "0.2858971",
+          "money": "0.2558902",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1138,7 +1148,7 @@
         },
         {
           "elapsed_ms": 210012,
-          "money": "0.3068257",
+          "money": "0.2768188",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1148,7 +1158,7 @@
         },
         {
           "elapsed_ms": 215028,
-          "money": "0.3278929",
+          "money": "0.297886",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1158,7 +1168,7 @@
         },
         {
           "elapsed_ms": 220011,
-          "money": "0.3488215",
+          "money": "0.3188146",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1168,7 +1178,7 @@
         },
         {
           "elapsed_ms": 225027,
-          "money": "0.3698887",
+          "money": "0.3398818",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1178,7 +1188,7 @@
         },
         {
           "elapsed_ms": 230010,
-          "money": "0.3908173",
+          "money": "0.3608104",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1188,7 +1198,17 @@
         },
         {
           "elapsed_ms": 235026,
-          "money": "0.4118845",
+          "money": "0.3818776",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 239976,
+          "money": "0.4026676",
           "number": "63",
           "digits": "6",
           "cpu_level": 1,
@@ -1198,8 +1218,8 @@
         }
       ],
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4118845",
+        "elapsed_ms": 239976,
+        "money": "0.4026676",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -1715,11 +1735,21 @@
           "base_level": 0,
           "active_program": 1,
           "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 239976,
+          "money": "0.4626745",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
         }
       ],
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.4418845",
+        "elapsed_ms": 239976,
+        "money": "0.4626745",
         "number": "63",
         "digits": "6",
         "cpu_level": 1,
@@ -2235,11 +2265,21 @@
           "base_level": 1,
           "active_program": 1,
           "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 239976,
+          "money": "0.2213511",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
         }
       ],
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.2109561",
+        "elapsed_ms": 239976,
+        "money": "0.2213511",
         "number": "63",
         "digits": "6",
         "cpu_level": 0,
@@ -2743,11 +2783,21 @@
           "base_level": 0,
           "active_program": 1,
           "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 239976,
+          "money": "0.2513511",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
         }
       ],
       "final": {
-        "elapsed_ms": 235026,
-        "money": "0.2409561",
+        "elapsed_ms": 239976,
+        "money": "0.2513511",
         "number": "63",
         "digits": "6",
         "cpu_level": 0,
