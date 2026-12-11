@@ -61,3 +61,8 @@ CPU-first 구간에서 생산 +10%와 비용 −10%의 결합이 첫 CPU 구매�
 
 [Money×Research Point×업그레이드36 총 128개 조건부 획득 함수 결과](../../reports/ce-quantum-two-currency-gates-20261211.md) · [고정 원본 JSON](quantum-two-currency-gates-samples.json) · `node games/ce/quantum-two-currency-gates.cjs --check`. 각각 64개 경우 중 20개에서 Lab 획득 가능, 1e120 Money + 1e13 RP는 업그레이드36 미보유1/보유3 Lab. 재화 주입 상태 E2/M1, 실제 Quantum 리셋·RP 수급 정상 경로/자동 밸런스 근거는 아님.
 
+
+## 원본 Quantum 행동 보상 vs 단독 초기화 (2026-12-11)
+
+[조건부 Money·RP 주입 상태에서 실제 quantum()/quantumReset() 대조](../../reports/ce-quantum-native-reset-20261211.md) · [4정책 전후 JSON](quantum-native-reset-samples.json) · `node games/ce/quantum-native-reset-probe.cjs --check`. `quantumReset()`만 호출하면 Money/RP 초기화·Lab0, 같은 재화에서 `quantum()`은 Lab1, q36+더 높은 기준에서 Lab3 지급. 정상 성장/플레이 도달은 미검증 M2/E3.
+
