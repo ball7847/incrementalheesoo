@@ -5,6 +5,7 @@ on:
       - 'games/ce/quantum-accrual-probe.cjs'
       - '.github/workflows/ce-quantum-accrual.yml'
       - 'games/ce/quantum-accrual-samples.json'
+      - 'games/ce/quantum-accrual-summary.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
       - name: Fetch immutable CE source
         run: python tools/fetch_evidence.py ce --directory ../work
       - name: Measure native Quantum progress (10/30Hz)
-        run: node games/ce/quantum-accrual-probe.cjs --write | tee ce-quantum-accrual.log
+        run: node games/ce/quantum-accrual-probe.cjs --check --write | tee ce-quantum-accrual.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
