@@ -83,3 +83,7 @@ node --expose-internals games/tpt/test.cjs
 ## 최초 Prestige→p11 시계 간격 민감도 (2026-12-11)
 
 [고정 원본 p11 경로 5정책 × 0.05/0.1/0.5초 = 15개 재실행](../../reports/tpt-p11-clock-sensitivity-20261211.md). 0.05/0.5초는 두 번째 P 10/12/15초, 0.1초는 10.1/12.1/15.1초(미구매는 미도달). [원본 결과 JSON](first-p11-clock-sensitivity-samples.json) · `node --expose-internals games/tpt/first-p11-clock-sensitivity-probe.cjs --check`. 가상 스케줄러의 수치 민감도 실험이며 브라우저/M3 인증 아님.
+
+## p11 첫 반복 Prestige 0.1초 지연의 Decimal 원인 (2026-12-11)
+
+[원본 `break_eternity.js`로 직접 재현한 생산 적립/경계 판정](../../reports/tpt-p11-decimal-grid-boundary-20261211.md) · [관측 JSON](p11-decimal-grid-boundary-samples.json). 기본 1 Point/s·요구량10에서 0.1초×100틱 적립 결과가 `9.99999999999998`이라 구매 판정은 101틱/10.1초에 통과; 0.05초×200틱은 10.000000000000007, 0.5초×20틱은 10. 별도 UI/전체 성장 경로 없는 E2/M1 수치 경계 근거다.
