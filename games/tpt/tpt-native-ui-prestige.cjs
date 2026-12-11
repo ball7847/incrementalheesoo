@@ -107,7 +107,8 @@ async function original(browser,policy){
    original_html_vue_interface:true,source_native_50ms:true,normal_human_play_verified:false,automatic_balance_ready:false,
    model_level:'M3-candidate',scope:'fresh official P tree click+Prestige UI click+p11 Begin UI buy+second Prestige UI click',policies};
   const frozen=path.join(__dirname,'tpt-native-ui-two-prestige-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'mandatory source UI reference missing');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(expected.source_commit,commit);
    for(let i=0;i<policies.length;i++){
