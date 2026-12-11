@@ -1,0 +1,60 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "first_party_files_checked": 14,
+  "source_matches_live": 13,
+  "source_live_mismatch": [
+    {
+      "path": "index.html",
+      "live_sha256": "7b9354798edd239ec7f9e0feae73cf0e630a98e5c537382c704bcedffd3f994c",
+      "github_pinned_sha256": "5264d5f5849befaaa4cccf1a5de4230a57934fd833dcdc1d2732ebda4bf7d4b4"
+    }
+  ],
+  "reference": "original Chromium, native 50ms scheduler, native doReset and buyUpg, fresh 10 Points",
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "horizon_seconds": 25,
+  "policies": [
+    {
+      "policy": "first0-buy0",
+      "purchasedAt": 0,
+      "secondPrestigeAvailableAt": 10.05,
+      "final": {
+        "seconds": 25,
+        "points": "25.00000000000022",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "canReset": true
+      }
+    },
+    {
+      "policy": "first0-buy2",
+      "purchasedAt": 2,
+      "secondPrestigeAvailableAt": 12.05,
+      "final": {
+        "seconds": 25,
+        "points": "23.000000000000192",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "canReset": true
+      }
+    },
+    {
+      "policy": "first0-no-p11",
+      "purchasedAt": null,
+      "secondPrestigeAvailableAt": null,
+      "final": {
+        "seconds": 25,
+        "points": "0",
+        "p": "1",
+        "p11": false,
+        "rate": "0",
+        "canReset": false
+      }
+    }
+  ]
+}
