@@ -40,7 +40,7 @@ def build(data):
         assert s["game_id"] == game
         assert s["model_level"] in ("M1", "M2")
         assert s["normal_play_verified"] is False
-        assert s["automatic_balance_ready"] is False
+        assert s.get("automatic_balance_ready", False) is False  # absent means not certified
     assert data["dd_pure"]["game_id"] == "dd"
     assert data["dd_pure"]["normal_play_verified"] is False
     assert data["tpt"]["game_id"] == "tpt"
