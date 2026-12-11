@@ -25,4 +25,4 @@ jobs:
       - name: Fetch source SHA pinned IMR
         run: python tools/fetch_evidence.py imr --directory ../work
       - name: Replay original VM 20Hz for seven 180s policies
-        run: node games/imr/rank-muscler-investment-180s-probe.cjs
+        run: node games/imr/rank-muscler-investment-180s-probe.cjs --check
