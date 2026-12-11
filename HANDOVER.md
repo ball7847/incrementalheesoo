@@ -184,3 +184,8 @@ python -m unittest discover -s tests -v
 - [6게임 7개 구간·33 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 11쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 27개·미도달/미관측 6개, 11 비교 중 9개 양쪽 관측. **기존 모의/원본 일부 실행 자료만 재분류**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
 - `node --expose-internals growth-models/build_registry.cjs --check`는 TPT 고정 원본 Decimal 캐시가 있는 원본 검증 CI에서 실행하고 `python growth-models/compare_policies.py --check`는 Python CI에서도 재실행한다. 규격·검증 [완료 조건](docs/growth-model-first-mining.md#8-산출물-구조-및-완료-기준-definition-of-done)을 준수한다.
 - **다음 우선순위:** TPT 첫 프레스티지 `rowReset` 연쇄 전체 필드, DD Gold/Fire/Dragon Stage2 이후 정확한 중앙 생산식, CE/Shark/IMR/AD의 목표 이후 실제 연속 구간 확보. 기계 판독 정책 개수 증가 자체를 목적화하지 말 것.
+
+## TPT 8계층 실제 원본 초기화 연쇄 실행 (2026-12-11)
+
+- [E3 부분 통합 증거 24개](reports/tpt-early-integrated-rowreset-20261211.md) · [코드](games/tpt/early-integrated-rowreset-probe.cjs) · [고정 JSON](games/tpt/early-integrated-rowreset-samples.json). 초기 p/b/g/t/e/s/sb/sg의 원본 `startData`/`doReset`, 실제 `rowReset`/`layerDataReset`/`resetBuyables`, utils 초기화와 mod 항상보존 배열을 결합. 72/192/162회 호출. 본 테스트는 정상 도달 시각이나 원본 `doReset`의 지급·진입 조건은 실행하지 않음.
+- TPT 다음 최소 완결 작업: **원본 정상 `doReset`과 `canReset`·프레스티지 gain → 점수 생산 시간 진행 → 실제 리셋 전후 회복 기준**을 한 구간에서 결합하고 최초 목표시간을 원본과 대조. M3 승격은 정상 진행·원본 참조 대조 후 검토.
