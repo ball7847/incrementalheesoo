@@ -1,5 +1,19 @@
 # 마이닝 진행표
 
+## 2026-12-11 원본 성장·리셋 인과 분석 및 6게임 설계 인덱스 (현재 재개 지점)
+
+- **병합 완료**: [IMR 20Hz 실제 잔액 회수 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61), [CE Quantum→Qubit/s PR #62](https://github.com/ball7847/incrementalheesoo/pull/62), [DD Stage3 구매/보류·순수 배율 PR #63](https://github.com/ball7847/incrementalheesoo/pull/63), [AD Boost·Galaxy 원본 요청/리셋 PR #64](https://github.com/ball7847/incrementalheesoo/pull/64), [TPT Decimal 임계 한 틱 지연 PR #65](https://github.com/ball7847/incrementalheesoo/pull/65). 각 병합은 해당 HEAD 전체 CI 검증 후 수행.
+- **6게임 공통 설계 패턴**: [PR #66](https://github.com/ball7847/incrementalheesoo/pull/66)의 [기계 판독 인덱스](growth-models/design-pattern-evidence.json)와 [사용 지침](reports/cross-game-design-patterns-20261211.md). `python growth-models/build_design_pattern_index.py --check`, `python -m unittest discover -s tests -p test_design_pattern_index.py -v`. PR #66의 실제 병합 여부는 GitHub에서 확인하고 인수인계 상태를 갱신해야 한다.
+- **Shark**: p1 첫 투자 대비 저축의 다음 Prestige는 1238.3초 vs 3052.4초(주기 약59.43% 단축). [원본 회복 실험](reports/shark-prestige-native-recovery-20261211.md).
+- **CE**: 조건부 `quantum()` 지급 Lab1/3에서 Qubit/s 7.2 vs 19363.21647(약2689.34배). 같은 Lab을 고정하면 Quantum36 직접 Qubit/s 효과는 1배. [원본 보상·함수 실행](reports/ce-quantum-postreset-speed-20261211.md).
+- **DD**: [Stage3 보류 대조](reports/dd-stage3-suffix-counterfactual-20261211.md), 순수 단계 변수 Fire/s 정확히100배, 추가 3600초 투자 연쇄를 포함한 Fire/s는 약101.275배, Gold 잔액은 구매 보류 시 약9941.11억 높음. 이전 부분 모델 체크포인트 복원 M2, 순수 단계 함수는 E2/M1.
+- **IMR**: [20Hz 정책 5개](reports/imr-muscler-20hz-payback-20261211.md)의 최고 Mass 잔액 정책은 시간에 따라 0→1→2→3→5회로 역전, 3회 대비 5회 구매 완결 이후 첫 회수는85.80초. 정상 브라우저·모든 정책의 최적성 증명 아님.
+- **TPT**: [원본 Decimal 반복 적립](reports/tpt-p11-decimal-grid-boundary-20261211.md)에서 0.1초×100회 = 9.99999999999998 Points, 요구량10 미충족→101틱에 둘째 P. 0.05/0.5초 조건의 10초 도달과 교차 대조.
+- **AD**: [원본 `requestDimensionBoost/requestGalaxyReset` 및 `softReset/galaxyReset` 일부 결합](reports/ad-boost-galaxy-native-reset-20261211.md). 첫 Boost 4차원20개, Galaxy 8차원80개, Galaxy가 기존 Boost4→0; 외부 `AntimatterDimensions.reset`·Currency는 중립 스텁.
+- **수준/개수**: 기존 6게임·14구간·72정책·34쌍·정규화2551·수식47은 유지. 이 뒤의 추가 원본 함수/부분 VM 실험 및 6개 파생 패턴을 중복 합산하지 않는다. 독립 정상 브라우저/원본 참조 성장 경로 **M3=0**, 엄격한 자동 밸런싱 적격 **0** 유지.
+- **다음 최우선**: (1) 게임 1개 초기부터 독립 정상 브라우저 참조를 확보해 M3 필요조건 충족, (2) CE Reboot/RP 실제 조달→Quantum, (3) DD Alchemy/Platinum 정상 경로, (4) AD 차원1~8 구매→Boost/Galaxy 실제 시간, (5) TPT UI/전체 tick과 p11 0.1초 경계 대조. E2/E3 격리 함수 호출을 정상 성장 시간으로 승격하지 않는다.
+
+
 ## 2026-12-11 DD Stage3 구매 대비 보류 (PR #63)
 
 - [DD 원본 48시간 Stage3 경로 118800초 체크포인트에서 3600초 재생](reports/dd-stage3-suffix-counterfactual-20261211.md) · [고정 결과](games/dd/stage3-suffix-counterfactual-samples.json) · `node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check`.
@@ -17,7 +31,7 @@
 - [CE 실제 Quantum 보상/리셋 원본 호출](reports/ce-quantum-native-reset-20261211.md): [PR #59](https://github.com/ball7847/incrementalheesoo/pull/59) 병합. 원본 `quantumReset()`은 Money·RP만 0, Lab0. 실제 `quantum()`은 Lab1/3 지급하고 재화 초기화, 보유 q36 보존. 주입 정상조건 E3/M2, 실제 도달 시간 미검증.
 - [원본 관측 Prestige 목표시간 조회기](reports/native-prestige-time-selector-20261211.md): [PR #60](https://github.com/ball7847/incrementalheesoo/pull/60) 병합. `python growth-models/native_prestige_time_selector.py --segment shark-first-prestige --deadline 3600` 및 TPT 두 번째 P 조건만 조회. 사용자 게임 자동 수치 생성/비관측 외삽 금지.
 - DD Stage3도 아직 M2이며 E4·M3 및 기존 `numeric_simulation_ready` 게이트 통과 **0개 유지**. 후속 핵심: DD Alchemy·Platinum/초기 정상 진입, AD 1~8차원 구매→Galaxy 실시간 원본 경로, CE 실제 RP 수급→Quantum, IMR 다음 Rank/소프트캡, TPT 브라우저 정상 틱.
-- [IMR 20Hz 매 틱 정확 잔액 역전 비교 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61)는 후속 검증 진행 중이며 병합 전 신규 수치를 확정하지 말 것. 기존 14구간·72정책 및 정규화2,551·대표 수식47에 별도 실험을 중복 합산하지 않는다.
+- [IMR 20Hz 매 틱 정확 잔액 역전 비교 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61)은 8개 CI 전체 통과 후 main 병합 완료. 상세 수치는 원본 실험 보고서에서 확인할 것. 기존 14구간·72정책 및 정규화2,551·대표 수식47에 별도 실험을 중복 합산하지 않는다.
 
 
 ## 2026-12-11 Shark/TPT/IMR 마이닝 통합 재개 지점
