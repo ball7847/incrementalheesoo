@@ -31,7 +31,7 @@ assert.equal(ref.results.length,3);
 assert.equal(pinnedUI.policies.length,3);
 assert.equal(pinnedRef.policies.length,3);
 const mapping=[['buy-now','first0-buy0',0,10.05],['buy-at2','first0-buy2',2,12.05],['no-p11','first0-no-p11',null,null]];
-let checked=0;
+let checked=0,maxRelativeError=0;
 const policyChecks=[];
 const isClose=(a,b)=>Math.abs(Number(a)-Number(b))<=1e-8*Math.max(1,Math.abs(Number(b)));
 for(let i=0;i<mapping.length;i++){
@@ -61,6 +61,8 @@ for(let i=0;i<mapping.length;i++){
   assert.equal(a.seconds,j+1);
   assert.equal(a.seconds,b.seconds);
   for(const key of ['p','p11','canReset','rate'])assert.equal(a[key],b[key],name+' '+key+' at '+a.seconds);
+  const pointRel=Math.abs(Number(a.points)-Number(b.points))/Math.max(1,Math.abs(Number(b.points)));
+  maxRelativeError=Math.max(maxRelativeError,pointRel);
   assert.ok(isClose(a.points,b.points),name+' points at '+a.seconds);
   checked++;
  }
@@ -101,7 +103,7 @@ const result={
  time_basis:'synthetic 50ms source loop, not real-human elapsed wall-clock',
  original_reference:'same source pinned Chromium, direct original doReset and buyUpg with same clock, distinct from native Vue UI click action',
  source_execution:'full original GitHub HTML/JS engine, original Vue 2.6.12, native tree/Prestige/p11/Prestige buttons',
- policies:policyChecks,source_reference_checkpoints_matched:checked,source_checkpoint_max_relative_error:0,
+ policies:policyChecks,source_reference_checkpoints_matched:checked,source_checkpoint_max_relative_error:maxRelativeError,
  source_artifacts:['games/tpt/tpt-native-ui-prestige.cjs','games/tpt/tpt-native-ui-two-prestige-summary.json','games/tpt/first-p11-browser.cjs','games/tpt/first-p11-browser-summary.json'],
  original_deployed_index_html_byte_equal:false,
  source_pinned_original_index_html_verified:true,
