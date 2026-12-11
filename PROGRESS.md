@@ -1,5 +1,12 @@
 # 마이닝 진행표
 
+## 2026-12-11 다중 목표 정책 비교 추가
+
+- [다중 목표 Pareto 경계](reports/multi-goal-policy-frontiers-20261211.md): 기존 CE 5정책·DD 14정책을 동일 시작 상태 3집단으로 나누어 2개 목표의 조기 도달 시간을 비교했다. 19개 중 9개가 두 목표 모두 관측, 10개는 결측. 관측 비지배 7개(동률 포함), 지배 2개.
+- CE 첫 CPU/첫 Base 구매 순서의 상충관계와 DD Fire1 상태별 Gold 2천만/10억 정책 역전을 별도 기록. 미도달 정책은 열등 판정하지 않으며 Fire1가 다른 시작 상태를 교차 비교하지 않는다.
+- 기존 자료의 2차 계산으로 신규 원본 런타임 실행·독립 원본 검증은 **없다**. M2/자동 밸런스 불가 유지. `python growth-models/multi_goal_frontiers.py --check` 및 회귀 테스트 추가.
+
+
 ## 운영 방식 전환 공지 (2026-12-11, 현재 적용)
 
 **성장 모델 중심 운영 방식으로 전환했다.** [상세 가이드](docs/growth-model-first-mining.md), [성장 구간 템플릿](growth-models/SEGMENT-TEMPLATE.md), [지표 계약](comparisons/metric-contracts.md)을 적용한다. 작업 비중 30/40/20/10%는 설계 **목표치**, 실제 투입 시간의 측정이 아니다.
