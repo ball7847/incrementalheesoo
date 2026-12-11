@@ -110,6 +110,15 @@ async function attempt(browser,policy){
    for(const key of ['p11','canReset'])assert.equal(observed.final[key],expected.final[key]);
    for(const key of ['points','p','rate'])assert.ok(rel(observed.final[key],expected.final[key])<=1e-8,observed.policy+' '+key+' drift');
   }
+  const pointAt=(item,seconds)=>item.checkpoints.find(x=>x.seconds===seconds);
+  // A source-native scheduler/cached-temp boundary: current points have
+  // crossed 10, while canReset still sees the prior temp.baseAmount.
+  const rightAt10=pointAt(results[0],10);
+  const rightAt12=pointAt(results[1],12);
+  assert.ok(Number(rightAt10.points)>=10,'native p11 has not accrued 10 Points at second10');
+  assert.equal(rightAt10.canReset,false,'cached requirement unexpectedly updated at 10s');
+  assert.ok(Number(rightAt12.points)>=10,'deferred native p11 has not accrued 10 Points at second12');
+  assert.equal(rightAt12.canReset,false,'cached requirement unexpectedly updated at 12s');
   assert.equal(results[0].secondPrestigeAvailableAt,10.05);
   assert.equal(results[1].secondPrestigeAvailableAt,12.05);
   assert.equal(results[2].secondPrestigeAvailableAt,null);
