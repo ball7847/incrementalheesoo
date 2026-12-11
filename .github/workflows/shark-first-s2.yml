@@ -23,7 +23,7 @@ jobs:
       - name: Fetch SHA-pinned original Shark runtime
         run: python tools/fetch_evidence.py shark --directory ../work
       - name: Run original 240s 10Hz first s2 policies
-        run: node games/shark/first-s2-240s-10hz-probe.cjs --emit-json
+        run: node games/shark/first-s2-240s-10hz-probe.cjs --check
 
       - name: Compare s1 stop-and-save variants through 320s
-        run: node games/shark/first-s2-reserve-320s-10hz-probe.cjs --emit-json
+        run: node games/shark/first-s2-reserve-320s-10hz-probe.cjs --check
