@@ -21,4 +21,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python growth-models/build_design_pattern_index.py
+      - run: python growth-models/build_design_pattern_index.py --check
