@@ -41,7 +41,7 @@ jobs:
           done
           node games/tpt/tpt-native-ui-prestige.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
           node games/tpt/first-p11-browser.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
-          node growth-models/certify_tpt_two_prestige.cjs --ui=tpt-native-ui-two-prestige-result.json --reference=tpt-first-p11-browser-result.json --write
+          node growth-models/certify_tpt_two_prestige.cjs --ui=tpt-native-ui-two-prestige-result.json --reference=tpt-first-p11-browser-result.json --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
