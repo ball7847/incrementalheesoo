@@ -1,0 +1,209 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": {
+    "game": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
+    "layers": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+    "utils": "b445cf9285d6f236cccadbaf2970c0343f57f6358c728af6bf5ee8b1100e6cb1",
+    "mod": "f8201f134dbba44c2c67987c355f6d6813ae527cc6daa366b85a0aa43e003824",
+    "sc": "2bcc9f0dffe5c1dbebda90446ee39e36ac1e444032b83d6debe37baba573b44f",
+    "decimal": "91c8461ee0fb286545c9ba3c3b884eb471f85ce827c8a7c63fa01a07b0bb4f99"
+  },
+  "scope": "same restricted source-native p/p11 purchase and points flow, original Decimal, synthetic .05/.1/.5s clocks",
+  "source_model_level": "M2",
+  "normal_browser_crosscheck": false,
+  "original_reference_seconds": 0.5,
+  "horizon_seconds": 25,
+  "policies": [
+    {
+      "policy": "first0_buy0",
+      "clocks": [
+        {
+          "dt_seconds": 0.05,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 0,
+          "second_prestige_seconds": 10,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "15.000000000000078",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.1,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 0,
+          "second_prestige_seconds": 10.100000000000001,
+          "seconds_vs_half_tick": 0.10000000000000142,
+          "ending_points": "14.899999999999963",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.5,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 0,
+          "second_prestige_seconds": 10,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "15",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        }
+      ]
+    },
+    {
+      "policy": "first0_buy2",
+      "clocks": [
+        {
+          "dt_seconds": 0.05,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 2,
+          "second_prestige_seconds": 12,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "13.00000000000005",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.1,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 2,
+          "second_prestige_seconds": 12.100000000000001,
+          "seconds_vs_half_tick": 0.10000000000000142,
+          "ending_points": "12.89999999999997",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.5,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 2,
+          "second_prestige_seconds": 12,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "13",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        }
+      ]
+    },
+    {
+      "policy": "first0_buy5",
+      "clocks": [
+        {
+          "dt_seconds": 0.05,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "10.000000000000007",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.1,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15.100000000000001,
+          "seconds_vs_half_tick": 0.10000000000000142,
+          "ending_points": "9.89999999999998",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.5,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "10",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        }
+      ]
+    },
+    {
+      "policy": "first0_no_buy",
+      "clocks": [
+        {
+          "dt_seconds": 0.05,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": null,
+          "second_prestige_seconds": null,
+          "seconds_vs_half_tick": null,
+          "ending_points": "0",
+          "ending_ppoints": "1",
+          "ending_point_rate": "0",
+          "ending_p11": false
+        },
+        {
+          "dt_seconds": 0.1,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": null,
+          "second_prestige_seconds": null,
+          "seconds_vs_half_tick": null,
+          "ending_points": "0",
+          "ending_ppoints": "1",
+          "ending_point_rate": "0",
+          "ending_p11": false
+        },
+        {
+          "dt_seconds": 0.5,
+          "first_prestige_seconds": 0,
+          "p11_buy_seconds": null,
+          "second_prestige_seconds": null,
+          "seconds_vs_half_tick": null,
+          "ending_points": "0",
+          "ending_ppoints": "1",
+          "ending_point_rate": "0",
+          "ending_p11": false
+        }
+      ]
+    },
+    {
+      "policy": "first5_buy0",
+      "clocks": [
+        {
+          "dt_seconds": 0.05,
+          "first_prestige_seconds": 5,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "10.000000000000007",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.1,
+          "first_prestige_seconds": 5,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15.100000000000001,
+          "seconds_vs_half_tick": 0.10000000000000142,
+          "ending_points": "9.89999999999998",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        },
+        {
+          "dt_seconds": 0.5,
+          "first_prestige_seconds": 5,
+          "p11_buy_seconds": 5,
+          "second_prestige_seconds": 15,
+          "seconds_vs_half_tick": 0,
+          "ending_points": "10",
+          "ending_ppoints": "1",
+          "ending_point_rate": "1",
+          "ending_p11": true
+        }
+      ]
+    }
+  ]
+}
