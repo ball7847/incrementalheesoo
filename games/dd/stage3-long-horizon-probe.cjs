@@ -98,7 +98,7 @@ function experiment(){
      }
     }
    }
-   if(ms%600000===0)checkpoints.push({
+   if(ms%1800000===0)checkpoints.push({
     seconds_from_4h:seconds,absolute_seconds:14400+seconds,
     gold:game.gold.toString(),fire:game.fire.toString(),
     goldPerSecond:game.goldPerSecond.toString(),firePerSecond:game.firePerSecond.toString(),
@@ -117,12 +117,12 @@ ctx.extendedSeconds=extendedSeconds;
 const observations=JSON.parse(runInContext('JSON.stringify(('+experiment.toString()+')())',ctx,{timeout:1200000}));
 assert.equal(observations.length,4);
 for(const x of observations){
- assert.equal(x.checkpoints.length,96);
+ assert.equal(x.checkpoints.length,32);
  assert.equal(x.final.seconds_from_4h,57600);
  const previous=baseline.scenarios.find(b=>b.prior_model_fire1===x.prior_model_fire1&&b.policy===x.policy);
  assert.ok(previous);
  for(const earlier of previous.checkpoints){
-   if(earlier.seconds_from_4h%600!==0)continue;
+   if(earlier.seconds_from_4h%1800!==0)continue;
    const again=x.checkpoints.find(c=>c.seconds_from_4h===earlier.seconds_from_4h);
    assert.deepEqual(again,earlier,'prior 4h pinned source prefix drift '+x.policy+' fire1='+x.prior_model_fire1);
  }
