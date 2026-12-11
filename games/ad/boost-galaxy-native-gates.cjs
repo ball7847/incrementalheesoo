@@ -117,4 +117,7 @@ console.log('AD_BOOST_GALAXY_NATIVE_GATES='+JSON.stringify({
   galaxy:plain.galaxyRows.filter(x=>x.ownedDimensionAmount===x.requiredAmount).map(x=>[x.galaxies,x.tier,x.requiredAmount,x.galaxyType,x.canBeBought])
  },modes:results.map(r=>({mode:r.mode,canBoost:r.dimensionRows.filter(x=>x.canBeBought).length,
  canGalaxy:r.galaxyRows.filter(x=>x.canBeBought).length}))}));
-if(process.argv.includes('--emit-json'))console.log('AD_BOOST_GALAXY_RESULT='+JSON.stringify(output));
+if(process.argv.includes('--emit-json')){
+ console.log('AD_BOOST_GALAXY_META='+JSON.stringify({...output,results:undefined}));
+ for(const row of output.results)console.log('AD_BOOST_GALAXY_MODE='+JSON.stringify(row));
+}
