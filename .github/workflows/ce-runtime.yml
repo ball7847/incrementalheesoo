@@ -22,4 +22,6 @@ jobs:
       - name: Restore and verify deployed CE sources
         run: python tools/fetch_evidence.py ce --directory ../work
       - name: Run pinned CE runtime tests
-        run: node --test games/ce/runtime.test.cjs games/ce/research-records.test.cjs
+        run: |
+          node --test games/ce/runtime.test.cjs games/ce/research-records.test.cjs
+          node games/ce/cpu-base-purchase-order-probe.cjs
