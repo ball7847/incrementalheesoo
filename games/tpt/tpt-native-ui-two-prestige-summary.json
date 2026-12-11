@@ -1,0 +1,63 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "source_match_count": 13,
+  "source_exception": [
+    {
+      "path": "index.html",
+      "live_sha256": "7b9354798edd239ec7f9e0feae73cf0e630a98e5c537382c704bcedffd3f994c",
+      "github_pinned_sha256": "5264d5f5849befaaa4cccf1a5de4230a57934fd833dcdc1d2732ebda4bf7d4b4"
+    }
+  ],
+  "original_html_vue_interface": true,
+  "source_native_50ms": true,
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "model_level": "M3-candidate",
+  "scope": "fresh official P tree click+Prestige UI click+p11 Begin UI buy+second Prestige UI click",
+  "policies": [
+    {
+      "policy": "buy-now",
+      "boughtAt": 0,
+      "readyAt": 10.05,
+      "secondClickedAt": 10.05,
+      "final": {
+        "seconds": 10.05,
+        "points": "0",
+        "p": "1",
+        "p11": true,
+        "canReset": false,
+        "rate": "1"
+      }
+    },
+    {
+      "policy": "buy-at2",
+      "boughtAt": 2,
+      "readyAt": 12.05,
+      "secondClickedAt": 12.05,
+      "final": {
+        "seconds": 12.05,
+        "points": "0",
+        "p": "1",
+        "p11": true,
+        "canReset": false,
+        "rate": "1"
+      }
+    },
+    {
+      "policy": "no-p11",
+      "boughtAt": null,
+      "readyAt": null,
+      "secondClickedAt": null,
+      "final": {
+        "seconds": 25,
+        "points": "0",
+        "p": "1",
+        "p11": false,
+        "canReset": false,
+        "rate": "0"
+      }
+    }
+  ]
+}
