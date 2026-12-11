@@ -46,7 +46,7 @@ function auditCase({id,kind,owned,boosts=0,galaxies=0,nc8=false,ra=false}){
  const zeroUpgrade={...noBonus,chargedEffect:{effectOrDefault:v=>v}};
  const math=Object.assign(Object.create(Math),{clampMin:(v,n)=>Math.max(v,n),clampMax:(v,n)=>Math.min(v,n)});
  const ctx=vm.createContext({
-  Decimal,Math:math,player:{dimensionBoosts:boosts,galaxies,break:false,
+  Decimal,DC:{D0:new Decimal(0)},Math:math,player:{dimensionBoosts:boosts,galaxies,break:false,
    records:{thisInfinity:{maxAM:new Decimal(0)}},sacrificed:new Decimal(0),
    requirementChecks:{infinity:{noSacrifice:false},permanent:{emojiGalaxies:0}}},
   Player:{infinityGoal:new Decimal('1e308'),infinityLimit:new Decimal('1e308'),isInAntimatterChallenge:false},
