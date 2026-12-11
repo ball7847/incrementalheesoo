@@ -103,7 +103,8 @@ function experiment(config, fixed=false, aggregate=false, options={}){
 }
 const compareNative=(a,b,path='root')=>{
   if(typeof a==='string'&&typeof b==='string'&&/^(fish|totalFish|fishRate)$/.test(path.split('.').at(-1))){
-   assert.ok(Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)))<=1e-9,path);return;
+   const actual=Number(a),expected=Number(b),relative=Math.abs(actual-expected)/Math.max(1,Math.abs(expected));
+   assert.ok(Number.isFinite(actual)&&Number.isFinite(expected)&&relative<=1e-9,JSON.stringify({path,actual:a,expected:b,relative}));return;
   }
   if(typeof a==='number'&&typeof b==='number'&&path.includes('maxRelative')){assert.ok(Number.isFinite(a)&&a<=1e-9,path);return;}
   if(a&&b&&typeof a==='object'&&typeof b==='object'){
@@ -154,7 +155,8 @@ for(const id of ids){
  results.push({actual,comparison,projectedFirst:expected.first});
 }
 const output={game_id:'shark',version_id:projection.version_id,scope:'original source VM, every 10Hz calc tick; stable cache evaluations skipped unless --fixed; fresh state and explicit action policy',normal_play_verified:false,independent_reference_crosscheck:false,automatic_balance_ready:false,model_level:'M2',results};
-console.log('SHARK_NATIVE_SPARSE_RESULT='+JSON.stringify(output));
+console.log('SHARK_NATIVE_SPARSE_SUMMARY='+JSON.stringify(results.map(({actual,comparison})=>({policy:actual.policy,first:actual.first,final:actual.final,comparison}))));
+if(process.argv.includes('--emit-json'))console.log('SHARK_NATIVE_SPARSE_RESULT='+JSON.stringify(output));
 // A failed prefix or material goal divergence is a finding, not a passing reference.
 for(const x of results){
  assert.equal(x.comparison.prefixPass,true,'sparse prefix differs from original 10Hz native reference');
