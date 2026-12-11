@@ -3,12 +3,18 @@ on:
   pull_request:
     paths:
       - 'growth-models/build_design_pattern_index.py'
+      - 'growth-models/query_design_patterns.py'
+      - 'tests/test_design_pattern_index.py'
+      - 'tests/test_query_design_patterns.py'
       - 'growth-models/design-pattern-evidence.json'
       - '.github/workflows/design-pattern-index.yml'
   push:
     branches: [main]
     paths:
       - 'growth-models/build_design_pattern_index.py'
+      - 'growth-models/query_design_patterns.py'
+      - 'tests/test_design_pattern_index.py'
+      - 'tests/test_query_design_patterns.py'
       - 'growth-models/design-pattern-evidence.json'
       - '.github/workflows/design-pattern-index.yml'
   workflow_dispatch:
