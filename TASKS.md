@@ -1,5 +1,14 @@
 # 실행 목록
 
+## 2026-12-11 최신 우선순위 — 정상 원본 브라우저 성장 구간과 리셋 직후 투자
+
+- **병합·전용/공통 CI 검증 완료**: [#74 Shark 첫s2 E4/M3 단일 성장 구간](https://github.com/ball7847/incrementalheesoo/pull/74), [#75 Shark 첫Prestige 3600초 미도달 2정책](https://github.com/ball7847/incrementalheesoo/pull/75), [#76 6387초 첫 Prestige UI/리셋](https://github.com/ball7847/incrementalheesoo/pull/76), [#77 3게임 투자 패턴 4종](https://github.com/ball7847/incrementalheesoo/pull/77), [#80 600초 페이싱 체크포인트](https://github.com/ball7847/incrementalheesoo/pull/80), [#79 TPT 첫 P·p11 원본 Chromium 함수 실행](https://github.com/ball7847/incrementalheesoo/pull/79).
+- **확정 원본 수치**: Shark 새 플레이→첫s2 188.2 가상 게임초(E4/M3 구간 1개), 첫 Prestige 원본 누적 Fish 1e36 달성 **6387.0초** 및 실제 UI 리셋 **6387.1초**, 보상 Shard1. 600초×10 원본 생산 체크포인트 고정·회귀 검증. 실제 인간 평균 및 모든 정책 최적성 미검증.
+- **[PR #81](https://github.com/ball7847/incrementalheesoo/pull/81) — Shard 저축 vs p1 재투자**: 독립 신선한 원본 Chromium 두 경로, 같은 6387.1초 리셋 후 120초 투자. 첫 CI 성공: Shard 저축 누적 Fish363,319·Fish/s9920 / 즉시 p1 구매 누적 Fish6,704,885.4·Fish/s107136(누적≈18.45배, 생산률10.8배). 2정책×12체크포인트 고정. **최신 회귀 및 공통 CI 성공 확인→main 병합**, 그 전까지 미확정 작업.
+- **[PR #82](https://github.com/ball7847/incrementalheesoo/pull/82) — TPT 2회 원본 실제 UI 리셋**: 첫 Prestige 버튼→Begin 업그레이드 버튼→두 번째 Prestige 버튼까지 실제 Vue UI에서 클릭해 10.05초(즉시 p11)/12.05초(2초 지연)에 재프레스티지 성공, p11 미구매는 25초 내 미도달. 13/14 웹-커밋 해시 일치, `index.html` 차이 명시. 고정 소스 스냅샷·CI 확인 후 병합, E4/M3 구간 인증은 별도 엄격 평가.
+- **안전/등록**: 원래 6게임·14개 부분 모델 구간·72정책·34비교쌍·정규화 2551/대표 수식47 유지. **엄격 자동 밸런싱 적격0**, 원본 E4/M3 인증은 처음→첫s2 **단일 구간1개**. 그 외 독립 원본 브라우저·후속 환생은 M3 후보/제한 M2로 표기, 사용자 게임에 숫자 자동 채택하지 않는다.
+- **다음 최우선**: #81·#82 CI 확인 및 병합→첫 Prestige 직후 p1 투자 시점을 더 세분화·2회차 Prestige 실제 경로→TPT 브라우저 저장/오프라인/다른 초반 계층/50ms 캐시 지연 분기→CE 정상 Reboot/RP, DD Gold→Alchemy/Platinum 전체 원본 정상 시작의 독립 브라우저 대조→AD·IMR 초기 정상 성장 확장.
+
 ## 2026-12-11 원본 성장·리셋 인과 분석 및 6게임 설계 인덱스 (현재 재개 지점)
 
 - **병합 완료**: [IMR 20Hz 실제 잔액 회수 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61), [CE Quantum→Qubit/s PR #62](https://github.com/ball7847/incrementalheesoo/pull/62), [DD Stage3 구매/보류·순수 배율 PR #63](https://github.com/ball7847/incrementalheesoo/pull/63), [AD Boost·Galaxy 원본 요청/리셋 PR #64](https://github.com/ball7847/incrementalheesoo/pull/64), [TPT Decimal 임계 한 틱 지연 PR #65](https://github.com/ball7847/incrementalheesoo/pull/65). 각 병합은 해당 HEAD 전체 CI 검증 후 수행.
