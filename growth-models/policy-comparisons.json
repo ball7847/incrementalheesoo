@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0.0",
+  "method": "paired differences within the same legacy partial segment; no cross-game absolute-time ranking",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "summary": {
+    "within_segment_pairs": 11,
+    "both_reached": 9,
+    "unreached_pair_count": 2
+  },
+  "comparisons": [
+    {
+      "comparison_id": "single-versus-bulk-before-fire",
+      "segment_id": "dd-gold-to-fire-1800s",
+      "game_id": "dd",
+      "goal_event": "fire_tab_unlock",
+      "baseline_policy": "miner-bulk-fire1-false-adult-false",
+      "candidate_policy": "miner-single-fire1-false-adult-false",
+      "baseline_seconds": 508,
+      "candidate_seconds": 501,
+      "delta_seconds": 7,
+      "improvement_fraction": 0.013779528,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/gold-fire-dragon-policy-samples.json",
+        "games/dd/gold-fire-dragon-policy-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "single-versus-bulk-with-fire1",
+      "segment_id": "dd-gold-to-fire-1800s",
+      "game_id": "dd",
+      "goal_event": "fire_tab_unlock",
+      "baseline_policy": "miner-bulk-fire1-true-adult-false",
+      "candidate_policy": "miner-single-fire1-true-adult-false",
+      "baseline_seconds": 508,
+      "candidate_seconds": 501,
+      "delta_seconds": 7,
+      "improvement_fraction": 0.013779528,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/gold-fire-dragon-policy-samples.json",
+        "games/dd/gold-fire-dragon-policy-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "fire-upgrade1-versus-none-single",
+      "segment_id": "dd-save-to-adult-14400s",
+      "game_id": "dd",
+      "goal_event": "adult_dragon_stage_2",
+      "baseline_policy": "miner-single-fire1-false",
+      "candidate_policy": "miner-single-fire1-true",
+      "baseline_seconds": 7652,
+      "candidate_seconds": 7112,
+      "delta_seconds": 540,
+      "improvement_fraction": 0.070569786,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/adult-dragon-savings-samples.json",
+        "games/dd/adult-dragon-savings-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "fire-upgrade1-versus-none-bulk",
+      "segment_id": "dd-save-to-adult-14400s",
+      "game_id": "dd",
+      "goal_event": "adult_dragon_stage_2",
+      "baseline_policy": "miner-bulk-fire1-false",
+      "candidate_policy": "miner-bulk-fire1-true",
+      "baseline_seconds": 7659.5,
+      "candidate_seconds": 7119.5,
+      "delta_seconds": 540,
+      "improvement_fraction": 0.070500685,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/adult-dragon-savings-samples.json",
+        "games/dd/adult-dragon-savings-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "production-plus10pct",
+      "segment_id": "ce-cpu-first-150s",
+      "game_id": "ce",
+      "goal_event": "first_cpu_purchased",
+      "baseline_policy": "production-1-cpuCost-1",
+      "candidate_policy": "production-1.1-cpuCost-1",
+      "baseline_seconds": 129.822,
+      "candidate_seconds": 128.964,
+      "delta_seconds": 0.858,
+      "improvement_fraction": 0.006609049,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/ce/sensitivity.json"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "cpu-cost-minus10pct",
+      "segment_id": "ce-cpu-first-150s",
+      "game_id": "ce",
+      "goal_event": "first_cpu_purchased",
+      "baseline_policy": "production-1-cpuCost-1",
+      "candidate_policy": "production-1-cpuCost-0.9",
+      "baseline_seconds": 129.822,
+      "candidate_seconds": 128.865,
+      "delta_seconds": 0.957,
+      "improvement_fraction": 0.007371632,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/ce/sensitivity.json"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "immediate-vs-delayed",
+      "segment_id": "tpt-prestige-two-15s",
+      "game_id": "tpt",
+      "goal_event": "second_prestige",
+      "baseline_policy": "delayed",
+      "candidate_policy": "immediate",
+      "baseline_seconds": 15,
+      "candidate_seconds": 10,
+      "delta_seconds": 5,
+      "improvement_fraction": 0.333333333,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/tpt/simulate.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "s1-versus-level-only-before-level3",
+      "segment_id": "shark-early-level-24s",
+      "game_id": "shark",
+      "goal_event": "shark_level_3",
+      "baseline_policy": "level-only",
+      "candidate_policy": "level-and-s1",
+      "baseline_seconds": 17.566666666666666,
+      "candidate_seconds": 17.566666666666666,
+      "delta_seconds": 0,
+      "improvement_fraction": 0,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/shark/simulation.json"
+      ],
+      "start_state_provenance": "game_initialization",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "rank-policy-versus-idle",
+      "segment_id": "imr-first-rank-60s",
+      "game_id": "imr",
+      "goal_event": "first_rank",
+      "baseline_policy": "idle",
+      "candidate_policy": "first-rank-and-muscler",
+      "baseline_seconds": null,
+      "candidate_seconds": 5.05,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/imr/simulation.json"
+      ],
+      "start_state_provenance": "game_initialization",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "cost-minus10pct",
+      "segment_id": "ad-second-dimension-300s",
+      "game_id": "ad",
+      "goal_event": "first_second_tier_purchase",
+      "baseline_policy": "cost-1-production-1",
+      "candidate_policy": "cost-0.9-production-1",
+      "baseline_seconds": 33.363,
+      "candidate_seconds": 29.04,
+      "delta_seconds": 4.323,
+      "improvement_fraction": 0.129574679,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/ad/sensitivity.json"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "cost-plus10pct",
+      "segment_id": "ad-second-dimension-300s",
+      "game_id": "ad",
+      "goal_event": "first_second_tier_purchase",
+      "baseline_policy": "cost-1-production-1",
+      "candidate_policy": "cost-1.1-production-1",
+      "baseline_seconds": 33.363,
+      "candidate_seconds": null,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/ad/sensitivity.json"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    }
+  ]
+}

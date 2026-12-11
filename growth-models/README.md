@@ -24,3 +24,10 @@
 | CE/Shark/IMR/AD 기존 성장 실험 | 재평가 필요 | 각 게임 README와 진행표의 범위 제한 확인 |
 
 위 M 값은 **전환 계획상 잠정 분류**다. 모든 새 등록과 수준 승격은 실제 해당 구간의 충족 증거를 검토해야 한다. 기존 정규화 및 자동 밸런싱 적합 판정을 변경하지 않는다.
+
+## 최초 6게임 데이터 기반 성장 구간 등록 (2026-12-11)
+
+- [기계 판독 구간 레지스트리](segment-registry.json): **6개 게임, 7개 구간, 33개 실험 정책**, 목표 시간 기록 27개·미도달/미관측 6개. E/M은 기존 근거 범위 내에 보수적으로 분류한다.
+- [동일 구간 정책 비교](policy-comparisons.json): **11쌍**, 양쪽 도달 9쌍·비교 불가 2쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
+- 생성/재현: `node --expose-internals growth-models/build_registry.cjs --check`(TPT 원본 Decimal 캐시 필요)와 `python growth-models/compare_policies.py --check`; Python/Node CI에 연결한다.
+- **중요:** 이들은 **기존 실험의 표준화**, 정상 플레이 재생 또는 독립 실행 모델 정확성 인증이 아니다. 모두 M2 이하로 기록하고 자동 밸런싱 투입 플래그는 끈 상태를 유지한다.
