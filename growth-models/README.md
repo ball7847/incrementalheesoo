@@ -59,3 +59,7 @@
 ## Calculator Evolution CPU/Base 구매 우선순위 (2026-12-11)
 
 [원본 CE 240초 5정책](../reports/ce-cpu-base-purchase-order-240s-20261211.md)에서 **source 초기 상태**로 CPU와 Base 각각 1개를 처음 사는 목표를 설정했다. CPU 선구매 136.983초·Base 선저축 144.111초(7.128초 차이), CPU만/Base만/미구매는 복합 목표 미도달 3건. 현재 통합 레지스트리는 **6게임·12구간·65정책**(목표시각48, 미관측17), [동일 구간 비교 29쌍](policy-comparisons.json) 중 양쪽 도달20쌍·한쪽 이상 미관측9쌍. 원본 tick 일부와 제한된 외부 정책의 결합으로 M2 유지.
+
+## 원본 근거 6게임 공통 설계 패턴 인덱스 (2026-12-11)
+
+[원본 부분 실험 6게임에서 자동 재계산하는 설계 인덱스](design-pattern-evidence.json) · [기획 활용과 정확성 범위](../reports/cross-game-design-patterns-20261211.md). `python growth-models/build_design_pattern_index.py --check`로 신뢰 가능한 원본 동결 수치만 집계한다. 총 6개 패턴: 환생 보상 즉시 소비, 비선형 보상 생산, 단계 해금/재화 유동성, 목표 시간별 투자 역전, Decimal 1틱 오차, 구매 조건/리셋 자격 분리. 각 패턴은 원본 근거 파일·시작 조건·정량 지표·한계를 포함하며 **M3·자동 밸런스 적격 증가가 아니다**. 게임별 통화량을 직접 순위화하거나 신규 게임 수치를 임의 확정하지 않는다.
