@@ -149,3 +149,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## 성장 모델 중심 전환 첫 적용: 6게임 7개 구간 (2026-12-11)
 
 [기존 원본 실험의 성장 구간 레지스트리](growth-models/segment-registry.json)에서 6게임·7구간·33정책을 첫 통합했다. 27개 목표 도달/6개 미관측, [동일 구간 정책 비교 11쌍](growth-models/policy-comparisons.json)(9쌍 양쪽 도달·2쌍 미도달), [정확한 범위·계산 보고서](reports/growth-segment-portfolio-20261211.md)를 포함한다. 이는 **새 정상 플레이 시뮬레이터가 완성된 것이 아니라 기존 부분 실험의 재분류**다. E4/M3·자동 밸런스 입력 적격성으로 승격하지 않는다.
+
+## TPT 원본 초기 8계층 리셋 최종 상태 통합 (2026-12-11)
+
+[8개 원본 계층의 `rowReset`→`doReset`→`layerDataReset` 실제 연쇄 24개](reports/tpt-early-integrated-rowreset-20261211.md)에서 보존 필드의 최종값을 검증했다. 기존 28콜백 개별 호출에 더해 **E3 범위의 부분 통합 증거**를 확보했으나 정상 플레이 성장 모델 M3나 전체 저장 복구는 미확정이다.
