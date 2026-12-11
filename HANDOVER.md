@@ -181,7 +181,7 @@ python -m unittest discover -s tests -v
 
 ## 2026-12-11 성장 모델 중심 작업 첫 실적
 
-- [6게임 11개 구간·60 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 25쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 46개·미도달/미관측 14개, 16 비교 중 12개 양쪽 관측. **기존 7개 부분 실험을 표준화하고 신규 Shark 42초 원본 정책 실행 1개 구간을 추가**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
+- [6게임 12개 구간·65 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 29쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 48개·미도달/미관측 17개, 16 비교 중 12개 양쪽 관측. **기존 7개 부분 실험을 표준화하고 신규 Shark 42초 원본 정책 실행 1개 구간을 추가**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
 - `node --expose-internals growth-models/build_registry.cjs --check`는 TPT 고정 원본 Decimal 캐시가 있는 원본 검증 CI에서 실행하고 `python growth-models/compare_policies.py --check`는 Python CI에서도 재실행한다. 규격·검증 [완료 조건](docs/growth-model-first-mining.md#8-산출물-구조-및-완료-기준-definition-of-done)을 준수한다.
 - **다음 우선순위:** TPT 첫 프레스티지 `rowReset` 연쇄 전체 필드, DD Gold/Fire/Dragon Stage2 이후 정확한 중앙 생산식, CE/Shark/IMR/AD의 목표 이후 실제 연속 구간 확보. 기계 판독 정책 개수 증가 자체를 목적화하지 말 것.
 
