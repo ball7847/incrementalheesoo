@@ -1,0 +1,47 @@
+name: Shark independent browser reference
+on:
+  pull_request:
+    paths:
+      - 'games/shark/browser-reference.cjs'
+      - '.github/workflows/shark-browser-reference.yml'
+      - 'sources/deployment-evidence.json'
+      - 'games/shark/first-s2-reserve-320s-10hz-samples.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned original without modifying it
+        run: |
+          git init "$RUNNER_TEMP/shark"
+          git -C "$RUNNER_TEMP/shark" remote add origin https://github.com/MrRedShark77/shark-incremental.git
+          git -C "$RUNNER_TEMP/shark" fetch --depth=1 origin 7c4003568bc62e070cb35e612674efce9ee2ef90
+          git -C "$RUNNER_TEMP/shark" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/shark" rev-parse HEAD)" = 7c4003568bc62e070cb35e612674efce9ee2ef90
+      - name: Install pinned browser tooling
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Run independent browser trajectory
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/shark" > "$RUNNER_TEMP/shark-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/shark/browser-reference.cjs "$RUNNER_TEMP/shark" http://127.0.0.1:8765/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shark-browser-reference
+          path: shark-browser-reference-result.json
+          if-no-files-found: warn
