@@ -6,7 +6,9 @@
 - **첫 Prestige 원본 경로**: [초기 3600초 2정책 결과](reports/shark-first-prestige-browser-3600s-20261211.md)에서 첫 Prestige 미도달; [6387초 실제 가능 조건 및 UI 리셋](https://github.com/ball7847/incrementalheesoo/pull/76)은 **PR #76 전체 CI 통과·main 병합 완료**. 첫 가능 조건 6,387.0 가상 게임초, 실제 원본 UI 리셋 6,387.1초, Prestige Shard 1개 지급과 초기화까지 검증했다.
 - **추가 원본 투자 패턴 4종**: [기계 판독 투자 설계 인덱스](growth-models/investment-evidence-extension.json) · [재현 코드](growth-models/build_investment_patterns.py) · [근거와 한계](reports/investment-pattern-evidence-extension-20261211.md). Shark E4/M3, CE E3/M2, DD E2/M1 투자시점/가용재화/전환 문턱/일괄 구매 예외. 기존 6개 설계 패턴에 추가되지만 14구간·72정책 집계와 중복 합산하지 않는다.
 - **600초 성장 페이싱 검증 완료**: [PR #80](https://github.com/ball7847/incrementalheesoo/pull/80) 전체 CI 통과·main 병합. 600~6,000초의 [원본 체크포인트 10개](games/shark/first-prestige-7200-pacing-checkpoints.json)를 재실행해 정체와 급성장 구간을 구분했다. 원본 첫 Prestige의 사용자 실제 플레이 시간이나 최적성은 증명되지 않았다.
-- **다음**: [TPT 첫 Prestige·p11 독립 원본 브라우저 PR #79](https://github.com/ball7847/incrementalheesoo/pull/79)의 50ms 지연·배포 HTML 불일치 교차검증, 첫 Prestige 이후 Shark 다음 원본 tick·Shard 재투자, 나머지 게임의 원본 정상 구간 확대. 자동 밸런싱 적격은 여전히 **0개**.
+- **Shark 첫 Prestige 이후 120초 투자 실측 병합**: [PR #81](https://github.com/ball7847/incrementalheesoo/pull/81) 전체 CI 8/8 통과. [원본 Shard 저축 vs p1 구매](games/shark/post-prestige-p1-120s-summary.json)를 각각 fresh Chromium에서 재생해 투자 시 누적 Fish 약 18.45배, Fish/s 10.8배 관측. [실행/한계 보고서](reports/shark-post-prestige-p1-investment-120s-20261211.md). p1 단독 배율이 아니라 이후 구매 누적 결과.
+- **TPT 실제 화면 2회 Prestige 병합**: [함수 원본 브라우저 #79](https://github.com/ball7847/incrementalheesoo/pull/79)와 [실제 Vue UI #82](https://github.com/ball7847/incrementalheesoo/pull/82) 모두 전체 CI 통과·병합. [3정책 결과](games/tpt/tpt-native-ui-two-prestige-summary.json): p11 즉시 두 번째 P 10.05초, 2초 지연12.05초, p11 미구매25초 미도달. 배포/고정 GitHub 원본 14파일 중 index.html만 해시 불일치 기록.
+- **범위 제한 M3 심사 중**: [PR #83](https://github.com/ball7847/incrementalheesoo/pull/83)은 TPT 고정 공식 GitHub 소스의 3정책·47개 원본 UI/함수 참조 체크포인트를 E4/M3로 검증한다. 최초 엄격 CI는 성공했으나 **전체 CI 및 병합 전에는 인증 수 추가 금지**. 이로써 현재 main 공식 M3는 Shark 첫s2 **1구간**, 엄격 자동 밸런싱 적격은 여전히 **0개**.
 
 ## 6게임 공통 설계 증거 인덱스 (2026-12-11)
 
