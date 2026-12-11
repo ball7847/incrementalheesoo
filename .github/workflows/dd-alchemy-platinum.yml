@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'games/dd/alchemy-platinum-native-boundaries-probe.cjs'
+      - 'games/dd/alchemy-platinum-native-boundaries-samples.json'
       - '.github/workflows/dd-alchemy-platinum.yml'
   workflow_dispatch:
 permissions:
@@ -21,7 +22,7 @@ jobs:
       - name: Fetch hash-pinned DD source
         run: python tools/fetch_evidence.py dd --directory ../work
       - name: Execute original Alchemy and Platinum boundary operations
-        run: node --expose-internals games/dd/alchemy-platinum-native-boundaries-probe.cjs | tee dd-alchemy-platinum-result.json
+        run: node --expose-internals games/dd/alchemy-platinum-native-boundaries-probe.cjs --check | tee dd-alchemy-platinum-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
