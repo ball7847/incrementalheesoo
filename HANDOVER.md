@@ -189,3 +189,8 @@ python -m unittest discover -s tests -v
 
 - [E3 부분 통합 증거 24개](reports/tpt-early-integrated-rowreset-20261211.md) · [코드](games/tpt/early-integrated-rowreset-probe.cjs) · [고정 JSON](games/tpt/early-integrated-rowreset-samples.json). 초기 p/b/g/t/e/s/sb/sg의 원본 `startData`/`doReset`, 실제 `rowReset`/`layerDataReset`/`resetBuyables`, utils 초기화와 mod 항상보존 배열을 결합. 72/192/162회 호출. 본 테스트는 정상 도달 시각이나 원본 `doReset`의 지급·진입 조건은 실행하지 않음.
 - TPT 다음 최소 완결 작업: **원본 정상 `doReset`과 `canReset`·프레스티지 gain → 점수 생산 시간 진행 → 실제 리셋 전후 회복 기준**을 한 구간에서 결합하고 최초 목표시간을 원본과 대조. M3 승격은 정상 진행·원본 참조 대조 후 검토.
+
+## TPT 최초 P 요구·획득·원본 doReset 통합 (2026-12-11)
+
+- [원본 p 획득 경계11개](reports/tpt-first-prestige-native-boundaries-20261211.md) · [고정 JSON](games/tpt/first-prestige-native-gates-samples.json) · `node --expose-internals games/tpt/first-prestige-native-gates-probe.cjs --check`. Points10→P1, 40→P2, 90→P3, 1000→P10; 11중8개 성공·3개 미달. original sc softcap 포함, 일부 global update/side row는 스파이/축소.
+- **다음 실제 성장 모델 작업:** p의 실제 초기 생산 해금 `upgrade p11`의 원본 구매 조건 및 점수 생산 시간축을 연결하여 P 첫·둘째 Prestige까지 정상 경로/정책별 목표시간을 검증. 복원한 보상·게이트 전이와 최근 8계층 실제 rowReset 연쇄를 같은 시작 상태에서 결합. 실제 원본 플레이와 독립 대조 전 M3 승격 금지.
