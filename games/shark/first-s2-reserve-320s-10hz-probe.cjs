@@ -43,7 +43,7 @@ function experiment(){
    checkpoints.push({seconds:t,fish:player.fish.toString(),
     totalFish:player.total_fish.toString(),sharkLevel:player.shark_level.toString(),
     s1:player.shark_upg.s1.toString(),s2:player.shark_upg.s2.toString(),
-    fishRate:tmp.currency_gain.fish.toString()});
+    fishRate:tmp.currency_gain.fish.toString(),prestigeReady:RESETS.prestige.require});
   }
  }
  return {policy:p.id,stopS1At:p.stopS1At,first,
