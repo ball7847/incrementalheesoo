@@ -19,6 +19,16 @@ const rules={
  fireAccrual:'if (game.unlocks >= 1) game.fire = game.fire.add(game.firePerSecond.div(timeDivider))'
 };
 for(const [id,part] of Object.entries(rules))assert.ok(script.includes(part),'pinned DD script production dependency drift: '+id);
+const goldStart=script.indexOf(rules.goldBase);
+const goldEnd=script.indexOf('if (game.unlocks >= 3) game.goldPerSecond',goldStart);
+const fireStart=script.indexOf('if (game.voidMagicUpgradesBought[5]) {game.firePerSecond = game.gold}');
+const fireEnd=script.indexOf('if (game.dragonStage >= 5) game.firePerSecond',fireStart);
+assert.ok(goldStart>=0&&goldEnd>goldStart&&fireStart>=0&&fireEnd>fireStart);
+const originalGoldRateBlock=script.slice(goldStart,goldEnd);
+const originalFireRateBlock=script.slice(fireStart,fireEnd);
+assert.ok(originalGoldRateBlock.includes(rules.goldFire2));
+assert.ok(originalGoldRateBlock.includes(rules.goldFire4));
+assert.ok(originalFireRateBlock.includes(rules.fireFire5));
 const starts=require('./adult-dragon-savings-samples.json').scenarios.filter(x=>x.config.minerPolicy==='single');
 assert.equal(starts.length,2);
 for(const s of starts)assert.equal(s.final.dragonStage,2);
@@ -32,7 +42,8 @@ const strategies=[
  {id:'fire5',order:[5]},{id:'2-4',order:[2,4]},
  {id:'2-4-5',order:[2,4,5]},{id:'5-4-2',order:[5,4,2]}
 ];
-ctx.rules=rules;ctx.strategies=strategies;ctx.starts=starts.map(x=>({
+ctx.rules=rules;ctx.originalGoldRateBlock=originalGoldRateBlock;ctx.originalFireRateBlock=originalFireRateBlock;
+ctx.strategies=strategies;ctx.starts=starts.map(x=>({
  fire1:x.config.fireUpgrades,start:x.final}));
 function experiment(){
  const scenarios=[];
@@ -59,13 +70,8 @@ function experiment(){
   }
   for(let ms=50;ms<=14400000;ms+=50){
    if(ms%150===0){
-    eval(rules.goldBase);
-    if(game.unlocks>=2){
-     eval(rules.goldFire2);eval(rules.goldFire4);
-    }
-    eval(rules.fireBase);eval(rules.fireFire5);
-    if(game.dragonStage===2)eval(rules.dragon2);
-    else if(game.dragonStage===3)eval(rules.dragon3);
+    eval(originalGoldRateBlock);
+    eval(originalFireRateBlock);
    }
    if(ms%500!==0)continue;
    const seconds=ms/1000,timeDivider=2;
@@ -130,7 +136,7 @@ const output={game_id:'dd',version_id:require('./inventory.json').version_id,
   omitted:['whole source updateSmall/updateLarge','all non-baseline modifiers','alchemy and platinum progression','Magic','save/offline','browser UI timers'],
   goldMilestones:['2e7','1e9','1e12'],adultDragonAlreadyPurchased:true
  },
- rulesSource:rules,source_initials:starts.map(x=>({fire1:x.config.fireUpgrades,final:x.final})),
+ rulesSource:rules,source_rate_block_lengths:{gold:originalGoldRateBlock.length,fire:originalFireRateBlock.length},source_initials:starts.map(x=>({fire1:x.config.fireUpgrades,final:x.final})),
  scenario_count:observations.length,checkpoints:observations.reduce((n,x)=>n+x.checkpoints.length,0),
  scenarios:observations};
 if(process.argv.includes('--check')){
