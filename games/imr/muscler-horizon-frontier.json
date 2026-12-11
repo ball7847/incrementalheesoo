@@ -1,0 +1,162 @@
+{
+  "game_id": "imr",
+  "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+  "source": "rank-muscler-investment-90s-samples.json",
+  "sourceModelLevel": "M2",
+  "derived_only": true,
+  "normal_browser_crosscheck": false,
+  "timeBasis": "1-second observations; original policies use 20Hz ticks",
+  "cohort": "same getPlayerData/quote condition and first Rank at 5.05s; exclude idle and delayed Rank",
+  "objective": "maximum unspent Mass at an explicitly selected one-second horizon; not full-game utility",
+  "tieBreak": "lower actual Muscler purchase count, then listed policy order",
+  "horizonSeconds": 90,
+  "policies": [
+    {
+      "policy": "rank-only",
+      "musclerPurchases": 0,
+      "firstRank": 5.05,
+      "firstMuscler": null,
+      "firstLevel3": null
+    },
+    {
+      "policy": "rank-one-muscler",
+      "musclerPurchases": 1,
+      "firstRank": 5.05,
+      "firstMuscler": 15.05,
+      "firstLevel3": null
+    },
+    {
+      "policy": "rank-three-muscler",
+      "musclerPurchases": 3,
+      "firstRank": 5.05,
+      "firstMuscler": 15.05,
+      "firstLevel3": 30.1
+    }
+  ],
+  "regimes": [
+    {
+      "startSecond": 1,
+      "endSecond": 25,
+      "policy": "rank-only"
+    },
+    {
+      "startSecond": 26,
+      "endSecond": 45,
+      "policy": "rank-one-muscler"
+    },
+    {
+      "startSecond": 46,
+      "endSecond": 90,
+      "policy": "rank-three-muscler"
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline": "rank-only",
+      "candidate": "rank-one-muscler",
+      "candidateOvertakesAtSecond": 26
+    },
+    {
+      "baseline": "rank-only",
+      "candidate": "rank-three-muscler",
+      "candidateOvertakesAtSecond": 39
+    },
+    {
+      "baseline": "rank-one-muscler",
+      "candidate": "rank-three-muscler",
+      "candidateOvertakesAtSecond": 46
+    }
+  ],
+  "milestones": [
+    {
+      "second": 15,
+      "policy": "rank-only",
+      "mass": 9.950000000000006,
+      "balances": {
+        "rank-only": 9.950000000000006,
+        "rank-one-muscler": 9.950000000000006,
+        "rank-three-muscler": 9.950000000000006
+      }
+    },
+    {
+      "second": 25,
+      "policy": "rank-only",
+      "mass": 19.95000000000015,
+      "balances": {
+        "rank-only": 19.95000000000015,
+        "rank-one-muscler": 19.900000000000023,
+        "rank-three-muscler": 7.299999999999978
+      }
+    },
+    {
+      "second": 26,
+      "policy": "rank-one-muscler",
+      "mass": 21.900000000000052,
+      "balances": {
+        "rank-one-muscler": 21.900000000000052,
+        "rank-only": 20.950000000000163,
+        "rank-three-muscler": 10.299999999999985
+      }
+    },
+    {
+      "second": 38,
+      "policy": "rank-one-muscler",
+      "mass": 45.90000000000039,
+      "balances": {
+        "rank-one-muscler": 45.90000000000039,
+        "rank-only": 32.950000000000266,
+        "rank-three-muscler": 31.69999999999986
+      }
+    },
+    {
+      "second": 39,
+      "policy": "rank-one-muscler",
+      "mass": 47.90000000000042,
+      "balances": {
+        "rank-one-muscler": 47.90000000000042,
+        "rank-three-muscler": 35.69999999999991,
+        "rank-only": 33.95000000000021
+      }
+    },
+    {
+      "second": 45,
+      "policy": "rank-one-muscler",
+      "mass": 59.90000000000059,
+      "balances": {
+        "rank-one-muscler": 59.90000000000059,
+        "rank-three-muscler": 59.70000000000025,
+        "rank-only": 39.94999999999987
+      }
+    },
+    {
+      "second": 46,
+      "policy": "rank-three-muscler",
+      "mass": 63.70000000000031,
+      "balances": {
+        "rank-three-muscler": 63.70000000000031,
+        "rank-one-muscler": 61.90000000000062,
+        "rank-only": 40.94999999999981
+      }
+    },
+    {
+      "second": 60,
+      "policy": "rank-three-muscler",
+      "mass": 119.7000000000011,
+      "balances": {
+        "rank-three-muscler": 119.7000000000011,
+        "rank-one-muscler": 89.89999999999917,
+        "rank-only": 54.949999999999015
+      }
+    },
+    {
+      "second": 90,
+      "policy": "rank-three-muscler",
+      "mass": 239.69999999999487,
+      "balances": {
+        "rank-three-muscler": 239.69999999999487,
+        "rank-one-muscler": 149.89999999999577,
+        "rank-only": 84.94999999999732
+      }
+    }
+  ]
+}
