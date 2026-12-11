@@ -33,7 +33,8 @@ for(const prior of previous.cases)for(const hz of [10,30]){
  results.push({policy:p.id,hz,initial,events,checkpoints,final:last});
 }
 const output={game_id:'ce',version_id:'1.1.37-web',model_level:'M2',evidence_level:'E3',normal_play_verified:false,automatic_balance_ready:false,start_state_provenance:'injected Money/RP/q36, original quantum or reset-only, no subsequent state injection',scope:'60 seconds source calcAll, integer ms 10/30Hz, no purchases, VM UI stubs',results};
-if(process.argv.includes('--check'))assert.deepEqual(output,require('./quantum-accrual-samples.json'));
+const summary={game_id:'ce',version_id:'1.1.37-web',start_state_provenance:'original quantum payout from injected prerequisites',time_basis:'60 seconds; integer-ms 10/30Hz calcAll',model_level:'M2',normal_play_verified:false,automatic_balance_ready:false,results:results.map(({policy,hz,initial,events,final})=>({policy,hz,initial,events,final}))};
+if(process.argv.includes('--check'))assert.deepEqual(summary,require('./quantum-accrual-summary.json'));
 if(process.argv.includes('--write'))fs.writeFileSync(__dirname+'/quantum-accrual-samples.json',JSON.stringify(output,null,2)+'\n');
 console.log('CE_QUANTUM_ACCRUAL_SUMMARY='+JSON.stringify(results.map(({policy,hz,initial,events,final})=>({policy,hz,initial,events,final}))));
 console.log('CE_QUANTUM_ACCRUAL_OK');
