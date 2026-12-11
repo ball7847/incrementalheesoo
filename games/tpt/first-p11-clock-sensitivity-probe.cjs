@@ -38,5 +38,5 @@ const result={game_id:'tpt',version_id:base.version_id,
   return {policy:p.policy.name,clocks};
  })};
 if(process.argv.includes('--check'))assert.deepEqual(result,require('./first-p11-clock-sensitivity-samples.json'));
-if(process.argv.includes('--write'))fs.writeFileSync(__dirname+'/first-p11-clock-sensitivity-samples.json',JSON.stringify(result,null,2)+'\\n');
+if(process.argv.includes('--write'))fs.writeFileSync(__dirname+'/first-p11-clock-sensitivity-samples.json',JSON.stringify(result,null,2)+'\n');
 console.log('TPT_P11_CLOCK_MATRIX='+JSON.stringify(result));
