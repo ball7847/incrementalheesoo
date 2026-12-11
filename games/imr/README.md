@@ -24,3 +24,7 @@
 ## Rank→Muscler 90초 원본 VM 정책과 Mass 잔액 역전 (2026-12-11)
 
 [원본 20fps 90초×5정책 실험](../../reports/imr-rank-muscler-90s-20261211.md) · [결과 고정 JSON](rank-muscler-investment-90s-samples.json) · `node games/imr/rank-muscler-investment-90s-probe.cjs --check`. 첫 Rank5.05초, 첫 Muscler15.05초, Lv.3 30.10초; Rank-only 대비 1회 투자 잔액 역전25.10초, 3회 투자 역전38.45초. 가상 매 틱 구매·전체 루프 미포함(M2).
+
+## Rank/Muscler 원본 180초·7정책 확장 (2026-12-11)
+
+[20Hz·180초 실제 원본 VM 7정책 보고서](../../reports/imr-rank-muscler-180s-20261211.md) · [원본 고정 JSON](rank-muscler-investment-180s-samples.json) · `node games/imr/rank-muscler-investment-180s-probe.cjs --check`. 기존 90초 5정책과 10초 간격 체크포인트·구매 이벤트 전체를 동등 비교하고 신규 Muscler 2/5회 투자 포함. 180초 Mass 잔액은 Rank-only174.95, 1회329.90, 2회472.30, 3회599.70, 5회788.125. 동일 초기 Rank의 제한적 M2이며 새 게임 모델/브라우저 정상 플레이 인증은 아님.
