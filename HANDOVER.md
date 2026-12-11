@@ -246,3 +246,9 @@ python -m unittest discover -s tests -v
 - [CE 240초 5정책의 원본 calcAll + shopBuy(5/0) 비교](reports/ce-cpu-base-purchase-order-240s-20261211.md) · [고정 JSON](games/ce/cpu-base-purchase-order-samples.json) · `node games/ce/cpu-base-purchase-order-probe.cjs --check`.
 - CPU 우선 129.822초 CPU 구매·136.983초 Base 구매, Base 우선 저축 134.574초 Base·144.111초 CPU. 두 상품 최초 구매 완료 시각은 **7.128초** CPU 우선 정책이 빠르다. 원본 시작점·게임 내 함수가 고정됐지만 프로그램 자동 전환과 단일 구매 정책은 외부에서 설정하고 실제 UI/후기/사람의 클릭 속도를 검증하지 않았다.
 - 다음: CE Base/CPU 투자 이후 Reboot→RP→Quantum 전환과 신뢰 가능한 원본 브라우저 체크포인트를 연결해 M3 판정 가능성 평가.
+
+## Shark 최초 Prestige 의존성 독립 원본 실행 (2026-12-11)
+
+- [강화 해금 경계·가격·Prestige 보상 보고서](reports/shark-first-prestige-dependency-20261211.md) · [고정 입력 22상태](games/shark/first-prestige-dependency-samples.json) · `node games/shark/first-prestige-dependency-probe.cjs --check`.
+- 공식 SHA 고정 원본으로 s1 Lv.3 Fish100, s2 Lv.7 Fish1e6, s3 Lv.15 Fish1e21 첫 구매 경계를 18개 주입 상태에서 검증; 누적 Fish 1e35/36/37/40에서 Prestige 보상 0/1/2/17 확인.
+- **다음 성장 시뮬레이션 우선:** Lv.5로 끝나는 기존 120초 기준선에서 Lv.7까지의 원본 행동 정책을 검증 → s2 구매 효과를 연결 → Lv.15/s3 → Prestige 누적 Fish1e36까지 구간 분할. 원본 성장 도달/소요시간을 주입 상태로 대체해 M3 승격하지 않는다.

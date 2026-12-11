@@ -1,0 +1,25 @@
+name: Shark first-Prestige source gate boundaries
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  native-gate-audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch and verify SHA-pinned original Shark scripts
+        run: python tools/fetch_evidence.py shark --directory ../work
+      - name: Execute native first-Prestige unlock/purchase boundary matrix
+        run: node games/shark/first-prestige-dependency-probe.cjs --check

@@ -43,3 +43,7 @@
 ## 원본 VM 42초 s1 투자 정책의 Fish 잔고 역전 (2026-12-11)
 
 [레벨만 구매 / s1 매번 구매 / s1 최초 1회 구매 비교](../../reports/shark-s1-investment-42s-20261211.md) · [실행·명령·초 단위 체크포인트](early-s1-extended-samples.json) · `node games/shark/early-s1-extended-probe.cjs --check`. 30fps 42초, 3개 원본 구매 정책. s1 첫 구매 21.7333초, 1회 구매 정책의 기준선 Fish 잔액 역전 25.9333초(약4.2초 뒤). 반복 구매 정책은 생산량이 증가하더라도 42초 내 잔액 역전이 없었다. 정상 유저 입력이나 정확한 경제 전 범위 투자회수기간으로 해석 금지.
+
+## 최초 Prestige 앞 s1/s2/s3 원본 해금 조건 (2026-12-11)
+
+[원본 VM 22개 경계 실험](../../reports/shark-first-prestige-dependency-20261211.md) · [원본 관측 JSON](first-prestige-dependency-samples.json) · `node games/shark/first-prestige-dependency-probe.cjs --check`. 세 강화의 최초 해금/가격은 s1 Lv.3/Fish100, s2 Lv.7/Fish1e6, s3 Lv.15/Fish1e21. Prestige 원본 조건은 누적 Fish1e36. 모든 테스트는 주입 상태의 원본 함수 경계로, 실제 Lv.7/15/Prestige 도달 경로·시간이나 신규 M3를 검증한 것은 아니다.
