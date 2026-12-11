@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 10,
-    "policy_variants": 46,
-    "observed_goals": 36
+    "segments": 11,
+    "policy_variants": 60,
+    "observed_goals": 46
   },
   "segments": [
     {
@@ -642,6 +642,864 @@
             "gold": "5038816.400946783"
           },
           "checkpoint_count": 120
+        }
+      ]
+    },
+    {
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "version_id": "web-1.0.0-2026-12-10",
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "source_sha256": {
+        "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+        "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+        "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+        "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+        "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      },
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "injected_state_reference": "games/dd/adult-dragon-savings-samples.json",
+      "original_execution_scope": "source-extracted early Gold and Fire production branches with original Fire2/4/5 purchase calls; Stage3 native handler is threshold-gated but not reached",
+      "omitted_systems": [
+        "full browser updateSmall/updateLarge",
+        "Alchemy and Platinum unlock/effects",
+        "other Gold/Fire modifiers",
+        "source full UI",
+        "offline/save"
+      ],
+      "scheduler": "150ms source-pinned base-rate cache; 500ms original accrual, 1 source click/s; one Fire purchase per 500ms per prioritized upgrade; experimental prior-model 4h starting state",
+      "goal_event": "first_gold_20_million_balance",
+      "policies": [
+        {
+          "policy_id": "fire1-false-none",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": []
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [],
+          "purchases": {
+            "2": 0,
+            "4": 0,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "13271310.607857784",
+            "fire": "2122288",
+            "goldPerSecond": "675.9083514252573",
+            "firePerSecond": "100",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "0",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-false-fire2",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              2
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 5301,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 5301,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2
+          ],
+          "purchases": {
+            "2": 14,
+            "4": 0,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "51648141.02578458",
+            "fire": "483993",
+            "goldPerSecond": "3797.7285592632375",
+            "firePerSecond": "100",
+            "dragonStage": 2,
+            "fire2": "14",
+            "fire4": "0",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-false-fire4",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              4
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 447.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 447.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            4
+          ],
+          "purchases": {
+            "2": 0,
+            "4": 18,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "677832581.3477678",
+            "fire": "645405",
+            "goldPerSecond": "55179.57827940763",
+            "firePerSecond": "100",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "18",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-false-fire5",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              5
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            5
+          ],
+          "purchases": {
+            "2": 0,
+            "4": 0,
+            "5": 13
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "14518329.99436575",
+            "fire": "34638379.37802759",
+            "goldPerSecond": "816.5837367244831",
+            "firePerSecond": "6813.879568218981",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "0",
+            "fire5": "13"
+          }
+        },
+        {
+          "policy_id": "fire1-false-2-4",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              2,
+              4
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 116,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 116,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 5671,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2,
+            4
+          ],
+          "purchases": {
+            "2": 13,
+            "4": 17,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "3038194520.6621966",
+            "fire": "318939",
+            "goldPerSecond": "271299.6737708914",
+            "firePerSecond": "100",
+            "dragonStage": 2,
+            "fire2": "13",
+            "fire4": "17",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-false-2-4-5",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              2,
+              4,
+              5
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 147,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 147,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 2766.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2,
+            4,
+            5
+          ],
+          "purchases": {
+            "2": 18,
+            "4": 26,
+            "5": 12
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "10798904570.739397",
+            "fire": "15249216.431898054",
+            "goldPerSecond": "1142164.903401374",
+            "firePerSecond": "8441.576145691928",
+            "dragonStage": 2,
+            "fire2": "18",
+            "fire4": "26",
+            "fire5": "12"
+          }
+        },
+        {
+          "policy_id": "fire1-false-5-4-2",
+          "policy_params": {
+            "inheritedFire1": false,
+            "firePurchasePriority": [
+              5,
+              4,
+              2
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 147,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 147,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 2766.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            5,
+            4,
+            2
+          ],
+          "purchases": {
+            "2": 18,
+            "4": 26,
+            "5": 12
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "10798904570.739397",
+            "fire": "15249216.431898054",
+            "goldPerSecond": "1142164.903401374",
+            "firePerSecond": "8441.576145691928",
+            "dragonStage": 2,
+            "fire2": "18",
+            "fire4": "26",
+            "fire5": "12"
+          }
+        },
+        {
+          "policy_id": "fire1-true-none",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": []
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [],
+          "purchases": {
+            "2": 0,
+            "4": 0,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "17225126.641807396",
+            "fire": "142538116.6639046",
+            "goldPerSecond": "887.854331674384",
+            "firePerSecond": "9448.459255438602",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "0",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-true-fire2",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              2
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 2518.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 2518.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2
+          ],
+          "purchases": {
+            "2": 20,
+            "4": 0,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "118760691.59158209",
+            "fire": "37680622.66397417",
+            "goldPerSecond": "9524.997941898358",
+            "firePerSecond": "9448.459255438602",
+            "dragonStage": 2,
+            "fire2": "20",
+            "fire4": "0",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-true-fire4",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              4
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 210.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 210.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 9007.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            4
+          ],
+          "purchases": {
+            "2": 0,
+            "4": 29,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "1731200192.080664",
+            "fire": "14705091.663964057",
+            "goldPerSecond": "140882.02114718553",
+            "firePerSecond": "9448.459255438602",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "29",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-true-fire5",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              5
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "gold_1e9": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            5
+          ],
+          "purchases": {
+            "2": 0,
+            "4": 0,
+            "5": 19
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "19388703.58967938",
+            "fire": "2027672683.0947504",
+            "goldPerSecond": "1021.5974632262423",
+            "firePerSecond": "1149966.5649817344",
+            "dragonStage": 2,
+            "fire2": "0",
+            "fire4": "0",
+            "fire5": "19"
+          }
+        },
+        {
+          "policy_id": "fire1-true-2-4",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              2,
+              4
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 44.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 44.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 1716,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2,
+            4
+          ],
+          "purchases": {
+            "2": 19,
+            "4": 28,
+            "5": 0
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "14785296375.028757",
+            "fire": "4887743.663957962",
+            "goldPerSecond": "1304921.9866864178",
+            "firePerSecond": "9448.459255438602",
+            "dragonStage": 2,
+            "fire2": "19",
+            "fire4": "28",
+            "fire5": "0"
+          }
+        },
+        {
+          "policy_id": "fire1-true-2-4-5",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              2,
+              4,
+              5
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 35.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 35.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 717.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            2,
+            4,
+            5
+          ],
+          "purchases": {
+            "2": 25,
+            "4": 39,
+            "5": 18
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "60157244670.446785",
+            "fire": "3081823478.1787114",
+            "goldPerSecond": "5538961.595183667",
+            "firePerSecond": "1565016.5120346406",
+            "dragonStage": 2,
+            "fire2": "25",
+            "fire4": "39",
+            "fire5": "18"
+          }
+        },
+        {
+          "policy_id": "fire1-true-5-4-2",
+          "policy_params": {
+            "inheritedFire1": true,
+            "firePurchasePriority": [
+              5,
+              4,
+              2
+            ]
+          },
+          "goal_predicate": "game.gold>=20000000",
+          "time_to_event": {
+            "metric_value": 35.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "gold_20m": {
+              "metric_value": 35.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "gold_1e9": {
+              "metric_value": 717.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "dragon_stage3": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "priority": [
+            5,
+            4,
+            2
+          ],
+          "purchases": {
+            "2": 25,
+            "4": 39,
+            "5": 18
+          },
+          "checkpoint_count": 120,
+          "final_state": {
+            "seconds_from_4h": 14400,
+            "absolute_seconds": 28800,
+            "gold": "60157244670.446785",
+            "fire": "3081823478.1787114",
+            "goldPerSecond": "5538961.595183667",
+            "firePerSecond": "1565016.5120346406",
+            "dragonStage": 2,
+            "fire2": "25",
+            "fire4": "39",
+            "fire5": "18"
+          }
         }
       ]
     },

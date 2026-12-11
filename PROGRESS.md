@@ -186,8 +186,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 ## 성장 모델 중심 전환 후 실제 적용 (2026-12-11)
 
-- 기존 DD 두 구간 및 CE/TPT/Shark/IMR/AD 각 한 구간을 **원본 증거 출처·시작 상태 주입 여부·정책·목표 이벤트·시간·미포함 규칙**에 따라 분리했다. **6게임·10구간·46정책**. 목표 도달 시각 기록36, 목표 미관측10. [레지스트리](growth-models/segment-registry.json).
-- [동일 구간 16쌍 정책 비교](growth-models/policy-comparisons.json) 중 양쪽 시간 값이 있는12쌍만 절대·상대 시간 개선을 계산하고 나머지 4쌍은 null 처리했다. [계산 보고서](reports/growth-segment-portfolio-20261211.md).
+- 기존 DD 두 구간 및 CE/TPT/Shark/IMR/AD 각 한 구간을 **원본 증거 출처·시작 상태 주입 여부·정책·목표 이벤트·시간·미포함 규칙**에 따라 분리했다. **6게임·11구간·60정책**. 목표 도달 시각 기록46, 목표 미관측14. [레지스트리](growth-models/segment-registry.json).
+- [동일 구간 25쌍 정책 비교](growth-models/policy-comparisons.json) 중 양쪽 시간 값이 있는19쌍만 절대·상대 시간 개선을 계산하고 나머지 6쌍은 null 처리했다. [계산 보고서](reports/growth-segment-portfolio-20261211.md).
 - 모든 기존 모델을 **M2(부분 상태 전이), E1/E2(증거 한계)**로 분리 표시했다. 이는 **기존 자산의 보수적 재분류**이며 완성된 M3 구간, 원본 게임 전체 실제 플레이 측정, 사용자의 게임 자동 밸런스 입력 준비를 인증한 결과가 아니다. 원래 정규화2,551개·대표 수식47개 유지.
 
 ## TPT 초기 8계층의 원본 리셋 연쇄 통합 (2026-12-11)
@@ -214,3 +214,9 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 원본 getPlayerData+temp, `updateTemp/calc/updateRanksTemp/RANKS.reset/BUILDINGS.buy`로 **90초·20FPS·5정책** 비교. Rank5.05초, Muscler 첫15.05초, 3회째30.10초. Rank-only 대비 Mass 잔액 역전 1회 투자25.10초, 3회 투자38.45초. Rank 10초 지연 시 Lv.3 35.05초. [분석](reports/imr-rank-muscler-90s-20261211.md).
 - Rank만 실시 시 Mass/s1, Muscler Lv3은 Mass/s4; 방치 Mass/s2이나 Rank 보상의 신규 해금 가치를 환산 불가. 90초 이후·전체 스케일링 및 저장/오프라인·브라우저 입력은 미검증. M2 유지.
+
+## DD 성체 Dragon Stage2 이후 14개 Fire2/4/5 성장 정책 (2026-12-11)
+
+- [고정 배포 Gold/Fire 분기·Fire 구매 원본 함수 실행](reports/dd-post-adult-fire-investment-14400s-20261211.md). **4시간 주입 상태2종 × 강화 조합7종 = 14정책, 4시간 후속·1,680 체크포인트**. Gold2천만 10정책 관측/4정책 미도달, 14정책 Stage3 Gold1조 전부 미도달.
+- Gold2천만 목표에서 Fire1 미구매 Fire2+4 (116초) vs2+4+5 (147초)는 추가 Fire5 투자에 **31초 불리**하지만 Gold10억 목표에서는 5671초 vs2766.5초로 **2904.5초 유리**한 정책 역전 확인. 원본 Alchemy·Platinum과 완전한 UI/생산 스케줄이 없으므로 M2 유지, E4/M3·자동 밸런스 승격 없음.
+- 공통 레지스트리 최신 6게임·11구간·60정책(목표시각46, 미관측14), 동일 구간 비교25쌍(양쪽관측19, 미달6), 정규화2,551개·대표 공식47개 변경 없음.

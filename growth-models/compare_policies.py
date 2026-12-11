@@ -28,6 +28,15 @@ PAIR_SPECS = (
     ("tpt-first-p11-two-prestige-25s", "first0_no_buy", "first0_buy0", "tpt-native-p11-buy-versus-never"),
     ("imr-muscler-level3-90s", "rank-delayed10-three", "rank-three-muscler", "imr-rank-immediate-versus-delay10"),
     ("imr-muscler-level3-90s", "rank-only", "rank-three-muscler", "imr-muscler3-versus-rank-only"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-false-fire4", "fire1-false-2-4", "dd-fire1off-fire4-versus-fire2-4-gold20m"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-false-2-4", "fire1-false-2-4-5", "dd-fire1off-fire5-short-target-tradeoff"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-true-fire4", "fire1-true-2-4", "dd-fire1on-fire4-versus-fire2-4-gold20m"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-true-2-4", "fire1-true-2-4-5", "dd-fire1on-fire5-short-target-gain"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-false-2-4-5", "fire1-false-5-4-2", "dd-fire1off-both-orderings"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-true-2-4-5", "fire1-true-5-4-2", "dd-fire1on-both-orderings"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-false-2-4", "fire1-false-5-4-2", "dd-fire1off-second-combo-order"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-false-none", "fire1-false-fire2", "dd-fire1off-no-investment-unreached"),
+    ("dd-post-adult-fire2-4-5-14400s", "fire1-true-none", "fire1-true-2-4-5", "dd-fire1on-no-investment-unreached"),
 )
 
 

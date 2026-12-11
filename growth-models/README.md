@@ -27,8 +27,8 @@
 
 ## 최초 6게임 데이터 기반 성장 구간 등록 (2026-12-11)
 
-- [기계 판독 구간 레지스트리](segment-registry.json): **6개 게임, 10개 구간, 46개 실험 정책**, 목표 시간 기록 36개·미도달/미관측 10개. E/M은 기존 근거 범위 내에 보수적으로 분류한다.
-- [동일 구간 정책 비교](policy-comparisons.json): **16쌍**, 양쪽 도달 12쌍·비교 불가 4쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
+- [기계 판독 구간 레지스트리](segment-registry.json): **6개 게임, 11개 구간, 60개 실험 정책**, 목표 시간 기록 46개·미도달/미관측 14개. E/M은 기존 근거 범위 내에 보수적으로 분류한다.
+- [동일 구간 정책 비교](policy-comparisons.json): **25쌍**, 양쪽 도달 19쌍·비교 불가 6쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
 - 생성/재현: `node --expose-internals growth-models/build_registry.cjs --check`(TPT 원본 Decimal 캐시 필요)와 `python growth-models/compare_policies.py --check`; Python/Node CI에 연결한다.
 - **중요:** 이들은 **기존 실험의 표준화**, 정상 플레이 재생 또는 독립 실행 모델 정확성 인증이 아니다. 모두 M2 이하로 기록하고 자동 밸런싱 투입 플래그는 끈 상태를 유지한다.
 
@@ -51,3 +51,7 @@
 ## IMR 실제 원본 초기 투자 구간 90초로 확대 (2026-12-11)
 
 [Rank와 Muscler 0/1/3회 구매 정책 5개](../reports/imr-rank-muscler-90s-20261211.md)를 고정된 원본 VM에서 90초까지 검증했다. Rank-only 대비 Muscler1회는 25.10초, 3회는 38.45초에 같은 시각의 Mass 잔액을 회복했다. 이는 **경제 전체 투자회수나 다음 Rank 실측이 아닌 M2의 제한적 잔액 비교**이며 8개 구간/36정책 레지스트리에 추가 등록하기 전까지 별도 실험으로 기록한다.
+
+## DD Adult Dragon Stage2 이후 투자 구간 신규 등록 (2026-12-11)
+
+[2개 이전 제한 상태 × 7개 Fire2/4/5 정책 = 14개 원본 함수 성장 경로](../reports/dd-post-adult-fire-investment-14400s-20261211.md). 총 1,680개 체크포인트, Gold2천만 도달 10정책, 4정책 미도달, 14개 전부 Stage3 Gold1조 미도달. **공통 레지스트리 최신 6게임·11구간·60정책, 목표 도달 시각 46개/미관측 14개**. 동일 구간 정책 비교 25쌍 가운데 19쌍은 양쪽 도달, 6쌍은 한쪽 이상 미도달. 모든 신규 정책은 M2이며 원본 독립 실행 검증·자동 밸런스 준비로 승격하지 않았다.

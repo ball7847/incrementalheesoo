@@ -4,9 +4,9 @@
   "normal_play_verified": false,
   "automatic_balance_ready": false,
   "summary": {
-    "within_segment_pairs": 16,
-    "both_reached": 12,
-    "unreached_pair_count": 4
+    "within_segment_pairs": 25,
+    "both_reached": 19,
+    "unreached_pair_count": 6
   },
   "comparisons": [
     {
@@ -364,6 +364,213 @@
       "source_artifacts": [
         "games/imr/rank-muscler-investment-90s-samples.json",
         "games/imr/rank-muscler-investment-90s-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1off-fire4-versus-fire2-4-gold20m",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-false-fire4",
+      "candidate_policy": "fire1-false-2-4",
+      "baseline_seconds": 447.5,
+      "candidate_seconds": 116,
+      "delta_seconds": 331.5,
+      "improvement_fraction": 0.740782123,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1off-fire5-short-target-tradeoff",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-false-2-4",
+      "candidate_policy": "fire1-false-2-4-5",
+      "baseline_seconds": 116,
+      "candidate_seconds": 147,
+      "delta_seconds": -31,
+      "improvement_fraction": -0.267241379,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1on-fire4-versus-fire2-4-gold20m",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-true-fire4",
+      "candidate_policy": "fire1-true-2-4",
+      "baseline_seconds": 210.5,
+      "candidate_seconds": 44.5,
+      "delta_seconds": 166,
+      "improvement_fraction": 0.788598575,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1on-fire5-short-target-gain",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-true-2-4",
+      "candidate_policy": "fire1-true-2-4-5",
+      "baseline_seconds": 44.5,
+      "candidate_seconds": 35.5,
+      "delta_seconds": 9,
+      "improvement_fraction": 0.202247191,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1off-both-orderings",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-false-2-4-5",
+      "candidate_policy": "fire1-false-5-4-2",
+      "baseline_seconds": 147,
+      "candidate_seconds": 147,
+      "delta_seconds": 0,
+      "improvement_fraction": 0,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1on-both-orderings",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-true-2-4-5",
+      "candidate_policy": "fire1-true-5-4-2",
+      "baseline_seconds": 35.5,
+      "candidate_seconds": 35.5,
+      "delta_seconds": 0,
+      "improvement_fraction": 0,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1off-second-combo-order",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-false-2-4",
+      "candidate_policy": "fire1-false-5-4-2",
+      "baseline_seconds": 116,
+      "candidate_seconds": 147,
+      "delta_seconds": -31,
+      "improvement_fraction": -0.267241379,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1off-no-investment-unreached",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-false-none",
+      "candidate_policy": "fire1-false-fire2",
+      "baseline_seconds": null,
+      "candidate_seconds": 5301,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "dd-fire1on-no-investment-unreached",
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "goal_event": "first_gold_20_million_balance",
+      "baseline_policy": "fire1-true-none",
+      "candidate_policy": "fire1-true-2-4-5",
+      "baseline_seconds": null,
+      "candidate_seconds": 35.5,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
       ],
       "start_state_provenance": "injected",
       "model_level": "M2",

@@ -21,6 +21,7 @@ function policy(id,params,goal,event,horizon,extra={}){
 }
 const dd1=data('games/dd/gold-fire-dragon-policy-samples.json');
 const dd2=data('games/dd/adult-dragon-savings-samples.json');
+const dd3=data('games/dd/post-adult-fire-investment-samples.json');
 const ce=data('games/ce/sensitivity.json');
 const shark=data('games/shark/simulation.json');
 const shark42=data('games/shark/early-s1-extended-samples.json');
@@ -61,6 +62,27 @@ const models=[
       adult_dragon:metric(s.first.adult,'game_seconds')},
      final_state:{miners:s.final.miners,fire_upgrade_1:s.final.fireUpgrade1,fire_per_second:s.final.firePerSecond,gold:s.final.gold},
      checkpoint_count:s.checkpoints.length}))},
+ {segment_id:'dd-post-adult-fire2-4-5-14400s',game_id:'dd',version_id:dd3.version_id,
+  source_artifacts:['games/dd/post-adult-fire-investment-samples.json','games/dd/post-adult-fire-investment-probe.cjs'],
+  source_sha256:dd3.source_sha256,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'injected',independent_reference_crosscheck:false,
+  injected_state_reference:'games/dd/adult-dragon-savings-samples.json',
+  original_execution_scope:'source-extracted early Gold and Fire production branches with original Fire2/4/5 purchase calls; Stage3 native handler is threshold-gated but not reached',
+  omitted_systems:['full browser updateSmall/updateLarge','Alchemy and Platinum unlock/effects','other Gold/Fire modifiers','source full UI','offline/save'],
+  scheduler:dd3.constraints.scheduler+'; experimental prior-model 4h starting state',
+  goal_event:'first_gold_20_million_balance',
+  policies:dd3.scenarios.map(r=>policy('fire1-'+String(r.prior_model_fire1)+'-'+r.policy,
+   {inheritedFire1:r.prior_model_fire1,firePurchasePriority:r.priority},
+   'game.gold>=20000000',r.first.alchemyGold20m,dd3.constraints.continuationSeconds,{
+    milestones:{
+     gold_20m:metric(r.first.alchemyGold20m,'game_seconds'),
+     gold_1e9:metric(r.first.gold1e9,'game_seconds'),
+     dragon_stage3:metric(r.first.dragonStage3,'game_seconds')},
+    priority:r.priority,
+    purchases:r.purchaseCounts,
+    checkpoint_count:r.checkpoints.length,
+    final_state:r.final
+   }))},
  {segment_id:'ce-cpu-first-150s',game_id:'ce',version_id:ce.version,
   source_artifacts:['games/ce/sensitivity.json'],source_sha256:null,
   evidence_level:'E2',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
@@ -175,9 +197,9 @@ const models=[
    'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
     final_state:r.final,checkpoint_count:0,input_variation:true}))}
 ];
-assert.equal(models.length,10);
+assert.equal(models.length,11);
 const policies=models.reduce((n,s)=>n+s.policies.length,0);
-assert.equal(policies,8+4+4+3+5+3+3+2+5+9);
+assert.equal(policies,60);
 for(const m of models){
  assert.ok(m.policies.length>=2);
  assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));

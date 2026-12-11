@@ -181,7 +181,7 @@ python -m unittest discover -s tests -v
 
 ## 2026-12-11 성장 모델 중심 작업 첫 실적
 
-- [6게임 10개 구간·46 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 11쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 36개·미도달/미관측 10개, 16 비교 중 12개 양쪽 관측. **기존 7개 부분 실험을 표준화하고 신규 Shark 42초 원본 정책 실행 1개 구간을 추가**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
+- [6게임 11개 구간·60 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 25쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 46개·미도달/미관측 14개, 16 비교 중 12개 양쪽 관측. **기존 7개 부분 실험을 표준화하고 신규 Shark 42초 원본 정책 실행 1개 구간을 추가**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
 - `node --expose-internals growth-models/build_registry.cjs --check`는 TPT 고정 원본 Decimal 캐시가 있는 원본 검증 CI에서 실행하고 `python growth-models/compare_policies.py --check`는 Python CI에서도 재실행한다. 규격·검증 [완료 조건](docs/growth-model-first-mining.md#8-산출물-구조-및-완료-기준-definition-of-done)을 준수한다.
 - **다음 우선순위:** TPT 첫 프레스티지 `rowReset` 연쇄 전체 필드, DD Gold/Fire/Dragon Stage2 이후 정확한 중앙 생산식, CE/Shark/IMR/AD의 목표 이후 실제 연속 구간 확보. 기계 판독 정책 개수 증가 자체를 목적화하지 말 것.
 
@@ -210,3 +210,9 @@ python -m unittest discover -s tests -v
 
 - [원본 VM 성장 경로](reports/imr-rank-muscler-90s-20261211.md) · [고정 JSON](games/imr/rank-muscler-investment-90s-samples.json) · `node games/imr/rank-muscler-investment-90s-probe.cjs --check`. 5개 정책에서 Rank-only 대비 Muscler1회 25.10초, 3회 38.45초 Mass 잔액 역전. 현재 최초 Rank/Muscler(최대3)까지만 확인했다.
 - 다음: 원본 Rank2/3, 각 Rank 요구 Mass 및 reset 효과, 건물 자동화와 장기 Mass 스케일링을 원본 정상 해금 경로로 연결해 M3 후보 상태/목표를 검토. 숫자 부풀리기·가상 20FPS를 실제 플레이로 오해 금지.
+
+## DD Fire2·4·5 Stage2 이후 4시간 경로 (2026-12-11)
+
+- [14정책·1,680 원본 부분 경로 체크포인트](reports/dd-post-adult-fire-investment-14400s-20261211.md) · [소스 고정 JSON](games/dd/post-adult-fire-investment-samples.json) · `node --expose-internals games/dd/post-adult-fire-investment-probe.cjs --check`. 기존 4시간 성체 Dragon 상태 2종을 **가상 초기 상태로 주입**해 추가 4시간, 실제 source Fire2/4/5 구매·Gold/Fire 초기 계산 분기를 실행했다.
+- Fire1 미구매·Fire2+4 vs Fire2+4+5: Gold 2천만 116초 vs147초(추가5는 31초 늦음), Gold 10억 5671초 vs2766.5초(추가5는 2904.5초 빠름). Fire1 기구매+2/4/5 Gold2천만 35.5초·Gold10억 717.5초. Stage3 Gold 1조 14개 정책 전부 4시간 내 미도달.
+- **다음 구간 필수 원본 의존성:** Alchemy 해금·Gold 실제 소비와 Platinum 획득/강화/Gold·Fire 배율, 전체 updateSmall/updateLarge 오프라인·실제 DOM/UI. 이 자료만으로 게임 전체 Stage3 불능·최적 정책·M3 완료 주장 금지.
