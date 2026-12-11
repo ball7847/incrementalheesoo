@@ -1,0 +1,274 @@
+{
+  "game_id": "imr",
+  "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+  "source": "games/imr/rank-muscler-investment-180s-samples.json",
+  "start_provenance": "getPlayerData() plus quote 1; same fresh 20Hz first Rank at 5.05s",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "experimental_clock_hz": 20,
+  "horizon_seconds": 180,
+  "objective": "unspent Mass at identical game time with Rank at 5.05s in all cohorts",
+  "crossover_definition": "first 0.05s source tick after candidate has completed all intended Muscler purchases and its unspent Mass strictly exceeds baseline by >1e-9",
+  "policy_traces": [
+    {
+      "policy": "rank-only",
+      "maxMuscler": 0,
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        }
+      ],
+      "checkpoint_count": 18,
+      "full_tick_count": 3600,
+      "trace_sha256": "9b24c0f601005cf649efa9cc68aa1dce15e0030d4ccd7d885a1bd1e5564ff9f0",
+      "final_mass": "174.95000000000553"
+    },
+    {
+      "policy": "rank-one-muscler",
+      "maxMuscler": 1,
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        }
+      ],
+      "checkpoint_count": 18,
+      "full_tick_count": 3600,
+      "trace_sha256": "90ca10ab681cc5149f2d2476f26c75bf4a801132118109dff606818e5cb8bd66",
+      "final_mass": "329.9000000000065"
+    },
+    {
+      "policy": "rank-two-muscler",
+      "maxMuscler": 2,
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        }
+      ],
+      "checkpoint_count": 18,
+      "full_tick_count": 3600,
+      "trace_sha256": "3134ef4c014d91969952b9edf644be91435efd17ef7f0b8d22d7a3da8a130a11",
+      "final_mass": "472.29999999997403"
+    },
+    {
+      "policy": "rank-three-muscler",
+      "maxMuscler": 3,
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 30.1,
+          "level": "3"
+        }
+      ],
+      "checkpoint_count": 18,
+      "full_tick_count": 3600,
+      "trace_sha256": "bb85e2ad45ff5b5056c4347dc86bcb8515d8c9dd6657a7cf6a791f63dcc7d7c7",
+      "final_mass": "599.6999999999994"
+    },
+    {
+      "policy": "rank-five-muscler",
+      "maxMuscler": 5,
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 30.1,
+          "level": "3"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 38.55,
+          "level": "4"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 48.65,
+          "level": "5"
+        }
+      ],
+      "checkpoint_count": 18,
+      "full_tick_count": 3600,
+      "trace_sha256": "9a894c7c623b69be581d12ee6dca22b9d4df88e4a6b30c74613854c539cd7349",
+      "final_mass": "788.1249999999717"
+    }
+  ],
+  "pairwise": [
+    {
+      "base": "rank-only",
+      "candidate": "rank-one-muscler",
+      "full_candidate_last_purchase_seconds": 15.05,
+      "first_net_balance_overtake_after_full_purchase_seconds": 25.1,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "174.95000000000553",
+      "final_candidate_mass": "329.9000000000065"
+    },
+    {
+      "base": "rank-only",
+      "candidate": "rank-two-muscler",
+      "full_candidate_last_purchase_seconds": 22.6,
+      "first_net_balance_overtake_after_full_purchase_seconds": 31.35,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "174.95000000000553",
+      "final_candidate_mass": "472.29999999997403"
+    },
+    {
+      "base": "rank-only",
+      "candidate": "rank-three-muscler",
+      "full_candidate_last_purchase_seconds": 30.1,
+      "first_net_balance_overtake_after_full_purchase_seconds": 38.45,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "174.95000000000553",
+      "final_candidate_mass": "599.6999999999994"
+    },
+    {
+      "base": "rank-only",
+      "candidate": "rank-five-muscler",
+      "full_candidate_last_purchase_seconds": 48.65,
+      "first_net_balance_overtake_after_full_purchase_seconds": 57.4,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "174.95000000000553",
+      "final_candidate_mass": "788.1249999999717"
+    },
+    {
+      "base": "rank-one-muscler",
+      "candidate": "rank-two-muscler",
+      "full_candidate_last_purchase_seconds": 22.6,
+      "first_net_balance_overtake_after_full_purchase_seconds": 37.65,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "329.9000000000065",
+      "final_candidate_mass": "472.29999999997403"
+    },
+    {
+      "base": "rank-one-muscler",
+      "candidate": "rank-three-muscler",
+      "full_candidate_last_purchase_seconds": 30.1,
+      "first_net_balance_overtake_after_full_purchase_seconds": 45.15,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "329.9000000000065",
+      "final_candidate_mass": "599.6999999999994"
+    },
+    {
+      "base": "rank-one-muscler",
+      "candidate": "rank-five-muscler",
+      "full_candidate_last_purchase_seconds": 48.65,
+      "first_net_balance_overtake_after_full_purchase_seconds": 65.45,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "329.9000000000065",
+      "final_candidate_mass": "788.1249999999717"
+    },
+    {
+      "base": "rank-two-muscler",
+      "candidate": "rank-three-muscler",
+      "full_candidate_last_purchase_seconds": 30.1,
+      "first_net_balance_overtake_after_full_purchase_seconds": 52.65,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "472.29999999997403",
+      "final_candidate_mass": "599.6999999999994"
+    },
+    {
+      "base": "rank-two-muscler",
+      "candidate": "rank-five-muscler",
+      "full_candidate_last_purchase_seconds": 48.65,
+      "first_net_balance_overtake_after_full_purchase_seconds": 74.75,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "472.29999999997403",
+      "final_candidate_mass": "788.1249999999717"
+    },
+    {
+      "base": "rank-three-muscler",
+      "candidate": "rank-five-muscler",
+      "full_candidate_last_purchase_seconds": 48.65,
+      "first_net_balance_overtake_after_full_purchase_seconds": 85.8,
+      "compared_currency": "Mass",
+      "comparison_horizon_seconds": 180,
+      "final_base_mass": "599.6999999999994",
+      "final_candidate_mass": "788.1249999999717"
+    }
+  ],
+  "regimes": [
+    {
+      "start_seconds": 0.05,
+      "end_seconds": 25.05,
+      "policy": "rank-only"
+    },
+    {
+      "start_seconds": 25.1,
+      "end_seconds": 37.6,
+      "policy": "rank-one-muscler"
+    },
+    {
+      "start_seconds": 37.65,
+      "end_seconds": 52.55,
+      "policy": "rank-two-muscler"
+    },
+    {
+      "start_seconds": 52.6,
+      "end_seconds": 85.75,
+      "policy": "rank-three-muscler"
+    },
+    {
+      "start_seconds": 85.8,
+      "end_seconds": 180,
+      "policy": "rank-five-muscler"
+    }
+  ]
+}
