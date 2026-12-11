@@ -1,5 +1,15 @@
 # 작업 재개
 
+## 2026-12-11 최신 상태: Shark 첫 s2 정책·브라우저 검증 main 병합, 후속 PR
+
+- **main 병합 완료**: [Shark PR #67](https://github.com/ball7847/incrementalheesoo/pull/67) 공식 Chromium 10/30Hz 초기320초 독립 교차검증; [CE PR #68](https://github.com/ball7847/incrementalheesoo/pull/68) Quantum 후 60초 원본 Qubit 획득; [Shark PR #70](https://github.com/ball7847/incrementalheesoo/pull/70) 동일 초기 상태 s1 투자와 미투자 비교, squash SHA `1af66af8c24ac7c7348cac26c168286816362ecf`. PR #70 모든 CI 8/8 통과 후 병합.
+- **Shark #70 정량**: 320초 투자 정책 첫 s2 188.2초, s1 안 사면 같은 시간 내 s2 미도달(null). Fish 잔액 993166152.3964871 vs 16692.199999999695 (59,498.82배), Fish/s 10983113.999999968 vs 159.99999999999991 (68,644.46배). 이는 가상 10Hz 행동 예산의 원본 Chromium 결과이며 모든 플레이/최적 정책을 나타내지 않음.
+- [PR #69](https://github.com/ball7847/incrementalheesoo/pull/69): DD 원본 Alchemy/Platinum 43개 경계 + 5개 MaxAll 게이트 비교, 전용 CI 성공/동결, 대형 4게임 매트릭스 전체 통과를 확인한 후 병합. 오래된 충돌 PR #45는 #69 이관 후 병합 없이 종료.
+- [PR #71](https://github.com/ball7847/incrementalheesoo/pull/71): CE Upgrade31 원본 직접 구매 vs 보류 6개 60초 정책, 10Hz에서 Qubit 누적/가용 저축5/5, 2개 즉시구매9/7, 5개 지연구매8/6. 최초 전용 CI 성공, 정확한 스냅샷 및 현재 전체 CI 확인 후 병합.
+- [PR #72](https://github.com/ball7847/incrementalheesoo/pull/72): DD 업데이트 원본 Platinum 산출 수식 + 실제 전환 20조건. Gold2천만/Fire6레벨0~3 때 24/72/128/202 Platinum 지급, Gold0, 쿨다운3. 전용 CI 최초 성공, 엄격 회귀 전용/공통 CI 확인 후 병합.
+- [PR #73](https://github.com/ball7847/incrementalheesoo/pull/73): Shark 추가 공식 Chromium VM 정책 교차검증, `s1-forever`는 320초 s2 미도달, `s1-stop240-s2once`는 284.2초 첫s2; 기존 VM과 33 체크포인트 1e-8 이내 상태 일치. [CI 원본 브라우저 실행](https://github.com/ball7847/incrementalheesoo/actions/runs/48794915998) 성공, 공통 전체 CI 확인 후 병합.
+- **다음 우선**: 열린 PR #69/#71/#72/#73 각 최신 SHA의 워크플로 완료 여부 확인, 실패 시 수정/성공 시 main 병합; 1개 첫s2 M3 가능성 체크리스트 심사(성장 구간 한정, 타임스케일/동작범위/미검증 분기 기록), 이어 첫 Prestige 정상 독립 구간. 기존 6게임·14구간·72정책·34정책 비교 수는 별도 미등록 실험을 합산하지 않고 보존, 자동 밸런스 적격0 유지.
+
 ## 2026-12-11 추가 원본 투자/변환 실험 (PR #71·#72, 미병합)
 
 - [CE PR #71](https://github.com/ball7847/incrementalheesoo/pull/71): `games/ce/quantum-upgrade31-policy-probe.cjs`/고정 `quantum-upgrade31-policy-summary.json`/보고서 `reports/ce-quantum-upgrade31-policy-20261211.md`. 원본 Quantum 지급 Lab1→10/30Hz 60초; Quantum Upgrade31(가격 Qubit2, 실제 ×100 Qubit/s)을 총 Qubit2/5에서 각각 구매 또는 미구매. 전용 최초 CI #48793361144 성공. 10Hz 60초 누적/가용 Qubit은 저축5/5, 조기구매9/7, 늦은 구매8/6. 구매 전 조건 Money/RP는 주입, M2 유지. 동결 --check 최신 CI와 공통 테스트 통과 확인 후 병합.
