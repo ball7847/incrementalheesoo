@@ -1,0 +1,5742 @@
+{
+  "game_id": "ad",
+  "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+  "source_sha256": {
+    "src/core/dimboost.js": "c9b8730dc693fce8a6544787756c5f5646736193d6c1f60f7c46ac997b065c6f",
+    "src/core/galaxy.js": "90f892afe8ae1a1293eb3c2c915a089e92e2c466d895baaefad1745c4c729192"
+  },
+  "model_level": "M1",
+  "evidence_level": "E2",
+  "scope": "isolated original class getters DimBoost/Galaxy requirements, Decimal thresholds, canBeBought flags in synthetic challenge contexts; NOT source game progress, reset effects or UI",
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "automatic_balance_ready": false,
+  "input": {
+    "dimensionBoostCounts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      20
+    ],
+    "galaxyCounts": [
+      0,
+      1,
+      2,
+      98,
+      99,
+      100,
+      101,
+      799,
+      800,
+      801,
+      1000
+    ],
+    "modes": [
+      "plain",
+      "normal-challenge-10",
+      "eternity-challenge-5",
+      "infinity-challenge-5-completed",
+      "normal-challenge-8",
+      "eternity-challenge-6",
+      "infinity-challenge-7",
+      "infinity-challenge-1",
+      "ra-running",
+      "infinity-goal-exceeded"
+    ],
+    "offsets": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "cases": 660,
+  "results": [
+    {
+      "mode": "plain",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "normal-challenge-10",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 6,
+          "requiredAmount": 40,
+          "ownedDimensionAmount": 39,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 6,
+          "requiredAmount": 40,
+          "ownedDimensionAmount": 40,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 6,
+          "requiredAmount": 40,
+          "ownedDimensionAmount": 41,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 6,
+          "requiredAmount": 60,
+          "ownedDimensionAmount": 59,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 6,
+          "requiredAmount": 60,
+          "ownedDimensionAmount": 60,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 6,
+          "requiredAmount": 60,
+          "ownedDimensionAmount": 61,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 6,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 6,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 6,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 6,
+          "requiredAmount": 100,
+          "ownedDimensionAmount": 99,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 6,
+          "requiredAmount": 100,
+          "ownedDimensionAmount": 100,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 6,
+          "requiredAmount": 100,
+          "ownedDimensionAmount": 101,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 6,
+          "requiredAmount": 120,
+          "ownedDimensionAmount": 119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 6,
+          "requiredAmount": 120,
+          "ownedDimensionAmount": 120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 6,
+          "requiredAmount": 120,
+          "ownedDimensionAmount": 121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 6,
+          "requiredAmount": 140,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 6,
+          "requiredAmount": 140,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 6,
+          "requiredAmount": 140,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 6,
+          "requiredAmount": 180,
+          "ownedDimensionAmount": 179,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 6,
+          "requiredAmount": 180,
+          "ownedDimensionAmount": 180,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 6,
+          "requiredAmount": 180,
+          "ownedDimensionAmount": 181,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 6,
+          "requiredAmount": 380,
+          "ownedDimensionAmount": 379,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 6,
+          "requiredAmount": 380,
+          "ownedDimensionAmount": 380,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 6,
+          "requiredAmount": 380,
+          "ownedDimensionAmount": 381,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 6,
+          "requiredAmount": 99,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 98,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 6,
+          "requiredAmount": 99,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 99,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 6,
+          "requiredAmount": 99,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 100,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 6,
+          "requiredAmount": 189,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 188,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 6,
+          "requiredAmount": 189,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 189,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 6,
+          "requiredAmount": 189,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 190,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 6,
+          "requiredAmount": 279,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 278,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 6,
+          "requiredAmount": 279,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 279,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 6,
+          "requiredAmount": 279,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 280,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 6,
+          "requiredAmount": 8919,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 8918,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 6,
+          "requiredAmount": 8919,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 8919,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 6,
+          "requiredAmount": 8919,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 8920,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 6,
+          "requiredAmount": 9009,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 9008,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 6,
+          "requiredAmount": 9009,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 9009,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 6,
+          "requiredAmount": 9009,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 9010,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 6,
+          "requiredAmount": 9101,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9100,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 6,
+          "requiredAmount": 9101,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9101,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 6,
+          "requiredAmount": 9101,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9102,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 6,
+          "requiredAmount": 9195,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9194,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 6,
+          "requiredAmount": 9195,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9195,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 6,
+          "requiredAmount": 9195,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 9196,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 6,
+          "requiredAmount": 562709,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 562708,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 6,
+          "requiredAmount": 562709,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 562709,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 6,
+          "requiredAmount": 562709,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 562710,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 6,
+          "requiredAmount": 565329,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 565328,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 6,
+          "requiredAmount": 565329,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 565329,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 6,
+          "requiredAmount": 565329,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 565330,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 6,
+          "requiredAmount": 567960,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 567959,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 6,
+          "requiredAmount": 567960,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 567960,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 6,
+          "requiredAmount": 567960,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 567961,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 6,
+          "requiredAmount": 1348975,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1348974,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 6,
+          "requiredAmount": 1348975,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1348975,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 6,
+          "requiredAmount": 1348975,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1348976,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "eternity-challenge-5",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 22,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 22,
+          "ownedDimensionAmount": 22,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 22,
+          "ownedDimensionAmount": 23,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 30,
+          "ownedDimensionAmount": 29,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 30,
+          "ownedDimensionAmount": 30,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 30,
+          "ownedDimensionAmount": 31,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 88,
+          "ownedDimensionAmount": 87,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 88,
+          "ownedDimensionAmount": 88,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 88,
+          "ownedDimensionAmount": 89,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 165,
+          "ownedDimensionAmount": 164,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 165,
+          "ownedDimensionAmount": 165,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 165,
+          "ownedDimensionAmount": 166,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 272,
+          "ownedDimensionAmount": 271,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 272,
+          "ownedDimensionAmount": 272,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 272,
+          "ownedDimensionAmount": 273,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 415,
+          "ownedDimensionAmount": 414,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 415,
+          "ownedDimensionAmount": 415,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 415,
+          "ownedDimensionAmount": 416,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 600,
+          "ownedDimensionAmount": 599,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 600,
+          "ownedDimensionAmount": 600,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 600,
+          "ownedDimensionAmount": 601,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 1120,
+          "ownedDimensionAmount": 1119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 1120,
+          "ownedDimensionAmount": 1120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 1120,
+          "ownedDimensionAmount": 1121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 8280,
+          "ownedDimensionAmount": 8279,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 8280,
+          "ownedDimensionAmount": 8280,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 8280,
+          "ownedDimensionAmount": 8281,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 142,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 142,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 142,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 142,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 143,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 206,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 205,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 206,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 206,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 206,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 207,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 15662,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15661,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 15662,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15662,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 15662,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15663,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 15920,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15919,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 15920,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15920,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 15920,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 15921,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 16180,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16179,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 16180,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16180,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 16180,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16181,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 16442,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16441,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 16442,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16442,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 16442,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 16443,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 687220,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 687219,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 687220,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 687220,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 687220,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 687221,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "infinity-challenge-5-completed",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 18,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 18,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 18,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 18,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 18,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 19,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 34,
+          "ownedDimensionAmount": 33,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 34,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 34,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 49,
+          "ownedDimensionAmount": 48,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 49,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 49,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 64,
+          "ownedDimensionAmount": 63,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 64,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 64,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 79,
+          "ownedDimensionAmount": 78,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 79,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 79,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 109,
+          "ownedDimensionAmount": 108,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 109,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 109,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 259,
+          "ownedDimensionAmount": 258,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 259,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 259,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 79,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 78,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 79,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 79,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 139,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 138,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 139,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 139,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 199,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 198,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 199,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 199,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5959,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5958,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5959,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5959,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6019,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6018,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6019,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6019,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6081,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6080,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6081,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6081,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6145,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6144,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6145,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6145,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538719,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538718,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538719,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538719,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541261,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541260,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541261,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541261,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543813,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543812,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543813,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543813,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304119,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304118,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304119,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304119,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "normal-challenge-8",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ]
+    },
+    {
+      "mode": "eternity-challenge-6",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ]
+    },
+    {
+      "mode": "infinity-challenge-7",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ]
+    },
+    {
+      "mode": "infinity-challenge-1",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "ra-running",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": true
+        }
+      ]
+    },
+    {
+      "mode": "infinity-goal-exceeded",
+      "dimensionRows": [
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 0,
+          "tier": 4,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 1,
+          "tier": 5,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 2,
+          "tier": 6,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 3,
+          "tier": 7,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 19,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 20,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 4,
+          "tier": 8,
+          "requiredAmount": 20,
+          "ownedDimensionAmount": 21,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 34,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 35,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 5,
+          "tier": 8,
+          "requiredAmount": 35,
+          "ownedDimensionAmount": 36,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 49,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 50,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 6,
+          "tier": 8,
+          "requiredAmount": 50,
+          "ownedDimensionAmount": 51,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 64,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 65,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 7,
+          "tier": 8,
+          "requiredAmount": 65,
+          "ownedDimensionAmount": 66,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 8,
+          "tier": 8,
+          "requiredAmount": 80,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 109,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 110,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 10,
+          "tier": 8,
+          "requiredAmount": 110,
+          "ownedDimensionAmount": 111,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 259,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 260,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "boosts": 20,
+          "tier": 8,
+          "requiredAmount": 260,
+          "ownedDimensionAmount": 261,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ],
+      "galaxyRows": [
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 79,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 80,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 0,
+          "tier": 8,
+          "requiredAmount": 80,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 81,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 139,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 140,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1,
+          "tier": 8,
+          "requiredAmount": 140,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 141,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 199,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 200,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 2,
+          "tier": 8,
+          "requiredAmount": 200,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 201,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5959,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5960,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 98,
+          "tier": 8,
+          "requiredAmount": 5960,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 5961,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6019,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6020,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 99,
+          "tier": 8,
+          "requiredAmount": 6020,
+          "galaxyType": 0,
+          "ownedDimensionAmount": 6021,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6081,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6082,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 100,
+          "tier": 8,
+          "requiredAmount": 6082,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6083,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6145,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6146,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 101,
+          "tier": 8,
+          "requiredAmount": 6146,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 6147,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538719,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538720,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 799,
+          "tier": 8,
+          "requiredAmount": 538720,
+          "galaxyType": 1,
+          "ownedDimensionAmount": 538721,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541261,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541262,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 800,
+          "tier": 8,
+          "requiredAmount": 541262,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 541263,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543813,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543814,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 801,
+          "tier": 8,
+          "requiredAmount": 543814,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 543815,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304119,
+          "requirementSatisfied": false,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304120,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        },
+        {
+          "galaxies": 1000,
+          "tier": 8,
+          "requiredAmount": 1304120,
+          "galaxyType": 2,
+          "ownedDimensionAmount": 1304121,
+          "requirementSatisfied": true,
+          "canBeBought": false
+        }
+      ]
+    }
+  ]
+}
