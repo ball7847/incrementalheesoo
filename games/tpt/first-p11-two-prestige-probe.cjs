@@ -55,7 +55,8 @@ const cases=[
  {name:'first0_buy5',firstAt:0,buyDelay:5},
  {name:'first0_no_buy',firstAt:0,buyDelay:null},
  {name:'first5_buy0',firstAt:5,buyDelay:0}
-],dt=.5,horizon=25,rows=[];
+],dt=Number(process.argv.find(x=>x.startsWith('--dt='))?.slice(5)??'.5'),horizon=25,rows=[];
+assert.ok([.05,.1,.5].includes(dt),'only audited timing grids .05/.1/.5 allowed');
 for(const setting of cases){
  ctx.player={points:run('getStartPoints()'),p:ctx.layers.p.startData(),
   h:{unlocked:false,activeChallenge:null},b:{unlocked:false},g:{unlocked:false},
@@ -116,7 +117,7 @@ for(const setting of cases){
   assert.equal(ctx.player.points.toString(),'0');
   assert.equal(run('getPointGen().toString()'),'0');
  }else{
-  assert.equal(second,setting.firstAt+setting.buyDelay+10);
+  if(dt===.5)assert.equal(second,setting.firstAt+setting.buyDelay+10);
   assert.equal(ctx.player.p.upgrades.includes(11),true);
   assert.ok(ctx.player.p.points.eq(1));
  }
@@ -125,7 +126,7 @@ for(const setting of cases){
   final:{points:ctx.player.points.toString(),p:ctx.player.p.points.toString(),
    p11:ctx.player.p.upgrades.includes(11),pointsPerSecond:run('getPointGen().toString()')}});
 }
-assert.deepEqual(rows.map(x=>x.second_prestige_seconds),[10,12,15,null,15]);
+if(dt===.5)assert.deepEqual(rows.map(x=>x.second_prestige_seconds),[10,12,15,null,15]);
 const out={game_id:'tpt',version_id:require('./inventory.json').version_id,
  source_sha256:Object.fromEntries(Object.entries(files).map(([k,f])=>[k,f.expected.sha256])),
  scope:'source-native initial 10 Points -> p first Prestige -> p11 original buyUpg -> source getPointGen -> second Prestige; 0.5s experimental scheduler',
@@ -139,6 +140,7 @@ const out={game_id:'tpt',version_id:require('./inventory.json').version_id,
  first_p11_cost:'1',original_start_points:'10',model_level:'M2',normal_browser_crosscheck:false,
  horizon_seconds:horizon,dt_seconds:dt,policies:rows};
 if(process.argv.includes('--check')){
+ assert.equal(dt,.5,'frozen baseline check only accepts the original 0.5s clock');
  assert.deepEqual(out,require('./first-p11-two-prestige-samples.json'),'source cycle behavior changed');
  console.log(JSON.stringify({policies:rows.length,firstStart:'10',p11Cost:'1',
   secondPrestigeTimes:rows.map(x=>x.second_prestige_seconds)}));
