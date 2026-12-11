@@ -1,5 +1,14 @@
 # 작업 재개
 
+## 2026-12-11 Shark 최초 Lv.7→s2 원본 320초 도달 (PR #50)
+
+- [320초 3정책 실험](reports/shark-first-s2-reserve-320s-20261211.md) · [원본 99체크포인트](games/shark/first-s2-reserve-320s-10hz-samples.json) · `node games/shark/first-s2-reserve-320s-10hz-probe.cjs --check`.
+- 10Hz 기준 원본 행동 정책: s1 계속 구매 → Lv.7/s2 미도달. **s1을 120초부터 중단** → Lv.7 170.2초, s2 188.2초. **240초부터 중단** → Lv.7 270.7초, s2 284.2초. 동일 조건에서 첫 s2 구매 96초 차이.
+- 240초 공유 구간을 [이전 원본 VM 결과](games/shark/first-s2-240s-10hz-samples.json)와 전체 객체 일치로 대조. 단 기존 30FPS·120초 기준선과 10Hz·120초는 Fish 잔액 +54.84% 차이, 정상 브라우저 참조/M3 인증 아님.
+- 성장 포트폴리오 **14개 구간·72개 정책(52 도달/20 미도달), 34쌍 비교(22 도달 쌍/12 결측 쌍)**. 새 성장 구간 Shark 최초 s2, 목표시간 정책 선택기에 `--segment shark-first-s2-reserve-320s --goal first_s2=200` 연결.
+- **다음 소스 마이닝 우선:** 같은 고정 원본 기준 Lv.9 → Lv.15/s3 비용1e21로 확대하면서 10Hz와 30FPS 간 원본 상태 차이/액션 예산을 분리 대조. 첫 Prestige 1e36 도달 시간과 환생 회복은 아직 미측정.
+
+
 ## 2026-12-11 목표 시간 기반 정책 선택 도구 (PR #48 예정)
 
 - [실용 1차 의사결정 도구](growth-models/goal_policy_selector.py), [사용/한계 보고서](reports/goal-policy-selector-20261211.md), [회귀 테스트](tests/test_goal_policy_selector.py).
