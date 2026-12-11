@@ -1,0 +1,26 @@
+name: DD source-native Stage3 16h continuation
+on:
+  pull_request:
+    paths:
+      - 'games/dd/stage3-long-horizon*'
+      - '.github/workflows/dd-stage3-long.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/dd/stage3-long-horizon*'
+      - '.github/workflows/dd-stage3-long.yml'
+  workflow_dispatch:
+jobs:
+  native-16h:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py dd --directory ../work
+      - run: node --expose-internals games/dd/stage3-long-horizon-probe.cjs --check

@@ -1,0 +1,2350 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+    "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+    "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+  },
+  "prior_model_reference": "games/dd/adult-dragon-savings-samples.json",
+  "scope": "four partial source-native 16h post-adult Dragon trajectories; original Fire2/4/5 actions and pinned first 4h source prefix compared against earlier 14-policy reference",
+  "start_state_provenance": "injected_from_14400s_partial_model",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "independent_browser_reference": false,
+  "constraints": {
+    "inheritedInitialPolicy": "single Miner purchases until Fire tab; no further Miner buys after Fire tab",
+    "startOriginalElapsedSeconds": 14400,
+    "continuationSeconds": 57600,
+    "scheduler": "150ms source-pinned base-rate cache; 500ms original accrual, 1 source click/s; one Fire purchase per 500ms per prioritized upgrade",
+    "firePurchaseUiLimit": "cost < 1e9 per pinned Fire UI, while direct native function would accept larger values",
+    "omitted": [
+      "whole source updateSmall/updateLarge",
+      "all non-baseline modifiers",
+      "alchemy and platinum progression",
+      "Magic",
+      "save/offline",
+      "browser UI timers"
+    ],
+    "goldMilestones": [
+      "2e7",
+      "1e9",
+      "1e12"
+    ],
+    "adultDragonAlreadyPurchased": true
+  },
+  "rulesSource": {
+    "goldBase": "game.goldPerSecond = game.miners.mul(game.fire.div(10).add(1).log10().mul(2).add(1))",
+    "goldFire2": "else {game.goldPerSecond = game.goldPerSecond.mul(new Decimal(1.25).pow(game.fireUpgrade2Bought.pow(0.8)))}",
+    "goldFire4": "else {game.goldPerSecond = game.goldPerSecond.mul(game.fireUpgrade4Bought.pow(1.5).mul(game.miners).div(50).add(1))}",
+    "fireBase": "else {game.firePerSecond = new Decimal(2).pow(game.fireUpgrade1Bought.pow(0.6))}",
+    "fireFire5": "if (game.unlocks >= 2) game.firePerSecond = game.firePerSecond.mul(game.fireUpgrade5Bought.pow(1.5).mul(game.gold.add(1).log10()).div(5).add(1))",
+    "dragon2": "else if (game.dragonStage == 2) game.firePerSecond = game.firePerSecond.mul(100)",
+    "dragon3": "else if (game.dragonStage == 3) game.firePerSecond = game.firePerSecond.mul(10000)",
+    "goldAccrual": "game.gold = game.gold.add(game.goldPerSecond.div(timeDivider))",
+    "fireAccrual": "if (game.unlocks >= 1) game.fire = game.fire.add(game.firePerSecond.div(timeDivider))"
+  },
+  "source_rate_block_lengths": {
+    "gold": 824,
+    "fire": 2021
+  },
+  "source_initials": [
+    {
+      "fire1": false,
+      "final": {
+        "seconds": 14400,
+        "unlocks": 2,
+        "dragonStage": 2,
+        "gold": "3859213.225932723",
+        "miners": "58",
+        "fire": "682288",
+        "fireUpgrade1": "0",
+        "goldPerSecond": "618.7373034610443",
+        "firePerSecond": "100"
+      }
+    },
+    {
+      "fire1": true,
+      "final": {
+        "seconds": 14400,
+        "unlocks": 2,
+        "dragonStage": 2,
+        "gold": "5044288.913063703",
+        "miners": "58",
+        "fire": "6480303.3856362505",
+        "fireUpgrade1": "23",
+        "goldPerSecond": "732.1083973066213",
+        "firePerSecond": "9448.459255438602"
+      }
+    }
+  ],
+  "scenario_count": 4,
+  "checkpoints": 128,
+  "scenarios": [
+    {
+      "prior_model_fire1": false,
+      "policy": "2-4",
+      "priority": [
+        2,
+        4
+      ],
+      "first": {
+        "alchemyGold20m": 116,
+        "gold1e9": 5671,
+        "dragonStage3": null,
+        "fire2": 0.5,
+        "fire4": 0.5,
+        "fire5": null
+      },
+      "purchaseCounts": {
+        "2": 14,
+        "4": 20,
+        "5": 0
+      },
+      "events": [
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "1"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "2"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "3"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "4"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "5"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "6"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "7"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "8"
+        },
+        {
+          "seconds": 4.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "9"
+        },
+        {
+          "seconds": 4.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "9"
+        },
+        {
+          "seconds": 5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "10"
+        },
+        {
+          "seconds": 5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "10"
+        },
+        {
+          "seconds": 5.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "11"
+        },
+        {
+          "seconds": 5.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "11"
+        },
+        {
+          "seconds": 6,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "12"
+        },
+        {
+          "seconds": 6,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "12"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 1800,
+          "absolute_seconds": 16200,
+          "gold": "276180009.7019736",
+          "fire": "15904",
+          "goldPerSecond": "149685.36519179668",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "15",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 3600,
+          "absolute_seconds": 18000,
+          "gold": "600486446.2410357",
+          "fire": "195904",
+          "goldPerSecond": "193839.3187820403",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "15",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 5400,
+          "absolute_seconds": 19800,
+          "gold": "943037701.5268244",
+          "fire": "156958",
+          "goldPerSecond": "208969.90985709886",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "16",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 7200,
+          "absolute_seconds": 21600,
+          "gold": "1327588384.3825328",
+          "fire": "8538",
+          "goldPerSecond": "166949.41719888317",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "17",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 9000,
+          "absolute_seconds": 23400,
+          "gold": "1713575310.655393",
+          "fire": "188538",
+          "goldPerSecond": "232476.24579971773",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "17",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 10800,
+          "absolute_seconds": 25200,
+          "gold": "2146208164.4280646",
+          "fire": "368538",
+          "goldPerSecond": "246649.24837106772",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "12",
+          "fire4": "17",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 12600,
+          "absolute_seconds": 27000,
+          "gold": "2565050085.9727163",
+          "fire": "138939",
+          "goldPerSecond": "251728.6304220117",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "17",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 14400,
+          "absolute_seconds": 28800,
+          "gold": "3038194520.6621966",
+          "fire": "318939",
+          "goldPerSecond": "271299.6737708914",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "17",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 16200,
+          "absolute_seconds": 30600,
+          "gold": "3529626961.30101",
+          "fire": "6309",
+          "goldPerSecond": "194584.72926503138",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "18",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 18000,
+          "absolute_seconds": 32400,
+          "gold": "3995685153.120388",
+          "fire": "186309",
+          "goldPerSecond": "281510.6760170175",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "18",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 19800,
+          "absolute_seconds": 34200,
+          "gold": "4519752343.686996",
+          "fire": "366309",
+          "goldPerSecond": "298841.0471795041",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "18",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 21600,
+          "absolute_seconds": 36000,
+          "gold": "5067504160.803472",
+          "fire": "546309",
+          "goldPerSecond": "309086.45864484296",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "18",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 23400,
+          "absolute_seconds": 37800,
+          "gold": "5630744519.715401",
+          "fire": "726309",
+          "goldPerSecond": "316386.1016605523",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "18",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 25200,
+          "absolute_seconds": 39600,
+          "gold": "6129810070.607035",
+          "fire": "167364",
+          "goldPerSecond": "302048.5857617244",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 27000,
+          "absolute_seconds": 41400,
+          "gold": "6693960460.00236",
+          "fire": "347364",
+          "goldPerSecond": "322330.48455408006",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 28800,
+          "absolute_seconds": 43200,
+          "gold": "7285320615.4885235",
+          "fire": "527364",
+          "goldPerSecond": "333926.4714201858",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 30600,
+          "absolute_seconds": 45000,
+          "gold": "7894090907.067826",
+          "fire": "707364",
+          "goldPerSecond": "342082.0891539678",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "13",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 32400,
+          "absolute_seconds": 46800,
+          "gold": "8467990043.857591",
+          "fire": "68165",
+          "goldPerSecond": "308103.53302959644",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 34200,
+          "absolute_seconds": 48600,
+          "gold": "9066042024.636557",
+          "fire": "248165",
+          "goldPerSecond": "348017.21876214235",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 36000,
+          "absolute_seconds": 50400,
+          "gold": "9709009952.734842",
+          "fire": "428165",
+          "goldPerSecond": "364861.110755609",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 37800,
+          "absolute_seconds": 52200,
+          "gold": "10376087500.124641",
+          "fire": "608165",
+          "goldPerSecond": "375698.52540804655",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 39600,
+          "absolute_seconds": 54000,
+          "gold": "11059865215.149061",
+          "fire": "788165",
+          "goldPerSecond": "383704.68647493265",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 41400,
+          "absolute_seconds": 55800,
+          "gold": "11756449626.399778",
+          "fire": "968165",
+          "goldPerSecond": "390056.61177014536",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "19",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 43200,
+          "absolute_seconds": 57600,
+          "gold": "12418413106.732569",
+          "fire": "39747",
+          "goldPerSecond": "314502.60479385423",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 45000,
+          "absolute_seconds": 59400,
+          "gold": "13049802888.0978",
+          "fire": "219747",
+          "goldPerSecond": "371510.5878020854",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 46800,
+          "absolute_seconds": 61200,
+          "gold": "13738255787.208595",
+          "fire": "399747",
+          "goldPerSecond": "391452.3308359946",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 48600,
+          "absolute_seconds": 63000,
+          "gold": "14454714512.261875",
+          "fire": "579747",
+          "goldPerSecond": "403841.5411361695",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 50400,
+          "absolute_seconds": 64800,
+          "gold": "15190108187.290586",
+          "fire": "759747",
+          "goldPerSecond": "412852.4276154815",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 52200,
+          "absolute_seconds": 66600,
+          "gold": "15939849047.861895",
+          "fire": "939747",
+          "goldPerSecond": "419938.0837318969",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 54000,
+          "absolute_seconds": 68400,
+          "gold": "16701150306.539343",
+          "fire": "1119747",
+          "goldPerSecond": "425778.0878602847",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 55800,
+          "absolute_seconds": 70200,
+          "gold": "17472135717.618683",
+          "fire": "1299747",
+          "goldPerSecond": "430745.61501160444",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 57600,
+          "absolute_seconds": 72000,
+          "gold": "18251454729.51048",
+          "fire": "1479747",
+          "goldPerSecond": "435067.78902231884",
+          "firePerSecond": "100",
+          "dragonStage": 2,
+          "fire2": "14",
+          "fire4": "20",
+          "fire5": "0"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 57600,
+        "absolute_seconds": 72000,
+        "gold": "18251454729.51048",
+        "fire": "1479747",
+        "goldPerSecond": "435067.78902231884",
+        "firePerSecond": "100",
+        "dragonStage": 2,
+        "fire2": "14",
+        "fire4": "20",
+        "fire5": "0"
+      }
+    },
+    {
+      "prior_model_fire1": false,
+      "policy": "2-4-5",
+      "priority": [
+        2,
+        4,
+        5
+      ],
+      "first": {
+        "alchemyGold20m": 147,
+        "gold1e9": 2766.5,
+        "dragonStage3": null,
+        "fire2": 0.5,
+        "fire4": 0.5,
+        "fire5": 0.5
+      },
+      "purchaseCounts": {
+        "2": 20,
+        "4": 31,
+        "5": 14
+      },
+      "events": [
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "1"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "2"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "3"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "4"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "5"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "6"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "7"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "8"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 1800,
+          "absolute_seconds": 16200,
+          "gold": "536774393.8787079",
+          "fire": "231438.66705771777",
+          "goldPerSecond": "414004.1632765223",
+          "firePerSecond": "4813.997109175408",
+          "dragonStage": 2,
+          "fire2": "15",
+          "fire4": "20",
+          "fire5": "9"
+        },
+        {
+          "seconds_from_4h": 3600,
+          "absolute_seconds": 18000,
+          "gold": "1452810394.623845",
+          "fire": "724940.7078227752",
+          "goldPerSecond": "583139.5970591599",
+          "firePerSecond": "5894.634598355731",
+          "dragonStage": 2,
+          "fire2": "16",
+          "fire4": "22",
+          "fire5": "10"
+        },
+        {
+          "seconds_from_4h": 5400,
+          "absolute_seconds": 19800,
+          "gold": "2628376356.09505",
+          "fire": "3435259.155485167",
+          "goldPerSecond": "701724.0679511508",
+          "firePerSecond": "6973.102931389801",
+          "dragonStage": 2,
+          "fire2": "16",
+          "fire4": "23",
+          "fire5": "11"
+        },
+        {
+          "seconds_from_4h": 7200,
+          "absolute_seconds": 21600,
+          "gold": "3961971147.4953766",
+          "fire": "3943449.3906683847",
+          "goldPerSecond": "836052.1908668063",
+          "firePerSecond": "7103.154091617726",
+          "dragonStage": 2,
+          "fire2": "17",
+          "fire4": "24",
+          "fire5": "11"
+        },
+        {
+          "seconds_from_4h": 9000,
+          "absolute_seconds": 23400,
+          "gold": "5525953671.64338",
+          "fire": "8410446.57553353",
+          "goldPerSecond": "936437.4055929281",
+          "firePerSecond": "7208.5932098953945",
+          "dragonStage": 2,
+          "fire2": "17",
+          "fire4": "25",
+          "fire5": "11"
+        },
+        {
+          "seconds_from_4h": 10800,
+          "absolute_seconds": 25200,
+          "gold": "7155199648.733309",
+          "fire": "10853030.254380051",
+          "goldPerSecond": "952580.3272114506",
+          "firePerSecond": "8292.954638793133",
+          "dragonStage": 2,
+          "fire2": "17",
+          "fire4": "25",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 12600,
+          "absolute_seconds": 27000,
+          "gold": "8871852906.214354",
+          "fire": "118252.2307781324",
+          "goldPerSecond": "778837.6519912003",
+          "firePerSecond": "8370.60795526409",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "26",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 14400,
+          "absolute_seconds": 28800,
+          "gold": "10798904570.739397",
+          "fire": "15249216.431898054",
+          "goldPerSecond": "1142164.903401374",
+          "firePerSecond": "8441.576145691928",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "26",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 16200,
+          "absolute_seconds": 30600,
+          "gold": "12811876492.672771",
+          "fire": "11562106.676171001",
+          "goldPerSecond": "1186518.5643651483",
+          "firePerSecond": "8503.294711408415",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "27",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 18000,
+          "absolute_seconds": 32400,
+          "gold": "14993561650.670362",
+          "fire": "706112.5267572567",
+          "goldPerSecond": "1067784.7683787288",
+          "firePerSecond": "8560.075531757917",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "27",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 19800,
+          "absolute_seconds": 34200,
+          "gold": "17271245925.3641",
+          "fire": "16160040.662162498",
+          "goldPerSecond": "1339829.4584242739",
+          "firePerSecond": "8611.137063601433",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "27",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 21600,
+          "absolute_seconds": 36000,
+          "gold": "19659195029.75045",
+          "fire": "3296290.729088053",
+          "goldPerSecond": "1268816.4390532942",
+          "firePerSecond": "8657.898190050444",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 23400,
+          "absolute_seconds": 37800,
+          "gold": "22127096847.81328",
+          "fire": "18919022.287739307",
+          "goldPerSecond": "1428928.4180956674",
+          "firePerSecond": "8700.59700925361",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "12"
+        },
+        {
+          "seconds_from_4h": 25200,
+          "absolute_seconds": 39600,
+          "gold": "24613528084.28866",
+          "fire": "5420904.325250551",
+          "goldPerSecond": "1314408.1457779328",
+          "firePerSecond": "9841.1257809704",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 27000,
+          "absolute_seconds": 41400,
+          "gold": "27127239257.656128",
+          "fire": "23170618.472684868",
+          "goldPerSecond": "1447493.475268535",
+          "firePerSecond": "9880.715641601308",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 28800,
+          "absolute_seconds": 43200,
+          "gold": "29784182222.53005",
+          "fire": "40990487.18476302",
+          "goldPerSecond": "1499740.508823317",
+          "firePerSecond": "9918.757781194643",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 30600,
+          "absolute_seconds": 45000,
+          "gold": "32311753619.992485",
+          "fire": "16262506.364243362",
+          "goldPerSecond": "1491103.416438568",
+          "firePerSecond": "9951.920553148717",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 32400,
+          "absolute_seconds": 46800,
+          "gold": "35068243572.47213",
+          "fire": "34206147.33670982",
+          "goldPerSecond": "1562866.4432713683",
+          "firePerSecond": "9985.250253086291",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 34200,
+          "absolute_seconds": 48600,
+          "gold": "37920702408.65718",
+          "fire": "52208511.29424302",
+          "goldPerSecond": "1603672.8913421538",
+          "firePerSecond": "10017.088503297102",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 36000,
+          "absolute_seconds": 50400,
+          "gold": "40709471597.70233",
+          "fire": "17835921.003779206",
+          "goldPerSecond": "1655381.7124827746",
+          "firePerSecond": "10045.979986874652",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 37800,
+          "absolute_seconds": 52200,
+          "gold": "43764107552.26164",
+          "fire": "35945332.03788522",
+          "goldPerSecond": "1730022.353892851",
+          "firePerSecond": "10075.437134893044",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 39600,
+          "absolute_seconds": 54000,
+          "gold": "46920006144.1844",
+          "fire": "54106830.692647524",
+          "goldPerSecond": "1773577.040750034",
+          "firePerSecond": "10103.785758211481",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 41400,
+          "absolute_seconds": 55800,
+          "gold": "49931634968.159225",
+          "fire": "8400297.070090285",
+          "goldPerSecond": "1656888.66034384",
+          "firePerSecond": "10129.114285662577",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 43200,
+          "absolute_seconds": 57600,
+          "gold": "53052408715.969",
+          "fire": "26654882.347418293",
+          "goldPerSecond": "1786277.211701134",
+          "firePerSecond": "10153.7964319002",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 45000,
+          "absolute_seconds": 59400,
+          "gold": "56324972128.74696",
+          "fire": "44953756.9379166",
+          "goldPerSecond": "1844830.981436561",
+          "firePerSecond": "10178.166281668535",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 46800,
+          "absolute_seconds": 61200,
+          "gold": "59682129547.22995",
+          "fire": "63295808.02818107",
+          "goldPerSecond": "1883163.8965232077",
+          "firePerSecond": "10201.73696881497",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "13"
+        },
+        {
+          "seconds_from_4h": 48600,
+          "absolute_seconds": 63000,
+          "gold": "62841202182.42671",
+          "fire": "8007613.854042537",
+          "goldPerSecond": "1651513.8118734884",
+          "firePerSecond": "11412.926768473293",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "14"
+        },
+        {
+          "seconds_from_4h": 50400,
+          "absolute_seconds": 64800,
+          "gold": "65968708203.71309",
+          "fire": "28570678.946639374",
+          "goldPerSecond": "1794050.8237027957",
+          "firePerSecond": "11435.025457281807",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "14"
+        },
+        {
+          "seconds_from_4h": 52200,
+          "absolute_seconds": 66600,
+          "gold": "69257677339.28651",
+          "fire": "49173705.78030576",
+          "goldPerSecond": "1854880.9774665923",
+          "firePerSecond": "11457.162633227494",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "14"
+        },
+        {
+          "seconds_from_4h": 54000,
+          "absolute_seconds": 68400,
+          "gold": "72633862782.54262",
+          "fire": "69816181.78685668",
+          "goldPerSecond": "1894146.2557400654",
+          "firePerSecond": "11478.819286327867",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "14"
+        },
+        {
+          "seconds_from_4h": 55800,
+          "absolute_seconds": 70200,
+          "gold": "76070614822.1375",
+          "fire": "90497091.15250412",
+          "goldPerSecond": "1923210.4241846201",
+          "firePerSecond": "11499.854241472683",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "14"
+        },
+        {
+          "seconds_from_4h": 57600,
+          "absolute_seconds": 72000,
+          "gold": "79227719668.78299",
+          "fire": "15338192.563695634",
+          "goldPerSecond": "1810833.5590590641",
+          "firePerSecond": "11518.356781657832",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "14"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 57600,
+        "absolute_seconds": 72000,
+        "gold": "79227719668.78299",
+        "fire": "15338192.563695634",
+        "goldPerSecond": "1810833.5590590641",
+        "firePerSecond": "11518.356781657832",
+        "dragonStage": 2,
+        "fire2": "20",
+        "fire4": "31",
+        "fire5": "14"
+      }
+    },
+    {
+      "prior_model_fire1": true,
+      "policy": "2-4",
+      "priority": [
+        2,
+        4
+      ],
+      "first": {
+        "alchemyGold20m": 44.5,
+        "gold1e9": 1716,
+        "dragonStage3": null,
+        "fire2": 0.5,
+        "fire4": 0.5,
+        "fire5": null
+      },
+      "purchaseCounts": {
+        "2": 21,
+        "4": 31,
+        "5": 0
+      },
+      "events": [
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "1"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "2"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "3"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "4"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "5"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "6"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "7"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "8"
+        },
+        {
+          "seconds": 4.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "9"
+        },
+        {
+          "seconds": 4.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "9"
+        },
+        {
+          "seconds": 5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "10"
+        },
+        {
+          "seconds": 5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "10"
+        },
+        {
+          "seconds": 5.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "11"
+        },
+        {
+          "seconds": 5.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "11"
+        },
+        {
+          "seconds": 6,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "12"
+        },
+        {
+          "seconds": 6,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "12"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 1800,
+          "absolute_seconds": 16200,
+          "gold": "1058755712.7954512",
+          "fire": "100937.04542558303",
+          "goldPerSecond": "555346.6376162547",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "16",
+          "fire4": "24",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 3600,
+          "absolute_seconds": 18000,
+          "gold": "2468516957.0139856",
+          "fire": "2137507.7052147654",
+          "goldPerSecond": "849612.0076017153",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "17",
+          "fire4": "25",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 5400,
+          "absolute_seconds": 19800,
+          "gold": "4118755957.099207",
+          "fire": "6519150.365003785",
+          "goldPerSecond": "975678.0399645322",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "17",
+          "fire4": "26",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 7200,
+          "absolute_seconds": 21600,
+          "gold": "5963803864.58017",
+          "fire": "10419177.024792805",
+          "goldPerSecond": "1113882.0843374871",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "26",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 9000,
+          "absolute_seconds": 23400,
+          "gold": "7963812922.775686",
+          "fire": "8488027.684582679",
+          "goldPerSecond": "1162235.953238314",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "27",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 10800,
+          "absolute_seconds": 25200,
+          "gold": "10147584239.53073",
+          "fire": "25495254.34437505",
+          "goldPerSecond": "1248621.0191866758",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "18",
+          "fire4": "27",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 12600,
+          "absolute_seconds": 27000,
+          "gold": "12404206231.62423",
+          "fire": "16288081.004164357",
+          "goldPerSecond": "1340511.9658031948",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "27",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 14400,
+          "absolute_seconds": 28800,
+          "gold": "14785296375.028757",
+          "fire": "4887743.663957962",
+          "goldPerSecond": "1304921.9866864178",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 16200,
+          "absolute_seconds": 30600,
+          "gold": "17287655618.04801",
+          "fire": "21894970.323748916",
+          "goldPerSecond": "1442307.6075074875",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 18000,
+          "absolute_seconds": 32400,
+          "gold": "19935719257.787582",
+          "fire": "38902196.98354456",
+          "goldPerSecond": "1494952.1512042",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "28",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 19800,
+          "absolute_seconds": 34200,
+          "gold": "22459978877.258778",
+          "fire": "13298077.643335043",
+          "goldPerSecond": "1471679.9114019473",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 21600,
+          "absolute_seconds": 36000,
+          "gold": "25190291881.886086",
+          "fire": "30305304.30312931",
+          "goldPerSecond": "1551181.7160125019",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 23400,
+          "absolute_seconds": 37800,
+          "gold": "28023984933.78042",
+          "fire": "47312530.96292495",
+          "goldPerSecond": "1594170.6960084178",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "19",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 25200,
+          "absolute_seconds": 39600,
+          "gold": "30784577490.54175",
+          "fire": "11890957.622715987",
+          "goldPerSecond": "1612195.0778246096",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 27000,
+          "absolute_seconds": 41400,
+          "gold": "33784121820.584267",
+          "fire": "28898184.282509703",
+          "goldPerSecond": "1706781.8804420824",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 28800,
+          "absolute_seconds": 43200,
+          "gold": "36904114185.835724",
+          "fire": "45905410.94230534",
+          "goldPerSecond": "1756071.7009064548",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 30600,
+          "absolute_seconds": 45000,
+          "gold": "40096845606.510574",
+          "fire": "62912637.60210098",
+          "goldPerSecond": "1789636.0435800562",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "29",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 32400,
+          "absolute_seconds": 46800,
+          "gold": "43026091891.33329",
+          "fire": "16002845.2618904",
+          "goldPerSecond": "1729115.6337767576",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 34200,
+          "absolute_seconds": 48600,
+          "gold": "46220265931.53891",
+          "fire": "33010071.921685737",
+          "goldPerSecond": "1810235.4908500777",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 36000,
+          "absolute_seconds": 50400,
+          "gold": "49523495057.8933",
+          "fire": "50017298.581481375",
+          "goldPerSecond": "1856788.7797205914",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 37800,
+          "absolute_seconds": 52200,
+          "gold": "52896671476.30903",
+          "fire": "67024525.24127702",
+          "goldPerSecond": "1889576.6162020531",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 39600,
+          "absolute_seconds": 54000,
+          "gold": "56321574785.688995",
+          "fire": "84031751.90104596",
+          "goldPerSecond": "1914908.4799669618",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "30",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 41400,
+          "absolute_seconds": 55800,
+          "gold": "59587121170.42723",
+          "fire": "5163449.560820968",
+          "goldPerSecond": "1682700.5305225635",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 43200,
+          "absolute_seconds": 57600,
+          "gold": "62806604928.68139",
+          "fire": "22170676.22061203",
+          "goldPerSecond": "1854190.7861362074",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 45000,
+          "absolute_seconds": 59400,
+          "gold": "66210142430.182014",
+          "fire": "39177902.88040767",
+          "goldPerSecond": "1921173.9461582429",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 46800,
+          "absolute_seconds": 61200,
+          "gold": "69708730428.66833",
+          "fire": "56185129.54020331",
+          "goldPerSecond": "1963588.815190872",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 48600,
+          "absolute_seconds": 63000,
+          "gold": "73272430119.71782",
+          "fire": "73192356.19998936",
+          "goldPerSecond": "1994697.3122719892",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 50400,
+          "absolute_seconds": 64800,
+          "gold": "76885783669.60927",
+          "fire": "90199582.85975818",
+          "goldPerSecond": "2019275.8299386504",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "20",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 52200,
+          "absolute_seconds": 66600,
+          "gold": "80436086067.85934",
+          "fire": "2349209.519529863",
+          "goldPerSecond": "1752891.3128860241",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "21",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 54000,
+          "absolute_seconds": 68400,
+          "gold": "83918564640.59792",
+          "fire": "19356436.179319818",
+          "goldPerSecond": "2026623.818281159",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "21",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 55800,
+          "absolute_seconds": 70200,
+          "gold": "87647805675.01471",
+          "fire": "36363662.839115456",
+          "goldPerSecond": "2108412.2928522686",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "21",
+          "fire4": "31",
+          "fire5": "0"
+        },
+        {
+          "seconds_from_4h": 57600,
+          "absolute_seconds": 72000,
+          "gold": "91490608799.81885",
+          "fire": "53370889.4989111",
+          "goldPerSecond": "2158178.0897583314",
+          "firePerSecond": "9448.459255438602",
+          "dragonStage": 2,
+          "fire2": "21",
+          "fire4": "31",
+          "fire5": "0"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 57600,
+        "absolute_seconds": 72000,
+        "gold": "91490608799.81885",
+        "fire": "53370889.4989111",
+        "goldPerSecond": "2158178.0897583314",
+        "firePerSecond": "9448.459255438602",
+        "dragonStage": 2,
+        "fire2": "21",
+        "fire4": "31",
+        "fire5": "0"
+      }
+    },
+    {
+      "prior_model_fire1": true,
+      "policy": "2-4-5",
+      "priority": [
+        2,
+        4,
+        5
+      ],
+      "first": {
+        "alchemyGold20m": 35.5,
+        "gold1e9": 717.5,
+        "dragonStage3": null,
+        "fire2": 0.5,
+        "fire4": 0.5,
+        "fire5": 0.5
+      },
+      "purchaseCounts": {
+        "2": 28,
+        "4": 43,
+        "5": 19
+      },
+      "events": [
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "1"
+        },
+        {
+          "seconds": 0.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "1"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "2"
+        },
+        {
+          "seconds": 1,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "2"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "3"
+        },
+        {
+          "seconds": 1.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "3"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "4"
+        },
+        {
+          "seconds": 2,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "4"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "5"
+        },
+        {
+          "seconds": 2.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "5"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "6"
+        },
+        {
+          "seconds": 3,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "6"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "7"
+        },
+        {
+          "seconds": 3.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "7"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "8"
+        },
+        {
+          "seconds": 4,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "8"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 1800,
+          "absolute_seconds": 16200,
+          "gold": "3559120899.6395063",
+          "fire": "217019883.51231417",
+          "goldPerSecond": "2829343.7849620767",
+          "firePerSecond": "1057987.143549559",
+          "dragonStage": 2,
+          "fire2": "22",
+          "fire4": "33",
+          "fire5": "15"
+        },
+        {
+          "seconds_from_4h": 3600,
+          "absolute_seconds": 18000,
+          "gold": "9272823019.08223",
+          "fire": "570001272.8064402",
+          "goldPerSecond": "3581955.507476911",
+          "firePerSecond": "1214875.7050385536",
+          "dragonStage": 2,
+          "fire2": "23",
+          "fire4": "35",
+          "fire5": "16"
+        },
+        {
+          "seconds_from_4h": 5400,
+          "absolute_seconds": 19800,
+          "gold": "16157377410.234388",
+          "fire": "125569805.63160044",
+          "goldPerSecond": "3938204.421280508",
+          "firePerSecond": "1244045.273474205",
+          "dragonStage": 2,
+          "fire2": "24",
+          "fire4": "37",
+          "fire5": "16"
+        },
+        {
+          "seconds_from_4h": 7200,
+          "absolute_seconds": 21600,
+          "gold": "23824754806.124454",
+          "fire": "1335332122.953603",
+          "goldPerSecond": "4471457.285946513",
+          "firePerSecond": "1383919.7520442752",
+          "dragonStage": 2,
+          "fire2": "24",
+          "fire4": "37",
+          "fire5": "17"
+        },
+        {
+          "seconds_from_4h": 9000,
+          "absolute_seconds": 23400,
+          "gold": "31933375564.48817",
+          "fire": "526186964.6624151",
+          "goldPerSecond": "4872730.822667311",
+          "firePerSecond": "1400771.053600203",
+          "dragonStage": 2,
+          "fire2": "25",
+          "fire4": "38",
+          "fire5": "17"
+        },
+        {
+          "seconds_from_4h": 10800,
+          "absolute_seconds": 25200,
+          "gold": "41027847098.81893",
+          "fire": "603926579.8224436",
+          "goldPerSecond": "5102544.967912263",
+          "firePerSecond": "1415187.3273097507",
+          "dragonStage": 2,
+          "fire2": "25",
+          "fire4": "39",
+          "fire5": "17"
+        },
+        {
+          "seconds_from_4h": 12600,
+          "absolute_seconds": 27000,
+          "gold": "50555534677.334816",
+          "fire": "274483213.95642346",
+          "goldPerSecond": "4891066.206115327",
+          "firePerSecond": "1554118.1024148418",
+          "dragonStage": 2,
+          "fire2": "25",
+          "fire4": "39",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 14400,
+          "absolute_seconds": 28800,
+          "gold": "60157244670.446785",
+          "fire": "3081823478.1787114",
+          "goldPerSecond": "5538961.595183667",
+          "firePerSecond": "1565016.5120346406",
+          "dragonStage": 2,
+          "fire2": "25",
+          "fire4": "39",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 16200,
+          "absolute_seconds": 30600,
+          "gold": "70442523024.22574",
+          "fire": "2552337508.131638",
+          "goldPerSecond": "6025859.924868245",
+          "firePerSecond": "1574908.805066044",
+          "dragonStage": 2,
+          "fire2": "26",
+          "fire4": "39",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 18000,
+          "absolute_seconds": 32400,
+          "gold": "81119088382.46353",
+          "fire": "1709551291.4424584",
+          "goldPerSecond": "6135934.510024202",
+          "firePerSecond": "1583753.6772059456",
+          "dragonStage": 2,
+          "fire2": "26",
+          "fire4": "40",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 19800,
+          "absolute_seconds": 34200,
+          "gold": "92477156607.65271",
+          "fire": "4567806313.194061",
+          "goldPerSecond": "6435927.5865521915",
+          "firePerSecond": "1591966.8145827686",
+          "dragonStage": 2,
+          "fire2": "26",
+          "fire4": "40",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 21600,
+          "absolute_seconds": 36000,
+          "gold": "103660871719.10698",
+          "fire": "1911260486.4793346",
+          "goldPerSecond": "6402006.338410242",
+          "firePerSecond": "1599122.0607310971",
+          "dragonStage": 2,
+          "fire2": "26",
+          "fire4": "41",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 23400,
+          "absolute_seconds": 37800,
+          "gold": "115486277000.22543",
+          "fire": "4795841187.410989",
+          "goldPerSecond": "6693379.37510858",
+          "firePerSecond": "1605892.6109332312",
+          "dragonStage": 2,
+          "fire2": "26",
+          "fire4": "41",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 25200,
+          "absolute_seconds": 39600,
+          "gold": "127449249391.82214",
+          "fire": "981248439.2806368",
+          "goldPerSecond": "6792041.504114659",
+          "firePerSecond": "1612070.268295354",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "41",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 27000,
+          "absolute_seconds": 41400,
+          "gold": "140201356537.90488",
+          "fire": "3888383793.533177",
+          "goldPerSecond": "7270569.6067236345",
+          "firePerSecond": "1618046.948020514",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "41",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 28800,
+          "absolute_seconds": 43200,
+          "gold": "153479630822.89255",
+          "fire": "6806028653.240187",
+          "goldPerSecond": "7465068.7842231775",
+          "firePerSecond": "1623718.263160012",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "41",
+          "fire5": "18"
+        },
+        {
+          "seconds_from_4h": 30600,
+          "absolute_seconds": 45000,
+          "gold": "165902558500.22614",
+          "fire": "2663550508.418095",
+          "goldPerSecond": "7139101.412156968",
+          "firePerSecond": "1765382.5079400402",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "41",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 32400,
+          "absolute_seconds": 46800,
+          "gold": "179030598893.52362",
+          "fire": "5845929541.899531",
+          "goldPerSecond": "7412233.982661835",
+          "firePerSecond": "1770558.756653876",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "41",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 34200,
+          "absolute_seconds": 48600,
+          "gold": "192113852869.83063",
+          "fire": "744384001.8508124",
+          "goldPerSecond": "6941596.972178581",
+          "firePerSecond": "1775352.830379982",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "42",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 36000,
+          "absolute_seconds": 50400,
+          "gold": "205293227654.22696",
+          "fire": "3944072933.205892",
+          "goldPerSecond": "7542420.316192726",
+          "firePerSecond": "1779862.5777060937",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "42",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 37800,
+          "absolute_seconds": 52200,
+          "gold": "219081517963.27997",
+          "fire": "7151827870.792975",
+          "goldPerSecond": "7756785.828472765",
+          "firePerSecond": "1784280.8648111855",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "42",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 39600,
+          "absolute_seconds": 54000,
+          "gold": "233171505606.74664",
+          "fire": "10367376165.258158",
+          "goldPerSecond": "7890512.238238887",
+          "firePerSecond": "1788517.4004212283",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "42",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 41400,
+          "absolute_seconds": 55800,
+          "gold": "246829159536.72128",
+          "fire": "1150811074.4482005",
+          "goldPerSecond": "7352860.376362639",
+          "firePerSecond": "1792386.4354190945",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 43200,
+          "absolute_seconds": 57600,
+          "gold": "260610427506.89783",
+          "fire": "4380426998.501581",
+          "goldPerSecond": "7851683.701764669",
+          "firePerSecond": "1796079.152089669",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 45000,
+          "absolute_seconds": 59400,
+          "gold": "274946237034.0968",
+          "fire": "7616661287.46821",
+          "goldPerSecond": "8058068.2215632945",
+          "firePerSecond": "1799718.8017271187",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 46800,
+          "absolute_seconds": 61200,
+          "gold": "289576869018.30634",
+          "fire": "10859346316.786787",
+          "goldPerSecond": "8190387.336061896",
+          "firePerSecond": "1803242.661474083",
+          "dragonStage": 2,
+          "fire2": "27",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 48600,
+          "absolute_seconds": 63000,
+          "gold": "304092273199.53595",
+          "fire": "686469804.8473079",
+          "goldPerSecond": "7849943.467600978",
+          "firePerSecond": "1806567.0967817616",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 50400,
+          "absolute_seconds": 64800,
+          "gold": "319044539628.9441",
+          "fire": "3941212714.88155",
+          "goldPerSecond": "8565135.8667985",
+          "firePerSecond": "1809829.5028820732",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 52200,
+          "absolute_seconds": 66600,
+          "gold": "334705880382.08527",
+          "fire": "7201847794.632915",
+          "goldPerSecond": "8811725.003897067",
+          "firePerSecond": "1813086.65552028",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 54000,
+          "absolute_seconds": 68400,
+          "gold": "350713226334.7679",
+          "fire": "10468276408.213829",
+          "goldPerSecond": "8964700.277852455",
+          "firePerSecond": "1816261.9306104945",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 55800,
+          "absolute_seconds": 70200,
+          "gold": "366954339585.6688",
+          "fire": "13740333032.086248",
+          "goldPerSecond": "9075942.620101867",
+          "firePerSecond": "1819338.7804551006",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        },
+        {
+          "seconds_from_4h": 57600,
+          "absolute_seconds": 72000,
+          "gold": "383372589250.628",
+          "fire": "17017836328.467176",
+          "goldPerSecond": "9163437.123999352",
+          "firePerSecond": "1822313.7701866948",
+          "dragonStage": 2,
+          "fire2": "28",
+          "fire4": "43",
+          "fire5": "19"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 57600,
+        "absolute_seconds": 72000,
+        "gold": "383372589250.628",
+        "fire": "17017836328.467176",
+        "goldPerSecond": "9163437.123999352",
+        "firePerSecond": "1822313.7701866948",
+        "dragonStage": 2,
+        "fire2": "28",
+        "fire4": "43",
+        "fire5": "19"
+      }
+    }
+  ]
+}
