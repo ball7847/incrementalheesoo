@@ -165,3 +165,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 첫 원본 연결 성장 구간: P1→p11→다음 P (2026-12-11)
 
 [원본 첫 Prestige·p11 구매·Point 생산·다음 Prestige를 연결](reports/tpt-p11-two-prestige-cycle-20261211.md)했다. 최초 10 Points→P1→p11 비용1P→기본 1 Points/s, 즉시 구매 정책의 두 번째 P10초(실험적 0.5초 틱). p11 미구매 시 25초 내 다음 P 미도달. 정상 브라우저 재생은 미검증(M2).
+
+## IMR Rank·Muscler 90초 원본 부분 성장 분석 (2026-12-11)
+
+[원본 Rank 이후 Muscler 투자 5개 정책 90초](reports/imr-rank-muscler-90s-20261211.md): Rank-only 대비 1회 구매는 Mass 잔액을 25.10초, 3회 구매는 38.45초에 회복. 투자→생산량 증가→보유량 역전의 시간차를 확인했으나 전체 정상 진행·장기 최적 경로는 아직 미검증(M2).
