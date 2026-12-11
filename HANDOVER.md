@@ -1,5 +1,11 @@
 # 작업 재개
 
+## 2026-12-11 Shark 첫 Prestige 제한 모델 및 원본 검증 준비
+- [축소 모델 보고서](reports/shark-prestige-projection-20261211.md), `node games/shark/prestige-projection.cjs --check`.
+- 기존 10Hz/30Hz 원본 체크포인트 92개 대조, 상태 불일치 0, 최대 Fish 상대차 2.86e-13. 320초 원본 일부 필드에서 출발한 29정책×3시계의 87개 연장 모델; 원본 장기 실측과 구분. 10Hz 상한300 Lv15 436.5초/s3 489.6초, 상한600 Prestige 조건 3052.2초.
+- `node games/shark/prestige-native-sparse-probe.cjs`는 원본 초기 상태부터 희소 이벤트 calc/구매/reset/p1 경로를 확인하기 위한 검증이며, CI 결과 확인 전 원본 성공 주장 금지. 기존 원본 14구간·72정책·34쌍 및 M3=0/자동밸런스 금지 유지. 다음은 원본 실행 로그 대조 및 고정, 최초 환생 뒤 회복과 두 번째 Prestige.
+
+
 ## 2026-12-11 Shark 최초 Lv.7→s2 원본 320초 도달 (PR #50)
 
 - [320초 3정책 실험](reports/shark-first-s2-reserve-320s-20261211.md) · [원본 99체크포인트](games/shark/first-s2-reserve-320s-10hz-samples.json) · `node games/shark/first-s2-reserve-320s-10hz-probe.cjs --check`.
