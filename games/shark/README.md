@@ -1,5 +1,9 @@
 # Shark Incremental
 
+## 첫 Prestige 목표 산술 모델 (2026-12-11)
+[보고서](../../reports/shark-prestige-projection-20261211.md) · [87개 예측](prestige-projection-samples.json) · `node games/shark/prestige-projection.cjs --check`. 기존 원본 92개 관측점과 대조 후 320초 일부 관측 상태에서 연장한 모델. 새 원본 실측이 아니며 M2/자동밸런스 false. 희소 원본 VM 리셋·p1 검증용 `node games/shark/prestige-native-sparse-probe.cjs`는 CI 결과를 확인해야 한다.
+
+
 ## 첫 Lv.7·s2 구매 연속 원본 실험 (2026-12-11)
 
 [320초 10Hz s1 저축 전환 3정책](../../reports/shark-first-s2-reserve-320s-20261211.md) · [240초 같은 시계 기준선](../../reports/shark-first-s2-investment-240s-20261211.md) · [99체크포인트](first-s2-reserve-320s-10hz-samples.json). s1을 120초부터 저축하면 첫 s2 구매 188.2초, 240초부터 저축하면 284.2초, 계속 사면 320초 미도달. 공식 원본 구매 함수를 사용했으나 실험 시계 **10Hz**는 원본 브라우저의 30FPS가 아니며, 120초 Fish 잔액의 두 시계 차이 약 54.84%가 확인되었다. 정상 플레이 도달시간·M3·자동 밸런스 인증이 아닌 E2/M2 부분 성장 정책 결과.
