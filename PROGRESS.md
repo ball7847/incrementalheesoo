@@ -214,3 +214,9 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 원본 getPlayerData+temp, `updateTemp/calc/updateRanksTemp/RANKS.reset/BUILDINGS.buy`로 **90초·20FPS·5정책** 비교. Rank5.05초, Muscler 첫15.05초, 3회째30.10초. Rank-only 대비 Mass 잔액 역전 1회 투자25.10초, 3회 투자38.45초. Rank 10초 지연 시 Lv.3 35.05초. [분석](reports/imr-rank-muscler-90s-20261211.md).
 - Rank만 실시 시 Mass/s1, Muscler Lv3은 Mass/s4; 방치 Mass/s2이나 Rank 보상의 신규 해금 가치를 환산 불가. 90초 이후·전체 스케일링 및 저장/오프라인·브라우저 입력은 미검증. M2 유지.
+
+## DD 성체 Dragon Stage2 이후 14개 Fire2/4/5 성장 정책 (2026-12-11)
+
+- [고정 배포 Gold/Fire 분기·Fire 구매 원본 함수 실행](reports/dd-post-adult-fire-investment-14400s-20261211.md). **4시간 주입 상태2종 × 강화 조합7종 = 14정책, 4시간 후속·1,680 체크포인트**. Gold2천만 10정책 관측/4정책 미도달, 14정책 Stage3 Gold1조 전부 미도달.
+- Gold2천만 목표에서 Fire1 미구매 Fire2+4 (116초) vs2+4+5 (147초)는 추가 Fire5 투자에 **31초 불리**하지만 Gold10억 목표에서는 5671초 vs2766.5초로 **2904.5초 유리**한 정책 역전 확인. 원본 Alchemy·Platinum과 완전한 UI/생산 스케줄이 없으므로 M2 유지, E4/M3·자동 밸런스 승격 없음.
+- 공통 레지스트리 최신 6게임·11구간·60정책(목표시각46, 미관측14), 동일 구간 비교25쌍(양쪽관측19, 미달6), 정규화2,551개·대표 공식47개 변경 없음.
