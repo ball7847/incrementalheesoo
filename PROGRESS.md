@@ -1,5 +1,16 @@
 # 마이닝 진행표
 
+## 2026-12-11 성장 모델 근거 확대: DD Stage3·AD Galaxy·CE Quantum·목표시간 선택기
+
+- [DD Stage2→Stage3 소스 원본 48시간](reports/dd-stage3-48h-native-20261211.md): 주입 성체 Dragon 출발 이후 119,709초(33시간15분9초) **실제 Gold1조 차감·Stage3 전이**. 기존 [Stage2 16시간](reports/dd-stage3-16h-native-20261211.md)의 32개 겹침 체크포인트와 모든 구매 이벤트 deepEqual. Fire1=true/Fire2·4·5 정책, 절대 누적 134,109초는 앞선 축소 모형 4시간을 포함. 정상 플레이 시작 아님(M2).
+- [AD 실제 DimBoost/Galaxy 원본 요구량](reports/ad-boost-galaxy-native-gates-20261211.md): [PR #56](https://github.com/ball7847/incrementalheesoo/pull/56) 병합, 10조건×11 Boost/11 Galaxy×3 경계 = **660개 원본 getter 판정**, 첫 Boost 4차원20·첫 Galaxy 8차원80, 100 Distant/800 Remote. 격리 상태 E2/M1.
+- [CE Quantum 이중 재화 경계](reports/ce-quantum-two-currency-gates-20261211.md): [PR #58](https://github.com/ball7847/incrementalheesoo/pull/58) 병합, 128개 주입 Money/RP/q36 조건. Money1e100/RP1e11에서 Lab1; q36+Money1e120/RP1e13에서 Lab3. 정상 수급 경로는 미검증.
+- [CE 실제 Quantum 보상/리셋 원본 호출](reports/ce-quantum-native-reset-20261211.md): [PR #59](https://github.com/ball7847/incrementalheesoo/pull/59) 병합. 원본 `quantumReset()`은 Money·RP만 0, Lab0. 실제 `quantum()`은 Lab1/3 지급하고 재화 초기화, 보유 q36 보존. 주입 정상조건 E3/M2, 실제 도달 시간 미검증.
+- [원본 관측 Prestige 목표시간 조회기](reports/native-prestige-time-selector-20261211.md): [PR #60](https://github.com/ball7847/incrementalheesoo/pull/60) 병합. `python growth-models/native_prestige_time_selector.py --segment shark-first-prestige --deadline 3600` 및 TPT 두 번째 P 조건만 조회. 사용자 게임 자동 수치 생성/비관측 외삽 금지.
+- DD Stage3도 아직 M2이며 E4·M3 및 기존 `numeric_simulation_ready` 게이트 통과 **0개 유지**. 후속 핵심: DD Alchemy·Platinum/초기 정상 진입, AD 1~8차원 구매→Galaxy 실시간 원본 경로, CE 실제 RP 수급→Quantum, IMR 다음 Rank/소프트캡, TPT 브라우저 정상 틱.
+- [IMR 20Hz 매 틱 정확 잔액 역전 비교 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61)는 후속 검증 진행 중이며 병합 전 신규 수치를 확정하지 말 것. 기존 14구간·72정책 및 정규화2,551·대표 수식47에 별도 실험을 중복 합산하지 않는다.
+
+
 ## 2026-12-11 Shark/TPT/IMR 마이닝 통합 재개 지점
 
 - **main 병합 완료**: [Shark 첫 Prestige·첫 리셋 및 두 번째 Prestige PR #51](https://github.com/ball7847/incrementalheesoo/pull/51), [IMR 180초 7정책 원본 실행 PR #53](https://github.com/ball7847/incrementalheesoo/pull/53), [TPT 3시계 초기 P→p11 비교 PR #54](https://github.com/ball7847/incrementalheesoo/pull/54). 각 PR은 최신 HEAD 기준 공통 검증과 전용 CI 통과 뒤 병합했다.
