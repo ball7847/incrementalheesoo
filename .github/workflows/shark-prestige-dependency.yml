@@ -22,4 +22,4 @@ jobs:
       - name: Fetch and verify SHA-pinned original Shark scripts
         run: python tools/fetch_evidence.py shark --directory ../work
       - name: Execute native first-Prestige unlock/purchase boundary matrix
-        run: node games/shark/first-prestige-dependency-probe.cjs
+        run: node games/shark/first-prestige-dependency-probe.cjs --check
