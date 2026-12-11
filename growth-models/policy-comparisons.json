@@ -4,9 +4,9 @@
   "normal_play_verified": false,
   "automatic_balance_ready": false,
   "summary": {
-    "within_segment_pairs": 29,
-    "both_reached": 20,
-    "unreached_pair_count": 9
+    "within_segment_pairs": 31,
+    "both_reached": 21,
+    "unreached_pair_count": 10
   },
   "comparisons": [
     {
@@ -663,6 +663,52 @@
       "source_artifacts": [
         "games/ce/cpu-base-purchase-order-samples.json",
         "games/ce/cpu-base-purchase-order-probe.cjs"
+      ],
+      "start_state_provenance": "game_initialization",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "shark-120s-repeat-vs-once-level5",
+      "segment_id": "shark-investment-prestige-120s",
+      "game_id": "shark",
+      "goal_event": "shark_level_5",
+      "baseline_policy": "s1-once",
+      "candidate_policy": "s1-repeat",
+      "baseline_seconds": null,
+      "candidate_seconds": 93.46666666666667,
+      "delta_seconds": null,
+      "improvement_fraction": null,
+      "time_basis": "game_seconds",
+      "both_observed": false,
+      "missing_reason": "one_or_both_policies_did_not_reach_goal_during_observation",
+      "source_artifacts": [
+        "games/shark/prestige-continuation-120s-samples.json",
+        "games/shark/prestige-continuation-120s-probe.cjs"
+      ],
+      "start_state_provenance": "game_initialization",
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "comparison_id": "shark-120s-prestige-toggle-unreached",
+      "segment_id": "shark-investment-prestige-120s",
+      "game_id": "shark",
+      "goal_event": "shark_level_5",
+      "baseline_policy": "s1-repeat",
+      "candidate_policy": "s1-repeat-reset-first",
+      "baseline_seconds": 93.46666666666667,
+      "candidate_seconds": 93.46666666666667,
+      "delta_seconds": 0,
+      "improvement_fraction": 0,
+      "time_basis": "game_seconds",
+      "both_observed": true,
+      "missing_reason": null,
+      "source_artifacts": [
+        "games/shark/prestige-continuation-120s-samples.json",
+        "games/shark/prestige-continuation-120s-probe.cjs"
       ],
       "start_state_provenance": "game_initialization",
       "model_level": "M2",
