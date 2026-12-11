@@ -17,6 +17,7 @@ SUPPORTED = {
     "ce-cpu-base-reserve-240s": ("first_cpu", "first_base"),
     "dd-post-adult-fire2-4-5-14400s": ("gold_20m", "gold_1e9"),
     "shark-investment-prestige-120s": ("shark_level_4", "shark_level_5", "prestige_available"),
+    "shark-first-s2-reserve-320s": ("shark_level_6", "shark_level_7", "first_s2", "prestige_available"),
 }
 
 def _num(value, label):
@@ -37,14 +38,15 @@ def _cohorts(segment, frontier):
         if set.union(*result.values()) != ids or sum(map(len, result.values())) != len(ids):
             raise ValueError("frontier policy cohorts incomplete or overlapping")
         return result
-    if segment["segment_id"] == "shark-investment-prestige-120s":
+    if segment["segment_id"] in ("shark-investment-prestige-120s", "shark-first-s2-reserve-320s"):
         if segment["start_state_provenance"] != "game_initialization":
             raise ValueError("unexpected Shark start state")
         return {"same_game_initialization": {p["policy_id"] for p in segment["policies"]}}
     raise ValueError("segment has no verified comparison cohort")
 
 def _value(policy, goal, segment):
-    if goal == "shark_level_5" and segment["segment_id"] == "shark-investment-prestige-120s":
+    if (goal == "shark_level_5" and segment["segment_id"] == "shark-investment-prestige-120s") or \
+       (goal == "first_s2" and segment["segment_id"] == "shark-first-s2-reserve-320s"):
         sample = policy["time_to_event"]
     else:
         sample = policy["milestones"][goal]
