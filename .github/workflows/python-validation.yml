@@ -33,3 +33,8 @@ jobs:
           python growth-models/goal_policy_selector.py --segment dd-post-adult-fire2-4-5-14400s --cohort fire1-false --goal gold_20m=150 --goal gold_1e9=3000 --output /tmp/dd-goal-policy.json
           python growth-models/goal_policy_selector.py --segment shark-investment-prestige-120s --goal shark_level_5=100 --action-cap 66 --output /tmp/shark-goal-policy.json
           python growth-models/goal_policy_selector.py --segment shark-first-s2-reserve-320s --goal first_s2=200 --goal shark_level_7=180 --output /tmp/shark-s2-goal-policy.json
+
+      - name: Verify observed original-VM Prestige deadline selector
+        run: |
+          python growth-models/native_prestige_time_selector.py --segment shark-first-prestige --deadline 3600 --output /tmp/native-shark-3600.json
+          python growth-models/native_prestige_time_selector.py --segment tpt-second-prestige --deadline 12 --output /tmp/native-tpt-12.json
