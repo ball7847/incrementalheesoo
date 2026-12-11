@@ -26,7 +26,7 @@ jobs:
       - name: Execute original Alchemy and Platinum boundary operations
         run: node --expose-internals games/dd/alchemy-platinum-native-boundaries-probe.cjs --check | tee dd-alchemy-platinum-result.json
       - name: Compare native direct-buy and max-all gates
-        run: node --expose-internals games/dd/platinum-maxall-gate-probe.cjs | tee dd-platinum-maxall-result.log
+        run: node --expose-internals games/dd/platinum-maxall-gate-probe.cjs --check | tee dd-platinum-maxall-result.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
