@@ -121,6 +121,15 @@ async function run(browser,hz,policy='s1-stop120-s2once'){
   assert.equal(noS1.actions.s1,0,'baseline unexpectedly buys s1');
   assert.equal(noS1.checkpoints.length,33);
   assert.deepEqual(noS1.initial,reference.initial,'policies must start from the same game initialization');
+  const frozen=require('./browser-s2-policy-summary.json');
+  for(const [id,now,previous] of [['invest_s1',reference,frozen.policies.invest_s1],['no_s1',noS1,frozen.policies.no_s1],['cadence',nativeCadence,frozen.cadence]]){
+    for(const key of ['firstS2','firstLevel5'])assert.equal(now[key],previous[key],id+' '+key);
+    assert.deepEqual(now.actions,previous.actions,id+' actions');
+    for(const key of ['sharkLevel','s1','s2','s3','prestigeReady'])assert.equal(now.final[key],previous.final[key],id+' '+key);
+    for(const key of ['fish','totalFish','fishRate'])assert.ok(rel(now.final[key],previous.final[key])<=1e-8,id+' '+key+' native source drift');
+  }
+  assert.equal(noS1.firstS2,null,'baseline must remain explicitly censored by 320s');
+  assert.ok(reference.firstS2!==null && reference.firstS2<=320,'investment target not observed');
   console.log('SHARK_BROWSER_INDEPENDENT_REFERENCE_OK');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
