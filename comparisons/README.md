@@ -26,7 +26,7 @@ Prestige Tree Classic 1.2는 별도 버전으로 등록했다. Classic의 중앙
 
 ## 공통 지표로 비교 가능한 기존 실험을 처음 정규화함 (2026-12-11)
 
-[6게임 성장 구간 11개, 정책 60개](../growth-models/segment-registry.json) · [동일 구간 비교 25쌍](../growth-models/policy-comparisons.json) · [해설·근거](../reports/growth-segment-portfolio-20261211.md). 목표 의미·시뮬레이션 시작점이 다른 게임 간 **절대 도달 시간의 우열**은 계산하지 않는다. 미도달 정책에는 null과 이유를 사용한다.
+[6게임 성장 구간 12개, 정책 65개](../growth-models/segment-registry.json) · [동일 구간 비교 29쌍](../growth-models/policy-comparisons.json) · [해설·근거](../reports/growth-segment-portfolio-20261211.md). 목표 의미·시뮬레이션 시작점이 다른 게임 간 **절대 도달 시간의 우열**은 계산하지 않는다. 미도달 정책에는 null과 이유를 사용한다.
 
 ## DD 추가 Fire 투자: 동일 시작 상태에서 목표에 따른 우열 변화 (2026-12-11)
 
