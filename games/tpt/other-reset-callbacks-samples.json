@@ -1,0 +1,5881 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+  "scope": "ten_other_reset_callbacks_x_nine_resetter_layers_x_seven_synthetic_upgrade_milestone_states",
+  "method": "original doReset methods invoked in isolated source VM; layerDataReset and addPoints observed as spies; no actual player persistence or global rowReset",
+  "handlers": 10,
+  "resetter_layers": 9,
+  "condition_vectors": 7,
+  "observations": 630,
+  "summaries": [
+    {
+      "target": "b",
+      "original_line": 348,
+      "row": 1,
+      "invoked": 63,
+      "resetCalls": 49,
+      "withKeep": 14,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "sb",
+      "original_line": 2501,
+      "row": 2,
+      "invoked": 63,
+      "resetCalls": 42,
+      "withKeep": 0,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "sg",
+      "original_line": 2586,
+      "row": 2,
+      "invoked": 63,
+      "resetCalls": 42,
+      "withKeep": 0,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "ss",
+      "original_line": 3983,
+      "row": 3,
+      "invoked": 63,
+      "resetCalls": 35,
+      "withKeep": 10,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "hn",
+      "original_line": 5217,
+      "row": 5,
+      "invoked": 63,
+      "resetCalls": 21,
+      "withKeep": 6,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "ma",
+      "original_line": 6729,
+      "row": 6,
+      "invoked": 63,
+      "resetCalls": 0,
+      "withKeep": 0,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "mc",
+      "original_line": 7293,
+      "row": 6,
+      "invoked": 63,
+      "resetCalls": 0,
+      "withKeep": 0,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "ne",
+      "original_line": 7791,
+      "row": 4,
+      "invoked": 63,
+      "resetCalls": 28,
+      "withKeep": 14,
+      "addPointsEvents": 0
+    },
+    {
+      "target": "id",
+      "original_line": 8027,
+      "row": 5,
+      "invoked": 63,
+      "resetCalls": 21,
+      "withKeep": 7,
+      "addPointsEvents": 4
+    },
+    {
+      "target": "c",
+      "original_line": 8971,
+      "row": 6,
+      "invoked": 63,
+      "resetCalls": 0,
+      "withKeep": 0,
+      "addPointsEvents": 0
+    }
+  ],
+  "records": [
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "b",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "b",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "b",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sb",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sb",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "sg",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "sg",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ss",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ss",
+          "keep": [
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "hn",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "hn",
+          "keep": [
+            "milestones",
+            "upgrades"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ma",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "mc",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": [
+            "thoughts",
+            "buyables",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "ne",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "ne",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "id",
+          "keep": [
+            "points",
+            "best",
+            "milestones"
+          ]
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": [
+        {
+          "id": "id",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "target": "id",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": [
+        {
+          "id": "id",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": []
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": [
+        {
+          "id": "id",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "target": "id",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [
+        {
+          "id": "id",
+          "keep": []
+        }
+      ],
+      "addPoints": [
+        {
+          "id": "id",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "p",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "b",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "t",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "h",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "m",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "hn",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ma",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "ai",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "none",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "ba2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "ma1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "ne1",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "t0_q0_t2_e2",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "ai22",
+      "resets": [],
+      "addPoints": []
+    },
+    {
+      "target": "c",
+      "resetter": "c",
+      "condition": "all",
+      "resets": [],
+      "addPoints": []
+    }
+  ]
+}
