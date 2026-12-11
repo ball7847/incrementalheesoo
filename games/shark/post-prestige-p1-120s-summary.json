@@ -142,7 +142,9 @@
           "sharkLevel": "5",
           "s1": "61"
         }
-      ]
+      ],
+      "prestigeReady": 6387,
+      "resetAt": 6387.1
     },
     {
       "policy": "buy-p1",
@@ -278,7 +280,9 @@
           "sharkLevel": "6",
           "s1": "92"
         }
-      ]
+      ],
+      "prestigeReady": 6387,
+      "resetAt": 6387.1
     }
   ],
   "original_full_run_artifact_id": 16533747777,
