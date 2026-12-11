@@ -41,7 +41,7 @@ jobs:
             sleep 1
           done
           node games/shark/browser-reference.cjs "$RUNNER_TEMP/shark" http://127.0.0.1:8765/
-          node growth-models/certify_shark_first_s2.cjs --require-live --live=shark-browser-reference-result.json --write
+          node growth-models/certify_shark_first_s2.cjs --require-live --live=shark-browser-reference-result.json --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
