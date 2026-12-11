@@ -55,3 +55,7 @@
 
 - [x] DD 광부 구매를 Fire 탭 해금 뒤 중지하는 저축 정책으로 4시간 내 Adult Dragon 원본 Stage2 및 ×100 Fire 생산 분기 도달
 - [ ] DD 기존 전체 구매·성체 저축 정책의 교차 투자 및 Fire 강화2/4/5·Dragon Stage3 경로, 실제 UI·비동기 저장·오프라인 비교
+
+- [x] TPT doReset 28개 전체 소스 AST의 보존 콜백/조건/직접 플레이어 상태 쓰기 지도 작성
+- [x] TPT b/sb/sg/ss/hn/ma/mc/ne/id/c 10개 콜백 추가, 630개 원본 분기 상태 실행 및 id+4 포인트 경로 확인
+- [ ] TPT 나머지 13개 리셋 콜백 및 r/n/ge/h 직접 플레이어 변형의 실제 필드 최종값, rowReset 종단 검증
