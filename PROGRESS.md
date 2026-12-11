@@ -209,3 +209,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 배포 `modInfo.initialStartPoints=10`, P 최소 요구10·P1, 원본 `h.costMult11/costExp11`·`p11.cost`=1P, 원본 `buyUpg/canAffordUpgrade`, `getPointGen`(구매후 1 Points/s), `getResetGain/canReset/doReset`를 연결한 25초 5정책. 즉시 구매 둘째 P10초·2초 지연 12초·5초 지연 15초·미구매 미도달. [상세 보고서](reports/tpt-p11-two-prestige-cycle-20261211.md).
 - 업적/마일스톤/도전·다른 계층 미해금, 원본 temp전체 재산출과 브라우저 tick은 제외. 0.5초 인위적 스케줄러 정책 실험이므로 일반 플레이 기록·M3 인증 아님. 기존 데이터 준비도 플래그 변경 없음.
+
+## IMR 원본 첫 Rank·Muscler 투자 90초 성장 경로 (2026-12-11)
+
+- 원본 getPlayerData+temp, `updateTemp/calc/updateRanksTemp/RANKS.reset/BUILDINGS.buy`로 **90초·20FPS·5정책** 비교. Rank5.05초, Muscler 첫15.05초, 3회째30.10초. Rank-only 대비 Mass 잔액 역전 1회 투자25.10초, 3회 투자38.45초. Rank 10초 지연 시 Lv.3 35.05초. [분석](reports/imr-rank-muscler-90s-20261211.md).
+- Rank만 실시 시 Mass/s1, Muscler Lv3은 Mass/s4; 방치 Mass/s2이나 Rank 보상의 신규 해금 가치를 환산 불가. 90초 이후·전체 스케일링 및 저장/오프라인·브라우저 입력은 미검증. M2 유지.
