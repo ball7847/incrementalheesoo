@@ -24,4 +24,4 @@ jobs:
       - name: Run pinned CE runtime tests
         run: |
           node --test games/ce/runtime.test.cjs games/ce/research-records.test.cjs
-          node games/ce/cpu-base-purchase-order-probe.cjs
+          node games/ce/cpu-base-purchase-order-probe.cjs --check
