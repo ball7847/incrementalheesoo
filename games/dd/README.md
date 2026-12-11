@@ -90,3 +90,7 @@ node --expose-internals games/dd/test.cjs
 
 
 
+
+## Stage3 구매/보류 원본 후속 1시간 대조 (2026-12-11)
+
+[이전 Stage3 48시간 원본 경로의 118800초 상태에서 재생한 두 정책](../../reports/dd-stage3-suffix-counterfactual-20261211.md) · [고정 JSON](stage3-suffix-counterfactual-samples.json) · `node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check`. 구매 정책은 첫 Stage3 119709초·Gold1조 차감을 재현하고 이전 48시간 원본 관측 두 점과 모든 필드 일치. 122400초 Fire/s는 구매 206,579,326 대 보류 2,039,794, Gold는 구매 약351억 대 보류 약1조292억. 부분 모델에서 복원한 상태이며 M2/전체 UI 미검증.
