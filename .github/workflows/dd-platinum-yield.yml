@@ -1,0 +1,33 @@
+name: DD source Platinum payout conversion
+on:
+  pull_request:
+    paths:
+      - 'games/dd/platinum-yield-conversion-probe.cjs'
+      - 'games/dd/platinum-yield-conversion-samples.json'
+      - '.github/workflows/dd-platinum-yield.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-yield:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py dd --directory ../work
+      - name: Run exact original Platinum yield branch and source conversion
+        run: node --expose-internals games/dd/platinum-yield-conversion-probe.cjs --check --write | tee dd-platinum-yield.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dd-platinum-yield
+          path: |
+            dd-platinum-yield.log
+            games/dd/platinum-yield-conversion-samples.json
+          if-no-files-found: warn

@@ -1,0 +1,352 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0",
+    "scripts/alchemy.js": "0eced6502850a2a2b16cc09a7030d9250ce7b76ca612e783f357a3c19ba65321"
+  },
+  "source_execution": "exact source updateSmall Platinum yield statements extracted and evaluated with late-game modifiers disabled; original platinumConvert called",
+  "start_state_provenance": "injected",
+  "time_to_event_verified": false,
+  "model_level": "M1",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "golds": [
+    "1000",
+    "1000000",
+    "20000000",
+    "1000000000",
+    "1000000000000"
+  ],
+  "fireLevels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cases": 20,
+  "rows": [
+    {
+      "input": {
+        "gold": "1000",
+        "level": 0
+      },
+      "before": {
+        "gold": "1000",
+        "platinumToGet": "9",
+        "fireUpgrade6Bought": "0"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "9",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000",
+        "level": 1
+      },
+      "before": {
+        "gold": "1000",
+        "platinumToGet": "29",
+        "fireUpgrade6Bought": "1"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "29",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000",
+        "level": 2
+      },
+      "before": {
+        "gold": "1000",
+        "platinumToGet": "52",
+        "fireUpgrade6Bought": "2"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "52",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000",
+        "level": 3
+      },
+      "before": {
+        "gold": "1000",
+        "platinumToGet": "83",
+        "fireUpgrade6Bought": "3"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "83",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000",
+        "level": 0
+      },
+      "before": {
+        "gold": "1000000",
+        "platinumToGet": "19",
+        "fireUpgrade6Bought": "0"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "19",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000",
+        "level": 1
+      },
+      "before": {
+        "gold": "1000000",
+        "platinumToGet": "59",
+        "fireUpgrade6Bought": "1"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "59",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000",
+        "level": 2
+      },
+      "before": {
+        "gold": "1000000",
+        "platinumToGet": "105",
+        "fireUpgrade6Bought": "2"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "105",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000",
+        "level": 3
+      },
+      "before": {
+        "gold": "1000000",
+        "platinumToGet": "166",
+        "fireUpgrade6Bought": "3"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "166",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "20000000",
+        "level": 0
+      },
+      "before": {
+        "gold": "20000000",
+        "platinumToGet": "24",
+        "fireUpgrade6Bought": "0"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "24",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "20000000",
+        "level": 1
+      },
+      "before": {
+        "gold": "20000000",
+        "platinumToGet": "72",
+        "fireUpgrade6Bought": "1"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "72",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "20000000",
+        "level": 2
+      },
+      "before": {
+        "gold": "20000000",
+        "platinumToGet": "128",
+        "fireUpgrade6Bought": "2"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "128",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "20000000",
+        "level": 3
+      },
+      "before": {
+        "gold": "20000000",
+        "platinumToGet": "202",
+        "fireUpgrade6Bought": "3"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "202",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000",
+        "level": 0
+      },
+      "before": {
+        "gold": "1000000000",
+        "platinumToGet": "29",
+        "fireUpgrade6Bought": "0"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "29",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000",
+        "level": 1
+      },
+      "before": {
+        "gold": "1000000000",
+        "platinumToGet": "89",
+        "fireUpgrade6Bought": "1"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "89",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000",
+        "level": 2
+      },
+      "before": {
+        "gold": "1000000000",
+        "platinumToGet": "158",
+        "fireUpgrade6Bought": "2"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "158",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000",
+        "level": 3
+      },
+      "before": {
+        "gold": "1000000000",
+        "platinumToGet": "250",
+        "fireUpgrade6Bought": "3"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "250",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000000",
+        "level": 0
+      },
+      "before": {
+        "gold": "1000000000000",
+        "platinumToGet": "39",
+        "fireUpgrade6Bought": "0"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "39",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000000",
+        "level": 1
+      },
+      "before": {
+        "gold": "1000000000000",
+        "platinumToGet": "119",
+        "fireUpgrade6Bought": "1"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "119",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000000",
+        "level": 2
+      },
+      "before": {
+        "gold": "1000000000000",
+        "platinumToGet": "210",
+        "fireUpgrade6Bought": "2"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "210",
+        "cooldown": 3
+      }
+    },
+    {
+      "input": {
+        "gold": "1000000000000",
+        "level": 3
+      },
+      "before": {
+        "gold": "1000000000000",
+        "platinumToGet": "333",
+        "fireUpgrade6Bought": "3"
+      },
+      "after": {
+        "gold": "0",
+        "platinum": "333",
+        "cooldown": 3
+      }
+    }
+  ]
+}
