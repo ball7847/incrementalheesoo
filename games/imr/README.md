@@ -33,3 +33,7 @@
 
 [90초 원본 20Hz 실험의 1초 관측 파생 정책 경계](../../reports/imr-muscler-horizon-frontier-20261211.md) · [재현 JSON](muscler-horizon-frontier.json) · `node games/imr/muscler-horizon-frontier.cjs --check`. 공통 첫 Rank5.05초 조건에서 목표 시각 1~25초는 미구매, 26~45초는 1회, 46~90초는 3회가 같은 시각의 Mass 잔액 최대. 단순 재분석이며 원본 게임 새 실행/M3/자동 밸런싱 승격 아님.
 
+
+## Muscler 투자 5개 정책의 20Hz 정확 잔액 회수 (2026-12-11)
+
+[20Hz 원본 180초×5정책의 10쌍 투자 잔액 회수 및 최고 정책 구간](../../reports/imr-muscler-20hz-payback-20261211.md) · [고정 JSON](muscler-20hz-payback-samples.json) · `node games/imr/muscler-20hz-payback-probe.cjs --check`. 최고 Mass 정책은 0회(0.05~25.05초)→1회(25.10~37.60)→2회(37.65~52.55)→3회(52.60~85.75)→5회(85.80~180). 5회 구매 완료 48.65초 이후 3회 대비 Mass 잔액 첫 추월은 85.80초. 기존 source checkpoint/이벤트 deepEqual 및 5×3600 original tick, 주입 Rank/quote 초기 상태 M2/브라우저 미검증.
