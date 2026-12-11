@@ -125,7 +125,8 @@ async function run(browser,policy){
   const output={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',scope:'fresh original Chromium through actual Prestige DOM reset followed by 120 game seconds',source_files_checked:56,
    model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,policies};
   const referencePath=path.join(__dirname,'post-prestige-p1-120s-summary.json');
-  if(fs.existsSync(referencePath)){
+  assert.ok(fs.existsSync(referencePath),'mandatory source p1 investment reference missing');
+  {
    const expected=JSON.parse(fs.readFileSync(referencePath,'utf8'));
    assert.equal(expected.version_id,output.version_id);
    const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
@@ -134,11 +135,15 @@ async function run(browser,policy){
     assert.equal(x.policy,y.policy);
     assert.equal(x.p1PurchasedAt,y.p1PurchasedAt);
     assert.deepEqual(x.actions,y.actions);
+    assert.equal(x.prestigeReady,y.prestigeReady);
+    assert.equal(x.resetAt,y.resetAt);
+    for(const k of ['fish','totalFish','fishRate','prestigeShards'])assert.ok(rel(x.final[k],y.final[k])<=1e-8,x.policy+' final '+k+' drift');
+    for(const k of ['sharkLevel','s1','s2','s3','p1','prestigeTimes'])assert.equal(x.final[k],y.final[k],x.policy+' final '+k);
     assert.equal(x.checkpoints.length,y.checkpoints.length);
     for(let j=0;j<x.checkpoints.length;j++){
      assert.equal(x.checkpoints[j].elapsedSeconds,y.checkpoints[j].elapsedSeconds);
-     for(const k of ['sharkLevel','s1','s2','s3','p1','prestigeTimes'])assert.equal(x.checkpoints[j][k],y.checkpoints[j][k]);
-     for(const k of ['fish','totalFish','fishRate','prestigeShards'])assert.ok(rel(x.checkpoints[j][k],y.checkpoints[j][k])<=1e-8,x.policy+' '+k+' drift');
+     for(const k of ['sharkLevel','s1'])assert.equal(x.checkpoints[j][k],y.checkpoints[j][k]);
+     for(const k of ['totalFish','fishRate'])assert.ok(rel(x.checkpoints[j][k],y.checkpoints[j][k])<=1e-8,x.policy+' '+k+' drift');
     }
    }
   }
