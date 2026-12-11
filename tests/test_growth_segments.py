@@ -1,0 +1,84 @@
+"""Test growth-segment scope and comparison invariants without changing source data."""
+import importlib.util
+import json
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "growth-models" / "segment-registry.json"
+COMPARISONS = ROOT / "growth-models" / "policy-comparisons.json"
+MODULE = ROOT / "growth-models" / "compare_policies.py"
+spec = importlib.util.spec_from_file_location("growth_compare", MODULE)
+growth_compare = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(growth_compare)
+
+
+class GrowthSegmentRegistryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+        cls.comparisons = json.loads(COMPARISONS.read_text(encoding="utf-8"))
+
+    def test_all_six_games_have_conservative_partial_policy_segments(self):
+        source = self.registry
+        self.assertEqual({s["game_id"] for s in source["segments"]},
+                         {"ce", "tpt", "dd", "shark", "imr", "ad"})
+        self.assertEqual(source["counts"]["segments"], 7)
+        self.assertEqual(source["counts"]["policy_variants"], 33)
+        self.assertEqual(source["counts"]["observed_goals"], 27)
+        self.assertEqual(source["model_assertions"]["normal_play_verified"], 0)
+        self.assertEqual(source["model_assertions"]["automatic_balance_ready"], 0)
+        for segment in source["segments"]:
+            with self.subTest(segment=segment["segment_id"]):
+                self.assertEqual(segment["model_level"], "M2")
+                self.assertFalse(segment["independent_reference_crosscheck"])
+                self.assertTrue(segment["omitted_systems"])
+                self.assertIn(segment["start_state_provenance"],
+                              {"injected", "game_initialization"})
+                self.assertGreaterEqual(len(segment["policies"]), 2)
+                for artifact in segment["source_artifacts"]:
+                    self.assertTrue((ROOT / artifact).is_file())
+                for row in segment["policies"]:
+                    time = row["time_to_event"]
+                    self.assertEqual(time["unit"], "game_seconds")
+                    self.assertFalse(time["not_applicable"])
+                    if time["metric_value"] is None:
+                        self.assertIsNotNone(time["missing_reason"])
+                    else:
+                        self.assertIsNone(time["missing_reason"])
+                        self.assertLessEqual(time["metric_value"],
+                                             row["observation_horizon_seconds"])
+
+    def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
+        self.assertEqual(growth_compare.build(self.registry), self.comparisons)
+        self.assertEqual(self.comparisons["summary"], {
+            "within_segment_pairs": 11, "both_reached": 9, "unreached_pair_count": 2})
+        self.assertFalse(self.comparisons["automatic_balance_ready"])
+        self.assertFalse(self.comparisons["normal_play_verified"])
+        for x in self.comparisons["comparisons"]:
+            with self.subTest(comparison=x["comparison_id"]):
+                self.assertFalse(x["independent_reference_crosscheck"])
+                self.assertFalse(x["automatic_balance_ready"])
+                self.assertEqual(x["model_level"], "M2")
+                if x["both_observed"]:
+                    self.assertIsNone(x["missing_reason"])
+                    self.assertAlmostEqual(x["delta_seconds"],
+                                           x["baseline_seconds"] - x["candidate_seconds"],
+                                           places=8)
+                else:
+                    self.assertIsNone(x["delta_seconds"])
+                    self.assertIsNone(x["improvement_fraction"])
+                    self.assertIsNotNone(x["missing_reason"])
+
+    def test_regression_key_target_event_outcomes(self):
+        by_id = {x["comparison_id"]: x for x in self.comparisons["comparisons"]}
+        self.assertEqual(by_id["fire-upgrade1-versus-none-single"]["delta_seconds"], 540)
+        self.assertEqual(by_id["single-versus-bulk-before-fire"]["delta_seconds"], 7)
+        self.assertEqual(by_id["immediate-vs-delayed"]["delta_seconds"], 5)
+        self.assertEqual(by_id["s1-versus-level-only-before-level3"]["delta_seconds"], 0)
+        self.assertIsNone(by_id["rank-policy-versus-idle"]["delta_seconds"])
+        self.assertIsNone(by_id["cost-plus10pct"]["delta_seconds"])
+
+
+if __name__ == "__main__":
+    unittest.main()
