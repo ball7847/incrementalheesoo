@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "derived_only": true,
+  "automatic_balance_ready": false,
+  "cross_game_currency_normalization_allowed": false,
+  "scope": "4 evidence-bounded investment patterns over 3 games, no raw amount ranking across games",
+  "pattern_count": 4,
+  "patterns": [
+    {
+      "id": "first-tier-purchase-early-vs-no-upgrade",
+      "game_id": "shark",
+      "source_artifacts": [
+        "growth-models/shark-first-s2-m3-evidence.json"
+      ],
+      "evidence_level": "E4",
+      "model_level": "M3",
+      "metric_scope": "fresh source start, exact 10Hz scripted actions, goal first s2 purchase",
+      "metrics": {
+        "first_s2_investment_seconds": "188.2",
+        "first_s2_no_s1_seconds": null,
+        "no_s1_right_censor_seconds": 320,
+        "fish_balance_ratio_at_horizon": "59498.816956",
+        "fish_rate_ratio_at_horizon": "68644.462500"
+      },
+      "design_use": "A first-tier purchase is a prerequisite for early downstream upgrade under this specific tested policy; censor unobserved baselines.",
+      "limits": "Not all policy optima, human wall time, Prestige reset or automatically applicable to user game."
+    },
+    {
+      "id": "early-discrete-investment-vs-delayed-allocation",
+      "game_id": "ce",
+      "source_artifacts": [
+        "games/ce/quantum-upgrade31-policy-summary.json"
+      ],
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "metric_scope": "conditional Lab1 original Quantum, native upgrade31 purchase, 60s, 10Hz",
+      "metrics": {
+        "upgrade31_cost_qubits": "2",
+        "raw_qubit_rate_ratio": "100.000000",
+        "saved_available_qubits_60s": "5",
+        "early_available_qubits_60s": "7",
+        "late_available_qubits_60s": "6",
+        "early_vs_saved_available_qubit_factor": "1.400000",
+        "early_vs_late_available_qubit_factor": "1.166667",
+        "saved_first_5_qubit_ms": 33700,
+        "early_first_5_qubit_ms": 1600,
+        "first_5_qubit_earlier_ms": 32100
+      },
+      "design_use": "Track spendable currency separately from cumulative currency, and value the timing of reaching discrete thresholds.",
+      "limits": "Injected prerequisites, not an initial normal game path; 60s local outcome, no global optimizer."
+    },
+    {
+      "id": "log-currency-conversion-investment-crosses-buy-threshold",
+      "game_id": "dd",
+      "source_artifacts": [
+        "games/dd/platinum-yield-conversion-samples.json"
+      ],
+      "evidence_level": "E2",
+      "model_level": "M1",
+      "metric_scope": "injected Gold20m, conditional unlock3, no late modifiers, source Platinum yield+native conversion",
+      "metrics": {
+        "input_gold": "20000000",
+        "platinum_by_fire_upgrade6_level_0_to_3": [
+          "24",
+          "72",
+          "128",
+          "202"
+        ],
+        "platinum_3_vs_0_factor": "8.416667",
+        "first_platinum_upgrade_cost_from_separate_source_probe": "200",
+        "first_fire6_rank_reaching_200_platinum": 3,
+        "gold_after_conversion": "0",
+        "conversion_cooldown": 3
+      },
+      "design_use": "Log-based prestige rewards and bonus investment can interact to cross discrete upgrade affordability.",
+      "limits": "Gold/Fire6 inputs injected; does not show that either upgrade or currency is normally attainable."
+    },
+    {
+      "id": "direct-buy-vs-max-all-eligibility-divergence",
+      "game_id": "dd",
+      "source_artifacts": [
+        "games/dd/platinum-maxall-gate-samples.json"
+      ],
+      "evidence_level": "E2",
+      "model_level": "M1",
+      "metric_scope": "injected upgrade7 level10 no magic10, native direct purchase and max-all separate invocations",
+      "metrics": {
+        "starting_level": 10,
+        "direct_purchase_level": 11,
+        "max_all_purchase_level": 10,
+        "direct_spends_platinum": true
+      },
+      "design_use": "Do not assume direct buy and bulk-buy eligibility are equivalent; check actual UI availability separately.",
+      "limits": "Original helper functions called in isolation; direct buy may not be possible through game UI at that point."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Source-bounded investment design patterns
+on:
+  pull_request:
+    paths:
+      - 'growth-models/build_investment_patterns.py'
+      - 'growth-models/investment-evidence-extension.json'
+      - '.github/workflows/investment-patterns.yml'
+      - 'games/shark/browser-s2-policy-summary.json'
+      - 'growth-models/shark-first-s2-m3-evidence.json'
+      - 'games/ce/quantum-upgrade31-policy-summary.json'
+      - 'games/dd/platinum-yield-conversion-samples.json'
+      - 'games/dd/platinum-maxall-gate-samples.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  derived-source-patterns:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recompute source-bounded patterns
+        run: python growth-models/build_investment_patterns.py --check | tee investment-patterns.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: investment-patterns
+          path: |
+            growth-models/investment-evidence-extension.json
+            investment-patterns.log
+          if-no-files-found: warn
