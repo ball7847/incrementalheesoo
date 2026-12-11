@@ -60,6 +60,8 @@ function evaluateMode(mode){
   AntimatterDimension:tier=>({get totalAmount(){return dimAmounts[tier-1]}}),
  });
  vm.runInContext('const GALAXY_TYPE={NORMAL:0,DISTANT:1,REMOTE:2};\n'+
+  declaration('src/core/dimboost.js','DimBoostRequirement')+'\n'+
+  declaration('src/core/galaxy.js','GalaxyRequirement')+'\n'+
   declaration('src/core/dimboost.js','DimBoost')+'\n'+
   declaration('src/core/galaxy.js','Galaxy')+'\n'+
   'globalThis.audit={DimBoost,Galaxy}',context,{timeout:5000});
