@@ -79,3 +79,7 @@ node --expose-internals games/tpt/test.cjs
 ## 최초 P→p11→두 번째 P 성장 연쇄 (2026-12-11)
 
 [원본 출발 10 Points·최초 P1·실제 p11 비용1P 및 구매·기본 Point/s·반복 P 통합 보고서](../../reports/tpt-p11-two-prestige-cycle-20261211.md) · [고정 결과](first-p11-two-prestige-samples.json) · `node --expose-internals games/tpt/first-p11-two-prestige-probe.cjs --check`. 원본 생산·구매·P 진입을 연결한 25초×5정책, 둘째 P 10/12/15초와 구매안함 미도달. 고정 0.5초 스케줄러와 다른 계층 미해금 상태 주입이므로 **정상 UI 플레이 시간/M3 아님**.
+
+## 최초 Prestige→p11 시계 간격 민감도 (2026-12-11)
+
+[고정 원본 p11 경로 5정책 × 0.05/0.1/0.5초 = 15개 재실행](../../reports/tpt-p11-clock-sensitivity-20261211.md). 0.05/0.5초는 두 번째 P 10/12/15초, 0.1초는 10.1/12.1/15.1초(미구매는 미도달). [원본 결과 JSON](first-p11-clock-sensitivity-samples.json) · `node --expose-internals games/tpt/first-p11-clock-sensitivity-probe.cjs --check`. 가상 스케줄러의 수치 민감도 실험이며 브라우저/M3 인증 아님.
