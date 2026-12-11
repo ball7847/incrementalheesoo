@@ -56,3 +56,8 @@ CPU-first 구간에서 생산 +10%와 비용 −10%의 결합이 첫 CPU 구매�
 ## CPU/Base 최초 구매의 저축 우선순위 실험 (2026-12-11)
 
 [240초 원본 CPU/Base 5정책](../../reports/ce-cpu-base-purchase-order-240s-20261211.md) · [5개 고정 상태·이벤트](cpu-base-purchase-order-samples.json) · `node games/ce/cpu-base-purchase-order-probe.cjs --check`. CPU 우선 양쪽 최초 구매 136.983초, Base 우선 저축은 144.111초로 **7.128초 지연**. Base 자체는 Base 우선에서 134.574초로 CPU 우선 136.983초보다 먼저 산다. 이 차이는 정책이 먼저 사고 싶은 항목의 비용을 충분히 저축하기 전 다른 항목을 사지 않도록 명시해야 나타난다. 33ms 제어 프로그램 전환/실제 상점 구매는 원본이나 완전한 UI/후기/저장/사용자 반응 속도 미포함, M2 유지.
+
+## Quantum Lab 이중 재화 경계 128개 원본 함수 실행 (2026-12-11)
+
+[Money×Research Point×업그레이드36 총 128개 조건부 획득 함수 결과](../../reports/ce-quantum-two-currency-gates-20261211.md) · [고정 원본 JSON](quantum-two-currency-gates-samples.json) · `node games/ce/quantum-two-currency-gates.cjs --check`. 각각 64개 경우 중 20개에서 Lab 획득 가능, 1e120 Money + 1e13 RP는 업그레이드36 미보유1/보유3 Lab. 재화 주입 상태 E2/M1, 실제 Quantum 리셋·RP 수급 정상 경로/자동 밸런스 근거는 아님.
+
