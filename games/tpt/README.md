@@ -71,3 +71,7 @@ node --expose-internals games/tpt/test.cjs
 ## 초기 8계층 rowReset·최종 필드 원본 통합 (2026-12-11)
 
 [원본 rowReset→8개 계층 doReset→실제 layerDataReset 연쇄 24개 상태](../../reports/tpt-early-integrated-rowreset-20261211.md) · [원본 전후 24개 JSON](early-integrated-rowreset-samples.json) · `node --expose-internals games/tpt/early-integrated-rowreset-probe.cjs --check`. 원본 rowReset 72회, 원본 개별 doReset 192회, 실제 layerDataReset 162회. **최종 필드 값**까지 기록하지만, 정상 플레이·전체 doReset 진입·28개 계층 전체 rowReset·저장 복귀는 미검증.
+
+## 최초 Prestige 원본 요구·보상·리셋 진입 (2026-12-11)
+
+[고정 원본 getResetGain+canReset+doReset+소프트캡 통합 11개 상태](../../reports/tpt-first-prestige-native-boundaries-20261211.md) · [11개 전후 값](first-prestige-native-gates-samples.json) · `node --expose-internals games/tpt/first-prestige-native-gates-probe.cjs --check`. P 요구 Points10, 10→P1, 40→P2, 90→P3, 1000→P10; 총 11개 상태에서 8개 성공·3개 미달. **원본 도달 시간/정상 플레이 경로·전체 부수효과는 아직 미검증**.

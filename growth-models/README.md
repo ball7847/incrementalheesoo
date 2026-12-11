@@ -35,3 +35,7 @@
 ## 원본 E3 부분 통합 증거: TPT 리셋 후 상태 (2026-12-11)
 
 [TPT 초기 8개 계층에서 실제 rowReset+layerDataReset 통합 상태](../reports/tpt-early-integrated-rowreset-20261211.md) 24개를 추가했다. 이는 **일부 원본 함수가 결합된 E3 부분 증거**로서, 원본 시간을 계산하는 M3 성장 구간과 구별한다. 기존 TPT 축소 초기 모델 `tpt-prestige-two-15s`의 수준은 **M2 유지**.
+
+## TPT 최초 Prestige 요구·보상 원본 경계 (2026-12-11)
+
+[원본 P 획득 공식·실제 리셋 분기 11개 상태](../reports/tpt-first-prestige-native-boundaries-20261211.md). Points10→P1, 40→P2, 90→P3. 이는 기존 TPT 15초 축소 성장 모델이 사용한 프레스티지 보상의 **기본 원본 경계 근거**를 확대하지만, 생산·구매·정상 플레이 도달 시간은 여전히 검증되지 않았으므로 M2를 유지한다.

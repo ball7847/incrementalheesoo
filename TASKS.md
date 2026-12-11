@@ -89,3 +89,6 @@
 
 - [x] TPT 원본 `rowReset`와 8개 초기 계층의 원본 `doReset`, 실제 `layerDataReset`·초기화 원본을 통합해 24개 전후 저장필드 상태 검증
 - [ ] TPT 원본 전체 `doReset` 입구·`canReset`·gain과 초기 point 생산·리셋 후 회복시간을 연속 실행해 M3 후보 진입
+
+- [x] TPT p 최초 Prestige 원본 `getResetGain/canReset/doReset/sc.js` 11개 요구·보상 경계 검증(10→1, 40→2 등)
+- [ ] TPT p11 업그레이드 원본 구매·초당 점수 생산·첫/둘째 정상 Prestige·원본 UI 대조를 연결하여 시간 모델 완성 검토

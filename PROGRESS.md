@@ -194,3 +194,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - [24개 가상 주입 상태의 실제 `rowReset` + 8계층 `doReset` + 실제 `layerDataReset` 실행](reports/tpt-early-integrated-rowreset-20261211.md). 원본 rowReset 72회·계층 doReset 192회·layerDataReset 162회. 수치 엔진과 모듈 초기화·항상 보존 배열의 고정 원본을 사용했고, 각 계층 저장 필드의 전후 값을 기록했다.
 - q2 + q/h 주체에서는 Space의 buyables/spent 유지, ma 주체에서는 upgrades만 유지, 일반 리셋 이후 spentOnBuyables 초기화를 기존 부분실험과 교차 확인했다. **가상 시작 상태·초기8계층 레지스트리**, 정상 해금/전체 `doReset`/저장 파일·프레스티지 회복 시간은 미검증. 기존 7구간·33정책의 M2 판정과 자동 밸런스 게이트는 변경하지 않았다.
+
+## TPT 첫 P 전이·보상·게이트 원본 통합 (2026-12-11)
+
+- 원본 `getResetGain`, `canReset`, `doReset`, `rowReset`, `addPoints`, `sc.js` 소프트캡 및 P 계층 기본 메서드를 통합해 **11개 Points 주입 상태** 테스트. 요구10, 보상 Points10→P1·40→P2·90→P3·1000→P10 확인. 8개 리셋 성공, 3개 미달. [원본 실행 결과](reports/tpt-first-prestige-native-boundaries-20261211.md).
+- 공통 업적·마일스톤 계산, activeChallenge 완료, 전체 side row 및 temp 재계산은 대체 함수로 관측했으므로 리셋 전체 부수효과/정상 도달 시간은 아님. 이 작업으로 기존 TPT M2 구간을 자동 M3로 승격하지 않음.

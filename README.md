@@ -153,3 +153,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 원본 초기 8계층 리셋 최종 상태 통합 (2026-12-11)
 
 [8개 원본 계층의 `rowReset`→`doReset`→`layerDataReset` 실제 연쇄 24개](reports/tpt-early-integrated-rowreset-20261211.md)에서 보존 필드의 최종값을 검증했다. 기존 28콜백 개별 호출에 더해 **E3 범위의 부분 통합 증거**를 확보했으나 정상 플레이 성장 모델 M3나 전체 저장 복구는 미확정이다.
+
+## TPT 첫 Prestige 원본 실행 경계 (2026-12-11)
+
+[원본 요구량·리셋 가능 여부·P 보상·최종 값 11개 경계](reports/tpt-first-prestige-native-boundaries-20261211.md)를 고정했다. 최초 Points 10이면 P 1, 40이면 P 2. 정상 게임에서 해당 Points에 도달하는 시간은 포함되지 않았으므로 M3 성장 모델 인증으로 간주하지 않는다.
