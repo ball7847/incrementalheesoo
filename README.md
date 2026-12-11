@@ -124,3 +124,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD Gold–Fire–Dragon 30분 통합 초기 경제
 
 [8개 가상 구매 정책과 480개 시간 관측](reports/dd-gold-fire-dragon-1800s-20261211.md). 개별 광부 구매에서 Dragon과 Fire 탭이 각각 9초·7초 빨리 해금되었지만 전체 브라우저 게임 실측은 아니다.
+
+## DD 성체 Dragon 첫 도달 저축 정책
+
+[광부 구매를 중단하고 Gold 250만을 모으는 4개 모델](reports/dd-adult-dragon-savings-14400s-20261211.md)에서 성체 Dragon Stage2 진입과 Fire/s ×100를 원본 코드로 관측했다. Fire 강화1 구매는 검사한 두 광부 정책에서 성체 진입을 540초 앞당겼다.

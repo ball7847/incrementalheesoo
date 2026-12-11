@@ -52,3 +52,6 @@
 
 - [x] DD native Gold/Miner/Fire/Dragon 초기 해금 8정책 × 1800초를 결합한 480개 시각 체크포인트 검증
 - [ ] DD 광부 구매 중단 저축 경로에서 실제 Adult Dragon 진입 및 Fire/Gold 생산 분기 원본 실행, 이후 다양한 Fire 강화 정책 비교
+
+- [x] DD 광부 구매를 Fire 탭 해금 뒤 중지하는 저축 정책으로 4시간 내 Adult Dragon 원본 Stage2 및 ×100 Fire 생산 분기 도달
+- [ ] DD 기존 전체 구매·성체 저축 정책의 교차 투자 및 Fire 강화2/4/5·Dragon Stage3 경로, 실제 UI·비동기 저장·오프라인 비교
