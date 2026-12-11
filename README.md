@@ -169,3 +169,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## IMR Rank·Muscler 90초 원본 부분 성장 분석 (2026-12-11)
 
 [원본 Rank 이후 Muscler 투자 5개 정책 90초](reports/imr-rank-muscler-90s-20261211.md): Rank-only 대비 1회 구매는 Mass 잔액을 25.10초, 3회 구매는 38.45초에 회복. 투자→생산량 증가→보유량 역전의 시간차를 확인했으나 전체 정상 진행·장기 최적 경로는 아직 미검증(M2).
+
+## DD Stage2 이후 Fire2·4·5 투자와 목표 시간 역전 (2026-12-11)
+
+[14개 원본 구매·생산 부분 경로](reports/dd-post-adult-fire-investment-14400s-20261211.md)를 4시간 기존 제한 모델 종료 상태에서 추가 4시간 확장하고 [6게임 11구간·60정책 통합 레지스트리](growth-models/segment-registry.json)에 편입했다. Fire1 미구매 상태에서는 Fire2+4 대비 Fire2+4+5가 Gold2천만 목표에 31초 느렸지만 Gold10억 목표에 2904.5초 빨랐다. Stage3 1조 Gold는 14개 전부 미도달; Alchemy/Platinum/전체 UI 경로 미포함으로 M2 유지.
