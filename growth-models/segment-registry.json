@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 13,
-    "policy_variants": 69,
-    "observed_goals": 50
+    "segments": 14,
+    "policy_variants": 72,
+    "observed_goals": 52
   },
   "segments": [
     {
@@ -2865,6 +2865,184 @@
             "level_purchases": 5,
             "s1_purchases": 61,
             "prestige_resets": 0
+          }
+        }
+      ]
+    },
+    {
+      "segment_id": "shark-first-s2-reserve-320s",
+      "game_id": "shark",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "source_artifacts": [
+        "games/shark/first-s2-reserve-320s-10hz-samples.json",
+        "games/shark/first-s2-reserve-320s-10hz-probe.cjs",
+        "games/shark/first-s2-240s-10hz-samples.json",
+        "games/shark/first-s2-240s-10hz-probe.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "pinned Shark VM updateTemp/calc/upgradeShark and original s1/s2 purchase gates; 240s shared-prefix comparison against shorter source VM",
+      "omitted_systems": [
+        "native 30FPS browser clock",
+        "manual interaction/other upgrades",
+        "automation",
+        "offline/save",
+        "Prestige reset"
+      ],
+      "scheduler": "320 game seconds; 10Hz policy decisions; buy Shark level then s1 according to stop time then first s2 if affordable",
+      "goal_event": "first_s2_purchased",
+      "policies": [
+        {
+          "policy_id": "s1-forever",
+          "policy_params": {
+            "stopS1At": null
+          },
+          "goal_predicate": "first original buySharkUpgrade(s2) successful",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 320,
+          "milestones": {
+            "shark_level_6": {
+              "metric_value": 192,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "shark_level_7": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_observed_in_320_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 320,
+            "fish": "337700.4437742623",
+            "totalFish": "5277830.9999999385",
+            "sharkLevel": "6",
+            "s1": "89",
+            "s2": "0",
+            "fishRate": "34559.99999999993",
+            "prestigeReady": false
+          },
+          "checkpoint_count": 33,
+          "actions": {
+            "level_purchases": 6,
+            "s1_purchases": 89,
+            "s2_purchases": 0
+          }
+        },
+        {
+          "policy_id": "s1-stop120-s2once",
+          "policy_params": {
+            "stopS1At": 120
+          },
+          "goal_predicate": "first original buySharkUpgrade(s2) successful",
+          "time_to_event": {
+            "metric_value": 188.2,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 320,
+          "milestones": {
+            "shark_level_6": {
+              "metric_value": 128.2,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "shark_level_7": {
+              "metric_value": 170.2,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_observed_in_320_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 320,
+            "fish": "993166152.3964871",
+            "totalFish": "1105611192.199984",
+            "sharkLevel": "9",
+            "s1": "61",
+            "s2": "1",
+            "fishRate": "10983113.999999966",
+            "prestigeReady": false
+          },
+          "checkpoint_count": 33,
+          "actions": {
+            "level_purchases": 9,
+            "s1_purchases": 61,
+            "s2_purchases": 1
+          }
+        },
+        {
+          "policy_id": "s1-stop240-s2once",
+          "policy_params": {
+            "stopS1At": 240
+          },
+          "goal_predicate": "first original buySharkUpgrade(s2) successful",
+          "time_to_event": {
+            "metric_value": 284.2,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 320,
+          "milestones": {
+            "shark_level_6": {
+              "metric_value": 192,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "shark_level_7": {
+              "metric_value": 270.7,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_observed_in_320_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 320,
+            "fish": "72288333.74035153",
+            "totalFish": "186877008.00000027",
+            "sharkLevel": "9",
+            "s1": "82",
+            "s2": "1",
+            "fishRate": "14703200.999999937",
+            "prestigeReady": false
+          },
+          "checkpoint_count": 33,
+          "actions": {
+            "level_purchases": 9,
+            "s1_purchases": 82,
+            "s2_purchases": 1
           }
         }
       ]
