@@ -1,0 +1,37 @@
+name: DD native Alchemy and Platinum boundaries
+on:
+  pull_request:
+    paths:
+      - 'games/dd/alchemy-platinum-native-boundaries-probe.cjs'
+      - 'games/dd/alchemy-platinum-native-boundaries-samples.json'
+      - 'games/dd/platinum-maxall-gate-probe.cjs'
+      - 'games/dd/platinum-maxall-gate-samples.json'
+      - '.github/workflows/dd-alchemy-platinum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-boundaries:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch hash-pinned DD source
+        run: python tools/fetch_evidence.py dd --directory ../work
+      - name: Execute original Alchemy and Platinum boundary operations
+        run: node --expose-internals games/dd/alchemy-platinum-native-boundaries-probe.cjs --check | tee dd-alchemy-platinum-result.json
+      - name: Compare native direct-buy and max-all gates
+        run: node --expose-internals games/dd/platinum-maxall-gate-probe.cjs --check | tee dd-platinum-maxall-result.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dd-alchemy-platinum-boundaries
+          path: |
+            dd-alchemy-platinum-result.json
+            dd-platinum-maxall-result.log
+          if-no-files-found: warn
