@@ -1,0 +1,64 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source": "original Chromium fresh-start 10Hz 3600 synthetic game seconds",
+  "prestige_requirement_total_fish": "1e36",
+  "horizon_seconds": 3600,
+  "normal_human_play_verified": false,
+  "model_level": "M2",
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "save-s1-after120",
+      "actions": {
+        "level": 11,
+        "s1": 61,
+        "s2": 1,
+        "s3": 0
+      },
+      "firstS2": 188.2,
+      "firstPrestigeReady": null,
+      "prestigeGoalMissingReason": "not_observed_within_3600_game_seconds",
+      "final": {
+        "seconds": 3600,
+        "fish": "363182539097.6773",
+        "totalFish": "374294984137.50305",
+        "fishRate": "120814254.00000171",
+        "sharkLevel": "11",
+        "s1": "61",
+        "s2": "1",
+        "s3": "0",
+        "prestigeReady": false,
+        "feature": 0,
+        "prestigeTimes": 0
+      },
+      "observationSeconds": 3600
+    },
+    {
+      "policy": "reinvest-s1-s2-s3",
+      "actions": {
+        "level": 18,
+        "s1": 714,
+        "s2": 14,
+        "s3": 3
+      },
+      "firstS2": 501.4,
+      "firstPrestigeReady": null,
+      "prestigeGoalMissingReason": "not_observed_within_3600_game_seconds",
+      "final": {
+        "seconds": 3600,
+        "fish": "1.8169457671498757e31",
+        "totalFish": "3.815311172757596e32",
+        "fishRate": "1.1619763729412715e30",
+        "sharkLevel": "18",
+        "s1": "714",
+        "s2": "14",
+        "s3": "3",
+        "prestigeReady": false,
+        "feature": 0,
+        "prestigeTimes": 0
+      },
+      "observationSeconds": 3600
+    }
+  ]
+}
