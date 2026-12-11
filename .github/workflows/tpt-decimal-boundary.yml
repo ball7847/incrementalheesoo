@@ -1,0 +1,26 @@
+name: TPT pinned Decimal Prestige threshold drift audit
+on:
+  pull_request:
+    paths:
+      - 'games/tpt/p11-decimal-grid-boundary*'
+      - '.github/workflows/tpt-decimal-boundary.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/tpt/p11-decimal-grid-boundary*'
+      - '.github/workflows/tpt-decimal-boundary.yml'
+  workflow_dispatch:
+jobs:
+  original-decimal-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py tpt --directory ../work
+      - run: node --expose-internals games/tpt/p11-decimal-grid-boundary-probe.cjs
