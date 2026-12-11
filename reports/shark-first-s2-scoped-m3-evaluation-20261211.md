@@ -19,3 +19,11 @@
 [고정 원본 브라우저 정책 결과](../games/shark/browser-s2-policy-summary.json) · [실행 CI](../.github/workflows/shark-browser-reference.yml) · [종단 보고서](../reports/shark-first-s2-browser-policy-20261211.md).
 
 M3와 관계없이 이 구간은 기본적으로 목표시간·조작 수·생산률·동일 시간 재화 잔액의 조건부 설계 가설에만 사용할 수 있다. 이후 게임 설계에 실제 수치값을 적용하려면 별도의 모델 적합성 검토와 사용자 승인 절차가 필요하다.
+
+## 최초 독립 실행 결과 및 M3 범위 승인 조건
+
+[GitHub Actions #48796288255](https://github.com/ball7847/incrementalheesoo/actions/runs/48796288255)에서 원본 공식 Chromium 실행과 신규 인증기 양쪽이 성공했다. 이 실행은 새 브라우저 참조 결과를 파일 입력으로 요구했다. [실제 인증 출력](../growth-models/shark-first-s2-m3-evidence.json)을 해당 CI 로그에서 그대로 동결했다. 이후 CI는 `--check`를 통해 이 기계 판독 증거가 변경되면 실패하게 설정했다.
+
+**인증 판정(해당 성장 구간만)**: 신선한 초기 상태→320초 이내 s2 첫 구매, 고정 정책 10Hz 및 원본 30Hz 틱 교차 대조, 33개 VM 체크포인트 동일성, 같은 조건 no-s1 목표 미도달을 모두 충족해 **E4/M3의 요구사항을 이 구간에 한정하여 충족한다**. 이는 GitHub PR의 전체 최신 CI가 통과하고 main 병합되어야 저장소의 확정 상태로 집계한다.
+
+M3 범위에 포함되지 않는 저장/오프라인, 사람의 실제 조작시간, 첫 Prestige 및 게임 전체 최적화는 계속 **미검증**이다. `automatic_balance_ready=false`, `numeric_simulation_ready_for_user_game=false`는 인증 후에도 바꾸지 않는다.
