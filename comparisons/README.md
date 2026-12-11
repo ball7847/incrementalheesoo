@@ -23,3 +23,7 @@
 Prestige Tree Classic 1.2는 별도 버전으로 등록했다. Classic의 중앙 `LAYER_DATA`와 공통 리셋·역산 함수에서는 기본 계층 속성과 공통 수치 변환을 따로 추출할 수 있다. Rewritten에서는 계층별 콜백과 엔진 경계를 함께 추적해야 한다. [Classic 근거 및 초기 실행 시험](../games/tpt/classic-1.2/README.md)
 
 [6종 초기 구간 민감도](early-sensitivity.json)는 서로 다른 정책의 1~2개 초반 이벤트에 한정된다. `node --expose-internals comparisons/early_sensitivity.cjs`로 재현한다. TPT에서는 초기 요구량을 10에서 11로 올리자 기본 10 Points와 생산 해금의 상호 의존 때문에 첫 리셋에 도달할 수 없었다. DD는 비용 상수 +10%와 비용 성장 밑 +10% 각각, 그리고 결합 조건을 비교했다. IMR과 Shark는 원본 기본 궤적을 1틱 이내로 근사하는 초기 단일 생산 구간에서 비용·생산 변화를 비교했다.
+
+## 공통 지표로 비교 가능한 기존 실험을 처음 정규화함 (2026-12-11)
+
+[6게임 성장 구간 7개, 정책 33개](../growth-models/segment-registry.json) · [동일 구간 비교 11쌍](../growth-models/policy-comparisons.json) · [해설·근거](../reports/growth-segment-portfolio-20261211.md). 목표 의미·시뮬레이션 시작점이 다른 게임 간 **절대 도달 시간의 우열**은 계산하지 않는다. 미도달 정책에는 null과 이유를 사용한다.
