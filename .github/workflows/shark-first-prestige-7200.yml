@@ -4,6 +4,7 @@ on:
     paths:
       - 'games/shark/first-prestige-7200-browser.cjs'
       - 'games/shark/first-prestige-7200-dom-reset-summary.json'
+      - 'games/shark/first-prestige-7200-dom-reset-summary.json'
       - '.github/workflows/shark-first-prestige-7200.yml'
   workflow_dispatch:
 permissions:
