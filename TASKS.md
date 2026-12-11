@@ -58,4 +58,5 @@
 
 - [x] TPT doReset 28개 전체 소스 AST의 보존 콜백/조건/직접 플레이어 상태 쓰기 지도 작성
 - [x] TPT b/sb/sg/ss/hn/ma/mc/ne/id/c 10개 콜백 추가, 630개 원본 분기 상태 실행 및 id+4 포인트 경로 확인
-- [ ] TPT 나머지 13개 리셋 콜백 및 r/n/ge/h 직접 플레이어 변형의 실제 필드 최종값, rowReset 종단 검증
+- [x] TPT 나머지 13개 리셋 콜백 936회 원본 호출에서 직접 player 필드 변화 및 row 조건 확인
+- [ ] TPT r/n/ge/h를 실제 layerDataReset과 연결해 최종 필드 값·전체 rowReset 종단 검증
