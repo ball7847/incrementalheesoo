@@ -23,3 +23,7 @@
 ## Shark 순서 의존 리셋 검증
 
 - **원본 연쇄 초기화**: Humanoid 목표 3은 탐험 5종 깊이를 최대치로 복원하지만 Core `doReset` 재호출로 c2=0이면 0~3번 깊이가 다시 0이다. [원본 조건 테스트](reports/shark-conditional-reset-automation-20261210.md). 게임 설계의 최종 보존 행렬에 반영하며 향후 c2 혼합 조건과 실제 세이브로 확장한다.
+
+## PR #51 시간 통합 반례 해결
+
+긴 dt 적립은 Decimal 반복 덧셈과 구매 경계가 달랐고 s1→s3 캐시 적용은 한 번 더 갱신해야 했다. [원본 재현·수정·잔여 범위](reports/shark-prestige-native-recovery-20261211.md). 전체 calc 틱 유지와 고정 틱 참조 검사를 사용하며, 브라우저/30FPS·오프라인·Core는 여전히 미검증이다.

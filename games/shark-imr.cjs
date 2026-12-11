@@ -14,7 +14,7 @@ const source = (id, repositoryPath) => evidence.find(
     row => row.game_id === id && row.repository_path === repositoryPath
 )
 
-function boot(game, cache = defaultCache) {
+function boot(game, cache = defaultCache, { directGlobals = false } = {}) {
     const read = repositoryPath => {
         const entry = source(game, repositoryPath)
         assert.ok(entry?.sha256, `Missing baseline for ${game} ${repositoryPath}`)
@@ -31,14 +31,19 @@ function boot(game, cache = defaultCache) {
         }
         static now() { return observationTime }
     }
-    const context = vm.createContext({
+    const globals = {
         console: { log: noop, warn: noop, error: noop },
         Date: FrozenDate,
         window: { addEventListener: noop },
         document: { body: { style: {} }, addEventListener: noop },
         setTimeout: noop,
         setInterval: noop,
-    })
+    }
+    // Opt-in standard V8 global object: original scripts and isolation unchanged.
+    // Avoid the contextified global proxy cost in long source-reference runs.
+    const context = directGlobals
+        ? Object.assign(vm.createContext(vm.constants.DONT_CONTEXTIFY), globals)
+        : vm.createContext(globals)
     const evaluate = (expression, filename = 'research-harness', timeout = 5000) => vm.runInContext(
         expression, context, { timeout, filename }
     )

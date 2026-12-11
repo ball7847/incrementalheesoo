@@ -1,0 +1,49 @@
+name: Shark pre-Prestige projection audit
+on:
+  pull_request:
+    paths:
+      - 'games/shark/prestige-projection*'
+      - 'games/shark/prestige-native*'
+      - 'games/shark/prestige-recovery*'
+      - 'games/shark-imr.cjs'
+      - '.github/workflows/shark-prestige-projection.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/shark/prestige-projection*'
+      - 'games/shark/prestige-native*'
+      - 'games/shark/prestige-recovery*'
+      - 'games/shark-imr.cjs'
+      - '.github/workflows/shark-prestige-projection.yml'
+  workflow_dispatch:
+jobs:
+  reduced-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node games/shark/prestige-projection.cjs --check
+      - run: node --test games/shark/prestige-projection.test.cjs games/shark/prestige-native-snapshot.test.cjs
+      - run: node games/shark/prestige-native-comparison.cjs --check
+  native-sparse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [fixed-300, fixed-400, fixed-600, resume-after-s3-300]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python tools/fetch_evidence.py shark --directory ../work
+      - run: node games/shark/prestige-native-sparse-probe.cjs --policy=${{ matrix.policy }} --verify --check
+      - if: matrix.policy == 'fixed-600'
+        run: node games/shark/prestige-recovery-probe.cjs --check
