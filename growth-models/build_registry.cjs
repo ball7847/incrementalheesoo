@@ -27,6 +27,8 @@ const shark42=data('games/shark/early-s1-extended-samples.json');
 const imr=data('games/imr/simulation.json');
 const ad=data('games/ad/sensitivity.json');
 const tptSim=require('../games/tpt/simulate.cjs');
+const tptNative=data('games/tpt/first-p11-two-prestige-samples.json');
+const imrNative=data('games/imr/rank-muscler-investment-90s-samples.json');
 assert.equal(dd1.scenarios.length,8);assert.equal(dd2.scenarios.length,4);
 assert.equal(ce.outcomes.length,4);assert.equal(ad.rows.length,9);
 const models=[
@@ -87,6 +89,20 @@ const models=[
       final_state:s.samples[s.samples.length-1],checkpoint_count:s.samples.length
     });
   })},
+ {segment_id:'tpt-first-p11-two-prestige-25s',game_id:'tpt',version_id:tptNative.version_id,
+  source_artifacts:['games/tpt/first-p11-two-prestige-samples.json','games/tpt/first-p11-two-prestige-probe.cjs'],
+  source_sha256:tptNative.source_sha256,evidence_level:'E3',model_level:'M2',
+  start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'original initial points/Prestige/p11 cost/buyUpg/getPointGen/doReset, reduced other layer predicates',
+  omitted_systems:['full browser clock and updateTemp','achievement/milestone effects',
+   'other unlocked layers','side row','save/offline','original normal-play checkpoint'],
+  scheduler:'fixed 0.5s experimental accrual, 25s; first Prestige time and p11 buy delay policies',
+  goal_event:'second_prestige',
+  policies:tptNative.policies.map(s=>policy(s.policy.name,s.policy,
+   'second source doReset(p) successful',s.second_prestige_seconds,25,{
+    milestones:{first_prestige:metric(s.first_prestige_seconds,'game_seconds'),
+     p11_purchase:metric(s.p11_buy_seconds,'game_seconds','policy_never_purchases_p11')},
+    final_state:s.final,checkpoint_count:s.checkpoints.length}))},
  {segment_id:'shark-early-level-24s',game_id:'shark',version_id:shark.version_id,
   source_artifacts:['games/shark/simulation.json'],source_sha256:null,
   evidence_level:'E2',model_level:'M2',start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
@@ -130,6 +146,23 @@ const models=[
     milestones:{first_muscler:metric(s.events.find(e=>e.kind==='muscler')?.seconds??null,'game_seconds')},
     final_state:s.points[s.points.length-1],checkpoint_count:s.points.length
    }))},
+ {segment_id:'imr-muscler-level3-90s',game_id:'imr',version_id:imrNative.version_id,
+  source_artifacts:['games/imr/rank-muscler-investment-90s-samples.json','games/imr/rank-muscler-investment-90s-probe.cjs'],
+  source_sha256:null,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'source getPlayerData/updateTemp/calc/RANKS.reset/BUILDINGS.buy with quotes.push(1) injected',
+  omitted_systems:['original browser event timing','offline/save','rank beyond first','other Mass buildings','automation'],
+  scheduler:'90s and 20fps, one Rank reset and at most three Muscler purchases',
+  goal_event:'muscler_level_3',
+  policies:imrNative.summary.map(s=>policy(s.policy,{policy:s.policy},
+   'player.build.mass_1.amt>=3',s.muscler_level_3,90,{
+    milestones:{first_rank:metric(s.first_rank,'game_seconds'),
+     first_muscler:metric(s.first_muscler,'game_seconds'),
+     mass_balance_crossover_vs_rank_only:s.policy==='rank-only'
+      ? {metric_value:null,unit:'game_seconds',not_applicable:true,missing_reason:null}
+      : metric(s.first_mass_balance_crossover_vs_rank_only_seconds,'game_seconds',
+       'not_observed_or_not_comparable_with_rank_only')},
+    final_state:s.final,checkpoint_count:90}))},
  {segment_id:'ad-second-dimension-300s',game_id:'ad',version_id:'unresolved_in_sensitivity_snapshot',
   source_artifacts:['games/ad/sensitivity.json'],source_sha256:null,
   evidence_level:'E1',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
@@ -142,9 +175,9 @@ const models=[
    'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
     final_state:r.final,checkpoint_count:0,input_variation:true}))}
 ];
-assert.equal(models.length,8);
+assert.equal(models.length,10);
 const policies=models.reduce((n,s)=>n+s.policies.length,0);
-assert.equal(policies,8+4+4+3+3+3+2+9);
+assert.equal(policies,8+4+4+3+5+3+3+2+5+9);
 for(const m of models){
  assert.ok(m.policies.length>=2);
  assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));
