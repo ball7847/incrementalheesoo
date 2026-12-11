@@ -98,6 +98,23 @@ async function run(browser,policy){
   for(const id of ['save-s1-after120','reinvest-s1-s2-s3'])policies.push(await run(browser,id));
   assert.deepEqual(policies.map(x=>x.initial),[policies[0].initial,policies[0].initial]);
   const output={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',scope:'fresh official HTML initial state; 3600 synthetic game seconds or original first Prestige eligibility',time_basis:'synthetic_game_seconds',model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,policies};
+  const frozen=require('./first-prestige-browser-3600s-summary.json');
+  assert.equal(frozen.version_id,output.version_id);
+  assert.equal(frozen.horizon_seconds,3600);
+  assert.equal(frozen.prestige_requirement_total_fish,'1e36');
+  assert.equal(frozen.policies.length,policies.length);
+  const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(let i=0;i<policies.length;i++){
+   const actual=policies[i],expected=frozen.policies[i];
+   assert.equal(actual.policy,expected.policy);
+   for(const k of ['firstS2','firstPrestigeReady','prestigeGoalMissingReason','observationSeconds'])assert.equal(actual[k],expected[k],actual.policy+' '+k);
+   assert.deepEqual(actual.actions,expected.actions,actual.policy+' purchased actions');
+   for(const k of ['sharkLevel','s1','s2','s3','prestigeReady','feature','prestigeTimes'])assert.equal(actual.final[k],expected.final[k],actual.policy+' '+k);
+   for(const k of ['fish','totalFish','fishRate'])assert.ok(rel(actual.final[k],expected.final[k])<=1e-8,actual.policy+' '+k+' source trajectory drift');
+   assert.equal(actual.final.prestigeReady,false);
+   assert.equal(actual.firstPrestigeReady,null);
+  }
+  console.log('SHARK_FIRST_PRESTIGE_3600S_SOURCE_REFERENCE_OK');
   fs.writeFileSync('shark-first-prestige-browser-result.json',JSON.stringify(output,null,2)+'\n');
   console.log('SHARK_FIRST_PRESTIGE_BROWSER_SUMMARY='+JSON.stringify(policies.map(({policy,actions,firstS2,firstPrestigeReady,prestigeGoalMissingReason,final,observationSeconds})=>({policy,actions,firstS2,firstPrestigeReady,prestigeGoalMissingReason,final,observationSeconds}))));
  }finally{await browser.close()}
