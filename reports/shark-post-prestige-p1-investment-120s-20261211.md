@@ -28,7 +28,7 @@
 
 **동일 시간 종료 기준**: 보유 Fish 비율 166018.03966353578 / 18279.19650443852 = **9.082349배**, 누적 Fish 비율 6704885.399999994 / 363318.9999999995 = **18.454541배**, Fish/s 비율 107135.99999999945 / 9920.000000000067 = **10.8배**.
 
-원본 p1 첫 구매의 Fish 생산률 기본 효과는 [공식 `SHARK_UPGRADES.p1`](https://github.com/MrRedShark77/shark-incremental/blob/7c4003568bc62e070cb35e612674efce9ee2ef90/js/features/shark.js)에서 확인되는 (3^{\mathrm{level}\times\mathrm{researchEffect}\u007d)형이다. 즉시 p1 구매 이후 s1 구매 횟수가 61→92로 늘었기 때문에 120초 후 **10.8배의 Fish/s**를 p1 자체의 단일 직접 배율이라고 해석하면 안 된다. p1의 기본 배율과 이후 구매가 상호작용하는 **조건부 누적 투자 성과**다.
+원본 p1의 Fish 배율 함수는 [공식 `SHARK_UPGRADES.p1`](https://github.com/MrRedShark77/shark-incremental/blob/7c4003568bc62e070cb35e612674efce9ee2ef90/js/features/shark.js)에서 `Decimal.pow(3, level × simpleResearchEffect('p5'))`로 정의되며, 초기 조건에서는 첫 구매에 따라 생산률 배율을 높인다. 즉시 p1 구매 이후 s1 구매 횟수가 61→92로 늘었기 때문에 120초 후 **10.8배의 Fish/s**를 p1 자체의 단일 직접 배율이라고 해석하면 안 된다. p1 효과와 이후 구매가 상호작용하는 **조건부 누적 투자 성과**다.
 
 ## 리셋 직후 캐시 관측과 시간 구간
 
