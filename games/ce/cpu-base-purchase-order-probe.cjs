@@ -35,7 +35,8 @@ function experiment(config){
   for(const id of config.order){
    const name=id===5?'cpu':'base';
    if(buys[name]!==0)continue;
-   if(!run('game.money.gte(calcShopCost('+id+',game.shopBought['+id+']))'))continue;
+   // Reserve money for the earlier policy target; do not buy a later target first.
+   if(!run('game.money.gte(calcShopCost('+id+',game.shopBought['+id+']))'))break;
    const before=run('game.money.toString()');
    const beforeLevel=run('game.shopBought['+id+']');
    run('shopBuy('+id+')');
@@ -73,7 +74,7 @@ const output={game_id:'ce',version_id:'1.1.37-web',
  source_reference:'games/ce/runtime.cjs SHA-verified deployed source scripts',
  scope:'fresh source CE calcAll and shopBuy(0,5) 240s five policies, partial experimental Memory/Mine switching; no late-game Reboot/Quantum',
  start_state_provenance:'game_initialization',
- scheduler:{step_ms:stepMs,horizon_ms:seconds*1000,policy_decision:'if initial Number cap, switch to Memory when available; otherwise Mine; purchase at most one CPU and one Base in fixed policy order'},
+ scheduler:{step_ms:stepMs,horizon_ms:seconds*1000,policy_decision:'if initial Number cap, switch to Memory when available; otherwise Mine; reserve funds for first unbought item in policy ordering, then next item; one each'},
  included_actions:['original game calcAll','original shopBuy(0)','original shopBuy(5)','original calcShopCost','original Memory/Mine programme state'],
  excluded:['full UI and human action latency','Reboot/Quantum','manual programme optimization','offline/save'],
  normal_play_verified:false,independent_reference_crosscheck:false,model_level:'M2',
