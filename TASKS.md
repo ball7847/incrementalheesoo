@@ -1,5 +1,16 @@
 # 실행 목록
 
+## 2026-12-11 DD Stage2→Stage3 실제 원본 장기 전이 (PR #57)
+
+- [x] 앞선 16시간 원본 정책의 모든 32개 공통 체크포인트와 구매 이벤트를 보존하고 최선 정책 48시간 연장.
+- [x] Stage2 시작 후 119,709초, 전 모델 초기화 이후 134,109초에 Gold 1조 도달과 `upgradeDragon(2)` 실제 구매·1조 차감을 확인.
+- [x] Stage3 이후 48시간 종료 Gold1.272조, Fire/s 2.8687억, 원본 소스 조건부 생산 효과 관측.
+- [ ] DD Alchemy/Platinum·전체 loop·실제 초기 상태 연결 및 원본 브라우저 대조 후 M3 판정; 현재 M2 주입 모델임.
+
+
+
+
+
 ## 2026-12-11 CE 원본 Quantum 보상·초기화 분기 (PR #59)
 
 - [x] SHA 고정 원본 calcQuantumLabGain/quantumReset/quantum을 상태 주입 두 재화 조건에서 실제 실행하고 전후 JSON 고정.
