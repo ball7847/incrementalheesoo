@@ -62,3 +62,7 @@ node games/ad/model.cjs --sensitivity | cmp - games/ad/sensitivity.json
 ```
 
 다음 대조 대상은 최초 Dimension Boost와 Galaxy의 구매·리셋 전이, Infinity Dimension과 Replicanti의 해금·자동화, Reality 이전과 이후의 RM 경계다. UI 이벤트와 실제 저장을 추가하면 코드만으로 분류하기 어려운 경우에 관측 근거를 붙일 수 있다.
+
+## Dimension Boost·Galaxy 원본 요구/구매 조건 경계 (2026-12-11)
+
+[고정 원본 두 클래스 660개 경계 실행](../../reports/ad-boost-galaxy-native-gates-20261211.md) · [원본 JSON](boost-galaxy-native-gates-samples.json) · `NODE_PATH=../work/ad-deps/node_modules node games/ad/boost-galaxy-native-gates.cjs ../work/ad-pin --check`. 첫 Boost 요구 4차원 20개, 첫 Galaxy 8차원 80개; Boost 4회 후 8차원 요구 수량이 증가하고 Galaxy 100/800부터 Distant/Remote 수량 스케일링. NC8/EC6/IC7 등의 구매 제한을 소스 Getter VM으로 검증. 분리된 주입 상태 E2/M1이며 정상 플레이·전체 구매/리셋·M3 아님.
