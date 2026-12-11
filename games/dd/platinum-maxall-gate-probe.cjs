@@ -15,6 +15,7 @@ function experiment(){
  const scenarios=[
   {id:'hidden-direct-vs-max',unlocks:2,magic7:false,magic10:false,initialLevel7:0},
   {id:'unlocked-without-magic10',unlocks:10,magic7:false,magic10:false,initialLevel7:9},
+  {id:'direct-crosses-soft-ui-limit',unlocks:10,magic7:false,magic10:false,initialLevel7:10},
   {id:'unlocked-magic10',unlocks:10,magic7:false,magic10:true,initialLevel7:9},
   {id:'magic7-unlocks-max',unlocks:2,magic7:true,magic10:false,initialLevel7:0}
  ];
@@ -36,6 +37,7 @@ const results=JSON.parse(runInContext('JSON.stringify(('+experiment.toString()+'
 assert.deepEqual(results.map(x=>[x.scenario.id,x.direct.level,x.max.level]),[
  ['hidden-direct-vs-max',1,0],
  ['unlocked-without-magic10',10,10],
+ ['direct-crosses-soft-ui-limit',11,10],
  ['unlocked-magic10',10,20],
  ['magic7-unlocks-max',1,10]
 ]);
