@@ -163,5 +163,5 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 ## TPT 리셋 28개 정적 지도 + 10개 실행 확장 (2026-12-11)
 
 - 원본 `doReset` **28개**의 AST에서 `layerDataReset` 포함 28, `keep.push` 포함 18, `player.*` 직접 쓰기 포함13개, 고유 쓰기 경로의 콜백별 합32개 및 조건문78개를 식별했다. [AST 지도](reports/tpt-all-reset-effect-map-20261211.md).
-- 그중 기존 실행 5개 외 10개를 **630개 주입 상태**에 추가 실행하여 `layerDataReset` 238회·보존 목록51회·`addPoints('id',4)` 4회 관측. 기존 1,040회와 합쳐 15개 콜백의 1,670개 독립 실행 표본. [실행 보고서](reports/tpt-other-reset-callbacks-20261211.md). 나머지 13개 콜백 실행·전체 rowReset 검증 미완료.
+- 그중 기존 실행 5개 외 10개를 **630개 주입 상태**에 추가 실행하여 `layerDataReset` 238회·보존 목록51회·`addPoints('id',4)` 4회 관측. 기존 1,040회와 합쳐 15개 콜백의 1,670개 독립 실행 표본. [실행 보고서](reports/tpt-other-reset-callbacks-20261211.md). 이때까지 나머지 13개 콜백은 미실행이었으나 아래의 신규 실행 936건에서 추가 대조했고, 전체 rowReset 검증은 미완료.
 - 기존 6게임 정규화 2,551개·대표 수식 47개·전체 콘텐츠 전수 완료율 미확정 유지.
