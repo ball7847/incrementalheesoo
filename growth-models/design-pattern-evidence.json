@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "derived_only": true,
+  "independent_normal_play_reference": false,
+  "automatic_balance_ready": false,
+  "cross_game_raw_currency_ranking_allowed": false,
+  "description": "Grounded design hypotheses from six separate limited original-source experiments, not certified game balance.",
+  "pattern_count": 6,
+  "patterns": [
+    {
+      "id": "prestige-reward-spend-vs-save",
+      "game_id": "shark",
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "source_artifacts": [
+        "games/shark/prestige-recovery-samples.json"
+      ],
+      "controlled_goal": "time to second Prestige from the first reset under the same fixed action policy",
+      "metrics": {
+        "shard_saved_next_prestige_seconds": "3052.4",
+        "shard_spent_p1_next_prestige_seconds": "1238.3",
+        "next_prestige_time_reduction_percent": "59.431922",
+        "effective_cycle_speed_factor": "2.464992",
+        "p1_multiplier": "3"
+      },
+      "design_use": "A reward multiplier is not the reciprocal of the observed cycle-time ratio.",
+      "limits": "10Hz synthetic purchase policy; no human play, independent browser, research or optimization proof."
+    },
+    {
+      "id": "reset-reward-count-nonlinear-production",
+      "game_id": "ce",
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "source_artifacts": [
+        "games/ce/quantum-postreset-speed-samples.json"
+      ],
+      "controlled_goal": "native Qubit/s immediately after Quantum Lab payout and isolated Lab count",
+      "metrics": {
+        "one_lab_qubits_per_second": "7.2",
+        "three_lab_qubits_per_second": "19363.216473849139657",
+        "three_vs_one_lab_production_factor": "2689.335621",
+        "q36_direct_same_lab_production_ratio": "1"
+      },
+      "design_use": "Extra reset rewards must be passed through the nonlinear production function.",
+      "limits": "Injected RP/Money and Lab states; not a normal Quantum unlock or continuous Qubit collection route."
+    },
+    {
+      "id": "unlock-multiplier-vs-currency-liquidity",
+      "game_id": "dd",
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "source_artifacts": [
+        "games/dd/stage3-suffix-counterfactual-samples.json",
+        "games/dd/stage3-isolated-rate-samples.json"
+      ],
+      "controlled_goal": "same post-adult checkpoint and Fire investment policy; purchase versus defer Dragon Stage3",
+      "metrics": {
+        "stage3_purchase_at_seconds_from_prior_model": "119709",
+        "pure_stage3_fire_rate_multiplier": "100",
+        "post_3600s_fire_rate_ratio_purchase_to_defer": "101.274609",
+        "post_3600s_gold_rate_ratio_purchase_to_defer": "1.311645",
+        "post_3600s_gold_liquidity_deficit": "994111343029.081235"
+      },
+      "design_use": "Track unlock production and post-purchase cash separately; chained reinvestment differs from pure effects.",
+      "limits": "Both paths resume from an injected partial-model checkpoint; no Alchemy, UI, offline or complete initial route."
+    },
+    {
+      "id": "investment-horizon-dependent-winner",
+      "game_id": "imr",
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "source_artifacts": [
+        "games/imr/muscler-20hz-payback-samples.json"
+      ],
+      "controlled_goal": "maximum unspent Mass under same first Rank and each 0.05s time horizon",
+      "metrics": {
+        "evaluation_clock_hz": 20,
+        "winner_regimes": [
+          {
+            "start_seconds": 0.05,
+            "end_seconds": 25.05,
+            "policy": "rank-only"
+          },
+          {
+            "start_seconds": 25.1,
+            "end_seconds": 37.6,
+            "policy": "rank-one-muscler"
+          },
+          {
+            "start_seconds": 37.65,
+            "end_seconds": 52.55,
+            "policy": "rank-two-muscler"
+          },
+          {
+            "start_seconds": 52.6,
+            "end_seconds": 85.75,
+            "policy": "rank-three-muscler"
+          },
+          {
+            "start_seconds": 85.8,
+            "end_seconds": 180,
+            "policy": "rank-five-muscler"
+          }
+        ],
+        "three_vs_five_completed_purchase_payback_seconds": 85.8
+      },
+      "design_use": "Investment priorities change with horizon; payback should start after the planned investment completes.",
+      "limits": "Injected quote1 and synthetic purchase decisions; Mass balance is not global economic utility."
+    },
+    {
+      "id": "decimal-accrual-precision-one-tick-drift",
+      "game_id": "tpt",
+      "evidence_level": "E3",
+      "model_level": "M2",
+      "source_artifacts": [
+        "games/tpt/first-p11-clock-sensitivity-samples.json"
+      ],
+      "controlled_goal": "second Prestige at original p11 Point/s under 0.05/0.1/0.5s synthetic tick clocks",
+      "metrics": {
+        "second_prestige_at_0_05_seconds": "10",
+        "second_prestige_at_0_1_seconds": "10.100000000000001",
+        "second_prestige_at_0_5_seconds": "10"
+      },
+      "design_use": "Numerical accumulation and strict >= thresholds can change time-to-event by a tick.",
+      "limits": "Partial original p11 reset scheduler, not an independently measured browser time."
+    },
+    {
+      "id": "eligibility-separate-from-currency-cost",
+      "game_id": "ad",
+      "evidence_level": "E2",
+      "model_level": "M1",
+      "source_artifacts": [
+        "games/ad/boost-galaxy-native-gates-samples.json"
+      ],
+      "controlled_goal": "isolated native Dimension Boost and Galaxy required holdings",
+      "metrics": {
+        "first_boost_dimension_tier": 4,
+        "first_boost_required_amount": 20,
+        "first_galaxy_dimension_tier": 8,
+        "first_galaxy_required_amount": 80
+      },
+      "design_use": "Distinguish resource requirements, challenge permissions, and actual reset effects.",
+      "limits": "Isolated getter and challenge stubs; does not measure full reset or time to requirement."
+    }
+  ]
+}
