@@ -1,0 +1,28 @@
+name: IMR first-Rank native 180s investment audit
+on:
+  pull_request:
+    paths:
+      - 'games/imr/rank-muscler-investment-180s*'
+      - '.github/workflows/imr-180s-native.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/imr/rank-muscler-investment-180s*'
+      - '.github/workflows/imr-180s-native.yml'
+  workflow_dispatch:
+jobs:
+  native-seven-policies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch source SHA pinned IMR
+        run: python tools/fetch_evidence.py imr --directory ../work
+      - name: Replay original VM 20Hz for seven 180s policies
+        run: node games/imr/rank-muscler-investment-180s-probe.cjs --check
