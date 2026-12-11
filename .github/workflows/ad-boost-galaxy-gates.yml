@@ -1,0 +1,29 @@
+name: AD pinned source Dimension Boost and Galaxy gates
+on:
+  pull_request:
+    paths:
+      - 'games/ad/boost-galaxy-native-gates*'
+      - '.github/workflows/ad-boost-galaxy-gates.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/ad/boost-galaxy-native-gates*'
+      - '.github/workflows/ad-boost-galaxy-gates.yml'
+  workflow_dispatch:
+jobs:
+  native-boost-galaxy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: mkdir -p ../work/ad-pin ../work/ad-deps
+      - run: curl -fsSL https://codeload.github.com/IvarK/AntimatterDimensionsSourceCode/tar.gz/0b70035ab849f3d79c3a873e94171c62b3d08cf5 -o ../work/ad-pin.tar.gz
+      - run: tar -xzf ../work/ad-pin.tar.gz --strip-components=1 -C ../work/ad-pin
+      - run: npm install --prefix ../work/ad-deps --no-audit --no-fund acorn@8.15.0 break_infinity.js@2.0.0
+      - name: Execute original source Boost/Galaxy gate matrix
+        env:
+          NODE_PATH: ${{ github.workspace }}/../work/ad-deps/node_modules
+        run: node games/ad/boost-galaxy-native-gates.cjs ../work/ad-pin --emit-json
