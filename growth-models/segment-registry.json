@@ -1,0 +1,1438 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "legacy partial experiment metadata and measurement normalization; NOT fresh source game execution",
+  "model_assertions": {
+    "normal_play_verified": 0,
+    "independent_reference_crosschecked": 0,
+    "automatic_balance_ready": 0
+  },
+  "counts": {
+    "game_ids": 6,
+    "segments": 7,
+    "policy_variants": 33,
+    "observed_goals": 27
+  },
+  "segments": [
+    {
+      "segment_id": "dd-gold-to-fire-1800s",
+      "game_id": "dd",
+      "version_id": "web-1.0.0-2026-12-10",
+      "source_artifacts": [
+        "games/dd/gold-fire-dragon-policy-samples.json",
+        "games/dd/gold-fire-dragon-policy-probe.cjs"
+      ],
+      "source_sha256": {
+        "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+        "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+        "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+        "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+        "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      },
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "native purchase/unlock/Decimal functions; source-anchored reduced production expressions",
+      "omitted_systems": [
+        "full updateSmall modifiers",
+        "full updateLarge side effects",
+        "browser UI",
+        "automation",
+        "save/load",
+        "offline"
+      ],
+      "scheduler": "150ms cache + 500ms accrual + one source manual click/s + explicit single/bulk purchase policy",
+      "goal_event": "fire_tab_unlock",
+      "policies": [
+        {
+          "policy_id": "miner-single-fire1-false-adult-false",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": false,
+            "adultDragon": false
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 501,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 350.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "0",
+            "gold": "26927.217075184024",
+            "fire": "1636"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-single-fire1-false-adult-true",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": false,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 501,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 350.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "0",
+            "gold": "26927.217075184024",
+            "fire": "1636"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-single-fire1-true-adult-false",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": true,
+            "adultDragon": false
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 501,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 350.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "8",
+            "gold": "16288.3346911617",
+            "fire": "4682.638593992334"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-single-fire1-true-adult-true",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": true,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 501,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 350.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "8",
+            "gold": "16288.3346911617",
+            "fire": "4682.638593992334"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-bulk-fire1-false-adult-false",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": false,
+            "adultDragon": false
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 508,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 357,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "0",
+            "gold": "23532.470126394794",
+            "fire": "1627"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-bulk-fire1-false-adult-true",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": false,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 508,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 357,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "0",
+            "gold": "23532.470126394794",
+            "fire": "1627"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-bulk-fire1-true-adult-false",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": true,
+            "adultDragon": false
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 508,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 357,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "8",
+            "gold": "12409.159826049958",
+            "fire": "4598.735616055477"
+          },
+          "checkpoint_count": 60
+        },
+        {
+          "policy_id": "miner-bulk-fire1-true-adult-true",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": true,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.unlocks>=2",
+          "time_to_event": {
+            "metric_value": 508,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 1800,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "miner50": {
+              "metric_value": 357,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "miners": "82",
+            "fire_upgrade_1": "8",
+            "gold": "12409.159826049958",
+            "fire": "4598.735616055477"
+          },
+          "checkpoint_count": 60
+        }
+      ]
+    },
+    {
+      "segment_id": "dd-save-to-adult-14400s",
+      "game_id": "dd",
+      "version_id": "web-1.0.0-2026-12-10",
+      "source_artifacts": [
+        "games/dd/adult-dragon-savings-samples.json",
+        "games/dd/adult-dragon-savings-probe.cjs"
+      ],
+      "source_sha256": {
+        "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+        "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+        "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+        "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+        "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+        "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+      },
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "native Miner/Fire1/Dragon purchase calls and source-anchored base rate expressions",
+      "omitted_systems": [
+        "full game production multipliers",
+        "all other Fire upgrades",
+        "browser UI",
+        "automation",
+        "save/load",
+        "offline"
+      ],
+      "scheduler": "150ms cache + 500ms accrual + one click/s; stop Miner buys on Fire unlock; buy adult Dragon if Gold>=2500000",
+      "goal_event": "adult_dragon_stage_2",
+      "policies": [
+        {
+          "policy_id": "miner-single-fire1-false",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": false,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.dragonStage>=2",
+          "time_to_event": {
+            "metric_value": 7652,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": 7652,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "miners": "58",
+            "fire_upgrade_1": "0",
+            "fire_per_second": "100",
+            "gold": "3859213.225932723"
+          },
+          "checkpoint_count": 120
+        },
+        {
+          "policy_id": "miner-single-fire1-true",
+          "policy_params": {
+            "minerPolicy": "single",
+            "fireUpgrades": true,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.dragonStage>=2",
+          "time_to_event": {
+            "metric_value": 7112,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 164,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 501,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": 7112,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "miners": "58",
+            "fire_upgrade_1": "23",
+            "fire_per_second": "9448.459255438602",
+            "gold": "5044288.913063703"
+          },
+          "checkpoint_count": 120
+        },
+        {
+          "policy_id": "miner-bulk-fire1-false",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": false,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.dragonStage>=2",
+          "time_to_event": {
+            "metric_value": 7659.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": 7659.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "miners": "58",
+            "fire_upgrade_1": "0",
+            "fire_per_second": "100",
+            "gold": "3854431.142152739"
+          },
+          "checkpoint_count": 120
+        },
+        {
+          "policy_id": "miner-bulk-fire1-true",
+          "policy_params": {
+            "minerPolicy": "bulk",
+            "fireUpgrades": true,
+            "adultDragon": true
+          },
+          "goal_predicate": "game.dragonStage>=2",
+          "time_to_event": {
+            "metric_value": 7119.5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 14400,
+          "milestones": {
+            "dragon_unlock": {
+              "metric_value": 173,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "fire_tab": {
+              "metric_value": 508,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "adult_dragon": {
+              "metric_value": 7119.5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "miners": "58",
+            "fire_upgrade_1": "23",
+            "fire_per_second": "9448.459255438602",
+            "gold": "5038816.400946783"
+          },
+          "checkpoint_count": 120
+        }
+      ]
+    },
+    {
+      "segment_id": "ce-cpu-first-150s",
+      "game_id": "ce",
+      "version_id": "1.1.37-web",
+      "source_artifacts": [
+        "games/ce/sensitivity.json"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "pinned source process/cost experiment under four altered rate/cost assumptions",
+      "omitted_systems": [
+        "whole game progression",
+        "player input timing",
+        "all late research",
+        "offline"
+      ],
+      "scheduler": "fixed 33ms steps; experiment variants production×1/1.1 and CPU cost×1/0.9",
+      "goal_event": "first_cpu_purchased",
+      "policies": [
+        {
+          "policy_id": "production-1-cpuCost-1",
+          "policy_params": {
+            "production": 1,
+            "cpuCost": 1
+          },
+          "goal_predicate": "first_cpu_purchased_ms is present",
+          "time_to_event": {
+            "metric_value": 129.822,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 150,
+          "milestones": {
+            "cpu_affordable": {
+              "metric_value": 129.822,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_upgrade_affordable": {
+              "metric_value": 136.983,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "input_variation": true,
+          "checkpoint_count": 0
+        },
+        {
+          "policy_id": "production-1.1-cpuCost-1",
+          "policy_params": {
+            "production": 1.1,
+            "cpuCost": 1
+          },
+          "goal_predicate": "first_cpu_purchased_ms is present",
+          "time_to_event": {
+            "metric_value": 128.964,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 150,
+          "milestones": {
+            "cpu_affordable": {
+              "metric_value": 128.964,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_upgrade_affordable": {
+              "metric_value": 135.465,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "input_variation": true,
+          "checkpoint_count": 0
+        },
+        {
+          "policy_id": "production-1-cpuCost-0.9",
+          "policy_params": {
+            "production": 1,
+            "cpuCost": 0.9
+          },
+          "goal_predicate": "first_cpu_purchased_ms is present",
+          "time_to_event": {
+            "metric_value": 128.865,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 150,
+          "milestones": {
+            "cpu_affordable": {
+              "metric_value": 128.865,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_upgrade_affordable": {
+              "metric_value": 136.026,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "input_variation": true,
+          "checkpoint_count": 0
+        },
+        {
+          "policy_id": "production-1.1-cpuCost-0.9",
+          "policy_params": {
+            "production": 1.1,
+            "cpuCost": 0.9
+          },
+          "goal_predicate": "first_cpu_purchased_ms is present",
+          "time_to_event": {
+            "metric_value": 128.106,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 150,
+          "milestones": {
+            "cpu_affordable": {
+              "metric_value": 128.106,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "base_upgrade_affordable": {
+              "metric_value": 134.607,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "input_variation": true,
+          "checkpoint_count": 0
+        }
+      ]
+    },
+    {
+      "segment_id": "tpt-prestige-two-15s",
+      "game_id": "tpt",
+      "version_id": "1.3.1",
+      "source_artifacts": [
+        "games/tpt/simulate.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E1",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "pinned Decimal arithmetic, simplified initial prestige and p11 formula; not full original reset engine",
+      "omitted_systems": [
+        "original full doReset",
+        "rowReset",
+        "layerDataReset",
+        "full layer gain engine",
+        "save/load",
+        "normal play"
+      ],
+      "scheduler": "step=0.05s; initial Points=10; points grow 1/s only after purchased p11; delayed policy waits 5s",
+      "goal_event": "second_prestige",
+      "policies": [
+        {
+          "policy_id": "immediate",
+          "policy_params": {
+            "strategy": "immediate"
+          },
+          "goal_predicate": "second prestige event",
+          "time_to_event": {
+            "metric_value": 10,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 15,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 0,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "second_prestige": {
+              "metric_value": 10,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "first_p11": {
+            "metric_value": 0,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "final_state": {
+            "t": 15,
+            "points": "4.99999999999999",
+            "prestige": "1",
+            "point_rate": 1
+          },
+          "checkpoint_count": 301
+        },
+        {
+          "policy_id": "delayed",
+          "policy_params": {
+            "strategy": "delayed"
+          },
+          "goal_predicate": "second prestige event",
+          "time_to_event": {
+            "metric_value": 15,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 15,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": 5,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "second_prestige": {
+              "metric_value": 15,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "first_p11": {
+            "metric_value": 5,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "final_state": {
+            "t": 15,
+            "points": "0",
+            "prestige": "1",
+            "point_rate": 1
+          },
+          "checkpoint_count": 301
+        },
+        {
+          "policy_id": "idle",
+          "policy_params": {
+            "strategy": "idle"
+          },
+          "goal_predicate": "second prestige event",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 15,
+          "milestones": {
+            "first_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "second_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "first_p11": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "goal_not_observed"
+          },
+          "final_state": {
+            "t": 15,
+            "points": "10",
+            "prestige": "0",
+            "point_rate": 0
+          },
+          "checkpoint_count": 301
+        }
+      ]
+    },
+    {
+      "segment_id": "shark-early-level-24s",
+      "game_id": "shark",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "source_artifacts": [
+        "games/shark/simulation.json"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "partial_upstream_vm source VM and constrained automation-free purchase decisions",
+      "omitted_systems": [
+        "full prestige",
+        "Core",
+        "later systems",
+        "actual user reaction time",
+        "offline"
+      ],
+      "scheduler": "30 ticks/s, 24s; idle vs buy levels each tick vs buy s1 after levels",
+      "goal_event": "shark_level_3",
+      "policies": [
+        {
+          "policy_id": "idle",
+          "policy_params": {
+            "strategy": "idle"
+          },
+          "goal_predicate": "first shark-level 3 purchase",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 24,
+          "milestones": {
+            "first_shark_level": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "first_s1": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "seconds": 24,
+            "fish": "1",
+            "fish_gain": "1.9286549331065737e-16",
+            "shark_level": "0",
+            "s1": "0"
+          },
+          "checkpoint_count": 6
+        },
+        {
+          "policy_id": "level-only",
+          "policy_params": {
+            "strategy": "level-only"
+          },
+          "goal_predicate": "first shark-level 3 purchase",
+          "time_to_event": {
+            "metric_value": 17.566666666666666,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 24,
+          "milestones": {
+            "first_shark_level": {
+              "metric_value": 0.03333333333333333,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "seconds": 24,
+            "fish": "154.4666666666664",
+            "fish_gain": "23.999999999999993",
+            "shark_level": "3",
+            "s1": "0"
+          },
+          "checkpoint_count": 6
+        },
+        {
+          "policy_id": "level-and-s1",
+          "policy_params": {
+            "strategy": "level-and-s1"
+          },
+          "goal_predicate": "first shark-level 3 purchase",
+          "time_to_event": {
+            "metric_value": 17.566666666666666,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 24,
+          "milestones": {
+            "first_shark_level": {
+              "metric_value": 0.03333333333333333,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "seconds": 24,
+            "fish": "108.86666666666596",
+            "fish_gain": "47.99999999999994",
+            "shark_level": "3",
+            "s1": "1"
+          },
+          "checkpoint_count": 6
+        }
+      ]
+    },
+    {
+      "segment_id": "imr-first-rank-60s",
+      "game_id": "imr",
+      "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+      "source_artifacts": [
+        "games/imr/simulation.json"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "partial_upstream_vm source VM, early Rank and Muscler decisions only",
+      "omitted_systems": [
+        "later Mass tiers",
+        "scaling chains",
+        "prestige loops",
+        "offline"
+      ],
+      "scheduler": "20 ticks/s, 60s; idle or first rank and three Muscler buys",
+      "goal_event": "first_rank",
+      "policies": [
+        {
+          "policy_id": "idle",
+          "policy_params": {
+            "strategy": "idle"
+          },
+          "goal_predicate": "first original rank transition",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 60,
+          "milestones": {
+            "first_muscler": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            }
+          },
+          "final_state": {
+            "seconds": 60,
+            "mass": "119.99999999999746",
+            "mass_gain": "2",
+            "rank": "0"
+          },
+          "checkpoint_count": 12
+        },
+        {
+          "policy_id": "first-rank-and-muscler",
+          "policy_params": {
+            "strategy": "first-rank-and-muscler"
+          },
+          "goal_predicate": "first original rank transition",
+          "time_to_event": {
+            "metric_value": 5.05,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 60,
+          "milestones": {
+            "first_muscler": {
+              "metric_value": 15.05,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "final_state": {
+            "seconds": 60,
+            "mass": "119.7000000000011",
+            "mass_gain": "4",
+            "rank": "1"
+          },
+          "checkpoint_count": 12
+        }
+      ]
+    },
+    {
+      "segment_id": "ad-second-dimension-300s",
+      "game_id": "ad",
+      "version_id": "unresolved_in_sensitivity_snapshot",
+      "source_artifacts": [
+        "games/ad/sensitivity.json"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E1",
+      "model_level": "M2",
+      "start_state_provenance": "injected",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "reduced two-tier dimension simulator; original complete engine not run",
+      "omitted_systems": [
+        "all higher dimensions",
+        "Galaxy/Infinity",
+        "other upgrades",
+        "save/load",
+        "full automation"
+      ],
+      "scheduler": "33ms model steps for 300s; second-tier prioritized; nine cost/production param combinations",
+      "goal_event": "first_second_tier_purchase",
+      "policies": [
+        {
+          "policy_id": "cost-0.9-production-0.9",
+          "policy_params": {
+            "costFactor": 0.9,
+            "productionFactor": 0.9
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 32.241,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "22559.635382626002",
+            "first_tier_amount": "457.34492",
+            "second_tier_amount": "10",
+            "bought": [
+              20,
+              10
+            ],
+            "antimatter_per_second": "1646.4417119999998"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-0.9-production-1",
+          "policy_params": {
+            "costFactor": 0.9,
+            "productionFactor": 1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 29.04,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "81008.85054520001",
+            "first_tier_amount": "517.3007",
+            "second_tier_amount": "10",
+            "bought": [
+              20,
+              10
+            ],
+            "antimatter_per_second": "2069.2028"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-0.9-production-1.1",
+          "policy_params": {
+            "costFactor": 0.9,
+            "productionFactor": 1.1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 26.367,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "146717.123666464",
+            "first_tier_amount": "577.33271",
+            "second_tier_amount": "10",
+            "bought": [
+              20,
+              10
+            ],
+            "antimatter_per_second": "2540.2639240000003"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1-production-0.9",
+          "policy_params": {
+            "costFactor": 1,
+            "productionFactor": 0.9
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 37.059,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "5395.870546298",
+            "first_tier_amount": "443.68084000000005",
+            "second_tier_amount": "10",
+            "bought": [
+              19,
+              10
+            ],
+            "antimatter_per_second": "798.6255120000001"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1-production-1",
+          "policy_params": {
+            "costFactor": 1,
+            "productionFactor": 1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 33.363,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "47711.415342399996",
+            "first_tier_amount": "504.67490000000004",
+            "second_tier_amount": "10",
+            "bought": [
+              20,
+              10
+            ],
+            "antimatter_per_second": "2018.6996000000001"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1-production-1.1",
+          "policy_params": {
+            "costFactor": 1,
+            "productionFactor": 1.1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": 30.327,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "111869.275394866",
+            "first_tier_amount": "564.66038",
+            "second_tier_amount": "10",
+            "bought": [
+              20,
+              10
+            ],
+            "antimatter_per_second": "2484.5056720000007"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1.1-production-0.9",
+          "policy_params": {
+            "costFactor": 1.1,
+            "productionFactor": 0.9
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "10",
+            "first_tier_amount": "0",
+            "second_tier_amount": "0",
+            "bought": [
+              0,
+              0
+            ],
+            "antimatter_per_second": "0"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1.1-production-1",
+          "policy_params": {
+            "costFactor": 1.1,
+            "productionFactor": 1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "10",
+            "first_tier_amount": "0",
+            "second_tier_amount": "0",
+            "bought": [
+              0,
+              0
+            ],
+            "antimatter_per_second": "0"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        },
+        {
+          "policy_id": "cost-1.1-production-1.1",
+          "policy_params": {
+            "costFactor": 1.1,
+            "productionFactor": 1.1
+          },
+          "goal_predicate": "first_purchase_ms[1] is a recorded time",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 300,
+          "final_state": {
+            "time_ms": 300000,
+            "antimatter": "10",
+            "first_tier_amount": "0",
+            "second_tier_amount": "0",
+            "bought": [
+              0,
+              0
+            ],
+            "antimatter_per_second": "0"
+          },
+          "checkpoint_count": 0,
+          "input_variation": true
+        }
+      ]
+    }
+  ]
+}
