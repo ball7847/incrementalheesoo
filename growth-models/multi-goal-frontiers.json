@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "analysis": "two-goal source-bounded observed Pareto frontier; ties retained",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "limitations": [
+    "Milestone times come from pre-existing M2 partial simulations; no new original runtime execution.",
+    "Only policies with both goals observed can be compared for dominance.",
+    "Missing goals are censored observations, not infinity or automatic domination.",
+    "DD inherited Fire1 starts are different injected states and are never compared across cohorts.",
+    "No claim of global optimality, human playtime, or production-balance eligibility."
+  ],
+  "summary": {
+    "cohorts": 3,
+    "policies": 19,
+    "both_goals_observed": 9,
+    "missing_one_or_both_goals": 10,
+    "nondominated_observed": 7,
+    "dominated_observed": 2
+  },
+  "cohorts": [
+    {
+      "segment_id": "ce-cpu-base-reserve-240s",
+      "game_id": "ce",
+      "cohort": "same_game_initialization",
+      "stratification": "all",
+      "goals": [
+        "first_cpu",
+        "first_base"
+      ],
+      "source_artifacts": [
+        "games/ce/cpu-base-purchase-order-samples.json",
+        "games/ce/cpu-base-purchase-order-probe.cjs"
+      ],
+      "start_state_provenance": "game_initialization",
+      "observation_horizon_seconds": 240,
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "policies": [
+        {
+          "policy_id": "cpu-first",
+          "times_seconds": {
+            "first_cpu": 129.822,
+            "first_base": 136.983
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "base-first",
+          "times_seconds": {
+            "first_cpu": 144.111,
+            "first_base": 134.574
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "cpu-only",
+          "times_seconds": {
+            "first_cpu": 129.822,
+            "first_base": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "base-only",
+          "times_seconds": {
+            "first_cpu": null,
+            "first_base": 134.574
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "no-buy",
+          "times_seconds": {
+            "first_cpu": null,
+            "first_base": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        }
+      ]
+    },
+    {
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "cohort": "fire1-false",
+      "stratification": "inheritedFire1",
+      "goals": [
+        "gold_20m",
+        "gold_1e9"
+      ],
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "observation_horizon_seconds": 14400,
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "policies": [
+        {
+          "policy_id": "fire1-false-none",
+          "times_seconds": {
+            "gold_20m": null,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-false-fire2",
+          "times_seconds": {
+            "gold_20m": 5301,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-false-fire4",
+          "times_seconds": {
+            "gold_20m": 447.5,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-false-fire5",
+          "times_seconds": {
+            "gold_20m": null,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-false-2-4",
+          "times_seconds": {
+            "gold_20m": 116,
+            "gold_1e9": 5671
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "fire1-false-2-4-5",
+          "times_seconds": {
+            "gold_20m": 147,
+            "gold_1e9": 2766.5
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "fire1-false-5-4-2",
+          "times_seconds": {
+            "gold_20m": 147,
+            "gold_1e9": 2766.5
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        }
+      ]
+    },
+    {
+      "segment_id": "dd-post-adult-fire2-4-5-14400s",
+      "game_id": "dd",
+      "cohort": "fire1-true",
+      "stratification": "inheritedFire1",
+      "goals": [
+        "gold_20m",
+        "gold_1e9"
+      ],
+      "source_artifacts": [
+        "games/dd/post-adult-fire-investment-samples.json",
+        "games/dd/post-adult-fire-investment-probe.cjs"
+      ],
+      "start_state_provenance": "injected",
+      "observation_horizon_seconds": 14400,
+      "model_level": "M2",
+      "independent_reference_crosscheck": false,
+      "policies": [
+        {
+          "policy_id": "fire1-true-none",
+          "times_seconds": {
+            "gold_20m": null,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-true-fire2",
+          "times_seconds": {
+            "gold_20m": 2518.5,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-true-fire4",
+          "times_seconds": {
+            "gold_20m": 210.5,
+            "gold_1e9": 9007.5
+          },
+          "complete": true,
+          "dominated_by": [
+            "fire1-true-2-4",
+            "fire1-true-2-4-5",
+            "fire1-true-5-4-2"
+          ],
+          "frontier_status": "dominated"
+        },
+        {
+          "policy_id": "fire1-true-fire5",
+          "times_seconds": {
+            "gold_20m": null,
+            "gold_1e9": null
+          },
+          "complete": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_missing_goal"
+        },
+        {
+          "policy_id": "fire1-true-2-4",
+          "times_seconds": {
+            "gold_20m": 44.5,
+            "gold_1e9": 1716
+          },
+          "complete": true,
+          "dominated_by": [
+            "fire1-true-2-4-5",
+            "fire1-true-5-4-2"
+          ],
+          "frontier_status": "dominated"
+        },
+        {
+          "policy_id": "fire1-true-2-4-5",
+          "times_seconds": {
+            "gold_20m": 35.5,
+            "gold_1e9": 717.5
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "fire1-true-5-4-2",
+          "times_seconds": {
+            "gold_20m": 35.5,
+            "gold_1e9": 717.5
+          },
+          "complete": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        }
+      ]
+    }
+  ]
+}
