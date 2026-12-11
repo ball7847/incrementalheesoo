@@ -23,3 +23,5 @@ jobs:
           python-version: '3.11'
       - run: python growth-models/build_design_pattern_index.py --check
       - run: python -m unittest discover -s tests -p test_design_pattern_index.py -v
+      - run: python -m unittest discover -s tests -p test_query_design_patterns.py -v
+      - run: python growth-models/query_design_patterns.py --game dd
