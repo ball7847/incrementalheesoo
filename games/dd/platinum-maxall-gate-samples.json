@@ -1,0 +1,100 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/alchemy.js": "0eced6502850a2a2b16cc09a7030d9250ce7b76ca612e783f357a3c19ba65321"
+  },
+  "scope": "source native direct upgrade7 versus platinumMaxAll in injected states; UI itself not loaded",
+  "model_level": "M1",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "results": [
+    {
+      "scenario": {
+        "id": "hidden-direct-vs-max",
+        "unlocks": 2,
+        "magic7": false,
+        "magic10": false,
+        "initialLevel7": 0
+      },
+      "direct": {
+        "level": 1,
+        "platinum": "29000000"
+      },
+      "max": {
+        "level": 0,
+        "platinum": "30000000"
+      }
+    },
+    {
+      "scenario": {
+        "id": "unlocked-without-magic10",
+        "unlocks": 10,
+        "magic7": false,
+        "magic10": false,
+        "initialLevel7": 9
+      },
+      "direct": {
+        "level": 10,
+        "platinum": "29000000"
+      },
+      "max": {
+        "level": 10,
+        "platinum": "29000000"
+      }
+    },
+    {
+      "scenario": {
+        "id": "direct-crosses-soft-ui-limit",
+        "unlocks": 10,
+        "magic7": false,
+        "magic10": false,
+        "initialLevel7": 10
+      },
+      "direct": {
+        "level": 11,
+        "platinum": "29000000"
+      },
+      "max": {
+        "level": 10,
+        "platinum": "30000000"
+      }
+    },
+    {
+      "scenario": {
+        "id": "unlocked-magic10",
+        "unlocks": 10,
+        "magic7": false,
+        "magic10": true,
+        "initialLevel7": 9
+      },
+      "direct": {
+        "level": 10,
+        "platinum": "29000000"
+      },
+      "max": {
+        "level": 20,
+        "platinum": "19000000"
+      }
+    },
+    {
+      "scenario": {
+        "id": "magic7-unlocks-max",
+        "unlocks": 2,
+        "magic7": true,
+        "magic10": false,
+        "initialLevel7": 0
+      },
+      "direct": {
+        "level": 1,
+        "platinum": "29000000"
+      },
+      "max": {
+        "level": 10,
+        "platinum": "20000000"
+      }
+    }
+  ]
+}
