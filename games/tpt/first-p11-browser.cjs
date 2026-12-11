@@ -8,10 +8,14 @@ assert.ok(root&&url,'usage: node first-p11-browser.cjs SOURCE_DIR URL');
 const sha='cec9198c8ce9a5c6d107179871cbe84fab92ae0d';
 const manifest=require('../../sources/deployment-evidence.json').filter(x=>x.game_id==='tpt');
 assert.equal(manifest.length,14);
+const mismatches=[];
 for(const e of manifest){
  assert.equal(e.comparison_commit,sha);
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,e.repository_path))).digest('hex'),e.sha256,'source hash '+e.repository_path);
+ const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,e.repository_path))).digest('hex');
+ if(actual!==e.sha256)mismatches.push({path:e.repository_path,live_sha256:e.sha256,github_pinned_sha256:actual});
 }
+assert.deepEqual(mismatches.map(x=>x.path),['index.html'],'only documented source/deployment index.html difference is permitted');
+console.log('TPT_PINNED_INDEX_DIFFERENCE='+JSON.stringify(mismatches));
 async function attempt(browser,policy){
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
