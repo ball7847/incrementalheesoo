@@ -216,3 +216,9 @@ python -m unittest discover -s tests -v
 - [14정책·1,680 원본 부분 경로 체크포인트](reports/dd-post-adult-fire-investment-14400s-20261211.md) · [소스 고정 JSON](games/dd/post-adult-fire-investment-samples.json) · `node --expose-internals games/dd/post-adult-fire-investment-probe.cjs --check`. 기존 4시간 성체 Dragon 상태 2종을 **가상 초기 상태로 주입**해 추가 4시간, 실제 source Fire2/4/5 구매·Gold/Fire 초기 계산 분기를 실행했다.
 - Fire1 미구매·Fire2+4 vs Fire2+4+5: Gold 2천만 116초 vs147초(추가5는 31초 늦음), Gold 10억 5671초 vs2766.5초(추가5는 2904.5초 빠름). Fire1 기구매+2/4/5 Gold2천만 35.5초·Gold10억 717.5초. Stage3 Gold 1조 14개 정책 전부 4시간 내 미도달.
 - **다음 구간 필수 원본 의존성:** Alchemy 해금·Gold 실제 소비와 Platinum 획득/강화/Gold·Fire 배율, 전체 updateSmall/updateLarge 오프라인·실제 DOM/UI. 이 자료만으로 게임 전체 Stage3 불능·최적 정책·M3 완료 주장 금지.
+
+## CE 원본 CPU/Base 저축 정책 비교 (2026-12-11)
+
+- [CE 240초 5정책의 원본 calcAll + shopBuy(5/0) 비교](reports/ce-cpu-base-purchase-order-240s-20261211.md) · [고정 JSON](games/ce/cpu-base-purchase-order-samples.json) · `node games/ce/cpu-base-purchase-order-probe.cjs --check`.
+- CPU 우선 129.822초 CPU 구매·136.983초 Base 구매, Base 우선 저축 134.574초 Base·144.111초 CPU. 두 상품 최초 구매 완료 시각은 **7.128초** CPU 우선 정책이 빠르다. 원본 시작점·게임 내 함수가 고정됐지만 프로그램 자동 전환과 단일 구매 정책은 외부에서 설정하고 실제 UI/후기/사람의 클릭 속도를 검증하지 않았다.
+- 다음: CE Base/CPU 투자 이후 Reboot→RP→Quantum 전환과 신뢰 가능한 원본 브라우저 체크포인트를 연결해 M3 판정 가능성 평가.
