@@ -1,0 +1,1177 @@
+{
+  "game_id": "imr",
+  "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+  "scope": "source-native 180s first Rank and Muscler 0/1/2/3/5 purchases, 20fps policy scheduler",
+  "source_runtime": "pinned JS source through boot: original updateTemp/calc/updateRanksTemp/RANKS.reset/BUILDINGS.buy/BUILDINGS_DATA costs",
+  "starting_state": "getPlayerData() + four temp refreshes + player.quotes.push(1), as existing imr/analyze.cjs controlled experiment",
+  "game_seconds": 180,
+  "fps": 20,
+  "normal_browser_crosscheck": false,
+  "model_level": "M2",
+  "exclusions": [
+    "browser UI and human input delay",
+    "off-line/save effects",
+    "rank beyond 1",
+    "other buildings and rank reward policies"
+  ],
+  "summary": [
+    {
+      "policy": "idle",
+      "first_rank": null,
+      "first_muscler": null,
+      "muscler_level_3": null,
+      "first_mass_balance_crossover_vs_rank_only_seconds": null,
+      "final": {
+        "seconds": 180,
+        "mass": "360.00000000001336",
+        "mass_gain": "2",
+        "rank": "0",
+        "muscler": "0"
+      }
+    },
+    {
+      "policy": "rank-only",
+      "first_rank": 5.05,
+      "first_muscler": null,
+      "muscler_level_3": null,
+      "first_mass_balance_crossover_vs_rank_only_seconds": null,
+      "final": {
+        "seconds": 180,
+        "mass": "174.95000000000553",
+        "mass_gain": "1",
+        "rank": "1",
+        "muscler": "0"
+      }
+    },
+    {
+      "policy": "rank-one-muscler",
+      "first_rank": 5.05,
+      "first_muscler": 15.05,
+      "muscler_level_3": null,
+      "first_mass_balance_crossover_vs_rank_only_seconds": 25.1,
+      "final": {
+        "seconds": 180,
+        "mass": "329.9000000000065",
+        "mass_gain": "2",
+        "rank": "1",
+        "muscler": "1"
+      }
+    },
+    {
+      "policy": "rank-two-muscler",
+      "first_rank": 5.05,
+      "first_muscler": 15.05,
+      "muscler_level_3": null,
+      "first_mass_balance_crossover_vs_rank_only_seconds": 31.35,
+      "final": {
+        "seconds": 180,
+        "mass": "472.29999999997403",
+        "mass_gain": "3",
+        "rank": "1",
+        "muscler": "2"
+      }
+    },
+    {
+      "policy": "rank-three-muscler",
+      "first_rank": 5.05,
+      "first_muscler": 15.05,
+      "muscler_level_3": 30.1,
+      "first_mass_balance_crossover_vs_rank_only_seconds": 38.45,
+      "final": {
+        "seconds": 180,
+        "mass": "599.6999999999994",
+        "mass_gain": "4",
+        "rank": "1",
+        "muscler": "3"
+      }
+    },
+    {
+      "policy": "rank-five-muscler",
+      "first_rank": 5.05,
+      "first_muscler": 15.05,
+      "muscler_level_3": 30.1,
+      "first_mass_balance_crossover_vs_rank_only_seconds": 38.45,
+      "final": {
+        "seconds": 180,
+        "mass": "788.1249999999717",
+        "mass_gain": "6",
+        "rank": "1",
+        "muscler": "5"
+      }
+    },
+    {
+      "policy": "rank-delayed10-three",
+      "first_rank": 10,
+      "first_muscler": 20,
+      "muscler_level_3": 35.05,
+      "first_mass_balance_crossover_vs_rank_only_seconds": null,
+      "final": {
+        "seconds": 180,
+        "mass": "579.8999999999949",
+        "mass_gain": "4",
+        "rank": "1",
+        "muscler": "3"
+      }
+    }
+  ],
+  "policies": [
+    {
+      "config": {
+        "name": "idle",
+        "rankAt": null,
+        "maxMuscler": 0
+      },
+      "events": [],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "20.000000000000014",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "40.0000000000003",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 30,
+          "mass": "60.00000000000058",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 40,
+          "mass": "79.99999999999973",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 50,
+          "mass": "99.9999999999986",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 60,
+          "mass": "119.99999999999746",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 70,
+          "mass": "139.99999999999633",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 80,
+          "mass": "159.9999999999952",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 90,
+          "mass": "179.99999999999406",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 100,
+          "mass": "199.99999999999292",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 110,
+          "mass": "219.9999999999918",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 120,
+          "mass": "239.99999999999065",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 130,
+          "mass": "259.9999999999906",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 140,
+          "mass": "279.99999999999517",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 150,
+          "mass": "299.9999999999997",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 160,
+          "mass": "320.00000000000426",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 170,
+          "mass": "340.0000000000088",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        },
+        {
+          "seconds": 180,
+          "mass": "360.00000000001336",
+          "mass_gain": "2",
+          "rank": "0",
+          "muscler": "0"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-only",
+        "rankAt": 0,
+        "maxMuscler": 0
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "4.94999999999999",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "14.950000000000077",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 30,
+          "mass": "24.95000000000022",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 40,
+          "mass": "34.95000000000015",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 50,
+          "mass": "44.949999999999584",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 60,
+          "mass": "54.949999999999015",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 70,
+          "mass": "64.94999999999845",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 80,
+          "mass": "74.94999999999789",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 90,
+          "mass": "84.94999999999732",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 100,
+          "mass": "94.94999999999675",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 110,
+          "mass": "104.94999999999618",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 120,
+          "mass": "114.94999999999561",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 130,
+          "mass": "124.94999999999504",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 140,
+          "mass": "134.94999999999644",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 150,
+          "mass": "144.9499999999987",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 160,
+          "mass": "154.95000000000098",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 170,
+          "mass": "164.95000000000326",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 180,
+          "mass": "174.95000000000553",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-one-muscler",
+        "rankAt": 0,
+        "maxMuscler": 1
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "4.94999999999999",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "9.89999999999999",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 30,
+          "mass": "29.900000000000166",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 40,
+          "mass": "49.900000000000446",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 50,
+          "mass": "69.9000000000003",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 60,
+          "mass": "89.89999999999917",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 70,
+          "mass": "109.89999999999803",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 80,
+          "mass": "129.8999999999969",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 90,
+          "mass": "149.89999999999577",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 100,
+          "mass": "169.89999999999463",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 110,
+          "mass": "189.8999999999935",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 120,
+          "mass": "209.89999999999236",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 130,
+          "mass": "229.89999999999122",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 140,
+          "mass": "249.8999999999901",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 150,
+          "mass": "269.8999999999929",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 160,
+          "mass": "289.8999999999974",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 170,
+          "mass": "309.90000000000197",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 180,
+          "mass": "329.9000000000065",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-two-muscler",
+        "rankAt": 0,
+        "maxMuscler": 2
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "4.94999999999999",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "9.89999999999999",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 30,
+          "mass": "22.29999999999994",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 40,
+          "mass": "52.299999999999656",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 50,
+          "mass": "82.30000000000024",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 60,
+          "mass": "112.30000000000138",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 70,
+          "mass": "142.3000000000025",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 80,
+          "mass": "172.30000000000365",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 90,
+          "mass": "202.3000000000048",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 100,
+          "mass": "232.30000000000592",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 110,
+          "mass": "262.30000000000587",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 120,
+          "mass": "292.3000000000013",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 130,
+          "mass": "322.29999999999677",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 140,
+          "mass": "352.2999999999922",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 150,
+          "mass": "382.2999999999877",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 160,
+          "mass": "412.29999999998313",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 170,
+          "mass": "442.2999999999786",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 180,
+          "mass": "472.29999999997403",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-three-muscler",
+        "rankAt": 0,
+        "maxMuscler": 3
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 30.1,
+          "level": "3"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "4.94999999999999",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "9.89999999999999",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 30,
+          "mass": "22.29999999999994",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 40,
+          "mass": "39.69999999999997",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 50,
+          "mass": "79.70000000000053",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 60,
+          "mass": "119.7000000000011",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 70,
+          "mass": "159.69999999999942",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 80,
+          "mass": "199.69999999999715",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 90,
+          "mass": "239.69999999999487",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 100,
+          "mass": "279.6999999999926",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 110,
+          "mass": "319.6999999999903",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 120,
+          "mass": "359.69999999998805",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 130,
+          "mass": "399.6999999999858",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 140,
+          "mass": "439.6999999999835",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 150,
+          "mass": "479.69999999998123",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 160,
+          "mass": "519.6999999999812",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 170,
+          "mass": "559.6999999999903",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 180,
+          "mass": "599.6999999999994",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-five-muscler",
+        "rankAt": 0,
+        "maxMuscler": 5
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 5.05,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 15.05,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 22.6,
+          "level": "2"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 30.1,
+          "level": "3"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 38.55,
+          "level": "4"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 48.65,
+          "level": "5"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "4.94999999999999",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "9.89999999999999",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 30,
+          "mass": "22.29999999999994",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 40,
+          "mass": "7.399999999999885",
+          "mass_gain": "5",
+          "rank": "1",
+          "muscler": "4"
+        },
+        {
+          "seconds": 50,
+          "mass": "8.124999999999883",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 60,
+          "mass": "68.1249999999996",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 70,
+          "mass": "128.12499999999903",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 80,
+          "mass": "188.1250000000013",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 90,
+          "mass": "248.12500000000358",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 100,
+          "mass": "308.12500000000585",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 110,
+          "mass": "368.12500000000813",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 120,
+          "mass": "428.1250000000104",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 130,
+          "mass": "488.1250000000127",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 140,
+          "mass": "548.1250000000081",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 150,
+          "mass": "608.124999999999",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 160,
+          "mass": "668.1249999999899",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 170,
+          "mass": "728.1249999999808",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        },
+        {
+          "seconds": 180,
+          "mass": "788.1249999999717",
+          "mass_gain": "6",
+          "rank": "1",
+          "muscler": "5"
+        }
+      ]
+    },
+    {
+      "config": {
+        "name": "rank-delayed10-three",
+        "rankAt": 10,
+        "maxMuscler": 3
+      },
+      "events": [
+        {
+          "kind": "rank",
+          "seconds": 10,
+          "rank": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 20,
+          "level": "1"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 27.55,
+          "level": "2"
+        },
+        {
+          "kind": "muscler",
+          "seconds": 35.05,
+          "level": "3"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "mass": "0",
+          "mass_gain": "2",
+          "rank": "1",
+          "muscler": "0"
+        },
+        {
+          "seconds": 20,
+          "mass": "7.105427357601001e-15",
+          "mass_gain": "1",
+          "rank": "1",
+          "muscler": "1"
+        },
+        {
+          "seconds": 30,
+          "mass": "7.449999999999978",
+          "mass_gain": "3",
+          "rank": "1",
+          "muscler": "2"
+        },
+        {
+          "seconds": 40,
+          "mass": "19.899999999999903",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 50,
+          "mass": "59.900000000000254",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 60,
+          "mass": "99.90000000000082",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 70,
+          "mass": "139.90000000000055",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 80,
+          "mass": "179.89999999999827",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 90,
+          "mass": "219.899999999996",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 100,
+          "mass": "259.8999999999937",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 110,
+          "mass": "299.89999999999145",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 120,
+          "mass": "339.8999999999892",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 130,
+          "mass": "379.8999999999869",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 140,
+          "mass": "419.89999999998463",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 150,
+          "mass": "459.89999999998236",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 160,
+          "mass": "499.8999999999801",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 170,
+          "mass": "539.8999999999858",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        },
+        {
+          "seconds": 180,
+          "mass": "579.8999999999949",
+          "mass_gain": "4",
+          "rank": "1",
+          "muscler": "3"
+        }
+      ]
+    }
+  ]
+}
