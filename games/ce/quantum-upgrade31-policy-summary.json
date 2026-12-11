@@ -1,0 +1,179 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "rows": [
+    {
+      "policy": "save",
+      "hz": 10,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": null,
+      "first5": 33700,
+      "first10": null,
+      "final": {
+        "qubit": "5",
+        "available": "5",
+        "progress": "432",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "save",
+      "hz": 30,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": null,
+      "first5": 33633,
+      "first10": null,
+      "final": {
+        "qubit": "5",
+        "available": "5",
+        "progress": "432",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "buy31-at-2",
+      "hz": 10,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": 1200,
+      "first5": 1600,
+      "first10": null,
+      "final": {
+        "qubit": "9",
+        "available": "7",
+        "progress": "42344.64",
+        "speed": "720",
+        "bought": [
+          "31"
+        ],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "buy31-at-2",
+      "hz": 30,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": 1133,
+      "first5": 1467,
+      "first10": null,
+      "final": {
+        "qubit": "9",
+        "available": "7",
+        "progress": "42392.3976",
+        "speed": "720",
+        "bought": [
+          "31"
+        ],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "buy31-at-5",
+      "hz": 10,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": 33700,
+      "first5": 33700,
+      "first10": null,
+      "final": {
+        "qubit": "8",
+        "available": "6",
+        "progress": "19178.64",
+        "speed": "720",
+        "bought": [
+          "31"
+        ],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "buy31-at-5",
+      "hz": 30,
+      "initial": {
+        "qubit": "0",
+        "available": "0",
+        "progress": "0",
+        "speed": "7.2",
+        "bought": [],
+        "lab": "1",
+        "achievements": []
+      },
+      "purchasedAt": 33633,
+      "first5": 33633,
+      "first10": null,
+      "final": {
+        "qubit": "8",
+        "available": "6",
+        "progress": "19226.3976",
+        "speed": "720",
+        "bought": [
+          "31"
+        ],
+        "lab": "1",
+        "achievements": [
+          15
+        ]
+      }
+    }
+  ]
+}
