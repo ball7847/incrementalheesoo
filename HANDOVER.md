@@ -1,5 +1,15 @@
 # 작업 재개
 
+## 2026-12-11 22시대 최신 재개 지점 — 독립 브라우저 + 시간축 성장 실험
+
+- **main 병합 확인**: [Shark 공식 HTML Chromium 원본 대조 PR #67](https://github.com/ball7847/incrementalheesoo/pull/67), squash `3bf8470a379f3b360b9732e5b825dd46e05dbd6b`; [CE Quantum 이후 60초 원본 calcAll PR #68](https://github.com/ball7847/incrementalheesoo/pull/68), squash `8b0bcd76d5d9d9b96e88198b0ba2ee32158152d9`. 각 PR의 전체 8개 CI 워크플로 성공 후 병합.
+- **Shark 독립 Chromium 근거**: [브라우저 결과](reports/shark-browser-reference-plan-20261211.md) · [CI](https://github.com/ball7847/incrementalheesoo/actions/runs/48789909681). 초기 320초 10Hz 원본 게임 HTML+DOM 구매 vs 기존 VM 33 체크포인트 상태 불일치0, Fish 최대 상대오차 4.350209e-14, 첫 s2=188.2초. 30Hz 원본 루프도 같은 첫 s2; 시계는 가상 정수 ms, 인간 벽시계가 아님.
+- **CE 시간축 검증**: [보고서](reports/ce-quantum-accrual-20261211.md) · [고정 이벤트](games/ce/quantum-accrual-summary.json). 원본 quantum/quantumReset 후 6개 10/30Hz 정책×60초, Qubit 0/5/12, 30Hz Lab3 첫 틱 0.033초에서 5 Qubit. 초기 Money/RP는 주입되었으므로 정상 게임 첫 Quantum 도달 시각 아님.
+- **진행 중 PR #69 (DD)**: [원본 Alchemy/Platinum 43개 상태와 Platinum7 직접/최대구매 5개 차이](https://github.com/ball7847/incrementalheesoo/pull/69), [관측 보고서](https://github.com/ball7847/incrementalheesoo/blob/mine/dd-alchemy-platinum-rebased/reports/dd-alchemy-platinum-native-boundaries-20261211.md). 전용 CI 실제 실행 성공·스냅샷 고정, 공통 전체 CI 완료 후 병합 판단. 과거 충돌 PR #45와 중복이므로 #69 병합 시 #45 정리.
+- **진행 중 PR #70 (Shark)**: [동일 초기 상태 s1 투자 vs 무투자 공식 Chromium 320초 비교](https://github.com/ball7847/incrementalheesoo/pull/70). 첫 원본 CI 성공: 투자 s2 첫 도달188.2초, no-s1는 320초 내 미도달(null); 최종 Fish 993166152.3964871 vs 16692.199999999695 (약59498.82배). [동결 요약](https://github.com/ball7847/incrementalheesoo/blob/mine/shark-first-s2-browser-baseline/games/shark/browser-s2-policy-summary.json). 원본 재실행 실패 게이트 신규 도입; 최신 CI 및 본 PR 병합은 아직 확인 필요.
+- **마이닝 수량**: 정규화2551/수식47/기존 레지스트리 6게임·14구간·72정책·34정책쌍 유지. 새 실험은 별도 저장하여 중복 합산 금지. **M3 인증 0, 엄격 자동밸런스 적격0** 보존. 첫 s2 독립 브라우저 경로는 E4/M3 심사 후보이나 저장·오프라인·실시간 사용자 플레이와 모든 정책을 검증하지 않았다.
+- **실제 다음 행동**: #69/#70의 최신 CI 모든 잡 확인→실패 원인 수정/성공 시 main 병합→README/PROGRESS/HANDOVER 최신화→Shark 초기 첫 s2 구간의 M3 적격 기준을 체크리스트로 심사→CE 정상 Reboot/RP→Quantum/ DD Gold→Alchemy→Platinum의 정상 시간축으로 확장. **원본 파일을 연구 저장소에 커밋하지 말 것.**
+
 ## 2026-12-11 원본 성장·리셋 인과 분석 및 6게임 설계 인덱스 (현재 재개 지점)
 
 - **병합 완료**: [IMR 20Hz 실제 잔액 회수 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61), [CE Quantum→Qubit/s PR #62](https://github.com/ball7847/incrementalheesoo/pull/62), [DD Stage3 구매/보류·순수 배율 PR #63](https://github.com/ball7847/incrementalheesoo/pull/63), [AD Boost·Galaxy 원본 요청/리셋 PR #64](https://github.com/ball7847/incrementalheesoo/pull/64), [TPT Decimal 임계 한 틱 지연 PR #65](https://github.com/ball7847/incrementalheesoo/pull/65). 각 병합은 해당 HEAD 전체 CI 검증 후 수행.
