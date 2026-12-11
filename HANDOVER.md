@@ -178,3 +178,9 @@ python -m unittest discover -s tests -v
 - [28개 doReset 함수의 원본 AST 효과 지도](reports/tpt-all-reset-effect-map-20261211.md) · [고정 JSON](games/tpt/all-reset-effect-map.json) · `node --expose-internals games/tpt/all-reset-effect-map.cjs --check`. 28개 모두 layerDataReset 호출 구문, 18개 keep.push, 13개 플레이어 직접 쓰기. AST 분석은 실행 검증이 아님.
 - [추가 10개 원본 doReset×리셋 주체9×조건7=630회](reports/tpt-other-reset-callbacks-20261211.md) · [고정 결과](games/tpt/other-reset-callbacks-samples.json) · `node --expose-internals games/tpt/other-reset-callbacks-probe.cjs --check`. layerDataReset 호출238회, 보존 목록51회, id의 조건부 addPoints4회.
 - 기존 5개 1,040회, 추가 10개 630회에 이어 **나머지 13개까지 936회 원본 실행**하여 총 28개 doReset 메서드의 **2,606회 격리 직접 호출**을 확보했다. [나머지 13개 보고서](reports/tpt-remaining-reset-runtime-20261211.md) · [고정 JSON](games/tpt/remaining-reset-callbacks-samples.json) · `node --expose-internals games/tpt/remaining-reset-callbacks-probe.cjs --check`. 이는 전체 rowReset/실제 저장·정상 진행 완료와 별개. 후속은 원본 layerDataReset까지 통합해 r/n/ge/h의 최종 저장 필드를 검증한다.
+
+## 2026-12-11 성장 모델 중심 작업 첫 실적
+
+- [6게임 7개 구간·33 정책 표준화](growth-models/segment-registry.json), [동일 구간 비교 11쌍](growth-models/policy-comparisons.json), [계산 보고서](reports/growth-segment-portfolio-20261211.md). 목표 시각 27개·미도달/미관측 6개, 11 비교 중 9개 양쪽 관측. **기존 모의/원본 일부 실행 자료만 재분류**했으며 E4/M3·자동 밸런스 적격으로 승격하지 않았다.
+- `node --expose-internals growth-models/build_registry.cjs --check`는 TPT 고정 원본 Decimal 캐시가 있는 원본 검증 CI에서 실행하고 `python growth-models/compare_policies.py --check`는 Python CI에서도 재실행한다. 규격·검증 [완료 조건](docs/growth-model-first-mining.md#8-산출물-구조-및-완료-기준-definition-of-done)을 준수한다.
+- **다음 우선순위:** TPT 첫 프레스티지 `rowReset` 연쇄 전체 필드, DD Gold/Fire/Dragon Stage2 이후 정확한 중앙 생산식, CE/Shark/IMR/AD의 목표 이후 실제 연속 구간 확보. 기계 판독 정책 개수 증가 자체를 목적화하지 말 것.
