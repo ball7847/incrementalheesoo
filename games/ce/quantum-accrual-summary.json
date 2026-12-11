@@ -1,0 +1,320 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "start_state_provenance": "original quantum payout from injected prerequisites",
+  "time_basis": "60 seconds; integer-ms 10/30Hz calcAll",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "results": [
+    {
+      "policy": "raw-reset-only",
+      "hz": 10,
+      "initial": {
+        "labs": "0",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "0",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      },
+      "events": [],
+      "final": {
+        "labs": "0",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "0",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      }
+    },
+    {
+      "policy": "raw-reset-only",
+      "hz": 30,
+      "initial": {
+        "labs": "0",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "0",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      },
+      "events": [],
+      "final": {
+        "labs": "0",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "0",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      }
+    },
+    {
+      "policy": "first-native-quantum",
+      "hz": 10,
+      "initial": {
+        "labs": "1",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "7.2",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      },
+      "events": [
+        {
+          "ms": 300,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "ms": 1200,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "ms": 3700,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "ms": 11200,
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "ms": 33700,
+          "from": "4",
+          "to": "5"
+        }
+      ],
+      "final": {
+        "labs": "1",
+        "qubit": "5",
+        "progress": "432",
+        "rate": "7.2",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "first-native-quantum",
+      "hz": 30,
+      "initial": {
+        "labs": "1",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "7.2",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": []
+      },
+      "events": [
+        {
+          "ms": 300,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "ms": 1133,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "ms": 3633,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "ms": 11133,
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "ms": 33633,
+          "from": "4",
+          "to": "5"
+        }
+      ],
+      "final": {
+        "labs": "1",
+        "qubit": "5",
+        "progress": "432",
+        "rate": "7.2",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [],
+        "achievements": [
+          15
+        ]
+      }
+    },
+    {
+      "policy": "bulk-native-q36",
+      "hz": 10,
+      "initial": {
+        "labs": "3",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "19363.216473849139657",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [
+          "36"
+        ],
+        "achievements": []
+      },
+      "events": [
+        {
+          "ms": 100,
+          "from": "0",
+          "to": "6"
+        },
+        {
+          "ms": 200,
+          "from": "6",
+          "to": "7"
+        },
+        {
+          "ms": 400,
+          "from": "7",
+          "to": "8"
+        },
+        {
+          "ms": 1100,
+          "from": "8",
+          "to": "9"
+        },
+        {
+          "ms": 3100,
+          "from": "9",
+          "to": "10"
+        },
+        {
+          "ms": 9200,
+          "from": "10",
+          "to": "11"
+        },
+        {
+          "ms": 27500,
+          "from": "11",
+          "to": "12"
+        }
+      ],
+      "final": {
+        "labs": "3",
+        "qubit": "12",
+        "progress": "1161792.9884309483843",
+        "rate": "19363.216473849139657",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [
+          "36"
+        ],
+        "achievements": [
+          15,
+          16
+        ]
+      }
+    },
+    {
+      "policy": "bulk-native-q36",
+      "hz": 30,
+      "initial": {
+        "labs": "3",
+        "qubit": "0",
+        "progress": "0",
+        "rate": "19363.216473849139657",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [
+          "36"
+        ],
+        "achievements": []
+      },
+      "events": [
+        {
+          "ms": 33,
+          "from": "0",
+          "to": "5"
+        },
+        {
+          "ms": 67,
+          "from": "5",
+          "to": "6"
+        },
+        {
+          "ms": 133,
+          "from": "6",
+          "to": "7"
+        },
+        {
+          "ms": 367,
+          "from": "7",
+          "to": "8"
+        },
+        {
+          "ms": 1033,
+          "from": "8",
+          "to": "9"
+        },
+        {
+          "ms": 3067,
+          "from": "9",
+          "to": "10"
+        },
+        {
+          "ms": 9167,
+          "from": "10",
+          "to": "11"
+        },
+        {
+          "ms": 27467,
+          "from": "11",
+          "to": "12"
+        }
+      ],
+      "final": {
+        "labs": "3",
+        "qubit": "12",
+        "progress": "1161792.988430948376",
+        "rate": "19363.216473849139657",
+        "money": "0",
+        "rp": "0",
+        "number": "0",
+        "upgrades": [
+          "36"
+        ],
+        "achievements": [
+          15,
+          16
+        ]
+      }
+    }
+  ]
+}
