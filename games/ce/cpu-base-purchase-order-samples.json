@@ -1,0 +1,2760 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "source_reference": "games/ce/runtime.cjs SHA-verified deployed source scripts",
+  "scope": "fresh source CE calcAll and shopBuy(0,5) 240s five policies, partial experimental Memory/Mine switching; no late-game Reboot/Quantum",
+  "start_state_provenance": "game_initialization",
+  "scheduler": {
+    "step_ms": 33,
+    "horizon_ms": 240000,
+    "policy_decision": "if initial Number cap, switch to Memory when available; otherwise Mine; purchase at most one CPU and one Base in fixed policy order"
+  },
+  "included_actions": [
+    "original game calcAll",
+    "original shopBuy(0)",
+    "original shopBuy(5)",
+    "original calcShopCost",
+    "original Memory/Mine programme state"
+  ],
+  "excluded": [
+    "full UI and human action latency",
+    "Reboot/Quantum",
+    "manual programme optimization",
+    "offline/save"
+  ],
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "model_level": "M2",
+  "summary": [
+    {
+      "policy": "cpu-first",
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": 136983
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 1
+      },
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4118845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "base-first",
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": 136983
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 1
+      },
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4118845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "cpu-only",
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": null
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 0
+      },
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4418845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 0,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "base-only",
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 134574,
+        "cpuBought": null,
+        "baseBought": 134574
+      },
+      "buys": {
+        "cpu": 0,
+        "base": 1
+      },
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.2109561",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 0,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0021"
+      }
+    },
+    {
+      "policy": "no-buy",
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 134574,
+        "cpuBought": null,
+        "baseBought": null
+      },
+      "buys": {
+        "cpu": 0,
+        "base": 0
+      },
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.2409561",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 0,
+        "base_level": 0,
+        "active_program": 1,
+        "money_per_second": "0.0021"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "policy": "cpu-first",
+      "order": [
+        5,
+        0
+      ],
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": 136983
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 1
+      },
+      "events": [
+        {
+          "at_ms": 129822,
+          "name": "shopBuy",
+          "item": "cpu",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0200277",
+          "money_after": "0.0000277"
+        },
+        {
+          "at_ms": 136983,
+          "name": "shopBuy",
+          "item": "base",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0301039",
+          "money_after": "0.0001039"
+        }
+      ],
+      "checkpoints": [
+        {
+          "elapsed_ms": 33,
+          "money": "0",
+          "number": "0.033",
+          "digits": "1",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 5016,
+          "money": "0",
+          "number": "0.924",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 10032,
+          "money": "0",
+          "number": "5.94",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 15015,
+          "money": "0",
+          "number": "3.861",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 20031,
+          "money": "0",
+          "number": "8.877",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 25014,
+          "money": "0",
+          "number": "13.86",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 30030,
+          "money": "0",
+          "number": "3.828",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 35013,
+          "money": "0",
+          "number": "8.811",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 40029,
+          "money": "0",
+          "number": "13.827",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 45012,
+          "money": "0",
+          "number": "18.81",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 50028,
+          "money": "0",
+          "number": "23.826",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 55011,
+          "money": "0",
+          "number": "28.809",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 60027,
+          "money": "0",
+          "number": "2.772",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 65010,
+          "money": "0",
+          "number": "7.755",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 70026,
+          "money": "0",
+          "number": "12.771",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 75009,
+          "money": "0",
+          "number": "17.754",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 80025,
+          "money": "0",
+          "number": "22.77",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 85008,
+          "money": "0",
+          "number": "27.753",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 90024,
+          "money": "0",
+          "number": "32.769",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 95007,
+          "money": "0",
+          "number": "37.752",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 100023,
+          "money": "0",
+          "number": "42.768",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 105006,
+          "money": "0",
+          "number": "47.751",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 110022,
+          "money": "0",
+          "number": "52.767",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 115005,
+          "money": "0",
+          "number": "57.75",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 120021,
+          "money": "0",
+          "number": "62.766",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 125004,
+          "money": "0.0099099",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 130020,
+          "money": "0.0008593",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 135003,
+          "money": "0.0217879",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 140019,
+          "money": "0.0128551",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 145002,
+          "money": "0.0337837",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 150018,
+          "money": "0.0548509",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 155001,
+          "money": "0.0757795",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 160017,
+          "money": "0.0968467",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 165000,
+          "money": "0.1177753",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 170016,
+          "money": "0.1388425",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 175032,
+          "money": "0.1599097",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 180015,
+          "money": "0.1808383",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 185031,
+          "money": "0.2019055",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 190014,
+          "money": "0.2228341",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 195030,
+          "money": "0.2439013",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 200013,
+          "money": "0.2648299",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 205029,
+          "money": "0.2858971",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 210012,
+          "money": "0.3068257",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 215028,
+          "money": "0.3278929",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 220011,
+          "money": "0.3488215",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 225027,
+          "money": "0.3698887",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 230010,
+          "money": "0.3908173",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 235026,
+          "money": "0.4118845",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        }
+      ],
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4118845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "base-first",
+      "order": [
+        0,
+        5
+      ],
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": 136983
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 1
+      },
+      "events": [
+        {
+          "at_ms": 129822,
+          "name": "shopBuy",
+          "item": "cpu",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0200277",
+          "money_after": "0.0000277"
+        },
+        {
+          "at_ms": 136983,
+          "name": "shopBuy",
+          "item": "base",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0301039",
+          "money_after": "0.0001039"
+        }
+      ],
+      "checkpoints": [
+        {
+          "elapsed_ms": 33,
+          "money": "0",
+          "number": "0.033",
+          "digits": "1",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 5016,
+          "money": "0",
+          "number": "0.924",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 10032,
+          "money": "0",
+          "number": "5.94",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 15015,
+          "money": "0",
+          "number": "3.861",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 20031,
+          "money": "0",
+          "number": "8.877",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 25014,
+          "money": "0",
+          "number": "13.86",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 30030,
+          "money": "0",
+          "number": "3.828",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 35013,
+          "money": "0",
+          "number": "8.811",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 40029,
+          "money": "0",
+          "number": "13.827",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 45012,
+          "money": "0",
+          "number": "18.81",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 50028,
+          "money": "0",
+          "number": "23.826",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 55011,
+          "money": "0",
+          "number": "28.809",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 60027,
+          "money": "0",
+          "number": "2.772",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 65010,
+          "money": "0",
+          "number": "7.755",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 70026,
+          "money": "0",
+          "number": "12.771",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 75009,
+          "money": "0",
+          "number": "17.754",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 80025,
+          "money": "0",
+          "number": "22.77",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 85008,
+          "money": "0",
+          "number": "27.753",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 90024,
+          "money": "0",
+          "number": "32.769",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 95007,
+          "money": "0",
+          "number": "37.752",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 100023,
+          "money": "0",
+          "number": "42.768",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 105006,
+          "money": "0",
+          "number": "47.751",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 110022,
+          "money": "0",
+          "number": "52.767",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 115005,
+          "money": "0",
+          "number": "57.75",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 120021,
+          "money": "0",
+          "number": "62.766",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 125004,
+          "money": "0.0099099",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 130020,
+          "money": "0.0008593",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 135003,
+          "money": "0.0217879",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 140019,
+          "money": "0.0128551",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 145002,
+          "money": "0.0337837",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 150018,
+          "money": "0.0548509",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 155001,
+          "money": "0.0757795",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 160017,
+          "money": "0.0968467",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 165000,
+          "money": "0.1177753",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 170016,
+          "money": "0.1388425",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 175032,
+          "money": "0.1599097",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 180015,
+          "money": "0.1808383",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 185031,
+          "money": "0.2019055",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 190014,
+          "money": "0.2228341",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 195030,
+          "money": "0.2439013",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 200013,
+          "money": "0.2648299",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 205029,
+          "money": "0.2858971",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 210012,
+          "money": "0.3068257",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 215028,
+          "money": "0.3278929",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 220011,
+          "money": "0.3488215",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 225027,
+          "money": "0.3698887",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 230010,
+          "money": "0.3908173",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 235026,
+          "money": "0.4118845",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        }
+      ],
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4118845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "cpu-only",
+      "order": [
+        5
+      ],
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 136983,
+        "cpuBought": 129822,
+        "baseBought": null
+      },
+      "buys": {
+        "cpu": 1,
+        "base": 0
+      },
+      "events": [
+        {
+          "at_ms": 129822,
+          "name": "shopBuy",
+          "item": "cpu",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0200277",
+          "money_after": "0.0000277"
+        }
+      ],
+      "checkpoints": [
+        {
+          "elapsed_ms": 33,
+          "money": "0",
+          "number": "0.033",
+          "digits": "1",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 5016,
+          "money": "0",
+          "number": "0.924",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 10032,
+          "money": "0",
+          "number": "5.94",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 15015,
+          "money": "0",
+          "number": "3.861",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 20031,
+          "money": "0",
+          "number": "8.877",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 25014,
+          "money": "0",
+          "number": "13.86",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 30030,
+          "money": "0",
+          "number": "3.828",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 35013,
+          "money": "0",
+          "number": "8.811",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 40029,
+          "money": "0",
+          "number": "13.827",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 45012,
+          "money": "0",
+          "number": "18.81",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 50028,
+          "money": "0",
+          "number": "23.826",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 55011,
+          "money": "0",
+          "number": "28.809",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 60027,
+          "money": "0",
+          "number": "2.772",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 65010,
+          "money": "0",
+          "number": "7.755",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 70026,
+          "money": "0",
+          "number": "12.771",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 75009,
+          "money": "0",
+          "number": "17.754",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 80025,
+          "money": "0",
+          "number": "22.77",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 85008,
+          "money": "0",
+          "number": "27.753",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 90024,
+          "money": "0",
+          "number": "32.769",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 95007,
+          "money": "0",
+          "number": "37.752",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 100023,
+          "money": "0",
+          "number": "42.768",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 105006,
+          "money": "0",
+          "number": "47.751",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 110022,
+          "money": "0",
+          "number": "52.767",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 115005,
+          "money": "0",
+          "number": "57.75",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 120021,
+          "money": "0",
+          "number": "62.766",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 125004,
+          "money": "0.0099099",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 130020,
+          "money": "0.0008593",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 135003,
+          "money": "0.0217879",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 140019,
+          "money": "0.0428551",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 145002,
+          "money": "0.0637837",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 150018,
+          "money": "0.0848509",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 155001,
+          "money": "0.1057795",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 160017,
+          "money": "0.1268467",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 165000,
+          "money": "0.1477753",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 170016,
+          "money": "0.1688425",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 175032,
+          "money": "0.1899097",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 180015,
+          "money": "0.2108383",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 185031,
+          "money": "0.2319055",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 190014,
+          "money": "0.2528341",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 195030,
+          "money": "0.2739013",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 200013,
+          "money": "0.2948299",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 205029,
+          "money": "0.3158971",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 210012,
+          "money": "0.3368257",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 215028,
+          "money": "0.3578929",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 220011,
+          "money": "0.3788215",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 225027,
+          "money": "0.3998887",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 230010,
+          "money": "0.4208173",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        },
+        {
+          "elapsed_ms": 235026,
+          "money": "0.4418845",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 1,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0042"
+        }
+      ],
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.4418845",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 1,
+        "base_level": 0,
+        "active_program": 1,
+        "money_per_second": "0.0042"
+      }
+    },
+    {
+      "policy": "base-only",
+      "order": [
+        0
+      ],
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 134574,
+        "cpuBought": null,
+        "baseBought": 134574
+      },
+      "buys": {
+        "cpu": 0,
+        "base": 1
+      },
+      "events": [
+        {
+          "at_ms": 134574,
+          "name": "shopBuy",
+          "item": "base",
+          "from_level": 0,
+          "to_level": 1,
+          "money_before": "0.0300069",
+          "money_after": "0.0000069"
+        }
+      ],
+      "checkpoints": [
+        {
+          "elapsed_ms": 33,
+          "money": "0",
+          "number": "0.033",
+          "digits": "1",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 5016,
+          "money": "0",
+          "number": "0.924",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 10032,
+          "money": "0",
+          "number": "5.94",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 15015,
+          "money": "0",
+          "number": "3.861",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 20031,
+          "money": "0",
+          "number": "8.877",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 25014,
+          "money": "0",
+          "number": "13.86",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 30030,
+          "money": "0",
+          "number": "3.828",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 35013,
+          "money": "0",
+          "number": "8.811",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 40029,
+          "money": "0",
+          "number": "13.827",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 45012,
+          "money": "0",
+          "number": "18.81",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 50028,
+          "money": "0",
+          "number": "23.826",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 55011,
+          "money": "0",
+          "number": "28.809",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 60027,
+          "money": "0",
+          "number": "2.772",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 65010,
+          "money": "0",
+          "number": "7.755",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 70026,
+          "money": "0",
+          "number": "12.771",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 75009,
+          "money": "0",
+          "number": "17.754",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 80025,
+          "money": "0",
+          "number": "22.77",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 85008,
+          "money": "0",
+          "number": "27.753",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 90024,
+          "money": "0",
+          "number": "32.769",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 95007,
+          "money": "0",
+          "number": "37.752",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 100023,
+          "money": "0",
+          "number": "42.768",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 105006,
+          "money": "0",
+          "number": "47.751",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 110022,
+          "money": "0",
+          "number": "52.767",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 115005,
+          "money": "0",
+          "number": "57.75",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 120021,
+          "money": "0",
+          "number": "62.766",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 125004,
+          "money": "0.0099099",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 130020,
+          "money": "0.0204435",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 135003,
+          "money": "0.0009078",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 140019,
+          "money": "0.0114414",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 145002,
+          "money": "0.0219057",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 150018,
+          "money": "0.0324393",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 155001,
+          "money": "0.0429036",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 160017,
+          "money": "0.0534372",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 165000,
+          "money": "0.0639015",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 170016,
+          "money": "0.0744351",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 175032,
+          "money": "0.0849687",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 180015,
+          "money": "0.095433",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 185031,
+          "money": "0.1059666",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 190014,
+          "money": "0.1164309",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 195030,
+          "money": "0.1269645",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 200013,
+          "money": "0.1374288",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 205029,
+          "money": "0.1479624",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 210012,
+          "money": "0.1584267",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 215028,
+          "money": "0.1689603",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 220011,
+          "money": "0.1794246",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 225027,
+          "money": "0.1899582",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 230010,
+          "money": "0.2004225",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 235026,
+          "money": "0.2109561",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 1,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        }
+      ],
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.2109561",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 0,
+        "base_level": 1,
+        "active_program": 1,
+        "money_per_second": "0.0021"
+      }
+    },
+    {
+      "policy": "no-buy",
+      "order": [],
+      "first": {
+        "numberCap": 1023,
+        "cpuAffordable": 129822,
+        "baseAffordable": 134574,
+        "cpuBought": null,
+        "baseBought": null
+      },
+      "buys": {
+        "cpu": 0,
+        "base": 0
+      },
+      "events": [],
+      "checkpoints": [
+        {
+          "elapsed_ms": 33,
+          "money": "0",
+          "number": "0.033",
+          "digits": "1",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 5016,
+          "money": "0",
+          "number": "0.924",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 10032,
+          "money": "0",
+          "number": "5.94",
+          "digits": "3",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 15015,
+          "money": "0",
+          "number": "3.861",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 20031,
+          "money": "0",
+          "number": "8.877",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 25014,
+          "money": "0",
+          "number": "13.86",
+          "digits": "4",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 30030,
+          "money": "0",
+          "number": "3.828",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 35013,
+          "money": "0",
+          "number": "8.811",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 40029,
+          "money": "0",
+          "number": "13.827",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 45012,
+          "money": "0",
+          "number": "18.81",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 50028,
+          "money": "0",
+          "number": "23.826",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 55011,
+          "money": "0",
+          "number": "28.809",
+          "digits": "5",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 60027,
+          "money": "0",
+          "number": "2.772",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 65010,
+          "money": "0",
+          "number": "7.755",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 70026,
+          "money": "0",
+          "number": "12.771",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 75009,
+          "money": "0",
+          "number": "17.754",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 80025,
+          "money": "0",
+          "number": "22.77",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 85008,
+          "money": "0",
+          "number": "27.753",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 90024,
+          "money": "0",
+          "number": "32.769",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 95007,
+          "money": "0",
+          "number": "37.752",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 100023,
+          "money": "0",
+          "number": "42.768",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 105006,
+          "money": "0",
+          "number": "47.751",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 110022,
+          "money": "0",
+          "number": "52.767",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 115005,
+          "money": "0",
+          "number": "57.75",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 120021,
+          "money": "0",
+          "number": "62.766",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 0,
+          "money_per_second": "0"
+        },
+        {
+          "elapsed_ms": 125004,
+          "money": "0.0099099",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 130020,
+          "money": "0.0204435",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 135003,
+          "money": "0.0309078",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 140019,
+          "money": "0.0414414",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 145002,
+          "money": "0.0519057",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 150018,
+          "money": "0.0624393",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 155001,
+          "money": "0.0729036",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 160017,
+          "money": "0.0834372",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 165000,
+          "money": "0.0939015",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 170016,
+          "money": "0.1044351",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 175032,
+          "money": "0.1149687",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 180015,
+          "money": "0.125433",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 185031,
+          "money": "0.1359666",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 190014,
+          "money": "0.1464309",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 195030,
+          "money": "0.1569645",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 200013,
+          "money": "0.1674288",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 205029,
+          "money": "0.1779624",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 210012,
+          "money": "0.1884267",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 215028,
+          "money": "0.1989603",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 220011,
+          "money": "0.2094246",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 225027,
+          "money": "0.2199582",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 230010,
+          "money": "0.2304225",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        },
+        {
+          "elapsed_ms": 235026,
+          "money": "0.2409561",
+          "number": "63",
+          "digits": "6",
+          "cpu_level": 0,
+          "base_level": 0,
+          "active_program": 1,
+          "money_per_second": "0.0021"
+        }
+      ],
+      "final": {
+        "elapsed_ms": 235026,
+        "money": "0.2409561",
+        "number": "63",
+        "digits": "6",
+        "cpu_level": 0,
+        "base_level": 0,
+        "active_program": 1,
+        "money_per_second": "0.0021"
+      }
+    }
+  ]
+}
