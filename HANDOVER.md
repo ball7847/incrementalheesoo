@@ -1,5 +1,11 @@
 # 작업 재개
 
+## 2026-12-11 추가 원본 투자/변환 실험 (PR #71·#72, 미병합)
+
+- [CE PR #71](https://github.com/ball7847/incrementalheesoo/pull/71): `games/ce/quantum-upgrade31-policy-probe.cjs`/고정 `quantum-upgrade31-policy-summary.json`/보고서 `reports/ce-quantum-upgrade31-policy-20261211.md`. 원본 Quantum 지급 Lab1→10/30Hz 60초; Quantum Upgrade31(가격 Qubit2, 실제 ×100 Qubit/s)을 총 Qubit2/5에서 각각 구매 또는 미구매. 전용 최초 CI #48793361144 성공. 10Hz 60초 누적/가용 Qubit은 저축5/5, 조기구매9/7, 늦은 구매8/6. 구매 전 조건 Money/RP는 주입, M2 유지. 동결 --check 최신 CI와 공통 테스트 통과 확인 후 병합.
+- [DD PR #72](https://github.com/ball7847/incrementalheesoo/pull/72): `games/dd/platinum-yield-conversion-probe.cjs`/동결 `platinum-yield-conversion-samples.json`/보고서 `reports/dd-platinum-yield-conversion-20261211.md`. 고정 원본 updateSmall의 Platinum 계산 구문만 그대로 추출·실행, Gold5값×Fire6 0~3=20개 주입 조건에서 원본 `platinumConvert()` 연동. 전용 최초 CI #48793917327 성공. Gold 2천만 조건에서 Platinum 24/72/128/202; 변환 후 Gold0/쿨다운3. 후반 보정은 비활성, 전체 updateSmall·정상 성장 경로 아님(M1). 동결 --check 최신 CI 이후 병합.
+- **공통 주의**: PR #69 DD 경계·PR #70 Shark 첫s2 정책 비교도 정상 원본 CI 성공, 4게임 대형 행렬 CI는 GitHub 러너 대기로 늦어져 아직 병합하지 않았다. 완결 CI 상태를 다시 조회하고 정상 전체 성공 후 #69→#70→#71→#72 순으로 병합하거나 독립 파일 충돌 여부를 확인한다. 구간/자동 밸런스 적격 및 6게임·14구간·72정책 등록 수치를 검증 없이 바꾸지 말 것.
+
 ## 2026-12-11 22시대 최신 재개 지점 — 독립 브라우저 + 시간축 성장 실험
 
 - **main 병합 확인**: [Shark 공식 HTML Chromium 원본 대조 PR #67](https://github.com/ball7847/incrementalheesoo/pull/67), squash `3bf8470a379f3b360b9732e5b825dd46e05dbd6b`; [CE Quantum 이후 60초 원본 calcAll PR #68](https://github.com/ball7847/incrementalheesoo/pull/68), squash `8b0bcd76d5d9d9b96e88198b0ba2ee32158152d9`. 각 PR의 전체 8개 CI 워크플로 성공 후 병합.
