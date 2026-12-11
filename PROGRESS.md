@@ -199,3 +199,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 원본 `getResetGain`, `canReset`, `doReset`, `rowReset`, `addPoints`, `sc.js` 소프트캡 및 P 계층 기본 메서드를 통합해 **11개 Points 주입 상태** 테스트. 요구10, 보상 Points10→P1·40→P2·90→P3·1000→P10 확인. 8개 리셋 성공, 3개 미달. [원본 실행 결과](reports/tpt-first-prestige-native-boundaries-20261211.md).
 - 공통 업적·마일스톤 계산, activeChallenge 완료, 전체 side row 및 temp 재계산은 대체 함수로 관측했으므로 리셋 전체 부수효과/정상 도달 시간은 아님. 이 작업으로 기존 TPT M2 구간을 자동 M3로 승격하지 않음.
+
+## Shark 42초 원본 성장 정책: 단발/반복 s1 비용과 잔고 역전 (2026-12-11)
+
+- 고정 원본 `updateTemp`, `calc`, `upgradeShark`, `buySharkUpgrade`를 **42초×3가지 30FPS 정책**에 연결하고 매초 잔고·생산·레벨 및 실제 구매 이벤트를 기록했다. [보고서](reports/shark-s1-investment-42s-20261211.md).
+- s1 최초 구매 **21.7333초**, 단발 구매시 기준선 Fish 잔고 첫 역전 **25.9333초**, 즉 구입 후 **4.2초**. 42초 기준 단발 Fish 약972.87/생산48·기준선 Fish586.47/생산24, 반복 s1 18회 Fish 약19.35/생산456. 투자 후 잔액 역전과 투자 전체 경제 ROI는 별개이고, 반복 구입은 42초 내 역전 없음. 게임 전체·실제 인간 클릭·후기 성장은 미검증.
