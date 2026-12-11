@@ -42,3 +42,16 @@ node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check
 ```
 
 원본 게임 소스는 SHA-256 고정 캐시에만 존재한다. 새 2개 정책/4개 정기 관측은 기존 14구간·72정책 및 48시간 원본 장기 궤적과 중복 합산하지 않는다.
+
+## 순수 Dragon Stage 효과 분리 (동일 상태 원본 함수 실행)
+
+[원본 Gold/Fire 생산 블록을 동일한 Stage2 118800초 상태에서 Stage 변수만 바꾸어 호출](../games/dd/stage3-isolated-rate-probe.cjs) · [독립 결과 JSON](../games/dd/stage3-isolated-rate-samples.json).
+
+| 변수 | Stage2 | Stage3 | 비율 |
+|---|---:|---:|---:|
+| Fire/s | 2,036,963.8088367337 | 203,696,380.88367337 | **정확히 100배** |
+| Gold/s | 10,591,256.335529665 | 10,591,256.335529665 | **1배** |
+
+이 실험은 동일한 Gold·Fire·Miner·Fire 강화 레벨에서 Dragon Stage만 바꾼 **원본 함수 격리 호출(E2/M1)**이다. 앞서 3,600초 후속 경로에서 관측한 약 101.275배 Fire/s는 강화 구매·재화 축적을 포함한 결과인 반면, **Dragon 단계 변수 자체의 생산 효과는 100배**임을 구분한다. 소비 비용, 구매/후속 성장의 정당화 또는 실제 UI 도달 가능성을 단독으로 증명하지 않는다.
+
+재현: `node --expose-internals games/dd/stage3-isolated-rate-probe.cjs --check`.
