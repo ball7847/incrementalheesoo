@@ -1,5 +1,15 @@
 # 마이닝 진행표
 
+## 2026-12-11 23시대 검증 최신화 — 최초 구간 E4/M3 및 후속 Prestige 미관측
+
+- **최초 범위 제한 E4/M3 검증 성공/본선 병합**: [Shark 첫 s2 PR #74](https://github.com/ball7847/incrementalheesoo/pull/74), squash `4c2769e130c07e336630c558849a28bd83ca2078`. 실제 Chromium 원본 SHA-256 56개·fresh initial state·게임 loop+DOM 구매, 320초 10Hz 행동 첫 s2=188.2초, 무투자 320초 미도달(null). 원본 VM 33개 체크포인트 최대 상대오차4.350209e-14, 30Hz cadence 교차검증. 자동 인증기 `growth-models/certify_shark_first_s2.cjs --check`에 **실행 당시 새 라이브 Chromium 결과** 필수. 기계 판독 인증 `growth-models/shark-first-s2-m3-evidence.json`. M3는 **첫 s2 단일 구간 1개만**, 게임 전체/첫 Prestige/실제 사람 벽시계/저장·오프라인의 M3 인증이 아니다. 엄격 자동밸런스 적격0 유지.
+- **Shark 정책 3개 독립 브라우저 추가 [PR #73](https://github.com/ball7847/incrementalheesoo/pull/73) 병합**: s1 구매 중단120초→첫 s2 188.2초; 중단240초→284.2초; s1 계속 구매→320초 내 s2 미도달. 33 체크포인트 기준 오차1e-8 이내. 각 정책은 같은 fresh start/10Hz 입력 예산·가상 게임 시간.
+- **[PR #75](https://github.com/ball7847/incrementalheesoo/pull/75) CI/병합 검증 대기**: Shark fresh Chromium 10Hz 정책 2개×최대3,600초, 공식 Prestige 원본 요구 `player.total_fish.gte(1e36)`. 기존 s1중단 정책 누적 Fish3.7429498413750305e11, 지속 재투자 정책3.815311172757596e32; **양쪽 다 Prestige 최초 가능 상태는 3,600초 내 미관측(null)**. 실측 [CI #48796928463](https://github.com/ball7847/incrementalheesoo/actions/runs/48796928463) 성공, 고정 증거 `games/shark/first-prestige-browser-3600s-summary.json` 및 1e-8 회귀 게이트. 첫 Prestige 실제 도달 시각을 3,600초로 단정하지 말 것.
+- **[PR #76](https://github.com/ball7847/incrementalheesoo/pull/76) 7,200초 검증 진행**: #75 브랜치 기반 스택 PR. 10Hz 지속재투자 단일 fresh Chromium 원본 경로를 7,200초까지 연장. 실제 `curr-top-0-btn` 클릭, 원본 확인 팝업 버튼 클릭, Shards/원본 reset field/feature 변경 검증. 결과 확인 전 첫 Prestige 시간·리셋 보상 불확실. #75 병합 후 PR base를 main으로 변경하여 검증·병합.
+- **[PR #77](https://github.com/ball7847/incrementalheesoo/pull/77) 4개 원본 투자패턴 확장**: Shark E4/M3, CE Upgrade31 E3/M2, DD Platinum 지급 E2/M1, DD 일괄/개별 구매 차이 E2/M1. `growth-models/build_investment_patterns.py --check` 및 `growth-models/investment-evidence-extension.json`; 최초 생성 CI 성공, 최신 고정 비교 및 공통 회귀 검증·병합 대기. 게임 간 화폐 직접 비교/자동 입력 금지.
+- **집계 주의**: 기존 레지스트리 6게임·14성장 구간·72정책·34정책쌍·2,551정규화·47공식은 현재 신규 실험/패턴과 중복 합산하지 않음. **범위 제한 원본 정상 시작 M3 구간 인증 1**, 엄격 자동 밸런싱 적격 **0**.
+- **다음 우선**: PR #75/#76/#77 최신 CI 확인→원본 결과 고정·실패 수정→차례로 병합; 첫 Prestige 도달+원본 UI 리셋 경로 검증, 6게임 다른 정상 초기·중기 구간 발굴. 최초 이벤트 미관측은 `null` 및 `censor_horizon_seconds` 유지.
+
 ## 2026-12-11 최신 상태: Shark 첫 s2 정책·브라우저 검증 main 병합, 후속 PR
 
 - **main 병합 완료**: [Shark PR #67](https://github.com/ball7847/incrementalheesoo/pull/67) 공식 Chromium 10/30Hz 초기320초 독립 교차검증; [CE PR #68](https://github.com/ball7847/incrementalheesoo/pull/68) Quantum 후 60초 원본 Qubit 획득; [Shark PR #70](https://github.com/ball7847/incrementalheesoo/pull/70) 동일 초기 상태 s1 투자와 미투자 비교, squash SHA `1af66af8c24ac7c7348cac26c168286816362ecf`. PR #70 모든 CI 8/8 통과 후 병합.
