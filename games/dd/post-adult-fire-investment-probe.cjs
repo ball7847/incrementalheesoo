@@ -22,7 +22,7 @@ for(const [id,part] of Object.entries(rules))assert.ok(script.includes(part),'pi
 const goldStart=script.indexOf(rules.goldBase);
 const goldEnd=script.indexOf('if (game.unlocks >= 3) game.goldPerSecond',goldStart);
 const fireStart=script.indexOf('if (game.voidMagicUpgradesBought[5]) {game.firePerSecond = game.gold}');
-const fireEnd=script.indexOf('if (game.dragonStage >= 5) game.firePerSecond',fireStart);
+const fireEnd=script.indexOf('document.getElementById("fire").textContent =',fireStart);
 assert.ok(goldStart>=0&&goldEnd>goldStart&&fireStart>=0&&fireEnd>fireStart);
 const originalGoldRateBlock=script.slice(goldStart,goldEnd);
 const originalFireRateBlock=script.slice(fireStart,fireEnd);
@@ -54,7 +54,8 @@ function experiment(){
    miners:new D(sourceInitial.miners),minerCost:new D(20),
    fireUpgrade1Bought:new D(sourceInitial.fireUpgrade1),
    platinumUpgradesBought:Array(12).fill(0),magicUpgradesBought:Array(20).fill(false),
-   darkMagicUpgradesBought:Array(20).fill(false),
+   darkMagicUpgradesBought:Array(20).fill(false),holyTetrahedronUpgradesBought:Array(16).fill(false),
+   challengesActive:false,selectedChallenges:[],inHell:false,
    dragonStage:2,unlocks:2,dragonTimeSpent:new D(0),dragonTimeCooldown:0,
    dragonTimeEffect:new D(1),dragonFood:new D(0),dragonFeedCost:new D(10000)};
   for(let x=1;x<=6;x++){
