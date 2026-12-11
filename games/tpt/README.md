@@ -75,3 +75,7 @@ node --expose-internals games/tpt/test.cjs
 ## 최초 Prestige 원본 요구·보상·리셋 진입 (2026-12-11)
 
 [고정 원본 getResetGain+canReset+doReset+소프트캡 통합 11개 상태](../../reports/tpt-first-prestige-native-boundaries-20261211.md) · [11개 전후 값](first-prestige-native-gates-samples.json) · `node --expose-internals games/tpt/first-prestige-native-gates-probe.cjs --check`. P 요구 Points10, 10→P1, 40→P2, 90→P3, 1000→P10; 총 11개 상태에서 8개 성공·3개 미달. **원본 도달 시간/정상 플레이 경로·전체 부수효과는 아직 미검증**.
+
+## 최초 P→p11→두 번째 P 성장 연쇄 (2026-12-11)
+
+[원본 출발 10 Points·최초 P1·실제 p11 비용1P 및 구매·기본 Point/s·반복 P 통합 보고서](../../reports/tpt-p11-two-prestige-cycle-20261211.md) · [고정 결과](first-p11-two-prestige-samples.json) · `node --expose-internals games/tpt/first-p11-two-prestige-probe.cjs --check`. 원본 생산·구매·P 진입을 연결한 25초×5정책, 둘째 P 10/12/15초와 구매안함 미도달. 고정 0.5초 스케줄러와 다른 계층 미해금 상태 주입이므로 **정상 UI 플레이 시간/M3 아님**.

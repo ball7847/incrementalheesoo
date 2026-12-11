@@ -200,3 +200,8 @@ python -m unittest discover -s tests -v
 - [42초 원본 3정책 비교와 잔고 역전](reports/shark-s1-investment-42s-20261211.md) · [고정 데이터](games/shark/early-s1-extended-samples.json) · `node games/shark/early-s1-extended-probe.cjs --check`.
 - 레벨3 도달 17.5667초(동일), 첫 s1 구매21.7333초, 단발 구매의 기준선 대비 Fish 잔액 첫 역전25.9333초. 반복 s1 총18회 구매는 42초 내 잔액 역전 없음. 원본 실제 `updateTemp/calc`와 거래 함수를 사용하며 **30FPS 전틱 행동 정책은 가상**. 전체 Prestige/Core·후기·오프라인 미검증.
 - Shark 다음 목표: 첫 Prestige 진입 이후 보상·리셋·재투자 정책과 이 s1 투자의 목표 시간 기회비용을 연결해 의미 있는 장기 구간으로 확장한다.
+
+## TPT 첫 연속 성장 경로 확보: p11과 두 번째 P (2026-12-11)
+
+- [원본 initialStartPoints→첫 doReset→p11 비용·실제 buyUpg→getPointGen→둘째 P](reports/tpt-p11-two-prestige-cycle-20261211.md) · [고정 JSON](games/tpt/first-p11-two-prestige-samples.json) · [코드](games/tpt/first-p11-two-prestige-probe.cjs). 시작 Points10, 첫 P1, p11 비용1 P, 구매 뒤 Points/s1. 25초×5정책: 즉시 구매 둘째 P10초, 2/5초 늦으면 12/15초, 미구매 관측 내 미도달. `--check`를 고정 원본 TPT CI에서 재생.
+- 첫 원본 **연속 생산·구매·리셋 구간**이지만 전체 브라우저 `updateTemp`/업적·저장/정상 플레이 참조를 아직 검증하지 않아 M2. 다음: 실제 브라우저 tick·p11 UI 해금/업그레이드 비용 자동 temp 반영·리셋 후 총 Point 생산량을 원본 참조로 대조.

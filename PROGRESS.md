@@ -204,3 +204,8 @@ Prestige Tree Classic 1.2는 보조 버전이다. 공식 배포 파일 17개 중
 
 - 고정 원본 `updateTemp`, `calc`, `upgradeShark`, `buySharkUpgrade`를 **42초×3가지 30FPS 정책**에 연결하고 매초 잔고·생산·레벨 및 실제 구매 이벤트를 기록했다. [보고서](reports/shark-s1-investment-42s-20261211.md).
 - s1 최초 구매 **21.7333초**, 단발 구매시 기준선 Fish 잔고 첫 역전 **25.9333초**, 즉 구입 후 **4.2초**. 42초 기준 단발 Fish 약972.87/생산48·기준선 Fish586.47/생산24, 반복 s1 18회 Fish 약19.35/생산456. 투자 후 잔액 역전과 투자 전체 경제 ROI는 별개이고, 반복 구입은 42초 내 역전 없음. 게임 전체·실제 인간 클릭·후기 성장은 미검증.
+
+## TPT source-native 첫 P→p11→두 번째 P 연속 성장 (2026-12-11)
+
+- 배포 `modInfo.initialStartPoints=10`, P 최소 요구10·P1, 원본 `h.costMult11/costExp11`·`p11.cost`=1P, 원본 `buyUpg/canAffordUpgrade`, `getPointGen`(구매후 1 Points/s), `getResetGain/canReset/doReset`를 연결한 25초 5정책. 즉시 구매 둘째 P10초·2초 지연 12초·5초 지연 15초·미구매 미도달. [상세 보고서](reports/tpt-p11-two-prestige-cycle-20261211.md).
+- 업적/마일스톤/도전·다른 계층 미해금, 원본 temp전체 재산출과 브라우저 tick은 제외. 0.5초 인위적 스케줄러 정책 실험이므로 일반 플레이 기록·M3 인증 아님. 기존 데이터 준비도 플래그 변경 없음.
