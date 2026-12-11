@@ -4,6 +4,8 @@ on:
     paths:
       - 'games/shark/first-prestige-7200-browser.cjs'
       - 'games/shark/first-prestige-7200-dom-reset-summary.json'
+      - 'games/shark/first-prestige-7200-pacing-checkpoints.json'
+      - 'growth-models/verify_shark_prestige_600s.cjs'
       - 'games/shark/first-prestige-7200-dom-reset-summary.json'
       - '.github/workflows/shark-first-prestige-7200.yml'
   workflow_dispatch:
@@ -39,6 +41,7 @@ jobs:
             sleep 1
           done
           node games/shark/first-prestige-7200-browser.cjs "$RUNNER_TEMP/shark" http://127.0.0.1:8765/
+          node growth-models/verify_shark_prestige_600s.cjs shark-first-prestige-7200-result.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

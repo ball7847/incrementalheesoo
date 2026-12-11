@@ -1,0 +1,107 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "policy": "reinvest-s1-s2-s3",
+  "source_artifact_run": 48798815938,
+  "source_artifact_id": 16529194452,
+  "source_artifact_json_sha256": "609905f993e2eb7f510628763de0deae0b7fbbcf1f449cb5178e4066364dcb3b",
+  "time_basis": "synthetic_game_seconds",
+  "checkpoint_period_seconds": 600,
+  "source_horizon_seconds": 7200,
+  "first_prestige_ready_seconds": 6387,
+  "prestige_reset_seconds": 6387.1,
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "checkpoints": [
+    {
+      "seconds": 600,
+      "totalFish": "4.445377119945704e16",
+      "fishRate": "9.615878428569426e15",
+      "sharkLevel": "13",
+      "s1": "291",
+      "s2": "7",
+      "s3": "0"
+    },
+    {
+      "seconds": 1200,
+      "totalFish": "2.971529467617698e20",
+      "fishRate": "5.921999999999916e17",
+      "sharkLevel": "14",
+      "s1": "422",
+      "s2": "8",
+      "s3": "0"
+    },
+    {
+      "seconds": 1800,
+      "totalFish": "8.85335230787172e22",
+      "fishRate": "2.445572302584356e21",
+      "sharkLevel": "15",
+      "s1": "481",
+      "s2": "10",
+      "s3": "1"
+    },
+    {
+      "seconds": 2400,
+      "totalFish": "1.9925476626286895e28",
+      "fishRate": "1.9414596647965747e26",
+      "sharkLevel": "17",
+      "s1": "611",
+      "s2": "12",
+      "s3": "2"
+    },
+    {
+      "seconds": 3000,
+      "totalFish": "1.4143392968907058e29",
+      "fishRate": "2.070425864922829e26",
+      "sharkLevel": "17",
+      "s1": "631",
+      "s2": "12",
+      "s3": "2"
+    },
+    {
+      "seconds": 3600,
+      "totalFish": "3.815311172757596e32",
+      "fishRate": "1.1619763729412715e30",
+      "sharkLevel": "18",
+      "s1": "714",
+      "s2": "14",
+      "s3": "3"
+    },
+    {
+      "seconds": 4200,
+      "totalFish": "1.0947671608556566e33",
+      "fishRate": "1.2071847615882434e30",
+      "sharkLevel": "18",
+      "s1": "725",
+      "s2": "14",
+      "s3": "3"
+    },
+    {
+      "seconds": 4800,
+      "totalFish": "1.8267603304774842e33",
+      "fishRate": "1.232281406375032e30",
+      "sharkLevel": "18",
+      "s1": "731",
+      "s2": "14",
+      "s3": "3"
+    },
+    {
+      "seconds": 5400,
+      "totalFish": "2.569861490372942e33",
+      "fishRate": "1.244946075868099e30",
+      "sharkLevel": "18",
+      "s1": "734",
+      "s2": "14",
+      "s3": "3"
+    },
+    {
+      "seconds": 6000,
+      "totalFish": "1.3230283864237586e35",
+      "fishRate": "2.122600542610925e33",
+      "sharkLevel": "19",
+      "s1": "775",
+      "s2": "15",
+      "s3": "4"
+    }
+  ]
+}
