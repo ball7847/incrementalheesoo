@@ -1,0 +1,83 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source": "original HTML + DOM purchase in Chromium",
+  "start_state_provenance": "fresh official getPlayerData load; no injected state",
+  "time_basis": "synthetic_game_seconds",
+  "horizon_seconds": 320,
+  "action_budget_hz": 10,
+  "normal_wall_clock_verified": false,
+  "automatic_balance_ready": false,
+  "policies": {
+    "invest_s1": {
+      "firstS2": 188.2,
+      "firstLevel5": 92.8,
+      "final": {
+        "seconds": 320,
+        "fish": "993166152.3964871",
+        "totalFish": "1105611192.199984",
+        "sharkLevel": "9",
+        "s1": "61",
+        "s2": "1",
+        "s3": "0",
+        "fishRate": "10983113.999999968",
+        "prestigeReady": false
+      },
+      "actions": {
+        "level": 9,
+        "s1": 61,
+        "s2": 1,
+        "s3": 0
+      }
+    },
+    "no_s1": {
+      "firstS2": null,
+      "firstLevel5": 215.7,
+      "final": {
+        "seconds": 320,
+        "fish": "16692.199999999695",
+        "totalFish": "27802.19999999964",
+        "sharkLevel": "5",
+        "s1": "0",
+        "s2": "0",
+        "s3": "0",
+        "fishRate": "159.99999999999991",
+        "prestigeReady": false
+      },
+      "actions": {
+        "level": 5,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      }
+    }
+  },
+  "cadence": {
+    "firstS2": 188.2,
+    "firstLevel5": 92.8,
+    "final": {
+      "seconds": 320,
+      "fish": "993166152.3964982",
+      "totalFish": "1105611192.199995",
+      "sharkLevel": "9",
+      "s1": "61",
+      "s2": "1",
+      "s3": "0",
+      "fishRate": "10983113.999999968",
+      "prestigeReady": false
+    },
+    "actions": {
+      "level": 9,
+      "s1": 61,
+      "s2": 1,
+      "s3": 0
+    }
+  },
+  "vm_reference": {
+    "mismatches": [],
+    "maxRelativeFish": 4.350209075490169e-14,
+    "maxRelativeTotal": 1.6680707063856204e-15,
+    "maxRelativeRate": 2.085069578571665e-15,
+    "withinExistingTolerance": true
+  }
+}

@@ -15,7 +15,7 @@ for(const e of evidence){
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,e.repository_path))).digest('hex'),e.sha256,e.repository_path);
 }
 const fixture=require('./first-s2-reserve-320s-10hz-samples.json').policies.find(p=>p.policy==='s1-stop120-s2once');
-async function run(browser,hz){
+async function run(browser,hz,policy='s1-stop120-s2once'){
  const page=await browser.newPage();
  const errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
@@ -39,7 +39,7 @@ async function run(browser,hz){
  try{
   await page.goto(url,{waitUntil:'load'});
   await page.waitForFunction(()=>window.__mineClock.callback!==null && document.getElementById('app').style.display!=='none');
-  const result=await page.evaluate(({hz})=>{
+  const result=await page.evaluate(({hz,policy})=>{
    const clock=window.__mineClock;
    const check=(v,msg)=>{if(!v)throw Error(msg)};
    const snap=t=>({seconds:t,fish:player.fish.toString(),totalFish:player.total_fish.toString(),sharkLevel:player.shark_level.toString(),s1:player.shark_upg.s1.toString(),s2:player.shark_upg.s2.toString(),s3:player.shark_upg.s3.toString(),fishRate:tmp.currency_gain.fish.toString(),prestigeReady:RESETS.prestige.require});
@@ -68,7 +68,7 @@ async function run(browser,hz){
      let changed=false;
      if(player.fish.gte(SHARK.cost())){click('shark-button',()=>player.shark_level,'level');changed=true;}
      for(const id of ['s1','s2']){
-      if((id==='s1'?t<=120:player.shark_upg.s2.eq(0)) && canAffordSharkUpgrade(id)){
+      if((id==='s1'?policy!=='no-s1'&&t<=120:player.shark_upg.s2.eq(0)) && canAffordSharkUpgrade(id)){
        // The DOM reflects the pre-calc tick. If a purchase changes visibility,
        // wait until next action rather than force hidden UI.
        const btn=document.getElementById('su-'+id+'-cost');
@@ -84,8 +84,8 @@ async function run(browser,hz){
     }
     check(player.feature===0&&player.prestige.times===0&&!offline.active,'outside scope');
    }
-   return {hz,actionHz:10,initial,checkpoints,events,actions,firstS2,firstLevel5,final:snap(320)};
-  },{hz});
+   return {policy,hz,actionHz:10,initial,checkpoints,events,actions,firstS2,firstLevel5,final:snap(320)};
+  },{hz,policy});
   assert.deepEqual(errors,[],'browser errors');
   assert.equal(result.checkpoints.length,33);
   assert.equal(result.final.seconds,320);
@@ -95,7 +95,7 @@ async function run(browser,hz){
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
-  const reference=await run(browser,10), nativeCadence=await run(browser,30);
+  const reference=await run(browser,10), nativeCadence=await run(browser,30), noS1=await run(browser,10,'no-s1');
   const mismatches=[];
   let maxRelativeFish=0,maxRelativeTotal=0,maxRelativeRate=0;
   const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
@@ -109,15 +109,27 @@ async function run(browser,hz){
    maxRelativeRate=Math.max(maxRelativeRate,rel(a.fishRate,b.fishRate));
   }
   const comparison={mismatches,maxRelativeFish,maxRelativeTotal,maxRelativeRate,withinExistingTolerance:mismatches.length===0&&Math.max(maxRelativeFish,maxRelativeTotal,maxRelativeRate)<=1e-8};
-  const result={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',browserVersion:browser.version(),scope:'fresh official HTML and original loop, synthetic integer-ms clock and DOM click policy, 320s prefix',model_level:'M2',automatic_balance_ready:false,normal_play_verified:false,reference,nativeCadence,comparison};
+  const result={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',browserVersion:browser.version(),scope:'fresh official HTML and original loop, synthetic integer-ms clock and DOM click policy, 320s prefix',model_level:'M2',automatic_balance_ready:false,normal_play_verified:false,reference,nativeCadence,noS1,comparison};
   fs.writeFileSync('shark-browser-reference-result.json',JSON.stringify(result,null,2)+'\n');
-  console.log('SHARK_BROWSER_REFERENCE_SUMMARY='+JSON.stringify({comparison,reference:{firstS2:reference.firstS2,firstLevel5:reference.firstLevel5,final:reference.final,actions:reference.actions},nativeCadence:{firstS2:nativeCadence.firstS2,firstLevel5:nativeCadence.firstLevel5,final:nativeCadence.final,actions:nativeCadence.actions}}));
+  console.log('SHARK_BROWSER_REFERENCE_SUMMARY='+JSON.stringify({comparison,reference:{firstS2:reference.firstS2,firstLevel5:reference.firstLevel5,final:reference.final,actions:reference.actions},nativeCadence:{firstS2:nativeCadence.firstS2,firstLevel5:nativeCadence.firstLevel5,final:nativeCadence.final,actions:nativeCadence.actions},noS1:{firstS2:noS1.firstS2,firstLevel5:noS1.firstLevel5,final:noS1.final,actions:noS1.actions}}));
   assert.equal(comparison.withinExistingTolerance,true,'independent browser differs from pinned 10Hz source-VM fixture');
   assert.equal(reference.firstS2,188.2);
   assert.equal(nativeCadence.firstS2,188.2);
   assert.deepEqual(reference.actions,nativeCadence.actions,'30Hz action budget diverged');
   for(const key of ['sharkLevel','s1','s2','s3','prestigeReady']) assert.equal(reference.final[key],nativeCadence.final[key],key+' differs by cadence');
   for(const key of ['fish','totalFish','fishRate']) assert.ok(rel(nativeCadence.final[key],reference.final[key])<=1e-8,key+' cadence mismatch');
+  assert.equal(noS1.actions.s1,0,'baseline unexpectedly buys s1');
+  assert.equal(noS1.checkpoints.length,33);
+  assert.deepEqual(noS1.initial,reference.initial,'policies must start from the same game initialization');
+  const frozen=require('./browser-s2-policy-summary.json');
+  for(const [id,now,previous] of [['invest_s1',reference,frozen.policies.invest_s1],['no_s1',noS1,frozen.policies.no_s1],['cadence',nativeCadence,frozen.cadence]]){
+    for(const key of ['firstS2','firstLevel5'])assert.equal(now[key],previous[key],id+' '+key);
+    assert.deepEqual(now.actions,previous.actions,id+' actions');
+    for(const key of ['sharkLevel','s1','s2','s3','prestigeReady'])assert.equal(now.final[key],previous.final[key],id+' '+key);
+    for(const key of ['fish','totalFish','fishRate'])assert.ok(rel(now.final[key],previous.final[key])<=1e-8,id+' '+key+' native source drift');
+  }
+  assert.equal(noS1.firstS2,null,'baseline must remain explicitly censored by 320s');
+  assert.ok(reference.firstS2!==null && reference.firstS2<=320,'investment target not observed');
   console.log('SHARK_BROWSER_INDEPENDENT_REFERENCE_OK');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
