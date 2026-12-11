@@ -41,3 +41,19 @@ Alchemy 진입의 **Gold 20,000,000 소비 해금**과 Platinum 변환의 **현�
 | 9 | 1e30 | 5 | 1레벨 구매, 잔액0 |
 
 모든 강화는 주입된 **레벨 0에서 1회만 구매**한 결과다. 레벨 2 이후 비용 곡선이나 전체 마스터 상한의 정상 도달을 설명하는 표가 아니다. 36개의 below/equal/above/cap 경계 시나리오만 확정한다.
+
+## 신규 검증: Platinum 7의 개별/일괄 구매 조건 차이
+
+[원본 함수 직접 비교](../games/dd/platinum-maxall-gate-probe.cjs) · [CI 고정 출력](../games/dd/platinum-maxall-gate-samples.json). 별도 5개 시나리오를 동일 초기 Platinum 3,000만과 나머지 업그레이드 최대 레벨 상태에서 실행했다. [최초 관측 CI](https://github.com/ball7847/incrementalheesoo/actions/runs/48791641278) 성공.
+
+| 주입 조건 | 7번 강화 시작 레벨 | 직접 `buyPlatinumUpgrade(7)` 최종 레벨 | `platinumMaxAll()` 최종 레벨 |
+|---|---:|---:|---:|
+| Alchemy 단계2·Magic7 없음 | 0 | 1 | 0 |
+| unlocks10·Magic10 없음 | 9 | 10 | 10 |
+| unlocks10·Magic10 없음 | 10 | **11** | **10** |
+| unlocks10·Magic10 있음 | 9 | 10 | 20 |
+| unlocks2·Magic7 있음 | 0 | 1 | 10 |
+
+검증된 **원본 코드 동작**: `buyPlatinumUpgrade(7)`는 20레벨까지 직접 구매가 가능하지만, `platinumMaxAll()`는 Magic7 혹은 unlocks≥10 조건을 요구하고 Magic10 미보유 시 10레벨을 상한으로 계산한다. **정상 UI에 직접 구매 버튼이 보이는지, 외부 정책에서 해당 함수를 호출할 수 있는지는 별도 문제다.** 원본 구매 명령을 VM에서 직접 호출한 실험이며 실제 유저의 우회 구매 가능성을 입증하지 않는다.
+
+이 차이는 자동 구매와 직접 구매를 같은 액션 집합으로 단순 취급하면 잘못된 성장 경로가 만들어질 수 있다는 명확한 반례다. 해금 UI/직접 함수/일괄 구매의 조건을 각각 연결하기 전까지 정상 접근 가능성, 불법적 구매 전략 또는 우월한 밸런스 추천을 확정하지 않는다.
