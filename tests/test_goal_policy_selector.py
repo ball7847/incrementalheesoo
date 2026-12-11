@@ -70,6 +70,22 @@ class GoalPolicySelectorTest(unittest.TestCase):
         self.assertTrue(all("prestige_available:not_observed_within_horizon" in p["reasons"]
                             for p in r["policy_outcomes"]))
 
+    def test_new_original_shark_s2_deadline_selector(self):
+        seg = "shark-first-s2-reserve-320s"
+        early = self.choose(seg, {"first_s2": 200, "shark_level_7": 180})
+        self.assertEqual(early["ranked_feasible_policy_ids"], ["s1-stop120-s2once"])
+        self.assertEqual(early["best_observed_policy_id"], "s1-stop120-s2once")
+        broad = self.choose(seg, {"first_s2": 300})
+        self.assertEqual(broad["ranked_feasible_policy_ids"],
+                         ["s1-stop120-s2once", "s1-stop240-s2once"])
+        self.assertEqual(broad["best_observed_policy_id"], "s1-stop120-s2once")
+        no_prestige = self.choose(seg, {"prestige_available": 320})
+        self.assertIsNone(no_prestige["best_observed_policy_id"])
+        self.assertEqual(no_prestige["ranked_feasible_policy_ids"], [])
+        unknown = next(p for p in early["policy_outcomes"] if p["policy_id"] == "s1-forever")
+        self.assertIsNone(unknown["observed_times_seconds"]["first_s2"])
+        self.assertIn("first_s2:not_observed_within_horizon", unknown["reasons"])
+
     def test_scripted_action_budget_is_not_human_workload(self):
         seg = "shark-investment-prestige-120s"
         limited = self.choose(seg, {"shark_level_5": 100}, action_cap=65)
