@@ -27,6 +27,7 @@ const ce240=data('games/ce/cpu-base-purchase-order-samples.json');
 const shark=data('games/shark/simulation.json');
 const shark42=data('games/shark/early-s1-extended-samples.json');
 const shark120=data('games/shark/prestige-continuation-120s-samples.json');
+const sharkS2=data('games/shark/first-s2-reserve-320s-10hz-samples.json');
 const imr=data('games/imr/simulation.json');
 const ad=data('games/ad/sensitivity.json');
 const tptSim=require('../games/tpt/simulate.cjs');
@@ -195,6 +196,25 @@ const models=[
     final_state:s.final,checkpoint_count:s.checkpoints.length,
     actions:{level_purchases:s.levelBuys,s1_purchases:s.s1Buys,prestige_resets:s.prestigeResets}
    }))},
+ {segment_id:'shark-first-s2-reserve-320s',game_id:'shark',version_id:sharkS2.version_id,
+  source_artifacts:['games/shark/first-s2-reserve-320s-10hz-samples.json','games/shark/first-s2-reserve-320s-10hz-probe.cjs',
+    'games/shark/first-s2-240s-10hz-samples.json','games/shark/first-s2-240s-10hz-probe.cjs'],
+  source_sha256:null,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
+  original_execution_scope:'pinned Shark VM updateTemp/calc/upgradeShark and original s1/s2 purchase gates; 240s shared-prefix comparison against shorter source VM',
+  omitted_systems:['native 30FPS browser clock','manual interaction/other upgrades','automation','offline/save','Prestige reset'],
+  scheduler:'320 game seconds; 10Hz policy decisions; buy Shark level then s1 according to stop time then first s2 if affordable',
+  goal_event:'first_s2_purchased',
+  policies:sharkS2.policies.map(s=>policy(s.policy,{stopS1At:s.stopS1At},
+   'first original buySharkUpgrade(s2) successful',s.first.s2,320,{
+    milestones:{
+     shark_level_6:metric(s.first.level6,'game_seconds'),
+     shark_level_7:metric(s.first.level7,'game_seconds'),
+     prestige_available:metric(s.first.prestigeReady,'game_seconds','not_observed_in_320_seconds')},
+    final_state:s.final,checkpoint_count:s.checkpoints.length,
+    actions:{level_purchases:s.actions.levelBuys,s1_purchases:s.actions.s1Buys,
+      s2_purchases:s.actions.s2Buys}
+   }))},
  {segment_id:'imr-first-rank-60s',game_id:'imr',version_id:imr.version_id,
   source_artifacts:['games/imr/simulation.json'],source_sha256:null,
   evidence_level:'E2',model_level:'M2',start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
@@ -236,9 +256,9 @@ const models=[
    'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
     final_state:r.final,checkpoint_count:0,input_variation:true}))}
 ];
-assert.equal(models.length,13);
+assert.equal(models.length,14);
 const policies=models.reduce((n,s)=>n+s.policies.length,0);
-assert.equal(policies,69);
+assert.equal(policies,72);
 for(const m of models){
  assert.ok(m.policies.length>=2);
  assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));
