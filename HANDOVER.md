@@ -1,5 +1,19 @@
 # 작업 재개
 
+## 2026-12-11 이후 최우선 재개 규칙: 성장 모델 중심 마이닝
+
+**기존 목록의 오래된 시간순 지시보다 이 절을 우선한다.** 원본 고정과 데이터 검증을 유지하면서, 신규 코드 수집이나 동일 콜백 반복 확대보다는 **원본 검증 → 연속 성장 구간 → 도달 시간/리셋 주기/투자 회수 → 비교 가능한 설계 증거**를 우선한다.
+
+- [전환 운영 가이드](docs/growth-model-first-mining.md) · [분석 단위 템플릿](growth-models/SEGMENT-TEMPLATE.md) · [공통 지표 정의](comparisons/metric-contracts.md) · [성장 모델 작업 영역](growth-models/README.md).
+- 새 작업은 먼저 하나의 **게임·버전·목표 이벤트·초기 상태·정책**을 정한다. 해당 이벤트까지의 원본 전이·자동화·생산·리셋 의존성만 우선 수집하고, 분기별 중간 상태를 실제 원본과 대조한다.
+- 직전 TPT 전체 `doReset` 28개 메서드의 2,606회 격리 함수 호출은 원본 실행 증거(E2)이며 **rowReset 전체/정상 해금 경로/연속 성장/전수 완료가 아니다**. DD의 30분·4시간 부분 성장 모형은 **M2 수준의 제한적 가상 정책**이며 실제 플레이 평균과 최적 경로가 아니다.
+- 추천 다음 성장 구간: **TPT** 실제 rowReset과 첫 프레스티지 전후 회복; **DD** Stage2 이후 Gold/Fire 및 Fire 강화2·4·5; **CE** 초기→Quantum; **Shark** 첫 Prestige→Core; **IMR** 첫 Mass 리셋/스케일링; **AD** 저티어→Galaxy/Infinity. 덜 검증된 4개 게임을 의도적으로 포함한다.
+- M3 도달을 주장하려면 원본의 실제 진행 가능 경로, 이벤트 시간, 원본 참조 실행과의 체크포인트 대조가 필요하다. `numeric_simulation_ready` 등 기존 게이트를 통과하지 못한 레코드를 자동 밸런싱 입력으로 사용하지 않는다.
+- 세분화된 작업 기록은 [전환 이후 TASKS](TASKS.md) 첫 절, 결과는 [PROGRESS](PROGRESS.md)의 신규 성숙도 보고 절에 분리 기록한다. 기존 과거 작업 이력은 삭제하지 않는다.
+
+---
+
+
 작업 루트는 `/workspace/incremental-mining`이다. 자율 수행 지시에 따라 다음 미완료 작업에 바로 착수한다. [PROGRESS.md](PROGRESS.md)와 [TASKS.md](TASKS.md)를 보고 최근 커밋과 변경 여부부터 확인한다.
 
 1. `git log --oneline -8`, `git status --short`, `python database/query.py audit`로 버전과 현황을 확인한다.
