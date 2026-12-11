@@ -6,16 +6,28 @@ function runProjection(start, end, hz, decisionHz, policy, checkpointSeconds=[])
  if(Math.abs(initialTick/hz-start.seconds)>1e-9)throw Error('unaligned initial state');
  const stride=hz/decisionHz, requested=new Set(checkpointSeconds.map(t=>Math.round(t*hz)));
  let fish=Number(start.fish),total=Number(start.totalFish),L=Number(start.sharkLevel??start.level),a=Number(start.s1),b=Number(start.s2??0),c=Number(start.s3??0);
+ if(!Number.isFinite(start.seconds)||start.seconds<0||!Number.isFinite(end)||end<start.seconds||!Number.isSafeInteger(Math.round(end*hz)))throw Error('invalid time range');
+ if(![fish,total,L,a,b,c].every(Number.isFinite)||fish<0||total<0||![L,a,b,c].every(x=>Number.isSafeInteger(x)&&x>=0)||L>=100||c>=30)throw Error('invalid or out-of-scope initial state');
+ for(const key of ['s1Cap','s2Cap','s3Cap',...(Object.hasOwn(policy,'s1AfterS3Cap')?['s1AfterS3Cap']:[])]){
+  const cap=policy[key];if(cap!==null&&(!Number.isSafeInteger(cap)||cap<0))throw Error('invalid policy cap: '+key);
+ }
+ if(policy.stopS1At!==null&&(!Number.isFinite(policy.stopS1At)||policy.stopS1At<0))throw Error('invalid stop time');
+ // A partial checkpoint cannot reconstruct a pending s3 cache transition.
+ if(c!==0&&start.cachedS3===undefined)throw Error('cachedS3 required for a nonzero s3 start');
+ if(start.cachedS3!==undefined&&(!Number.isInteger(start.cachedS3)||start.cachedS3<0||start.cachedS3>c))throw Error('invalid s3 cache');
  const startLevels={L,a,b,c}, first={level15:null,firstS3:null,prestigeReady:null},events=[],checkpoints=[];
  const actions={level:0,s1:0,s2:0,s3:0};
  const allow=(v,cap)=>cap===null||v<cap;
- let finalTick=initialTick,rate=0;
+ let finalTick=initialTick,rate=0,cachedS3=start.cachedS3??c;
  for(let i=initialTick+1;i<=Math.round(end*hz);i++){
   if(L>=100||c>=30)throw Error('outside pre-Prestige reduced formula scope');
   const t=i/hz;
-  rate=L===0?0:L*(2+b)**L*(a+1)**(1+c/2);
+  // Original updateSharkTemp evaluates s1 before refreshing the s3 cache.
+  rate=L===0?0:L*(2+b)**L*(a+1)**(1+cachedS3/2);
+  cachedS3=c;
   if(!Number.isFinite(rate))throw Error('nonfinite projected rate');
   fish+=rate/hz;total+=rate/hz;
+  if(!Number.isFinite(fish)||!Number.isFinite(total))throw Error('nonfinite projected balance');
   if(i%stride===0){
    let cost=10**(L<=10?L:L*L/10);
    if(fish>=cost){fish-=cost;L++;actions.level++;events.push({type:'level',value:L,t});if(L===15)first.level15=t;}

@@ -1,5 +1,7 @@
 # Shark pre-Prestige 제한 모델: 투자 상한·재투자·행동 빈도 (2026-12-11)
 
+> 후속 검증에서 s3 캐시 지연을 수정했다. 아래 표는 수정 전 예측 이력이며 최신 값은 JSON과 [원본 실행·회복 보고서](shark-prestige-native-recovery-20261211.md)를 따른다. 원본 네 정책과 실제 리셋/회복 관측을 확보했지만 M3/독립 브라우저 검증은 아니다.
+
 ## 출처 및 증거 범위
 
 고정 공식 소스 SHA [7c4003568bc62e070cb35e612674efce9ee2ef90](https://github.com/MrRedShark77/shark-incremental/tree/7c4003568bc62e070cb35e612674efce9ee2ef90).

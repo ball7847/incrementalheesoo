@@ -1,0 +1,108 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "errorDefinition": "abs(projection-native)/max(1,abs(native))",
+  "source": "prestige-native-sparse-samples.json; not an independent browser reference",
+  "results": [
+    {
+      "policy": "fixed-300",
+      "checkpointComparisons": 70,
+      "stateMismatches": 0,
+      "maxRelativeError": {
+        "fish": 2.8179009321091803e-11,
+        "totalFish": 9.53665015211268e-13,
+        "fishRate": 2.0381982576514182e-13
+      },
+      "nativeFirst": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": null
+      },
+      "projectionFirst": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": null
+      },
+      "goalDeltaSeconds": {
+        "level15": 0,
+        "firstS3": 0,
+        "prestigeReady": null
+      }
+    },
+    {
+      "policy": "fixed-400",
+      "checkpointComparisons": 36,
+      "stateMismatches": 0,
+      "maxRelativeError": {
+        "fish": 4.3275714649024535e-12,
+        "totalFish": 3.6260063467722344e-13,
+        "fishRate": 1.6310111307022715e-13
+      },
+      "nativeFirst": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 3839.3
+      },
+      "projectionFirst": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 3839.3
+      },
+      "goalDeltaSeconds": {
+        "level15": 0,
+        "firstS3": 0,
+        "prestigeReady": 0
+      }
+    },
+    {
+      "policy": "fixed-600",
+      "checkpointComparisons": 28,
+      "stateMismatches": 0,
+      "maxRelativeError": {
+        "fish": 1.8005032690577214e-12,
+        "totalFish": 5.358366983093421e-13,
+        "fishRate": 1.746510234695239e-13
+      },
+      "nativeFirst": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3052.4
+      },
+      "projectionFirst": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3052.4
+      },
+      "goalDeltaSeconds": {
+        "level15": 0,
+        "firstS3": 0,
+        "prestigeReady": 0
+      }
+    },
+    {
+      "policy": "resume-after-s3-300",
+      "checkpointComparisons": 49,
+      "stateMismatches": 0,
+      "maxRelativeError": {
+        "fish": 4.178294380153607e-12,
+        "totalFish": 7.979890935889343e-13,
+        "fishRate": 2.4569853688915884e-13
+      },
+      "nativeFirst": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": 5122.2
+      },
+      "projectionFirst": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": 5122.2
+      },
+      "goalDeltaSeconds": {
+        "level15": 0,
+        "firstS3": 0,
+        "prestigeReady": 0
+      }
+    }
+  ]
+}

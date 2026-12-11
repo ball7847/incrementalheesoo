@@ -1,5 +1,15 @@
 # Shark Incremental
 
+## 2026-12-11 PR #51 원본 검증·첫 Prestige 회복
+
+- [실제 실행 결과 및 재개 명령](../../reports/shark-prestige-native-recovery-20261211.md). 기존 CI 실패를 재현하고 s1→s3 캐시 지연, 긴 dt의 Decimal 구매 경계 불일치를 수정했다. 모든 calc(0.1)을 유지하고 고정 캐시만 생략한다.
+- 원본 첫 Prestige: 상한600 **3052.4초**, 상한400 **3839.3초**, 상한300 후 재투자 **5122.2초**; 상한300은 7200초 미도달. 기존 산술 예측의 3052.2/3839/5121.9는 캐시 수정 전 이력이다.
+- 실제 리셋 보상1, Fish/레벨/s1~s4 초기화, p1 비용1·생산효과3. 다음 Prestige는 첫 Shard 저축 **3052.4초**, p1 투자 **1238.3초**. 회복 기준별 시간은 보고서/JSON에 분리했다.
+- 원본 관측은 `prestige-native-sparse-samples.json`, 회복은 `prestige-recovery-samples.json`, 축소 모델은 별도 유지. Python84 통과. 전용 CI는 네 정책을 매 틱 전체 원본 참조와 대조하며 전체 CI 성공 후 병합한다.
+- M2/E3 범위. 원본 기존14구간/72정책/34쌍·정규화2551·수식47·M3=0·자동밸런스 적격0 유지; 신규 별도 실험을 합산하지 않았다.
+- 다음: 정상30FPS/같은 행동예산 참조 및 TPT P→p11→둘째 P 독립 원본 확인. 반복 Prestige의 목표보상/시간주기 최적화와 Core는 미완료.
+
+
 ## 첫 Prestige 목표 산술 모델 (2026-12-11)
 [보고서](../../reports/shark-prestige-projection-20261211.md) · [87개 예측](prestige-projection-samples.json) · `node games/shark/prestige-projection.cjs --check`. 기존 원본 92개 관측점과 대조 후 320초 일부 관측 상태에서 연장한 모델. 새 원본 실측이 아니며 M2/자동밸런스 false. 희소 원본 VM 리셋·p1 검증용 `node games/shark/prestige-native-sparse-probe.cjs`는 CI 결과를 확인해야 한다.
 
