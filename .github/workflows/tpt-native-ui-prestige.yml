@@ -4,6 +4,8 @@ on:
     paths:
       - 'games/tpt/tpt-native-ui-prestige.cjs'
       - 'games/tpt/tpt-native-ui-two-prestige-summary.json'
+      - 'growth-models/certify_tpt_two_prestige.cjs'
+      - 'growth-models/tpt-scoped-two-prestige-m3-evidence.json'
       - '.github/workflows/tpt-native-ui-prestige.yml'
   workflow_dispatch:
 permissions:
@@ -38,9 +40,14 @@ jobs:
             sleep 1
           done
           node games/tpt/tpt-native-ui-prestige.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
+          node games/tpt/first-p11-browser.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
+          node growth-models/certify_tpt_two_prestige.cjs --ui=tpt-native-ui-two-prestige-result.json --reference=tpt-first-p11-browser-result.json --write
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: tpt-native-ui-two-prestige
-          path: tpt-native-ui-two-prestige-result.json
+          path: |
+            tpt-native-ui-two-prestige-result.json
+            tpt-first-p11-browser-result.json
+            growth-models/tpt-scoped-two-prestige-m3-evidence.json
           if-no-files-found: warn
