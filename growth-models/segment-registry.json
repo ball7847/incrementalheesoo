@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "scope": "legacy partial experiment metadata and measurement normalization; NOT fresh source game execution",
+  "scope": "source bounded partial policy metadata and metric normalization; not independently validated normal browser gameplay",
   "model_assertions": {
     "normal_play_verified": 0,
     "independent_reference_crosschecked": 0,
@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 7,
-    "policy_variants": 33,
-    "observed_goals": 27
+    "segments": 8,
+    "policy_variants": 36,
+    "observed_goals": 30
   },
   "segments": [
     {
@@ -1072,6 +1072,152 @@
             "s1": "1"
           },
           "checkpoint_count": 6
+        }
+      ]
+    },
+    {
+      "segment_id": "shark-s1-investment-42s",
+      "game_id": "shark",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "source_artifacts": [
+        "games/shark/early-s1-extended-samples.json",
+        "games/shark/early-s1-extended-probe.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "pinned original getPlayerData, updateTemp/calc, Shark and s1 purchase at 30FPS",
+      "omitted_systems": [
+        "real user response time",
+        "first Prestige",
+        "Core",
+        "other upgrade strategies",
+        "offline and save/load"
+      ],
+      "scheduler": "42 seconds at 30fps, level purchase before optional s1 purchase, no automatic full-game progression",
+      "goal_event": "shark_level_3",
+      "policies": [
+        {
+          "policy_id": "level-only",
+          "policy_params": {
+            "strategy": "level-only"
+          },
+          "goal_predicate": "first Shark level3 purchase",
+          "time_to_event": {
+            "metric_value": 17.566666666666666,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 42,
+          "milestones": {
+            "first_s1": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "policy_did_not_buy_s1"
+            }
+          },
+          "fish_balance_crossover_against_level_only": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": true,
+            "missing_reason": null
+          },
+          "final_state": {
+            "seconds": 42,
+            "fish": "586.4666666666673",
+            "fish_gain": "23.999999999999993",
+            "shark_level": "3",
+            "s1": "0"
+          },
+          "checkpoint_count": 42,
+          "actions": {
+            "shark_level_purchases": 3,
+            "s1_purchases": 0
+          }
+        },
+        {
+          "policy_id": "level-and-s1",
+          "policy_params": {
+            "strategy": "level-and-s1"
+          },
+          "goal_predicate": "first Shark level3 purchase",
+          "time_to_event": {
+            "metric_value": 17.566666666666666,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 42,
+          "milestones": {
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "fish_balance_crossover_against_level_only": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_observed_within_42_seconds"
+          },
+          "final_state": {
+            "seconds": 42,
+            "fish": "19.349353174427648",
+            "fish_gain": "455.99999999999886",
+            "shark_level": "3",
+            "s1": "18"
+          },
+          "checkpoint_count": 42,
+          "actions": {
+            "shark_level_purchases": 3,
+            "s1_purchases": 18
+          }
+        },
+        {
+          "policy_id": "level-and-one-s1",
+          "policy_params": {
+            "strategy": "level-and-one-s1"
+          },
+          "goal_predicate": "first Shark level3 purchase",
+          "time_to_event": {
+            "metric_value": 17.566666666666666,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 42,
+          "milestones": {
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            }
+          },
+          "fish_balance_crossover_against_level_only": {
+            "metric_value": 25.933333333333334,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "final_state": {
+            "seconds": 42,
+            "fish": "972.8666666666757",
+            "fish_gain": "47.99999999999994",
+            "shark_level": "3",
+            "s1": "1"
+          },
+          "checkpoint_count": 42,
+          "actions": {
+            "shark_level_purchases": 3,
+            "s1_purchases": 1
+          }
         }
       ]
     },
