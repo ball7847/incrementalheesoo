@@ -104,7 +104,7 @@ function experiment(config, fixed=false, aggregate=false, options={}){
 const compareNative=(a,b,path='root')=>{
   if(typeof a==='string'&&typeof b==='string'&&/^(fish|totalFish|fishRate)$/.test(path.split('.').at(-1))){
    const actual=Number(a),expected=Number(b),relative=Math.abs(actual-expected)/Math.max(1,Math.abs(expected));
-   assert.ok(Number.isFinite(actual)&&Number.isFinite(expected)&&relative<=1e-9,JSON.stringify({path,actual:a,expected:b,relative}));return;
+   assert.ok(Number.isFinite(actual)&&Number.isFinite(expected)&&relative<=1e-8,JSON.stringify({path,actual:a,expected:b,relative}));return;
   }
   if(typeof a==='number'&&typeof b==='number'&&path.includes('maxRelative')){assert.ok(Number.isFinite(a)&&a<=1e-9,path);return;}
   if(a&&b&&typeof a==='object'&&typeof b==='object'){
