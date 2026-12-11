@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-11 23시대 재개 — M3 최초 구간 심사 및 Shark 첫 Prestige 원본 장시간 실행
+
+- **최신 병합 확인**: [Shark 정책 PR #70](https://github.com/ball7847/incrementalheesoo/pull/70) `1af66af8c24ac7c7348cac26c168286816362ecf`; [CE 강화31 PR #71](https://github.com/ball7847/incrementalheesoo/pull/71) `df530ebadc85756ca6dc915ddc72a1f8c951cceb`; [DD Alchemy·Platinum PR #69](https://github.com/ball7847/incrementalheesoo/pull/69) `a4166eed365552c70627eae28b9ae3deadde8d9a`; [DD Platinum 지급20상태 PR #72](https://github.com/ball7847/incrementalheesoo/pull/72) `1e065d9a874536ade46aec19eea70cb075f94aa1`; [Shark 브라우저 3정책 대조 PR #73](https://github.com/ball7847/incrementalheesoo/pull/73) `56400f03b4f618afb6ba4270bb9d7e91d6fc8710`. 전부 최신 해당 PR HEAD CI 8개 성공 후 병합. 이전 병합 #67/68도 유지.
+- **Shark 원본 Chromium 3정책**: s1을 120초까지만 구매하는 경우 첫 s2=188.2초, 240초까지만 구매하면 284.2초, 무한 s1 투자 정책은 320초 s2 미도달. 원본 VM 33 체크포인트 매치·정밀도 1e-8 이내. 새 초기 상태·10Hz 자동 입력 예산·가상 게임시간; 실제 인간의 조작시간이 아님.
+- [PR #74](https://github.com/ball7847/incrementalheesoo/pull/74) **미병합**: 원본 브라우저 실험이 **Shark 처음 시작→첫 s2 구매 단일 구간**의 E4/M3 필요조건을 충족하는지 `growth-models/certify_shark_first_s2.cjs`로 엄격 검증; 새로운 라이브 Chromium 결과 필수, 56 해시·33 체크포인트·10Hz/30Hz·기준선 null·1e-8 오차, 1차 [CI #48796288255](https://github.com/ball7847/incrementalheesoo/actions/runs/48796288255) 성공. 고정 `growth-models/shark-first-s2-m3-evidence.json`과 --check 추후 CI 전체 성공/병합 확인 **전에는 M3 공식1이라고 집계 금지**. 사용자 게임 자동밸런스 적격0, 인간 벽시계/저장/오프라인 미검증.
+- [PR #75](https://github.com/ball7847/incrementalheesoo/pull/75) **미병합**: Shark 원본 공식 HTML에서 fresh start→첫 Prestige 요구(`totalFish>=1e36`)를 10Hz 최대 3600 게임초 2개 정책으로 추적. `games/shark/first-prestige-browser.cjs`와 전용 CI. 첫 Prestige 미도달 시 null/censored, 임의 시간 추정 금지. 장시간 원본 CI가 아직 실행 중이라 결과·M3 인증 없는 상태.
+- **다음 필수 순서**: #74 엄격 인증 재실행 및 전체 CI 확인 → 성공 시 main 병합·범위 한정 M3 최초 인증 집계 업데이트; #75 새 원본 경로 CI 결과 확인→자료 동결·회귀 게이트→보고서→전체 CI 통과 시 병합; 첫 Prestige 실제 도달 시 리셋/후속 주기 확장, 미도달 시 정책/시간상한을 명시해 보완. 기존 6게임/14구간/72정책/34쌍 등록 수치는 미등록 실험 중복 합산 금지.
+
 ## 2026-12-11 최신 상태: Shark 첫 s2 정책·브라우저 검증 main 병합, 후속 PR
 
 - **main 병합 완료**: [Shark PR #67](https://github.com/ball7847/incrementalheesoo/pull/67) 공식 Chromium 10/30Hz 초기320초 독립 교차검증; [CE PR #68](https://github.com/ball7847/incrementalheesoo/pull/68) Quantum 후 60초 원본 Qubit 획득; [Shark PR #70](https://github.com/ball7847/incrementalheesoo/pull/70) 동일 초기 상태 s1 투자와 미투자 비교, squash SHA `1af66af8c24ac7c7348cac26c168286816362ecf`. PR #70 모든 CI 8/8 통과 후 병합.
