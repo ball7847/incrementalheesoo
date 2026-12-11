@@ -1,5 +1,10 @@
 # Shark Incremental
 
+## Shark 120초 원본 투자·Prestige 도달성 실험 (2026-12-11)
+
+[연속 원본 실행 보고서](../../reports/shark-prestige-continuation-120s-20261211.md) · [고정 JSON](prestige-continuation-120s-samples.json) · `node games/shark/prestige-continuation-120s-probe.cjs --check`. 30fps 원본 VM 120초, 기존 42초 검증 결과 유지. Lv.5는 s1 반복 구매 두 정책에서 93.4667초, 레벨만/1회 구매에서는 미도달. 반복 정책 s1 61회, 종료 Fish/s 9,920. 최초 Prestige 조건 누적 Fish 1e36은 네 정책 모두 미도달, 리셋 0회. 240초 시험의 Node VM 제한 210초 초과를 인게임 정체로 해석하지 않음. 정상 플레이·브라우저 시계·오프라인·자동화·Core는 미검증(E2/M2).
+
+
 분석 기준은 기존 배포 대조에서 확인한 `7c4003568bc62e070cb35e612674efce9ee2ef90`다. 저장 형식 번호는 3이다. 공개 HTML의 동일 사이트 JavaScript를 고정 SHA-256과 대조한 뒤 Node VM에 HTML 순서대로 로드했다. 게임 초기화에서 재화 등록과 영문 언어 데이터 초기화를 실행하며, UI 호출과 타이머 등록을 스텁으로 연결한다. [공식 배포](https://mrredshark77.github.io/shark-incremental/) · [고정 소스](https://github.com/MrRedShark77/shark-incremental/tree/7c4003568bc62e070cb35e612674efce9ee2ef90)
 
 ## 조사 자료

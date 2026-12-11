@@ -1,0 +1,1026 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "first 120s source-native VM with constrained level/s1 purchases and conditional native Prestige",
+  "start_state_provenance": "game_initialization",
+  "model_level": "M2",
+  "independent_reference_crosscheck": false,
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "scheduler": {
+    "frameRate": 30,
+    "seconds": 120,
+    "player_decisions": "once per tick, level first, then s1, then optional Prestige"
+  },
+  "omitted": [
+    "actual browser input and timer scheduling",
+    "research strategy beyond early s1",
+    "automation purchases",
+    "offline",
+    "save/load",
+    "full first-Core progression"
+  ],
+  "policies": [
+    {
+      "id": "level-only",
+      "times": {
+        "firstLevel3": 17.566666666666666,
+        "firstS1": null,
+        "firstPrestigeAvailable": null,
+        "firstPrestige": null,
+        "secondPrestigeAvailable": null,
+        "secondPrestige": null
+      },
+      "levelBuys": 4,
+      "s1Buys": 0,
+      "prestigeResets": 0,
+      "events": [
+        {
+          "type": "level",
+          "t": 0.03333333333333333,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "type": "level",
+          "t": 5.066666666666666,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "type": "level",
+          "t": 17.566666666666666,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "type": "level",
+          "t": 59.233333333333334,
+          "from": "3",
+          "to": "4"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "totalFish": "49.53333333333322",
+          "fishGain": "8.000000000000004",
+          "level": "2",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "totalFish": "168.46666666666684",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "298.46666666666846",
+          "totalFish": "408.4666666666702",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "538.46666666667",
+          "totalFish": "648.466666666664",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 42,
+          "fish": "586.4666666666673",
+          "totalFish": "696.4666666666612",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "778.4666666666564",
+          "totalFish": "888.4666666666503",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "49.13333333331045",
+          "totalFish": "1159.1333333333068",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "689.1333333333087",
+          "totalFish": "1799.1333333333387",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "1329.1333333333228",
+          "totalFish": "2439.1333333333287",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "1969.1333333333546",
+          "totalFish": "3079.1333333332923",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "2609.1333333333264",
+          "totalFish": "3719.133333333256",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "3249.13333333329",
+          "totalFish": "4359.1333333332195",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "3889.1333333332536",
+          "totalFish": "4999.133333333183",
+          "fishGain": "64.00000000000006",
+          "level": "4",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 120,
+        "fish": "3889.1333333332536",
+        "totalFish": "4999.133333333183",
+        "fishGain": "64.00000000000006",
+        "level": "4",
+        "s1": "0",
+        "prestigeShards": "0",
+        "prestigeTimes": 0,
+        "prestigeReady": false
+      }
+    },
+    {
+      "id": "s1-once",
+      "times": {
+        "firstLevel3": 17.566666666666666,
+        "firstS1": 21.733333333333334,
+        "firstPrestigeAvailable": null,
+        "firstPrestige": null,
+        "secondPrestigeAvailable": null,
+        "secondPrestige": null
+      },
+      "levelBuys": 4,
+      "s1Buys": 1,
+      "prestigeResets": 0,
+      "events": [
+        {
+          "type": "level",
+          "t": 0.03333333333333333,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "type": "level",
+          "t": 5.066666666666666,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "type": "level",
+          "t": 17.566666666666666,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "type": "s1",
+          "t": 21.733333333333334,
+          "level": "1"
+        },
+        {
+          "type": "level",
+          "t": 42.56666666666667,
+          "from": "3",
+          "to": "4"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "totalFish": "49.53333333333322",
+          "fishGain": "8.000000000000004",
+          "level": "2",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "totalFish": "168.46666666666684",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "396.86666666666747",
+          "totalFish": "606.8666666666722",
+          "fishGain": "47.99999999999994",
+          "level": "3",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "876.8666666666743",
+          "totalFish": "1086.8666666666745",
+          "fishGain": "47.99999999999994",
+          "level": "3",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 42,
+          "fish": "972.8666666666757",
+          "totalFish": "1182.866666666669",
+          "fishGain": "47.99999999999994",
+          "level": "3",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "951.5333333333409",
+          "totalFish": "2161.533333333337",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "2231.5333333333465",
+          "totalFish": "3441.5333333334006",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "3511.53333333341",
+          "totalFish": "4721.533333333397",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "4791.533333333399",
+          "totalFish": "6001.533333333325",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "6071.5333333333265",
+          "totalFish": "7281.533333333252",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "7351.533333333254",
+          "totalFish": "8561.53333333318",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "8631.533333333182",
+          "totalFish": "9841.533333333107",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "9911.53333333311",
+          "totalFish": "11121.533333333035",
+          "fishGain": "128.00000000000026",
+          "level": "4",
+          "s1": "1",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 120,
+        "fish": "9911.53333333311",
+        "totalFish": "11121.533333333035",
+        "fishGain": "128.00000000000026",
+        "level": "4",
+        "s1": "1",
+        "prestigeShards": "0",
+        "prestigeTimes": 0,
+        "prestigeReady": false
+      }
+    },
+    {
+      "id": "s1-repeat",
+      "times": {
+        "firstLevel3": 17.566666666666666,
+        "firstS1": 21.733333333333334,
+        "firstPrestigeAvailable": null,
+        "firstPrestige": null,
+        "secondPrestigeAvailable": null,
+        "secondPrestige": null
+      },
+      "levelBuys": 5,
+      "s1Buys": 61,
+      "prestigeResets": 0,
+      "events": [
+        {
+          "type": "level",
+          "t": 0.03333333333333333,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "type": "level",
+          "t": 5.066666666666666,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "type": "level",
+          "t": 17.566666666666666,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "type": "s1",
+          "t": 21.733333333333334,
+          "level": "1"
+        },
+        {
+          "type": "s1",
+          "t": 24.033333333333335,
+          "level": "2"
+        },
+        {
+          "type": "s1",
+          "t": 25.733333333333334,
+          "level": "3"
+        },
+        {
+          "type": "s1",
+          "t": 27.133333333333333,
+          "level": "4"
+        },
+        {
+          "type": "s1",
+          "t": 28.333333333333332,
+          "level": "5"
+        },
+        {
+          "type": "s1",
+          "t": 29.466666666666665,
+          "level": "6"
+        },
+        {
+          "type": "s1",
+          "t": 30.533333333333335,
+          "level": "7"
+        },
+        {
+          "type": "s1",
+          "t": 31.533333333333335,
+          "level": "8"
+        },
+        {
+          "type": "s1",
+          "t": 32.53333333333333,
+          "level": "9"
+        },
+        {
+          "type": "s1",
+          "t": 33.53333333333333,
+          "level": "10"
+        },
+        {
+          "type": "s1",
+          "t": 34.5,
+          "level": "11"
+        },
+        {
+          "type": "s1",
+          "t": 35.5,
+          "level": "12"
+        },
+        {
+          "type": "s1",
+          "t": 36.5,
+          "level": "13"
+        },
+        {
+          "type": "s1",
+          "t": 37.53333333333333,
+          "level": "14"
+        },
+        {
+          "type": "s1",
+          "t": 38.6,
+          "level": "15"
+        },
+        {
+          "type": "s1",
+          "t": 39.666666666666664,
+          "level": "16"
+        },
+        {
+          "type": "s1",
+          "t": 40.8,
+          "level": "17"
+        },
+        {
+          "type": "s1",
+          "t": 41.96666666666667,
+          "level": "18"
+        },
+        {
+          "type": "s1",
+          "t": 43.2,
+          "level": "19"
+        },
+        {
+          "type": "s1",
+          "t": 44.46666666666667,
+          "level": "20"
+        },
+        {
+          "type": "level",
+          "t": 53.46666666666667,
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "type": "level",
+          "t": 93.46666666666667,
+          "from": "4",
+          "to": "5"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "totalFish": "49.53333333333322",
+          "fishGain": "8.000000000000004",
+          "level": "2",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "totalFish": "168.46666666666684",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "92.5056666666647",
+          "totalFish": "974.0666666666665",
+          "fishGain": "167.9999999999995",
+          "level": "3",
+          "s1": "6",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "138.69368030944284",
+          "totalFish": "3843.6666666666683",
+          "fishGain": "408.0000000000009",
+          "level": "3",
+          "s1": "16",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 42,
+          "fish": "19.349353174427648",
+          "totalFish": "4689.2666666666555",
+          "fishGain": "455.99999999999886",
+          "level": "3",
+          "s1": "18",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "768.964234114276",
+          "totalFish": "8833.26666666668",
+          "fishGain": "575.9999999999991",
+          "level": "3",
+          "s1": "23",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "82.37891344547407",
+          "totalFish": "23417.533333333326",
+          "fishGain": "2175.9999999999964",
+          "level": "4",
+          "s1": "33",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "2095.2110984905776",
+          "totalFish": "47464.46666666665",
+          "fishGain": "2624.0000000000045",
+          "level": "4",
+          "s1": "40",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "2323.1829815633723",
+          "totalFish": "75323.66666666645",
+          "fishGain": "2943.999999999998",
+          "level": "4",
+          "s1": "45",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "8705.232881794092",
+          "totalFish": "105832.4666666649",
+          "fishGain": "3135.999999999975",
+          "level": "4",
+          "s1": "48",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "4685.908150458254",
+          "totalFish": "171043.1333333321",
+          "fishGain": "8639.99999999998",
+          "level": "5",
+          "s1": "53",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "22176.904276418954",
+          "totalFish": "261048.4666666661",
+          "fishGain": "9279.999999999949",
+          "level": "5",
+          "s1": "57",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "12445.996504438508",
+          "totalFish": "357485.7999999999",
+          "fishGain": "9920.000000000065",
+          "level": "5",
+          "s1": "61",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 120,
+        "fish": "12445.996504438508",
+        "totalFish": "357485.7999999999",
+        "fishGain": "9920.000000000065",
+        "level": "5",
+        "s1": "61",
+        "prestigeShards": "0",
+        "prestigeTimes": 0,
+        "prestigeReady": false
+      }
+    },
+    {
+      "id": "s1-repeat-reset-first",
+      "times": {
+        "firstLevel3": 17.566666666666666,
+        "firstS1": 21.733333333333334,
+        "firstPrestigeAvailable": null,
+        "firstPrestige": null,
+        "secondPrestigeAvailable": null,
+        "secondPrestige": null
+      },
+      "levelBuys": 5,
+      "s1Buys": 61,
+      "prestigeResets": 0,
+      "events": [
+        {
+          "type": "level",
+          "t": 0.03333333333333333,
+          "from": "0",
+          "to": "1"
+        },
+        {
+          "type": "level",
+          "t": 5.066666666666666,
+          "from": "1",
+          "to": "2"
+        },
+        {
+          "type": "level",
+          "t": 17.566666666666666,
+          "from": "2",
+          "to": "3"
+        },
+        {
+          "type": "s1",
+          "t": 21.733333333333334,
+          "level": "1"
+        },
+        {
+          "type": "s1",
+          "t": 24.033333333333335,
+          "level": "2"
+        },
+        {
+          "type": "s1",
+          "t": 25.733333333333334,
+          "level": "3"
+        },
+        {
+          "type": "s1",
+          "t": 27.133333333333333,
+          "level": "4"
+        },
+        {
+          "type": "s1",
+          "t": 28.333333333333332,
+          "level": "5"
+        },
+        {
+          "type": "s1",
+          "t": 29.466666666666665,
+          "level": "6"
+        },
+        {
+          "type": "s1",
+          "t": 30.533333333333335,
+          "level": "7"
+        },
+        {
+          "type": "s1",
+          "t": 31.533333333333335,
+          "level": "8"
+        },
+        {
+          "type": "s1",
+          "t": 32.53333333333333,
+          "level": "9"
+        },
+        {
+          "type": "s1",
+          "t": 33.53333333333333,
+          "level": "10"
+        },
+        {
+          "type": "s1",
+          "t": 34.5,
+          "level": "11"
+        },
+        {
+          "type": "s1",
+          "t": 35.5,
+          "level": "12"
+        },
+        {
+          "type": "s1",
+          "t": 36.5,
+          "level": "13"
+        },
+        {
+          "type": "s1",
+          "t": 37.53333333333333,
+          "level": "14"
+        },
+        {
+          "type": "s1",
+          "t": 38.6,
+          "level": "15"
+        },
+        {
+          "type": "s1",
+          "t": 39.666666666666664,
+          "level": "16"
+        },
+        {
+          "type": "s1",
+          "t": 40.8,
+          "level": "17"
+        },
+        {
+          "type": "s1",
+          "t": 41.96666666666667,
+          "level": "18"
+        },
+        {
+          "type": "s1",
+          "t": 43.2,
+          "level": "19"
+        },
+        {
+          "type": "s1",
+          "t": 44.46666666666667,
+          "level": "20"
+        },
+        {
+          "type": "level",
+          "t": 53.46666666666667,
+          "from": "3",
+          "to": "4"
+        },
+        {
+          "type": "level",
+          "t": 93.46666666666667,
+          "from": "4",
+          "to": "5"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "totalFish": "49.53333333333322",
+          "fishGain": "8.000000000000004",
+          "level": "2",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "totalFish": "168.46666666666684",
+          "fishGain": "23.999999999999993",
+          "level": "3",
+          "s1": "0",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "92.5056666666647",
+          "totalFish": "974.0666666666665",
+          "fishGain": "167.9999999999995",
+          "level": "3",
+          "s1": "6",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "138.69368030944284",
+          "totalFish": "3843.6666666666683",
+          "fishGain": "408.0000000000009",
+          "level": "3",
+          "s1": "16",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 42,
+          "fish": "19.349353174427648",
+          "totalFish": "4689.2666666666555",
+          "fishGain": "455.99999999999886",
+          "level": "3",
+          "s1": "18",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "768.964234114276",
+          "totalFish": "8833.26666666668",
+          "fishGain": "575.9999999999991",
+          "level": "3",
+          "s1": "23",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "82.37891344547407",
+          "totalFish": "23417.533333333326",
+          "fishGain": "2175.9999999999964",
+          "level": "4",
+          "s1": "33",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "2095.2110984905776",
+          "totalFish": "47464.46666666665",
+          "fishGain": "2624.0000000000045",
+          "level": "4",
+          "s1": "40",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "2323.1829815633723",
+          "totalFish": "75323.66666666645",
+          "fishGain": "2943.999999999998",
+          "level": "4",
+          "s1": "45",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "8705.232881794092",
+          "totalFish": "105832.4666666649",
+          "fishGain": "3135.999999999975",
+          "level": "4",
+          "s1": "48",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "4685.908150458254",
+          "totalFish": "171043.1333333321",
+          "fishGain": "8639.99999999998",
+          "level": "5",
+          "s1": "53",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "22176.904276418954",
+          "totalFish": "261048.4666666661",
+          "fishGain": "9279.999999999949",
+          "level": "5",
+          "s1": "57",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "12445.996504438508",
+          "totalFish": "357485.7999999999",
+          "fishGain": "9920.000000000065",
+          "level": "5",
+          "s1": "61",
+          "prestigeShards": "0",
+          "prestigeTimes": 0,
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 120,
+        "fish": "12445.996504438508",
+        "totalFish": "357485.7999999999",
+        "fishGain": "9920.000000000065",
+        "level": "5",
+        "s1": "61",
+        "prestigeShards": "0",
+        "prestigeTimes": 0,
+        "prestigeReady": false
+      }
+    }
+  ]
+}

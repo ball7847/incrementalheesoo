@@ -8,9 +8,9 @@
   },
   "counts": {
     "game_ids": 6,
-    "segments": 12,
-    "policy_variants": 65,
-    "observed_goals": 48
+    "segments": 13,
+    "policy_variants": 69,
+    "observed_goals": 50
   },
   "segments": [
     {
@@ -2610,6 +2610,261 @@
           "actions": {
             "shark_level_purchases": 3,
             "s1_purchases": 1
+          }
+        }
+      ]
+    },
+    {
+      "segment_id": "shark-investment-prestige-120s",
+      "game_id": "shark",
+      "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "source_artifacts": [
+        "games/shark/prestige-continuation-120s-samples.json",
+        "games/shark/prestige-continuation-120s-probe.cjs"
+      ],
+      "source_sha256": null,
+      "evidence_level": "E2",
+      "model_level": "M2",
+      "start_state_provenance": "game_initialization",
+      "independent_reference_crosscheck": false,
+      "original_execution_scope": "source getPlayerData/updateTemp/calc/Shark level and s1 purchases; source RESETS.prestige gate and optional reset when available",
+      "omitted_systems": [
+        "browser timers and manual reaction",
+        "other Shark upgrades and research decisions",
+        "automation",
+        "offline and save/load",
+        "Core",
+        "normal play crosscheck"
+      ],
+      "scheduler": "120 seconds, 30Hz original VM; source level then optional s1 then conditional Prestige decisions",
+      "goal_event": "shark_level_5",
+      "policies": [
+        {
+          "policy_id": "level-only",
+          "policy_params": {
+            "policy": "level-only"
+          },
+          "goal_predicate": "first original Shark level5 purchase",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 120,
+          "milestones": {
+            "shark_level_4": {
+              "metric_value": 59.233333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "goal_not_observed"
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            },
+            "first_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 120,
+            "fish": "3889.1333333332536",
+            "totalFish": "4999.133333333183",
+            "fishGain": "64.00000000000006",
+            "level": "4",
+            "s1": "0",
+            "prestigeShards": "0",
+            "prestigeTimes": 0,
+            "prestigeReady": false
+          },
+          "checkpoint_count": 13,
+          "actions": {
+            "level_purchases": 4,
+            "s1_purchases": 0,
+            "prestige_resets": 0
+          }
+        },
+        {
+          "policy_id": "s1-once",
+          "policy_params": {
+            "policy": "s1-once"
+          },
+          "goal_predicate": "first original Shark level5 purchase",
+          "time_to_event": {
+            "metric_value": null,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": "not_reached_within_observed_policy_or_not_observed"
+          },
+          "observation_horizon_seconds": 120,
+          "milestones": {
+            "shark_level_4": {
+              "metric_value": 42.56666666666667,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            },
+            "first_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 120,
+            "fish": "9911.53333333311",
+            "totalFish": "11121.533333333035",
+            "fishGain": "128.00000000000026",
+            "level": "4",
+            "s1": "1",
+            "prestigeShards": "0",
+            "prestigeTimes": 0,
+            "prestigeReady": false
+          },
+          "checkpoint_count": 13,
+          "actions": {
+            "level_purchases": 4,
+            "s1_purchases": 1,
+            "prestige_resets": 0
+          }
+        },
+        {
+          "policy_id": "s1-repeat",
+          "policy_params": {
+            "policy": "s1-repeat"
+          },
+          "goal_predicate": "first original Shark level5 purchase",
+          "time_to_event": {
+            "metric_value": 93.46666666666667,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 120,
+          "milestones": {
+            "shark_level_4": {
+              "metric_value": 53.46666666666667,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            },
+            "first_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 120,
+            "fish": "12445.996504438508",
+            "totalFish": "357485.7999999999",
+            "fishGain": "9920.000000000065",
+            "level": "5",
+            "s1": "61",
+            "prestigeShards": "0",
+            "prestigeTimes": 0,
+            "prestigeReady": false
+          },
+          "checkpoint_count": 13,
+          "actions": {
+            "level_purchases": 5,
+            "s1_purchases": 61,
+            "prestige_resets": 0
+          }
+        },
+        {
+          "policy_id": "s1-repeat-reset-first",
+          "policy_params": {
+            "policy": "s1-repeat-reset-first"
+          },
+          "goal_predicate": "first original Shark level5 purchase",
+          "time_to_event": {
+            "metric_value": 93.46666666666667,
+            "unit": "game_seconds",
+            "not_applicable": false,
+            "missing_reason": null
+          },
+          "observation_horizon_seconds": 120,
+          "milestones": {
+            "shark_level_4": {
+              "metric_value": 53.46666666666667,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "first_s1": {
+              "metric_value": 21.733333333333334,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": null
+            },
+            "prestige_available": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            },
+            "first_prestige": {
+              "metric_value": null,
+              "unit": "game_seconds",
+              "not_applicable": false,
+              "missing_reason": "not_reached_in_120_seconds"
+            }
+          },
+          "final_state": {
+            "seconds": 120,
+            "fish": "12445.996504438508",
+            "totalFish": "357485.7999999999",
+            "fishGain": "9920.000000000065",
+            "level": "5",
+            "s1": "61",
+            "prestigeShards": "0",
+            "prestigeTimes": 0,
+            "prestigeReady": false
+          },
+          "checkpoint_count": 13,
+          "actions": {
+            "level_purchases": 5,
+            "s1_purchases": 61,
+            "prestige_resets": 0
           }
         }
       ]
