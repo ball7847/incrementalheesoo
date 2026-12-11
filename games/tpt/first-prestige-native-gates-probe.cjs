@@ -25,7 +25,7 @@ run(from.numeric.text);
 run(from.sc.text);
 for(const n of ['getResetGain','canReset','rowReset','layerDataReset','resetBuyables','addPoints','doReset'])
  run(topLevelFunction(from.game,n));
-for(const n of ['layOver','getStartBuyables','getStartChallenges','getStartClickables'])
+for(const n of ['isFunction','layOver','getStartBuyables','getStartChallenges','getStartClickables'])
  run(topLevelFunction(from.utils,n));
 const keep=from.mod.text.split('\n').find(x=>x.trim().startsWith('var alwaysKeepTheseVariables ='));
 assert.ok(keep);
