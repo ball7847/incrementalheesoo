@@ -1,0 +1,320 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_reference": "pinned official Shark feature/shark.js, feature/resets.js, modules/currency.js",
+  "scope": "injected level/funds boundary states and cumulative Fish reward gate, original VM native calls",
+  "start_state_provenance": "injected",
+  "model_level": "M0",
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "automatic_balance_ready": false,
+  "omitted": [
+    "level 7/15 reachable progression",
+    "research and concurrent upgrade policies",
+    "time to first Prestige",
+    "browser UI",
+    "offline and save"
+  ],
+  "purchaseStates": [
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 2,
+      "fundsTag": "below",
+      "initialCost": "100",
+      "price": "100",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "99",
+      "fishAfter": "99"
+    },
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 2,
+      "fundsTag": "at",
+      "initialCost": "100",
+      "price": "100",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "100",
+      "fishAfter": "100"
+    },
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 2,
+      "fundsTag": "above",
+      "initialCost": "100",
+      "price": "100",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "101",
+      "fishAfter": "101"
+    },
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 3,
+      "fundsTag": "below",
+      "initialCost": "100",
+      "price": "100",
+      "req": true,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "99",
+      "fishAfter": "99"
+    },
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 3,
+      "fundsTag": "at",
+      "initialCost": "100",
+      "price": "100",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "100",
+      "fishAfter": "0"
+    },
+    {
+      "upgrade": "s1",
+      "requiredSharkLevel": 3,
+      "sharkLevel": 3,
+      "fundsTag": "above",
+      "initialCost": "100",
+      "price": "100",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "101",
+      "fishAfter": "1"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 6,
+      "fundsTag": "below",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "990000",
+      "fishAfter": "990000"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 6,
+      "fundsTag": "at",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "1000000",
+      "fishAfter": "1000000"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 6,
+      "fundsTag": "above",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "1010000",
+      "fishAfter": "1010000"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 7,
+      "fundsTag": "below",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": true,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "990000",
+      "fishAfter": "990000"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 7,
+      "fundsTag": "at",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "1000000",
+      "fishAfter": "0"
+    },
+    {
+      "upgrade": "s2",
+      "requiredSharkLevel": 7,
+      "sharkLevel": 7,
+      "fundsTag": "above",
+      "initialCost": "1000000",
+      "price": "1000000",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "1010000",
+      "fishAfter": "10000"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 14,
+      "fundsTag": "below",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "9.900000000000015e20",
+      "fishAfter": "9.900000000000015e20"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 14,
+      "fundsTag": "at",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "1e21",
+      "fishAfter": "1e21"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 14,
+      "fundsTag": "above",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": false,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "1.0099999999999971e21",
+      "fishAfter": "1.0099999999999971e21"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 15,
+      "fundsTag": "below",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": true,
+      "unl": true,
+      "affordable": false,
+      "levelAfter": "0",
+      "fishBefore": "9.900000000000015e20",
+      "fishAfter": "9.900000000000015e20"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 15,
+      "fundsTag": "at",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "1e21",
+      "fishAfter": "0"
+    },
+    {
+      "upgrade": "s3",
+      "requiredSharkLevel": 15,
+      "sharkLevel": 15,
+      "fundsTag": "above",
+      "initialCost": "1e21",
+      "price": "1e21",
+      "req": true,
+      "unl": true,
+      "affordable": true,
+      "levelAfter": "1",
+      "fishBefore": "1.0099999999999971e21",
+      "fishAfter": "9.999999999997137e18"
+    }
+  ],
+  "prestigeThresholds": [
+    {
+      "exponent": 35,
+      "canPrestige": false,
+      "reward": "0",
+      "firstPrestigeBonus": 0
+    },
+    {
+      "exponent": 36,
+      "canPrestige": true,
+      "reward": "1",
+      "firstPrestigeBonus": 0
+    },
+    {
+      "exponent": 37,
+      "canPrestige": true,
+      "reward": "2",
+      "firstPrestigeBonus": 0
+    },
+    {
+      "exponent": 40,
+      "canPrestige": true,
+      "reward": "17",
+      "firstPrestigeBonus": 0
+    }
+  ],
+  "summary": {
+    "purchase_states": 18,
+    "prestige_threshold_states": 4,
+    "upgrades": [
+      {
+        "id": "s1",
+        "requiredSharkLevel": 3,
+        "first_cost": "100"
+      },
+      {
+        "id": "s2",
+        "requiredSharkLevel": 7,
+        "first_cost": "1000000"
+      },
+      {
+        "id": "s3",
+        "requiredSharkLevel": 15,
+        "first_cost": "1e21"
+      }
+    ],
+    "first_prestige_cumulative_fish": "1e36"
+  }
+}
