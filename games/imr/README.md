@@ -24,3 +24,7 @@
 ## Rank→Muscler 90초 원본 VM 정책과 Mass 잔액 역전 (2026-12-11)
 
 [원본 20fps 90초×5정책 실험](../../reports/imr-rank-muscler-90s-20261211.md) · [결과 고정 JSON](rank-muscler-investment-90s-samples.json) · `node games/imr/rank-muscler-investment-90s-probe.cjs --check`. 첫 Rank5.05초, 첫 Muscler15.05초, Lv.3 30.10초; Rank-only 대비 1회 투자 잔액 역전25.10초, 3회 투자 역전38.45초. 가상 매 틱 구매·전체 루프 미포함(M2).
+
+## 동일 Rank 이후 목표 시각별 Muscler 최적 잔액 정책 (2026-12-11)
+
+[90초 원본 20Hz 실험의 1초 관측 파생 정책 경계](../../reports/imr-muscler-horizon-frontier-20261211.md) · [재현 JSON](muscler-horizon-frontier.json) · `node games/imr/muscler-horizon-frontier.cjs --check`. 공통 첫 Rank5.05초 조건에서 목표 시각 1~25초는 미구매, 26~45초는 1회, 46~90초는 3회가 같은 시각의 Mass 잔액 최대. 단순 재분석이며 원본 게임 새 실행/M3/자동 밸런싱 승격 아님.
