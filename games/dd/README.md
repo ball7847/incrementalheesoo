@@ -79,3 +79,7 @@ node --expose-internals games/dd/test.cjs
 ## 성체 Dragon 이후 Fire2·4·5 실제 구매 함수와 4시간 성장 (2026-12-11)
 
 [14개 고정 원본 투자 정책 분석](../../reports/dd-post-adult-fire-investment-14400s-20261211.md) · [전체 1,680 체크포인트](post-adult-fire-investment-samples.json) · [재현 코드](post-adult-fire-investment-probe.cjs). 원본 Gold/Fire 생산 분기와 Fire2/4/5 구매를 실제 실행했으며, 기존 4시간 **부분 모델 종료 상태를 주입**해 추가 4시간 관측했다. Fire1 구매+2/4/5 투자 정책은 Gold2천만 35.5초, Gold10억 717.5초(모두 주입 이후 경과시간). Stage3 요구 Gold1조는 14정책 모두 미도달. Alchemy/Platinum/전체 생산·원본 UI·정상 저장 경로 미실행, M2 유지.
+
+## 성체 Dragon 이후 16시간 Fire 투자·Stage3 접근 (2026-12-11)
+
+[공식 고정 원본 함수 16시간·4정책/128개 체크포인트](../../reports/dd-stage3-16h-native-20261211.md) · [원본 관측 고정 JSON](stage3-long-horizon-samples.json) · `node --expose-internals games/dd/stage3-long-horizon-probe.cjs --check`. 기존 4시간 원본 32개 겹침 체크포인트와 구매 이벤트 동일성 검증. Fire1 보유+Fire2/4/5 정책 Gold 3833.7억/16시간, Stage3 Gold1조 미도달. 주입 이전 상태와 전체 UI/Alchemy 제외, M2 및 자동 밸런스 불가 유지.
