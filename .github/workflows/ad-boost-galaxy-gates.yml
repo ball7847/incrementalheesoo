@@ -26,4 +26,4 @@ jobs:
       - name: Execute original source Boost/Galaxy gate matrix
         env:
           NODE_PATH: ${{ github.workspace }}/../work/ad-deps/node_modules
-        run: node games/ad/boost-galaxy-native-gates.cjs ../work/ad-pin --emit-json
+        run: node games/ad/boost-galaxy-native-gates.cjs ../work/ad-pin --check
