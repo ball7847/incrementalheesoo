@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 기존 게임의 원본 기반 관측 정책으로 목표시간 후보 조회 (2026-12-11)
+
+[정책 선택기 사용 가이드](../reports/goal-policy-selector-20261211.md) · `python growth-models/goal_policy_selector.py --segment ce-cpu-base-reserve-240s --goal first_cpu=135 --goal first_base=140`.
+
+새 경제의 파라미터를 조정하는 `python -m balance fit`과 구분한다. 이 조회기는 CE/DD/Shark 원본 부분 시뮬레이션(M2)에서 **이미 관측된** 정책을 선택할 뿐, 신규 경제의 비용·생산·환생 계수를 자동 생성하거나 정상 플레이 시간을 예측하지 않는다. 서로 다른 초기 상태 및 null 미도달을 비교하지 않고, 기존 자동 밸런스 증거 게이트를 우회하지 않는다.
+
+
 Python 3.11 이상에서 신규 경제의 시간대별 재화, 생산량, 구매, 프레스티지, 해금, 제한 진입을 측정한다. 방치, 일정 주기의 수동 입력, 우선순위 자동 전략을 비교할 수 있다. `sluice.json`은 신규 설계 예시다.
 
 ## 실행
