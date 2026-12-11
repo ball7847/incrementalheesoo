@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Recompute source-bounded patterns
-        run: python growth-models/build_investment_patterns.py --write | tee investment-patterns.log
+        run: python growth-models/build_investment_patterns.py --check | tee investment-patterns.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
