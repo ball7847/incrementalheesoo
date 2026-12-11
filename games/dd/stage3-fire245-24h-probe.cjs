@@ -16,6 +16,7 @@ const expr={
  fireBase:'game.firePerSecond = new Decimal(2).pow(game.fireUpgrade1Bought.pow(0.6))',
  fireFire5:'game.firePerSecond = game.firePerSecond.mul(game.fireUpgrade5Bought.pow(1.5).mul(game.gold.add(1).log10()).div(5).add(1))',
  fireAdult:'game.firePerSecond = game.firePerSecond.mul(100)',
+ fireElder:'game.firePerSecond = game.firePerSecond.mul(10000)',
  goldAccrual:'game.gold = game.gold.add(game.goldPerSecond.div(timeDivider))',
  fireAccrual:'game.fire = game.fire.add(game.firePerSecond.div(timeDivider))'
 };
@@ -33,7 +34,7 @@ const ctx=createContext({document:{
 const run=s=>runInContext(s,ctx,{timeout:5000});
 for(const n of names.slice(0,5))run(from[n].text);
 run('function recomputeRates(){'+expr.goldBase+';'+expr.goldFire2+';'+expr.goldFire4+';'+
- expr.fireBase+';'+expr.fireFire5+';'+expr.fireAdult+';}');
+ expr.fireBase+';'+expr.fireFire5+';if(game.dragonStage===3){'+expr.fireElder+';}else if(game.dragonStage===2){'+expr.fireAdult+';}}');
 Object.assign(ctx,{cfgs,init,expr});
 function model(){
  const records=[];
