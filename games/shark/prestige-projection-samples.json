@@ -1,0 +1,3381 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "model_level": "M2",
+  "evidence_level": "E2",
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "automatic_balance_ready": false,
+  "model_kind": "reduced arithmetic projection; source checkpoint replay only; no original VM beyond 320s",
+  "start_state_provenance": "pinned original 10Hz 320s partial checkpoint; not full save",
+  "horizonSeconds": 7200,
+  "sourceFiles": [
+    "js/features/shark.js",
+    "js/modules/currency.js",
+    "js/modules/scalings.js",
+    "js/features/resets.js"
+  ],
+  "sourceSnapshots": [
+    "first-s2-reserve-320s-10hz-samples.json",
+    "prestige-continuation-120s-samples.json"
+  ],
+  "errorDefinition": "absolute difference divided by max(1,abs(source)); validation only in prefix",
+  "omitted": [
+    "original runtime after 320s",
+    "independent browser replay",
+    "other actions, resets, research, automation, save/offline",
+    "late scaling and non-neutral bonuses"
+  ],
+  "validation": [
+    {
+      "policy": "s1-forever",
+      "hz": 10,
+      "startSeconds": 120,
+      "endSeconds": 320,
+      "checkpoints": 20,
+      "stateMismatches": 0,
+      "maxRelativeFish": 1.708683782609558e-13,
+      "maxRelativeTotal": 6.44153118090709e-15,
+      "maxRelativeRate": 8.910589983586041e-15
+    },
+    {
+      "policy": "s1-stop120-s2once",
+      "hz": 10,
+      "startSeconds": 120,
+      "endSeconds": 320,
+      "checkpoints": 20,
+      "stateMismatches": 0,
+      "maxRelativeFish": 2.858029482914703e-13,
+      "maxRelativeTotal": 2.2325611798180028e-14,
+      "maxRelativeRate": 1.6557905476892635e-14
+    },
+    {
+      "policy": "s1-stop240-s2once",
+      "hz": 10,
+      "startSeconds": 120,
+      "endSeconds": 320,
+      "checkpoints": 20,
+      "stateMismatches": 0,
+      "maxRelativeFish": 1.708683782609558e-13,
+      "maxRelativeTotal": 6.539217676422049e-15,
+      "maxRelativeRate": 9.001023296375714e-15
+    },
+    {
+      "policy": "level-only",
+      "hz": 30,
+      "startSeconds": 42,
+      "endSeconds": 120,
+      "checkpoints": 8,
+      "stateMismatches": 0,
+      "maxRelativeFish": 7.230760540302894e-16,
+      "maxRelativeTotal": 0,
+      "maxRelativeRate": 8.881784197001244e-16
+    },
+    {
+      "policy": "s1-once",
+      "hz": 30,
+      "startSeconds": 42,
+      "endSeconds": 120,
+      "checkpoints": 8,
+      "stateMismatches": 0,
+      "maxRelativeFish": 2.3895502919137206e-16,
+      "maxRelativeTotal": 0,
+      "maxRelativeRate": 1.998401444325278e-15
+    },
+    {
+      "policy": "s1-repeat",
+      "hz": 30,
+      "startSeconds": 42,
+      "endSeconds": 120,
+      "checkpoints": 8,
+      "stateMismatches": 0,
+      "maxRelativeFish": 7.866272422276208e-14,
+      "maxRelativeTotal": 1.2374958382837514e-14,
+      "maxRelativeRate": 7.97547968710323e-15
+    },
+    {
+      "policy": "s1-repeat-reset-first",
+      "hz": 30,
+      "startSeconds": 42,
+      "endSeconds": 120,
+      "checkpoints": 8,
+      "stateMismatches": 0,
+      "maxRelativeFish": 7.866272422276208e-14,
+      "maxRelativeTotal": 1.2374958382837514e-14,
+      "maxRelativeRate": 7.97547968710323e-15
+    }
+  ],
+  "start": {
+    "seconds": 320,
+    "fish": "993166152.3964871",
+    "totalFish": "1105611192.199984",
+    "sharkLevel": "9",
+    "s1": "61",
+    "s2": "1",
+    "fishRate": "10983113.999999966",
+    "prestigeReady": false
+  },
+  "baselinePolicies": [
+    {
+      "id": "s2-once",
+      "s1Cap": 61,
+      "stopS1At": 320,
+      "s2Cap": 1,
+      "s3Cap": 0
+    },
+    {
+      "id": "s2-only",
+      "s1Cap": 61,
+      "stopS1At": 320,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "s1-cap100",
+      "s1Cap": 100,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "s1-cap150",
+      "s1Cap": 150,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "s1-s2-s3-repeat",
+      "s1Cap": null,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "s1-cap150-resume-after-s3",
+      "s1Cap": 150,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    }
+  ],
+  "sweepPolicies": [
+    {
+      "id": "fixed-61",
+      "s1Cap": 61,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-61",
+      "s1Cap": 61,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-75",
+      "s1Cap": 75,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-75",
+      "s1Cap": 75,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-100",
+      "s1Cap": 100,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-100",
+      "s1Cap": 100,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-125",
+      "s1Cap": 125,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-125",
+      "s1Cap": 125,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-150",
+      "s1Cap": 150,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-150",
+      "s1Cap": 150,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-175",
+      "s1Cap": 175,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-175",
+      "s1Cap": 175,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-200",
+      "s1Cap": 200,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-200",
+      "s1Cap": 200,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-250",
+      "s1Cap": 250,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-250",
+      "s1Cap": 250,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-300",
+      "s1Cap": 300,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-300",
+      "s1Cap": 300,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-400",
+      "s1Cap": 400,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-400",
+      "s1Cap": 400,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-500",
+      "s1Cap": 500,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-500",
+      "s1Cap": 500,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-600",
+      "s1Cap": 600,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-600",
+      "s1Cap": 600,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-700",
+      "s1Cap": 700,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-700",
+      "s1Cap": 700,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-800",
+      "s1Cap": 800,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    },
+    {
+      "id": "resume-after-s3-800",
+      "s1Cap": 800,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null,
+      "s1AfterS3Cap": null
+    },
+    {
+      "id": "fixed-unlimited",
+      "s1Cap": null,
+      "stopS1At": null,
+      "s2Cap": null,
+      "s3Cap": null
+    }
+  ],
+  "clocks": [
+    {
+      "hz": 10,
+      "decisionHz": 10
+    },
+    {
+      "hz": 30,
+      "decisionHz": 10
+    },
+    {
+      "hz": 30,
+      "decisionHz": 30
+    }
+  ],
+  "baselineResults": [
+    {
+      "policy": "s2-once",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": null,
+        "firstS3": null,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 2,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 798113853498.5558,
+        "totalFish": 809226298538.382,
+        "sharkLevel": 11,
+        "s1": 61,
+        "s2": 1,
+        "s3": 0,
+        "fishRate": 120814254
+      }
+    },
+    {
+      "policy": "s2-only",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.812407236176724e+27,
+        "totalFish": 7.961696817347581e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "s1-cap100",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1605041574665912e+30,
+        "totalFish": 7.114569777343426e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "s1-cap150",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.458205810640973e+31,
+        "totalFish": 9.953612372629123e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "s1-s2-s3-repeat",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "s1-cap150-resume-after-s3",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": 5283.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5283.5,
+        "fish": 2.084457241897073e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "s2-once",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": null,
+        "firstS3": null,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 2,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 798113853499.4315,
+        "totalFish": 809226298539.3699,
+        "sharkLevel": 11,
+        "s1": 61,
+        "s2": 1,
+        "s3": 0,
+        "fishRate": 120814254
+      }
+    },
+    {
+      "policy": "s2-only",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.812407236198018e+27,
+        "totalFish": 7.961696817369721e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "s1-cap100",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1605041574609896e+30,
+        "totalFish": 7.114569777334506e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "s1-cap150",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.458205810645596e+31,
+        "totalFish": 9.953612372633778e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "s1-s2-s3-repeat",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "s1-cap150-resume-after-s3",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": 5283.433333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5283.433333333333,
+        "fish": 2.069068591897269e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "s2-once",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": null,
+        "firstS3": null,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 2,
+        "s1": 0,
+        "s2": 0,
+        "s3": 0
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 798123982371.2316,
+        "totalFish": 809236427411.17,
+        "sharkLevel": 11,
+        "s1": 61,
+        "s2": 1,
+        "s3": 0,
+        "fishRate": 120814254
+      }
+    },
+    {
+      "policy": "s2-only",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.0666666666667,
+        "firstS3": 1095.5,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.813914599189547e+27,
+        "totalFish": 7.96320418036125e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "s1-cap100",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 638.3666666666667,
+        "firstS3": 796.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1707756790098718e+30,
+        "totalFish": 7.124841298883378e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "s1-cap150",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 533.7,
+        "firstS3": 639.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.463735967387491e+31,
+        "totalFish": 9.959142529375673e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "s1-s2-s3-repeat",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "s1-cap150-resume-after-s3",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 533.7,
+        "firstS3": 639.4,
+        "prestigeReady": 5317
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5317,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    }
+  ],
+  "sweepResults": [
+    {
+      "policy": "fixed-61",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.812407236176724e+27,
+        "totalFish": 7.961696817347581e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "resume-after-s3-61",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": 5746.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5746.2,
+        "fish": 2.084457241897095e+34,
+        "totalFish": 1.0001741286396422e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-75",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 743.4,
+        "firstS3": 953.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 14,
+        "s2": 11,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.191991239835008e+27,
+        "totalFish": 1.7994739805165013e+28,
+        "sharkLevel": 17,
+        "s1": 75,
+        "s2": 12,
+        "s3": 3,
+        "fishRate": 2.610114195337388e+25
+      }
+    },
+    {
+      "policy": "resume-after-s3-75",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 743.4,
+        "firstS3": 953.4,
+        "prestigeReady": 5602.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5602.2,
+        "fish": 2.084457241897095e+34,
+        "totalFish": 1.0001741286396422e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-100",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1605041574665912e+30,
+        "totalFish": 7.114569777343426e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "resume-after-s3-100",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": 5443.8
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5443.8,
+        "fish": 2.084457241897095e+34,
+        "totalFish": 1.0001741286396422e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-125",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 577,
+        "firstS3": 703.7,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 64,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.06333979354538e+31,
+        "totalFish": 4.558746355533492e+31,
+        "sharkLevel": 18,
+        "s1": 125,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 1.5148113681806073e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-125",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 577,
+        "firstS3": 703.7,
+        "prestigeReady": 5347.9
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5347.9,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-150",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.458205810640973e+31,
+        "totalFish": 9.953612372629123e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-150",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": 5283.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5283.5,
+        "fish": 2.084457241897073e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-175",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 506.6,
+        "firstS3": 597.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 114,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.6539622998507517e+32,
+        "totalFish": 1.703502956049499e+32,
+        "sharkLevel": 18,
+        "s1": 175,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 3.493122872451743e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-175",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 506.6,
+        "firstS3": 597.3,
+        "prestigeReady": 5237.4
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5237.4,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-200",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 484.9,
+        "firstS3": 564.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 139,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 5.402709907589557e+31,
+        "totalFish": 3.101698078467319e+32,
+        "sharkLevel": 19,
+        "s1": 200,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.222869823160552e+29
+      }
+    },
+    {
+      "policy": "resume-after-s3-200",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 484.9,
+        "firstS3": 564.3,
+        "prestigeReady": 5202.6
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5202.6,
+        "fish": 2.0844572418970857e+34,
+        "totalFish": 1.0001741286396421e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-250",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 455.4,
+        "firstS3": 519,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 189,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.647069078337109e+35,
+        "totalFish": 1.6686658593447932e+35,
+        "sharkLevel": 19,
+        "s1": 250,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 7.182973622074244e+31
+      }
+    },
+    {
+      "policy": "resume-after-s3-250",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 455.4,
+        "firstS3": 519,
+        "prestigeReady": 5154
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5154,
+        "fish": 2.0844572418970876e+34,
+        "totalFish": 1.0001741286396421e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-300",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 239,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.437834952530364e+35,
+        "totalFish": 7.76956187574529e+35,
+        "sharkLevel": 19,
+        "s1": 300,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 3.669701037698382e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-300",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": 5121.9
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5121.9,
+        "fish": 2.0844572418970894e+34,
+        "totalFish": 1.0001741286396421e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-400",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 3839
+      },
+      "actions": {
+        "level": 10,
+        "s1": 339,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3839,
+        "fish": 6.668480654082629e+35,
+        "totalFish": 1.0000207577295267e+36,
+        "sharkLevel": 19,
+        "s1": 400,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 8.676894475240769e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-400",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 5196.8
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5196.8,
+        "fish": 2.084457241897071e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-500",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3369.4
+      },
+      "actions": {
+        "level": 10,
+        "s1": 439,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3369.4,
+        "fish": 6.668944336420761e+35,
+        "totalFish": 1.0000671259641176e+36,
+        "sharkLevel": 19,
+        "s1": 500,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 1.6921714970540546e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-500",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-600",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3052.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 539,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3052.2,
+        "fish": 6.669218433155011e+35,
+        "totalFish": 1.00009454248566e+36,
+        "sharkLevel": 19,
+        "s1": 600,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 2.92115508173028e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-600",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-700",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3634.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 639,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3634.2,
+        "fish": 6.67146484600909e+35,
+        "totalFish": 1.0004135568435886e+36,
+        "sharkLevel": 19,
+        "s1": 700,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 4.635379030923261e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-700",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-800",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-800",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-unlimited",
+      "hz": 10,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.1
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.1,
+        "fish": 2.084457241897069e+34,
+        "totalFish": 1.000174128639642e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-61",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.812407236198018e+27,
+        "totalFish": 7.961696817369721e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "resume-after-s3-61",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.6,
+        "firstS3": 1096.1,
+        "prestigeReady": 5746.133333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5746.133333333333,
+        "fish": 2.0690685918972913e+34,
+        "totalFish": 1.0000202421396728e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-75",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 743.4,
+        "firstS3": 953.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 14,
+        "s2": 11,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.1919912398357345e+27,
+        "totalFish": 1.7994739805162363e+28,
+        "sharkLevel": 17,
+        "s1": 75,
+        "s2": 12,
+        "s3": 3,
+        "fishRate": 2.610114195337388e+25
+      }
+    },
+    {
+      "policy": "resume-after-s3-75",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 743.4,
+        "firstS3": 953.4,
+        "prestigeReady": 5602.133333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5602.133333333333,
+        "fish": 2.069068591897293e+34,
+        "totalFish": 1.0000202421396728e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-100",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1605041574609896e+30,
+        "totalFish": 7.114569777334506e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "resume-after-s3-100",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 639.2,
+        "firstS3": 797.3,
+        "prestigeReady": 5443.733333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5443.733333333334,
+        "fish": 2.0690685918972913e+34,
+        "totalFish": 1.0000202421396728e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-125",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 577,
+        "firstS3": 703.7,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 64,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.06333979354686e+31,
+        "totalFish": 4.5587463555349775e+31,
+        "sharkLevel": 18,
+        "s1": 125,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 1.5148113681806073e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-125",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 577,
+        "firstS3": 703.7,
+        "prestigeReady": 5347.833333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5347.833333333333,
+        "fish": 2.0690685918972673e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-150",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.458205810645596e+31,
+        "totalFish": 9.953612372633778e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-150",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 535.7,
+        "firstS3": 641.4,
+        "prestigeReady": 5283.433333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5283.433333333333,
+        "fish": 2.069068591897269e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-175",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 506.6,
+        "firstS3": 597.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 114,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.6539622998477562e+32,
+        "totalFish": 1.7035029560470146e+32,
+        "sharkLevel": 18,
+        "s1": 175,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 3.493122872451743e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-175",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 506.6,
+        "firstS3": 597.3,
+        "prestigeReady": 5237.333333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5237.333333333333,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-200",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 484.9,
+        "firstS3": 564.3,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 139,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 5.402709907591174e+31,
+        "totalFish": 3.1016980784672435e+32,
+        "sharkLevel": 19,
+        "s1": 200,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.222869823160552e+29
+      }
+    },
+    {
+      "policy": "resume-after-s3-200",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 484.9,
+        "firstS3": 564.3,
+        "prestigeReady": 5202.533333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5202.533333333334,
+        "fish": 2.069068591897282e+34,
+        "totalFish": 1.0000202421396727e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-250",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 455.4,
+        "firstS3": 519,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 189,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.6470690783387673e+35,
+        "totalFish": 1.6686658593464494e+35,
+        "sharkLevel": 19,
+        "s1": 250,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 7.182973622074244e+31
+      }
+    },
+    {
+      "policy": "resume-after-s3-250",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 455.4,
+        "firstS3": 519,
+        "prestigeReady": 5153.933333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5153.933333333333,
+        "fish": 2.0690685918972839e+34,
+        "totalFish": 1.0000202421396727e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-300",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 239,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.437834952527886e+35,
+        "totalFish": 7.769561875739558e+35,
+        "sharkLevel": 19,
+        "s1": 300,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 3.669701037698382e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-300",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 436.5,
+        "firstS3": 489.6,
+        "prestigeReady": 5121.833333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5121.833333333333,
+        "fish": 2.0690685918972857e+34,
+        "totalFish": 1.0000202421396727e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-400",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 3839
+      },
+      "actions": {
+        "level": 10,
+        "s1": 339,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3839,
+        "fish": 6.668480654078401e+35,
+        "totalFish": 1.0000207577296664e+36,
+        "sharkLevel": 19,
+        "s1": 400,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 8.676894475240769e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-400",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 480.1,
+        "firstS3": 519.9,
+        "prestigeReady": 5196.733333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5196.733333333334,
+        "fish": 2.0690685918972673e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-500",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3369.366666666667
+      },
+      "actions": {
+        "level": 10,
+        "s1": 439,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3369.366666666667,
+        "fish": 6.668380279256609e+35,
+        "totalFish": 1.000010720247727e+36,
+        "sharkLevel": 19,
+        "s1": 500,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 1.6921714970540546e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-500",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-600",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3052.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 539,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3052.2,
+        "fish": 6.669218433155473e+35,
+        "totalFish": 1.000094542485702e+36,
+        "sharkLevel": 19,
+        "s1": 600,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 2.92115508173028e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-600",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-700",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 3634.133333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 639,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3634.133333333333,
+        "fish": 6.668374593321392e+35,
+        "totalFish": 1.0001045315749149e+36,
+        "sharkLevel": 19,
+        "s1": 700,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 4.635379030923261e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-700",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-800",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-800",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-unlimited",
+      "hz": 30,
+      "decisionHz": 10,
+      "startSeconds": 320,
+      "first": {
+        "level15": 979.9,
+        "firstS3": 1387.7,
+        "prestigeReady": 6046.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6046.033333333334,
+        "fish": 2.0690685918972654e+34,
+        "totalFish": 1.0000202421396725e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-61",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.0666666666667,
+        "firstS3": 1095.5,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 0,
+        "s2": 11,
+        "s3": 2
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 7.813914599189547e+27,
+        "totalFish": 7.96320418036125e+27,
+        "sharkLevel": 17,
+        "s1": 61,
+        "s2": 12,
+        "s3": 2,
+        "fishRate": 1.992548526068335e+24
+      }
+    },
+    {
+      "policy": "resume-after-s3-61",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 838.0666666666667,
+        "firstS3": 1095.5,
+        "prestigeReady": 5775.733333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5775.733333333334,
+        "fish": 2.072764970766614e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-75",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 742.7,
+        "firstS3": 952.7,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 8,
+        "s1": 14,
+        "s2": 11,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.216223816027155e+27,
+        "totalFish": 1.8018972381353766e+28,
+        "sharkLevel": 17,
+        "s1": 75,
+        "s2": 12,
+        "s3": 3,
+        "fishRate": 2.610114195337388e+25
+      }
+    },
+    {
+      "policy": "resume-after-s3-75",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 742.7,
+        "firstS3": 952.7,
+        "prestigeReady": 5632.466666666666
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5632.466666666666,
+        "fish": 2.0727649707666103e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-100",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 638.3666666666667,
+        "firstS3": 796.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 39,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 2.1707756790098718e+30,
+        "totalFish": 7.124841298883378e+30,
+        "sharkLevel": 18,
+        "s1": 100,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.714362612603116e+27
+      }
+    },
+    {
+      "policy": "resume-after-s3-100",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 638.3666666666667,
+        "firstS3": 796.4,
+        "prestigeReady": 5475.433333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5475.433333333333,
+        "fish": 2.072764970766614e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-125",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 575.5333333333333,
+        "firstS3": 702.2,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 64,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.066064100221116e+31,
+        "totalFish": 4.5614706622092335e+31,
+        "sharkLevel": 18,
+        "s1": 125,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 1.5148113681806073e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-125",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 575.5333333333333,
+        "firstS3": 702.2,
+        "prestigeReady": 5380.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5380.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-150",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 533.7,
+        "firstS3": 639.4,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 89,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 9.463735967387491e+31,
+        "totalFish": 9.959142529375673e+31,
+        "sharkLevel": 18,
+        "s1": 150,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 2.3816314747115477e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-150",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 533.7,
+        "firstS3": 639.4,
+        "prestigeReady": 5317
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5317,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-175",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 503.8333333333333,
+        "firstS3": 594.5333333333333,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 9,
+        "s1": 114,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.655045014988078e+32,
+        "totalFish": 1.7045856711873364e+32,
+        "sharkLevel": 18,
+        "s1": 175,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 3.493122872451743e+28
+      }
+    },
+    {
+      "policy": "resume-after-s3-175",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 503.8333333333333,
+        "firstS3": 594.5333333333333,
+        "prestigeReady": 5271.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5271.5,
+        "fish": 2.072764970766614e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-200",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 481.53333333333336,
+        "firstS3": 560.9333333333333,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 139,
+        "s2": 13,
+        "s3": 3
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 5.701310803497365e+31,
+        "totalFish": 3.1315581680578528e+32,
+        "sharkLevel": 19,
+        "s1": 200,
+        "s2": 14,
+        "s3": 3,
+        "fishRate": 8.222869823160552e+29
+      }
+    },
+    {
+      "policy": "resume-after-s3-200",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 481.53333333333336,
+        "firstS3": 560.9333333333333,
+        "prestigeReady": 5237.266666666666
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5237.266666666666,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-250",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 450.46666666666664,
+        "firstS3": 514.0666666666667,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 189,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 1.65086746689217e+35,
+        "totalFish": 1.6724642478998225e+35,
+        "sharkLevel": 19,
+        "s1": 250,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 7.182973622074244e+31
+      }
+    },
+    {
+      "policy": "resume-after-s3-250",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 450.46666666666664,
+        "firstS3": 514.0666666666667,
+        "prestigeReady": 5189.333333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5189.333333333333,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-300",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 430.3333333333333,
+        "firstS3": 483.3666666666667,
+        "prestigeReady": null
+      },
+      "actions": {
+        "level": 10,
+        "s1": 239,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 7200,
+        "fish": 4.462000608453547e+35,
+        "totalFish": 7.793727531665217e+35,
+        "sharkLevel": 19,
+        "s1": 300,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 3.669701037698382e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-300",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 430.3333333333333,
+        "firstS3": 483.3666666666667,
+        "prestigeReady": 5157.8
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5157.8,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-400",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 549.8,
+        "firstS3": 589.6,
+        "prestigeReady": 3908.2
+      },
+      "actions": {
+        "level": 10,
+        "s1": 339,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3908.2,
+        "fish": 6.668512719252586e+35,
+        "totalFish": 1.0000239642470849e+36,
+        "sharkLevel": 19,
+        "s1": 400,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 8.676894475240769e+32
+      }
+    },
+    {
+      "policy": "resume-after-s3-400",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 549.8,
+        "firstS3": 589.6,
+        "prestigeReady": 5263.033333333334
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 5263.033333333334,
+        "fish": 2.072764970766614e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-500",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 3438.733333333333
+      },
+      "actions": {
+        "level": 10,
+        "s1": 439,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3438.733333333333,
+        "fish": 6.668374897156384e+35,
+        "totalFish": 1.0000101820377045e+36,
+        "sharkLevel": 19,
+        "s1": 500,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 1.6921714970540546e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-500",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-600",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 3119.8
+      },
+      "actions": {
+        "level": 10,
+        "s1": 539,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3119.8,
+        "fish": 6.669105489143986e+35,
+        "totalFish": 1.0000832480845534e+36,
+        "sharkLevel": 19,
+        "s1": 600,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 2.92115508173028e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-600",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-700",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 3701.8
+      },
+      "actions": {
+        "level": 10,
+        "s1": 639,
+        "s2": 15,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 3701.8,
+        "fish": 6.667681009226862e+35,
+        "totalFish": 1.0000351731654618e+36,
+        "sharkLevel": 19,
+        "s1": 700,
+        "s2": 16,
+        "s3": 4,
+        "fishRate": 4.635379030923261e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-700",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-800",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "resume-after-s3-800",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    },
+    {
+      "policy": "fixed-unlimited",
+      "hz": 30,
+      "decisionHz": 30,
+      "startSeconds": 320,
+      "first": {
+        "level15": 1049.6,
+        "firstS3": 1457.4,
+        "prestigeReady": 6112.5
+      },
+      "actions": {
+        "level": 10,
+        "s1": 736,
+        "s2": 14,
+        "s3": 4
+      },
+      "final": {
+        "seconds": 6112.5,
+        "fish": 2.0727649707666122e+34,
+        "totalFish": 1.000057205928366e+36,
+        "sharkLevel": 19,
+        "s1": 797,
+        "s2": 15,
+        "s3": 4,
+        "fishRate": 2.3082974999108222e+33
+      }
+    }
+  ],
+  "bestByClock": [
+    {
+      "hz": 10,
+      "decisionHz": 10,
+      "best": {
+        "level15": {
+          "seconds": 436.5,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "firstS3": {
+          "seconds": 489.6,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "prestigeReady": {
+          "seconds": 3052.2,
+          "policies": [
+            "fixed-600"
+          ]
+        }
+      },
+      "frontier": [
+        {
+          "policy": "resume-after-s3-300",
+          "level15": 436.5,
+          "prestigeReady": 5121.9,
+          "actions": 764
+        },
+        {
+          "policy": "fixed-400",
+          "level15": 480.1,
+          "prestigeReady": 3839,
+          "actions": 368
+        },
+        {
+          "policy": "fixed-600",
+          "level15": 979.9,
+          "prestigeReady": 3052.2,
+          "actions": 568
+        }
+      ],
+      "reachedPrestige": 20,
+      "policies": 29
+    },
+    {
+      "hz": 30,
+      "decisionHz": 10,
+      "best": {
+        "level15": {
+          "seconds": 436.5,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "firstS3": {
+          "seconds": 489.6,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "prestigeReady": {
+          "seconds": 3052.2,
+          "policies": [
+            "fixed-600"
+          ]
+        }
+      },
+      "frontier": [
+        {
+          "policy": "resume-after-s3-300",
+          "level15": 436.5,
+          "prestigeReady": 5121.833333333333,
+          "actions": 764
+        },
+        {
+          "policy": "fixed-400",
+          "level15": 480.1,
+          "prestigeReady": 3839,
+          "actions": 368
+        },
+        {
+          "policy": "fixed-600",
+          "level15": 979.9,
+          "prestigeReady": 3052.2,
+          "actions": 568
+        }
+      ],
+      "reachedPrestige": 20,
+      "policies": 29
+    },
+    {
+      "hz": 30,
+      "decisionHz": 30,
+      "best": {
+        "level15": {
+          "seconds": 430.3333333333333,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "firstS3": {
+          "seconds": 483.3666666666667,
+          "policies": [
+            "fixed-300",
+            "resume-after-s3-300"
+          ]
+        },
+        "prestigeReady": {
+          "seconds": 3119.8,
+          "policies": [
+            "fixed-600"
+          ]
+        }
+      },
+      "frontier": [
+        {
+          "policy": "resume-after-s3-300",
+          "level15": 430.3333333333333,
+          "prestigeReady": 5157.8,
+          "actions": 764
+        },
+        {
+          "policy": "fixed-400",
+          "level15": 549.8,
+          "prestigeReady": 3908.2,
+          "actions": 368
+        },
+        {
+          "policy": "fixed-600",
+          "level15": 1049.6,
+          "prestigeReady": 3119.8,
+          "actions": 568
+        }
+      ],
+      "reachedPrestige": 20,
+      "policies": 29
+    }
+  ]
+}
