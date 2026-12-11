@@ -1,0 +1,112 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_ci_run": 48805833093,
+  "source_files_sha_checked": 56,
+  "scope": "two independent native Chromium fresh start -> first Prestige UI reset -> 120 game seconds, p1 at +0.1s or save shard",
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "save-shard",
+      "p1PurchasedAt": null,
+      "postResetRecalculated": {
+        "seconds": 6387.2,
+        "fish": "1",
+        "totalFish": "1.928654933106571e-17",
+        "fishRate": "1.9286549331065737e-16",
+        "sharkLevel": "0",
+        "s1": "0",
+        "s2": "0",
+        "s3": "0",
+        "p1": "0",
+        "prestigeShards": "1",
+        "prestigeTotal": "1",
+        "prestigeTimes": 1,
+        "feature": 1
+      },
+      "actions": {
+        "before": {
+          "level": 19,
+          "s1": 797,
+          "s2": 15,
+          "s3": 4
+        },
+        "after": {
+          "level": 5,
+          "s1": 61,
+          "s2": 0,
+          "s3": 0,
+          "p1": 0
+        }
+      },
+      "final": {
+        "elapsedSeconds": 120,
+        "seconds": 6507.1,
+        "fish": "18279.19650443852",
+        "totalFish": "363318.9999999995",
+        "fishRate": "9920.000000000067",
+        "sharkLevel": "5",
+        "s1": "61",
+        "s2": "0",
+        "s3": "0",
+        "p1": "0",
+        "prestigeShards": "1",
+        "prestigeTotal": "1",
+        "prestigeTimes": 1,
+        "feature": 1
+      }
+    },
+    {
+      "policy": "buy-p1",
+      "p1PurchasedAt": 6387.2,
+      "postResetRecalculated": {
+        "seconds": 6387.2,
+        "fish": "1",
+        "totalFish": "1.928654933106571e-17",
+        "fishRate": "1.9286549331065737e-16",
+        "sharkLevel": "0",
+        "s1": "0",
+        "s2": "0",
+        "s3": "0",
+        "p1": "0",
+        "prestigeShards": "1",
+        "prestigeTotal": "1",
+        "prestigeTimes": 1,
+        "feature": 1
+      },
+      "actions": {
+        "before": {
+          "level": 19,
+          "s1": 797,
+          "s2": 15,
+          "s3": 4
+        },
+        "after": {
+          "level": 6,
+          "s1": 92,
+          "s2": 0,
+          "s3": 0,
+          "p1": 1
+        }
+      },
+      "final": {
+        "elapsedSeconds": 120,
+        "seconds": 6507.1,
+        "fish": "166018.03966353578",
+        "totalFish": "6704885.399999994",
+        "fishRate": "107135.99999999945",
+        "sharkLevel": "6",
+        "s1": "92",
+        "s2": "0",
+        "s3": "0",
+        "p1": "1",
+        "prestigeShards": "0",
+        "prestigeTotal": "1",
+        "prestigeTimes": 1,
+        "feature": 1
+      }
+    }
+  ]
+}
