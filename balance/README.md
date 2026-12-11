@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 원본 기반 Shark 첫 s2 구매 목표 조회 (2026-12-11)
+
+`python growth-models/goal_policy_selector.py --segment shark-first-s2-reserve-320s --goal first_s2=200 --goal shark_level_7=180`는 같은 10Hz 원본 부분 실험의 3정책에서 **s1-stop120-s2once**만을 관측된 목표 달성 후보로 반환한다. [근거 보고서](../reports/shark-first-s2-reserve-320s-20261211.md). 새 경제의 가격을 생성하지 않으며, 사용자 게임의 생산·해금·비용 조정에는 별도의 `python -m balance fit`과 승인된 경제 모델이 필요하다.
+
+
 ## 기존 게임의 원본 기반 관측 정책으로 목표시간 후보 조회 (2026-12-11)
 
 [정책 선택기 사용 가이드](../reports/goal-policy-selector-20261211.md) · `python growth-models/goal_policy_selector.py --segment ce-cpu-base-reserve-240s --goal first_cpu=135 --goal first_base=140`.

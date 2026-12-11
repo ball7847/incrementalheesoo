@@ -1,5 +1,10 @@
 # Shark Incremental
 
+## 첫 Lv.7·s2 구매 연속 원본 실험 (2026-12-11)
+
+[320초 10Hz s1 저축 전환 3정책](../../reports/shark-first-s2-reserve-320s-20261211.md) · [240초 같은 시계 기준선](../../reports/shark-first-s2-investment-240s-20261211.md) · [99체크포인트](first-s2-reserve-320s-10hz-samples.json). s1을 120초부터 저축하면 첫 s2 구매 188.2초, 240초부터 저축하면 284.2초, 계속 사면 320초 미도달. 공식 원본 구매 함수를 사용했으나 실험 시계 **10Hz**는 원본 브라우저의 30FPS가 아니며, 120초 Fish 잔액의 두 시계 차이 약 54.84%가 확인되었다. 정상 플레이 도달시간·M3·자동 밸런스 인증이 아닌 E2/M2 부분 성장 정책 결과.
+
+
 ## Shark 120초 원본 투자·Prestige 도달성 실험 (2026-12-11)
 
 [연속 원본 실행 보고서](../../reports/shark-prestige-continuation-120s-20261211.md) · [고정 JSON](prestige-continuation-120s-samples.json) · `node games/shark/prestige-continuation-120s-probe.cjs --check`. 30fps 원본 VM 120초, 기존 42초 검증 결과 유지. Lv.5는 s1 반복 구매 두 정책에서 93.4667초, 레벨만/1회 구매에서는 미도달. 반복 정책 s1 61회, 종료 Fish/s 9,920. 최초 Prestige 조건 누적 Fish 1e36은 네 정책 모두 미도달, 리셋 0회. 240초 시험의 Node VM 제한 210초 초과를 인게임 정체로 해석하지 않음. 정상 플레이·브라우저 시계·오프라인·자동화·Core는 미검증(E2/M2).

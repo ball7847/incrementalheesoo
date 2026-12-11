@@ -23,9 +23,9 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         source = self.registry
         self.assertEqual({s["game_id"] for s in source["segments"]},
                          {"ce", "tpt", "dd", "shark", "imr", "ad"})
-        self.assertEqual(source["counts"]["segments"], 13)
-        self.assertEqual(source["counts"]["policy_variants"], 69)
-        self.assertEqual(source["counts"]["observed_goals"], 50)
+        self.assertEqual(source["counts"]["segments"], 14)
+        self.assertEqual(source["counts"]["policy_variants"], 72)
+        self.assertEqual(source["counts"]["observed_goals"], 52)
         self.assertEqual(source["model_assertions"]["normal_play_verified"], 0)
         self.assertEqual(source["model_assertions"]["automatic_balance_ready"], 0)
         for segment in source["segments"]:
@@ -101,6 +101,24 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
             self.assertEqual(row["actions"]["prestige_resets"], 0)
         self.assertEqual(rows["s1-repeat"]["actions"]["s1_purchases"], 61)
 
+    def test_shark_first_s2_320s_stop_s1_policy_goal(self):
+        segment = next(s for s in self.registry["segments"]
+                       if s["segment_id"] == "shark-first-s2-reserve-320s")
+        self.assertEqual(segment["model_level"], "M2")
+        self.assertEqual(segment["start_state_provenance"], "game_initialization")
+        self.assertIn("10Hz", segment["scheduler"])
+        self.assertFalse(segment["independent_reference_crosscheck"])
+        rows = {p["policy_id"]: p for p in segment["policies"]}
+        self.assertEqual(len(rows), 3)
+        self.assertIsNone(rows["s1-forever"]["time_to_event"]["metric_value"])
+        self.assertEqual(rows["s1-stop120-s2once"]["time_to_event"]["metric_value"], 188.2)
+        self.assertEqual(rows["s1-stop240-s2once"]["time_to_event"]["metric_value"], 284.2)
+        self.assertEqual(rows["s1-stop120-s2once"]["milestones"]["shark_level_7"]["metric_value"], 170.2)
+        self.assertEqual(rows["s1-stop240-s2once"]["milestones"]["shark_level_7"]["metric_value"], 270.7)
+        for row in rows.values():
+            self.assertIsNone(row["milestones"]["prestige_available"]["metric_value"])
+            self.assertEqual(row["observation_horizon_seconds"], 320)
+
     def test_ce_cpu_and_base_paired_goal_and_incomplete_policies(self):
         segment = next(s for s in self.registry["segments"] if s["segment_id"] == "ce-cpu-base-reserve-240s")
         self.assertEqual(segment["start_state_provenance"], "game_initialization")
@@ -117,7 +135,7 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
     def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
         self.assertEqual(growth_compare.build(self.registry), self.comparisons)
         self.assertEqual(self.comparisons["summary"], {
-            "within_segment_pairs": 31, "both_reached": 21, "unreached_pair_count": 10})
+            "within_segment_pairs": 34, "both_reached": 22, "unreached_pair_count": 12})
         self.assertFalse(self.comparisons["automatic_balance_ready"])
         self.assertFalse(self.comparisons["normal_play_verified"])
         for x in self.comparisons["comparisons"]:
@@ -150,6 +168,8 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         self.assertIsNone(by_id["ce-no-buy-missing-both"]["delta_seconds"])
         self.assertIsNone(by_id["shark-120s-repeat-vs-once-level5"]["delta_seconds"])
         self.assertEqual(by_id["shark-120s-prestige-toggle-unreached"]["delta_seconds"], 0)
+        self.assertEqual(by_id["shark-s2-stop120-vs-stop240"]["delta_seconds"], 96)
+        self.assertIsNone(by_id["shark-s2-stop120-vs-always-s1"]["delta_seconds"])
 
 
 if __name__ == "__main__":

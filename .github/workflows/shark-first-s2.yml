@@ -1,0 +1,29 @@
+name: Shark native first s2 purchase continuation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  native-s2-continuation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch SHA-pinned original Shark runtime
+        run: python tools/fetch_evidence.py shark --directory ../work
+      - name: Run original 240s 10Hz first s2 policies
+        run: node games/shark/first-s2-240s-10hz-probe.cjs --check
+
+      - name: Compare s1 stop-and-save variants through 320s
+        run: node games/shark/first-s2-reserve-320s-10hz-probe.cjs --check

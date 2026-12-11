@@ -43,6 +43,9 @@ PAIR_SPECS = (
     ("ce-cpu-base-reserve-240s", "no-buy", "cpu-first", "ce-no-buy-missing-both"),
     ("shark-investment-prestige-120s", "s1-once", "s1-repeat", "shark-120s-repeat-vs-once-level5"),
     ("shark-investment-prestige-120s", "s1-repeat", "s1-repeat-reset-first", "shark-120s-prestige-toggle-unreached"),
+    ("shark-first-s2-reserve-320s", "s1-stop240-s2once", "s1-stop120-s2once", "shark-s2-stop120-vs-stop240"),
+    ("shark-first-s2-reserve-320s", "s1-forever", "s1-stop120-s2once", "shark-s2-stop120-vs-always-s1"),
+    ("shark-first-s2-reserve-320s", "s1-forever", "s1-stop240-s2once", "shark-s2-stop240-vs-always-s1"),
 )
 
 

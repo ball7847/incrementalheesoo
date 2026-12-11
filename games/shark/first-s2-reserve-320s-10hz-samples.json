@@ -1,0 +1,1157 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "320 game seconds, 10Hz source-native policy decisions with s1 reserve strategies and first s2 original purchase",
+  "start_state_provenance": "game_initialization",
+  "model_level": "M2",
+  "source_reference": "pinned original Shark getPlayerData/updateTemp/calc/Shark/s1/s2/Prestige gate",
+  "scheduler": {
+    "Hz": 10,
+    "seconds": 320,
+    "levelBuyPerTick": 1,
+    "s1BuyPerTick": 1,
+    "firstS2BuyPerTick": 1
+  },
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "automatic_balance_ready": false,
+  "omitted": [
+    "full browser 30FPS",
+    "manual actions and human reaction",
+    "other upgrades/research",
+    "full automation",
+    "offline and save",
+    "Prestige reset"
+  ],
+  "regression_reference": "games/shark/first-s2-240s-10hz-samples.json",
+  "policies": [
+    {
+      "policy": "s1-forever",
+      "stopS1At": null,
+      "first": {
+        "level5": 92.8,
+        "level6": 192,
+        "level7": null,
+        "s2": null,
+        "prestigeReady": null
+      },
+      "actions": {
+        "levelBuys": 6,
+        "s1Buys": 89,
+        "s2Buys": 0
+      },
+      "events": [
+        {
+          "at": 92.8,
+          "type": "level5"
+        },
+        {
+          "at": 192,
+          "type": "level6"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 0.1,
+          "fish": "0",
+          "totalFish": "1.928654933106571e-17",
+          "sharkLevel": "1",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "1.9286549331065737e-16",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 10,
+          "fish": "38.6",
+          "totalFish": "48.59999999999996",
+          "sharkLevel": "2",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "8.000000000000004",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "55.399999999999764",
+          "totalFish": "165.39999999999986",
+          "sharkLevel": "3",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "23.999999999999993",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "63.83899999999862",
+          "totalFish": "945.3999999999993",
+          "sharkLevel": "3",
+          "s1": "6",
+          "s2": "0",
+          "fishRate": "167.9999999999995",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "65.2270136427762",
+          "totalFish": "3770.1999999999957",
+          "sharkLevel": "3",
+          "s1": "16",
+          "s2": "0",
+          "fishRate": "408.0000000000009",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "659.4975674476092",
+          "totalFish": "8723.799999999987",
+          "sharkLevel": "3",
+          "s1": "23",
+          "s2": "0",
+          "fishRate": "575.9999999999991",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "1708.6455801121372",
+          "totalFish": "25043.79999999995",
+          "sharkLevel": "4",
+          "s1": "33",
+          "s2": "0",
+          "fishRate": "2175.9999999999964",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "4039.344431823922",
+          "totalFish": "49408.59999999993",
+          "sharkLevel": "4",
+          "s1": "40",
+          "s2": "0",
+          "fishRate": "2624.0000000000045",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "4497.716314896712",
+          "totalFish": "77498.19999999984",
+          "sharkLevel": "4",
+          "s1": "45",
+          "s2": "0",
+          "fishRate": "2943.999999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "1338.0428366401845",
+          "totalFish": "108166.9999999995",
+          "sharkLevel": "4",
+          "s1": "49",
+          "s2": "0",
+          "fishRate": "3199.999999999999",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "10673.77481712494",
+          "totalFish": "177030.9999999995",
+          "sharkLevel": "5",
+          "s1": "53",
+          "s2": "0",
+          "fishRate": "8639.99999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "5795.2813707275245",
+          "totalFish": "267542.9999999995",
+          "sharkLevel": "5",
+          "s1": "58",
+          "s2": "0",
+          "fishRate": "9439.999999999947",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "19271.196504438576",
+          "totalFish": "364310.9999999995",
+          "sharkLevel": "5",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "9920.000000000065",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 130,
+          "fish": "9897.431547408107",
+          "totalFish": "465798.9999999995",
+          "sharkLevel": "5",
+          "s1": "64",
+          "s2": "0",
+          "fishRate": "10399.999999999965",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 140,
+          "fish": "21657.20217236362",
+          "totalFish": "571174.9999999995",
+          "sharkLevel": "5",
+          "s1": "66",
+          "s2": "0",
+          "fishRate": "10719.999999999953",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 150,
+          "fish": "16925.564628559307",
+          "totalFish": "679718.9999999995",
+          "sharkLevel": "5",
+          "s1": "68",
+          "s2": "0",
+          "fishRate": "11039.999999999969",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 160,
+          "fish": "62953.22109141562",
+          "totalFish": "791014.9999999995",
+          "sharkLevel": "5",
+          "s1": "69",
+          "s2": "0",
+          "fishRate": "11200.000000000055",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 170,
+          "fish": "26007.34752061254",
+          "totalFish": "904838.9999999995",
+          "sharkLevel": "5",
+          "s1": "71",
+          "s2": "0",
+          "fishRate": "11519.999999999902",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 180,
+          "fish": "55087.182272673315",
+          "totalFish": "1020790.9999999995",
+          "sharkLevel": "5",
+          "s1": "72",
+          "s2": "0",
+          "fishRate": "11680.000000000005",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 190,
+          "fish": "77367.80049994132",
+          "totalFish": "1138630.9999999995",
+          "sharkLevel": "5",
+          "s1": "73",
+          "s2": "0",
+          "fishRate": "11840.000000000106",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 200,
+          "fish": "9400.028604930043",
+          "totalFish": "1391405.4000000027",
+          "sharkLevel": "6",
+          "s1": "75",
+          "s2": "0",
+          "fishRate": "29183.99999999992",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 210,
+          "fish": "36868.40061196446",
+          "totalFish": "1685971.8000000005",
+          "sharkLevel": "6",
+          "s1": "77",
+          "s2": "0",
+          "fishRate": "29952.000000000065",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 220,
+          "fish": "15695.786740475269",
+          "totalFish": "1987987.799999991",
+          "sharkLevel": "6",
+          "s1": "79",
+          "s2": "0",
+          "fishRate": "30719.999999999927",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 230,
+          "fish": "138367.18541452326",
+          "totalFish": "2296877.399999987",
+          "sharkLevel": "6",
+          "s1": "80",
+          "s2": "0",
+          "fishRate": "31104.000000000153",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 240,
+          "fish": "22507.140351571114",
+          "totalFish": "2611181.399999973",
+          "sharkLevel": "6",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "31872.00000000003",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 250,
+          "fish": "94484.31438672883",
+          "totalFish": "2931014.999999989",
+          "sharkLevel": "6",
+          "s1": "83",
+          "s2": "0",
+          "fishRate": "32256.000000000004",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 260,
+          "fish": "146091.8458254014",
+          "totalFish": "3255264.599999994",
+          "sharkLevel": "6",
+          "s1": "84",
+          "s2": "0",
+          "fishRate": "32639.99999999992",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 270,
+          "fish": "174582.37040794076",
+          "totalFish": "3583661.399999989",
+          "sharkLevel": "6",
+          "s1": "85",
+          "s2": "0",
+          "fishRate": "33023.99999999982",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 280,
+          "fish": "176922.26744873295",
+          "totalFish": "3915898.199999975",
+          "sharkLevel": "6",
+          "s1": "86",
+          "s2": "0",
+          "fishRate": "33407.999999999745",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 290,
+          "fish": "149805.27419360547",
+          "totalFish": "4251667.799999973",
+          "sharkLevel": "6",
+          "s1": "87",
+          "s2": "0",
+          "fishRate": "33791.99999999994",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 300,
+          "fish": "89548.4216129663",
+          "totalFish": "4590586.199999977",
+          "sharkLevel": "6",
+          "s1": "88",
+          "s2": "0",
+          "fishRate": "34176.000000000015",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 310,
+          "fish": "431308.4216129654",
+          "totalFish": "4932346.19999994",
+          "sharkLevel": "6",
+          "s1": "88",
+          "s2": "0",
+          "fishRate": "34176.000000000015",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 320,
+          "fish": "337700.4437742623",
+          "totalFish": "5277830.9999999385",
+          "sharkLevel": "6",
+          "s1": "89",
+          "s2": "0",
+          "fishRate": "34559.99999999993",
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 320,
+        "fish": "337700.4437742623",
+        "totalFish": "5277830.9999999385",
+        "sharkLevel": "6",
+        "s1": "89",
+        "s2": "0",
+        "fishRate": "34559.99999999993",
+        "prestigeReady": false
+      }
+    },
+    {
+      "policy": "s1-stop120-s2once",
+      "stopS1At": 120,
+      "first": {
+        "level5": 92.8,
+        "level6": 128.2,
+        "level7": 170.2,
+        "s2": 188.2,
+        "prestigeReady": null
+      },
+      "actions": {
+        "levelBuys": 9,
+        "s1Buys": 61,
+        "s2Buys": 1
+      },
+      "events": [
+        {
+          "at": 92.8,
+          "type": "level5"
+        },
+        {
+          "at": 128.2,
+          "type": "level6"
+        },
+        {
+          "at": 170.2,
+          "type": "level7"
+        },
+        {
+          "at": 188.2,
+          "type": "first-s2",
+          "before": "1000487.1965044151",
+          "level": "7",
+          "price": "1000000",
+          "after": "487.1965044151293"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 0.1,
+          "fish": "0",
+          "totalFish": "1.928654933106571e-17",
+          "sharkLevel": "1",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "1.9286549331065737e-16",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 10,
+          "fish": "38.6",
+          "totalFish": "48.59999999999996",
+          "sharkLevel": "2",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "8.000000000000004",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "55.399999999999764",
+          "totalFish": "165.39999999999986",
+          "sharkLevel": "3",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "23.999999999999993",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "63.83899999999862",
+          "totalFish": "945.3999999999993",
+          "sharkLevel": "3",
+          "s1": "6",
+          "s2": "0",
+          "fishRate": "167.9999999999995",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "65.2270136427762",
+          "totalFish": "3770.1999999999957",
+          "sharkLevel": "3",
+          "s1": "16",
+          "s2": "0",
+          "fishRate": "408.0000000000009",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "659.4975674476092",
+          "totalFish": "8723.799999999987",
+          "sharkLevel": "3",
+          "s1": "23",
+          "s2": "0",
+          "fishRate": "575.9999999999991",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "1708.6455801121372",
+          "totalFish": "25043.79999999995",
+          "sharkLevel": "4",
+          "s1": "33",
+          "s2": "0",
+          "fishRate": "2175.9999999999964",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "4039.344431823922",
+          "totalFish": "49408.59999999993",
+          "sharkLevel": "4",
+          "s1": "40",
+          "s2": "0",
+          "fishRate": "2624.0000000000045",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "4497.716314896712",
+          "totalFish": "77498.19999999984",
+          "sharkLevel": "4",
+          "s1": "45",
+          "s2": "0",
+          "fishRate": "2943.999999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "1338.0428366401845",
+          "totalFish": "108166.9999999995",
+          "sharkLevel": "4",
+          "s1": "49",
+          "s2": "0",
+          "fishRate": "3199.999999999999",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "10673.77481712494",
+          "totalFish": "177030.9999999995",
+          "sharkLevel": "5",
+          "s1": "53",
+          "s2": "0",
+          "fishRate": "8639.99999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "5795.2813707275245",
+          "totalFish": "267542.9999999995",
+          "sharkLevel": "5",
+          "s1": "58",
+          "s2": "0",
+          "fishRate": "9439.999999999947",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "19271.196504438576",
+          "totalFish": "364310.9999999995",
+          "sharkLevel": "5",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "9920.000000000065",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 130,
+          "fish": "43469.596504438574",
+          "totalFish": "488509.39999999927",
+          "sharkLevel": "6",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "23807.999999999814",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 140,
+          "fish": "281549.59650443733",
+          "totalFish": "726589.3999999932",
+          "sharkLevel": "6",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "23807.999999999814",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 150,
+          "fish": "519629.59650443617",
+          "totalFish": "964669.3999999862",
+          "sharkLevel": "6",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "23807.999999999814",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 160,
+          "fish": "757709.5965044292",
+          "totalFish": "1202749.3999999866",
+          "sharkLevel": "6",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "23807.999999999814",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 170,
+          "fish": "995789.5965044223",
+          "totalFish": "1440829.3999999913",
+          "sharkLevel": "6",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "23807.999999999814",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 180,
+          "fish": "544960.796504419",
+          "totalFish": "1990000.5999999868",
+          "sharkLevel": "7",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "55551.99999999978",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 190,
+          "fish": "1708971.5965043867",
+          "totalFish": "4154011.399999969",
+          "sharkLevel": "7",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "949157.9999999843",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 200,
+          "fish": "3966669.196504228",
+          "totalFish": "16411708.999999821",
+          "sharkLevel": "8",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "3254255.9999999614",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 210,
+          "fish": "36509229.19650389",
+          "totalFish": "48954268.99999942",
+          "sharkLevel": "8",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "3254255.9999999614",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 220,
+          "fish": "69051789.1965033",
+          "totalFish": "81496828.99999882",
+          "sharkLevel": "8",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "3254255.9999999614",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 230,
+          "fish": "4685892.396502711",
+          "totalFish": "117130932.19999821",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 240,
+          "fish": "114517032.39650221",
+          "totalFish": "226962072.1999986",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 250,
+          "fish": "224348172.39650255",
+          "totalFish": "336793212.1999973",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 260,
+          "fish": "334179312.39650136",
+          "totalFish": "446624352.1999949",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 270,
+          "fish": "444010452.396499",
+          "totalFish": "556455492.1999925",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 280,
+          "fish": "553841592.3964967",
+          "totalFish": "666286632.1999902",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 290,
+          "fish": "663672732.3964943",
+          "totalFish": "776117772.1999878",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 300,
+          "fish": "773503872.3964919",
+          "totalFish": "885948912.1999854",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 310,
+          "fish": "883335012.3964895",
+          "totalFish": "995780052.199983",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 320,
+          "fish": "993166152.3964871",
+          "totalFish": "1105611192.199984",
+          "sharkLevel": "9",
+          "s1": "61",
+          "s2": "1",
+          "fishRate": "10983113.999999966",
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 320,
+        "fish": "993166152.3964871",
+        "totalFish": "1105611192.199984",
+        "sharkLevel": "9",
+        "s1": "61",
+        "s2": "1",
+        "fishRate": "10983113.999999966",
+        "prestigeReady": false
+      }
+    },
+    {
+      "policy": "s1-stop240-s2once",
+      "stopS1At": 240,
+      "first": {
+        "level5": 92.8,
+        "level6": 192,
+        "level7": 270.7,
+        "s2": 284.2,
+        "prestigeReady": null
+      },
+      "actions": {
+        "levelBuys": 9,
+        "s1Buys": 82,
+        "s2Buys": 1
+      },
+      "events": [
+        {
+          "at": 92.8,
+          "type": "level5"
+        },
+        {
+          "at": 192,
+          "type": "level6"
+        },
+        {
+          "at": 270.7,
+          "type": "level7"
+        },
+        {
+          "at": 284.2,
+          "type": "first-s2",
+          "before": "1004945.5403515727",
+          "level": "7",
+          "price": "1000000",
+          "after": "4945.540351572679"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 0.1,
+          "fish": "0",
+          "totalFish": "1.928654933106571e-17",
+          "sharkLevel": "1",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "1.9286549331065737e-16",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 10,
+          "fish": "38.6",
+          "totalFish": "48.59999999999996",
+          "sharkLevel": "2",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "8.000000000000004",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 20,
+          "fish": "55.399999999999764",
+          "totalFish": "165.39999999999986",
+          "sharkLevel": "3",
+          "s1": "0",
+          "s2": "0",
+          "fishRate": "23.999999999999993",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 30,
+          "fish": "63.83899999999862",
+          "totalFish": "945.3999999999993",
+          "sharkLevel": "3",
+          "s1": "6",
+          "s2": "0",
+          "fishRate": "167.9999999999995",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 40,
+          "fish": "65.2270136427762",
+          "totalFish": "3770.1999999999957",
+          "sharkLevel": "3",
+          "s1": "16",
+          "s2": "0",
+          "fishRate": "408.0000000000009",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 50,
+          "fish": "659.4975674476092",
+          "totalFish": "8723.799999999987",
+          "sharkLevel": "3",
+          "s1": "23",
+          "s2": "0",
+          "fishRate": "575.9999999999991",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 60,
+          "fish": "1708.6455801121372",
+          "totalFish": "25043.79999999995",
+          "sharkLevel": "4",
+          "s1": "33",
+          "s2": "0",
+          "fishRate": "2175.9999999999964",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 70,
+          "fish": "4039.344431823922",
+          "totalFish": "49408.59999999993",
+          "sharkLevel": "4",
+          "s1": "40",
+          "s2": "0",
+          "fishRate": "2624.0000000000045",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 80,
+          "fish": "4497.716314896712",
+          "totalFish": "77498.19999999984",
+          "sharkLevel": "4",
+          "s1": "45",
+          "s2": "0",
+          "fishRate": "2943.999999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 90,
+          "fish": "1338.0428366401845",
+          "totalFish": "108166.9999999995",
+          "sharkLevel": "4",
+          "s1": "49",
+          "s2": "0",
+          "fishRate": "3199.999999999999",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 100,
+          "fish": "10673.77481712494",
+          "totalFish": "177030.9999999995",
+          "sharkLevel": "5",
+          "s1": "53",
+          "s2": "0",
+          "fishRate": "8639.99999999998",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 110,
+          "fish": "5795.2813707275245",
+          "totalFish": "267542.9999999995",
+          "sharkLevel": "5",
+          "s1": "58",
+          "s2": "0",
+          "fishRate": "9439.999999999947",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 120,
+          "fish": "19271.196504438576",
+          "totalFish": "364310.9999999995",
+          "sharkLevel": "5",
+          "s1": "61",
+          "s2": "0",
+          "fishRate": "9920.000000000065",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 130,
+          "fish": "9897.431547408107",
+          "totalFish": "465798.9999999995",
+          "sharkLevel": "5",
+          "s1": "64",
+          "s2": "0",
+          "fishRate": "10399.999999999965",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 140,
+          "fish": "21657.20217236362",
+          "totalFish": "571174.9999999995",
+          "sharkLevel": "5",
+          "s1": "66",
+          "s2": "0",
+          "fishRate": "10719.999999999953",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 150,
+          "fish": "16925.564628559307",
+          "totalFish": "679718.9999999995",
+          "sharkLevel": "5",
+          "s1": "68",
+          "s2": "0",
+          "fishRate": "11039.999999999969",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 160,
+          "fish": "62953.22109141562",
+          "totalFish": "791014.9999999995",
+          "sharkLevel": "5",
+          "s1": "69",
+          "s2": "0",
+          "fishRate": "11200.000000000055",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 170,
+          "fish": "26007.34752061254",
+          "totalFish": "904838.9999999995",
+          "sharkLevel": "5",
+          "s1": "71",
+          "s2": "0",
+          "fishRate": "11519.999999999902",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 180,
+          "fish": "55087.182272673315",
+          "totalFish": "1020790.9999999995",
+          "sharkLevel": "5",
+          "s1": "72",
+          "s2": "0",
+          "fishRate": "11680.000000000005",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 190,
+          "fish": "77367.80049994132",
+          "totalFish": "1138630.9999999995",
+          "sharkLevel": "5",
+          "s1": "73",
+          "s2": "0",
+          "fishRate": "11840.000000000106",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 200,
+          "fish": "9400.028604930043",
+          "totalFish": "1391405.4000000027",
+          "sharkLevel": "6",
+          "s1": "75",
+          "s2": "0",
+          "fishRate": "29183.99999999992",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 210,
+          "fish": "36868.40061196446",
+          "totalFish": "1685971.8000000005",
+          "sharkLevel": "6",
+          "s1": "77",
+          "s2": "0",
+          "fishRate": "29952.000000000065",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 220,
+          "fish": "15695.786740475269",
+          "totalFish": "1987987.799999991",
+          "sharkLevel": "6",
+          "s1": "79",
+          "s2": "0",
+          "fishRate": "30719.999999999927",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 230,
+          "fish": "138367.18541452326",
+          "totalFish": "2296877.399999987",
+          "sharkLevel": "6",
+          "s1": "80",
+          "s2": "0",
+          "fishRate": "31104.000000000153",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 240,
+          "fish": "22507.140351571114",
+          "totalFish": "2611181.399999973",
+          "sharkLevel": "6",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "31872.00000000003",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 250,
+          "fish": "341227.14035157184",
+          "totalFish": "2929901.3999999915",
+          "sharkLevel": "6",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "31872.00000000003",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 260,
+          "fish": "659947.1403515706",
+          "totalFish": "3248621.40000001",
+          "sharkLevel": "6",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "31872.00000000003",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 270,
+          "fish": "978667.1403515659",
+          "totalFish": "3567341.400000029",
+          "sharkLevel": "6",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "31872.00000000003",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 280,
+          "fish": "692599.9403515707",
+          "totalFish": "4281274.2000000505",
+          "sharkLevel": "7",
+          "s1": "82",
+          "s2": "0",
+          "fishRate": "74368.00000000067",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 290,
+          "fish": "7374698.140351587",
+          "totalFish": "11963372.40000008",
+          "sharkLevel": "7",
+          "s1": "82",
+          "s2": "1",
+          "fishRate": "1270647.0000000033",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 300,
+          "fish": "34459438.44035149",
+          "totalFish": "49048112.69999999",
+          "sharkLevel": "8",
+          "s1": "82",
+          "s2": "1",
+          "fishRate": "4356503.999999987",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 310,
+          "fish": "78024478.44035153",
+          "totalFish": "92613152.70000027",
+          "sharkLevel": "8",
+          "s1": "82",
+          "s2": "1",
+          "fishRate": "4356503.999999987",
+          "prestigeReady": false
+        },
+        {
+          "seconds": 320,
+          "fish": "72288333.74035153",
+          "totalFish": "186877008.00000027",
+          "sharkLevel": "9",
+          "s1": "82",
+          "s2": "1",
+          "fishRate": "14703200.999999937",
+          "prestigeReady": false
+        }
+      ],
+      "final": {
+        "seconds": 320,
+        "fish": "72288333.74035153",
+        "totalFish": "186877008.00000027",
+        "sharkLevel": "9",
+        "s1": "82",
+        "s2": "1",
+        "fishRate": "14703200.999999937",
+        "prestigeReady": false
+      }
+    }
+  ]
+}
