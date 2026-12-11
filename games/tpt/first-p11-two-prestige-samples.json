@@ -1,0 +1,704 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_sha256": {
+    "game": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
+    "layers": "4dcf86048b79881113ff3ccef01d14c2a34876d10a19eb57a669b5ebd8445f04",
+    "utils": "b445cf9285d6f236cccadbaf2970c0343f57f6358c728af6bf5ee8b1100e6cb1",
+    "mod": "f8201f134dbba44c2c67987c355f6d6813ae527cc6daa366b85a0aa43e003824",
+    "sc": "2bcc9f0dffe5c1dbebda90446ee39e36ac1e444032b83d6debe37baba573b44f",
+    "decimal": "91c8461ee0fb286545c9ba3c3b884eb471f85ce827c8a7c63fa01a07b0bb4f99"
+  },
+  "scope": "source-native initial 10 Points -> p first Prestige -> p11 original buyUpg -> source getPointGen -> second Prestige; 0.5s experimental scheduler",
+  "start_state_provenance": "source modInfo.initialStartPoints, restricted source p startData and controlled empty early bonuses",
+  "source_functions": [
+    "getStartPoints",
+    "getResetGain",
+    "canReset",
+    "doReset",
+    "rowReset",
+    "buyUpg",
+    "canAffordUpgrade",
+    "canAffordPurchase",
+    "canGenPoints",
+    "getPointGen",
+    "p11.cost",
+    "h.costMult11",
+    "h.costExp11",
+    "p.startData"
+  ],
+  "mocks": [
+    "hasUpgrade membership/unlocked simplified",
+    "hasMilestone/hasAchievement/inChallenge false",
+    "updateMilestones/updateAchievements/completeChallenge/updateTemp no effects",
+    "other layers ununlocked and no side row",
+    "time scheduler fixed .5s and artificial purchase delay"
+  ],
+  "first_p11_cost": "1",
+  "original_start_points": "10",
+  "model_level": "M2",
+  "normal_browser_crosscheck": false,
+  "horizon_seconds": 25,
+  "dt_seconds": 0.5,
+  "policies": [
+    {
+      "policy": {
+        "name": "first0_buy0",
+        "firstAt": 0,
+        "buyDelay": 0
+      },
+      "first_prestige_seconds": 0,
+      "p11_buy_seconds": 0,
+      "second_prestige_seconds": 10,
+      "events": [
+        {
+          "at": 0,
+          "action": "firstPrestige",
+          "prestigePoints": "1"
+        },
+        {
+          "at": 0,
+          "action": "buyP11",
+          "pBefore": "1",
+          "pAfter": "0"
+        },
+        {
+          "at": 10,
+          "action": "secondPrestige",
+          "prestigePoints": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "at": 0,
+          "points": "0",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 2,
+          "points": "2",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 4,
+          "points": "4",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 6,
+          "points": "6",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 8,
+          "points": "8",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 10,
+          "points": "0",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 12,
+          "points": "2",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 14,
+          "points": "4",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 16,
+          "points": "6",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 18,
+          "points": "8",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 20,
+          "points": "10",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 22,
+          "points": "12",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 24,
+          "points": "14",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 25,
+          "points": "15",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        }
+      ],
+      "final": {
+        "points": "15",
+        "p": "1",
+        "p11": true,
+        "pointsPerSecond": "1"
+      }
+    },
+    {
+      "policy": {
+        "name": "first0_buy2",
+        "firstAt": 0,
+        "buyDelay": 2
+      },
+      "first_prestige_seconds": 0,
+      "p11_buy_seconds": 2,
+      "second_prestige_seconds": 12,
+      "events": [
+        {
+          "at": 0,
+          "action": "firstPrestige",
+          "prestigePoints": "1"
+        },
+        {
+          "at": 2,
+          "action": "buyP11",
+          "pBefore": "1",
+          "pAfter": "0"
+        },
+        {
+          "at": 12,
+          "action": "secondPrestige",
+          "prestigePoints": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "at": 0,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 2,
+          "points": "0",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 4,
+          "points": "2",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 6,
+          "points": "4",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 8,
+          "points": "6",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 10,
+          "points": "8",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 12,
+          "points": "0",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 14,
+          "points": "2",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 16,
+          "points": "4",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 18,
+          "points": "6",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 20,
+          "points": "8",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 22,
+          "points": "10",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 24,
+          "points": "12",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 25,
+          "points": "13",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        }
+      ],
+      "final": {
+        "points": "13",
+        "p": "1",
+        "p11": true,
+        "pointsPerSecond": "1"
+      }
+    },
+    {
+      "policy": {
+        "name": "first0_buy5",
+        "firstAt": 0,
+        "buyDelay": 5
+      },
+      "first_prestige_seconds": 0,
+      "p11_buy_seconds": 5,
+      "second_prestige_seconds": 15,
+      "events": [
+        {
+          "at": 0,
+          "action": "firstPrestige",
+          "prestigePoints": "1"
+        },
+        {
+          "at": 5,
+          "action": "buyP11",
+          "pBefore": "1",
+          "pAfter": "0"
+        },
+        {
+          "at": 15,
+          "action": "secondPrestige",
+          "prestigePoints": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "at": 0,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 2,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 4,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 6,
+          "points": "1",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 8,
+          "points": "3",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 10,
+          "points": "5",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 12,
+          "points": "7",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 14,
+          "points": "9",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 16,
+          "points": "1",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 18,
+          "points": "3",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 20,
+          "points": "5",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 22,
+          "points": "7",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 24,
+          "points": "9",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 25,
+          "points": "10",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        }
+      ],
+      "final": {
+        "points": "10",
+        "p": "1",
+        "p11": true,
+        "pointsPerSecond": "1"
+      }
+    },
+    {
+      "policy": {
+        "name": "first0_no_buy",
+        "firstAt": 0,
+        "buyDelay": null
+      },
+      "first_prestige_seconds": 0,
+      "p11_buy_seconds": null,
+      "second_prestige_seconds": null,
+      "events": [
+        {
+          "at": 0,
+          "action": "firstPrestige",
+          "prestigePoints": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "at": 0,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 2,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 4,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 6,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 8,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 10,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 12,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 14,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 16,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 18,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 20,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 22,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 24,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 25,
+          "points": "0",
+          "p": "1",
+          "p11": false,
+          "pointsPerSecond": "0"
+        }
+      ],
+      "final": {
+        "points": "0",
+        "p": "1",
+        "p11": false,
+        "pointsPerSecond": "0"
+      }
+    },
+    {
+      "policy": {
+        "name": "first5_buy0",
+        "firstAt": 5,
+        "buyDelay": 0
+      },
+      "first_prestige_seconds": 5,
+      "p11_buy_seconds": 5,
+      "second_prestige_seconds": 15,
+      "events": [
+        {
+          "at": 5,
+          "action": "firstPrestige",
+          "prestigePoints": "1"
+        },
+        {
+          "at": 5,
+          "action": "buyP11",
+          "pBefore": "1",
+          "pAfter": "0"
+        },
+        {
+          "at": 15,
+          "action": "secondPrestige",
+          "prestigePoints": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "at": 0,
+          "points": "10",
+          "p": "0",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 2,
+          "points": "10",
+          "p": "0",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 4,
+          "points": "10",
+          "p": "0",
+          "p11": false,
+          "pointsPerSecond": "0"
+        },
+        {
+          "at": 6,
+          "points": "1",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 8,
+          "points": "3",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 10,
+          "points": "5",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 12,
+          "points": "7",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 14,
+          "points": "9",
+          "p": "0",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 16,
+          "points": "1",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 18,
+          "points": "3",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 20,
+          "points": "5",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 22,
+          "points": "7",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 24,
+          "points": "9",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        },
+        {
+          "at": 25,
+          "points": "10",
+          "p": "1",
+          "p11": true,
+          "pointsPerSecond": "1"
+        }
+      ],
+      "final": {
+        "points": "10",
+        "p": "1",
+        "p11": true,
+        "pointsPerSecond": "1"
+      }
+    }
+  ]
+}
