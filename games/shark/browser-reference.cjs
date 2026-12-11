@@ -68,7 +68,7 @@ async function run(browser,hz,policy='s1-stop120-s2once'){
      let changed=false;
      if(player.fish.gte(SHARK.cost())){click('shark-button',()=>player.shark_level,'level');changed=true;}
      for(const id of ['s1','s2']){
-      if((id==='s1'?policy!=='no-s1'&&t<=120:player.shark_upg.s2.eq(0)) && canAffordSharkUpgrade(id)){
+      if((id==='s1'?policy!=='no-s1'&&(policy==='s1-forever'||t<=(policy==='s1-stop240-s2once'?240:120)):policy!=='s1-forever'&&player.shark_upg.s2.eq(0)) && canAffordSharkUpgrade(id)){
        // The DOM reflects the pre-calc tick. If a purchase changes visibility,
        // wait until next action rather than force hidden UI.
        const btn=document.getElementById('su-'+id+'-cost');
@@ -95,7 +95,7 @@ async function run(browser,hz,policy='s1-stop120-s2once'){
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
-  const reference=await run(browser,10), nativeCadence=await run(browser,30), noS1=await run(browser,10,'no-s1');
+  const reference=await run(browser,10), nativeCadence=await run(browser,30), noS1=await run(browser,10,'no-s1'), s1Forever=await run(browser,10,'s1-forever'), stop240=await run(browser,10,'s1-stop240-s2once');
   const mismatches=[];
   let maxRelativeFish=0,maxRelativeTotal=0,maxRelativeRate=0;
   const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
@@ -109,9 +109,9 @@ async function run(browser,hz,policy='s1-stop120-s2once'){
    maxRelativeRate=Math.max(maxRelativeRate,rel(a.fishRate,b.fishRate));
   }
   const comparison={mismatches,maxRelativeFish,maxRelativeTotal,maxRelativeRate,withinExistingTolerance:mismatches.length===0&&Math.max(maxRelativeFish,maxRelativeTotal,maxRelativeRate)<=1e-8};
-  const result={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',browserVersion:browser.version(),scope:'fresh official HTML and original loop, synthetic integer-ms clock and DOM click policy, 320s prefix',model_level:'M2',automatic_balance_ready:false,normal_play_verified:false,reference,nativeCadence,noS1,comparison};
+  const result={game_id:'shark',version_id:'7c4003568bc62e070cb35e612674efce9ee2ef90',browserVersion:browser.version(),scope:'fresh official HTML and original loop, synthetic integer-ms clock and DOM click policy, 320s prefix',model_level:'M2',automatic_balance_ready:false,normal_play_verified:false,reference,nativeCadence,noS1,s1Forever,stop240,comparison};
   fs.writeFileSync('shark-browser-reference-result.json',JSON.stringify(result,null,2)+'\n');
-  console.log('SHARK_BROWSER_REFERENCE_SUMMARY='+JSON.stringify({comparison,reference:{firstS2:reference.firstS2,firstLevel5:reference.firstLevel5,final:reference.final,actions:reference.actions},nativeCadence:{firstS2:nativeCadence.firstS2,firstLevel5:nativeCadence.firstLevel5,final:nativeCadence.final,actions:nativeCadence.actions},noS1:{firstS2:noS1.firstS2,firstLevel5:noS1.firstLevel5,final:noS1.final,actions:noS1.actions}}));
+  console.log('SHARK_BROWSER_REFERENCE_SUMMARY='+JSON.stringify({comparison,reference:{firstS2:reference.firstS2,firstLevel5:reference.firstLevel5,final:reference.final,actions:reference.actions},nativeCadence:{firstS2:nativeCadence.firstS2,firstLevel5:nativeCadence.firstLevel5,final:nativeCadence.final,actions:nativeCadence.actions},noS1:{firstS2:noS1.firstS2,firstLevel5:noS1.firstLevel5,final:noS1.final,actions:noS1.actions},s1Forever:{firstS2:s1Forever.firstS2,firstLevel5:s1Forever.firstLevel5,final:s1Forever.final,actions:s1Forever.actions},stop240:{firstS2:stop240.firstS2,firstLevel5:stop240.firstLevel5,final:stop240.final,actions:stop240.actions}}));
   assert.equal(comparison.withinExistingTolerance,true,'independent browser differs from pinned 10Hz source-VM fixture');
   assert.equal(reference.firstS2,188.2);
   assert.equal(nativeCadence.firstS2,188.2);
@@ -128,6 +128,29 @@ async function run(browser,hz,policy='s1-stop120-s2once'){
     for(const key of ['sharkLevel','s1','s2','s3','prestigeReady'])assert.equal(now.final[key],previous.final[key],id+' '+key);
     for(const key of ['fish','totalFish','fishRate'])assert.ok(rel(now.final[key],previous.final[key])<=1e-8,id+' '+key+' native source drift');
   }
+  const allVM=require('./first-s2-reserve-320s-10hz-samples.json').policies;
+  const supplementary=[];
+  for(const observed of [s1Forever,stop240]){
+    const expected=allVM.find(p=>p.policy===observed.policy);
+    assert.ok(expected,'source VM policy missing '+observed.policy);
+    assert.equal(expected.checkpoints.length,observed.checkpoints.length);
+    let maxFishRelative=0,maxTotalRelative=0,maxRateRelative=0;
+    for(let i=0;i<expected.checkpoints.length;i++){
+      const a=observed.checkpoints[i],b=expected.checkpoints[i];
+      assert.equal(a.seconds,b.seconds,observed.policy+' timestamp');
+      for(const k of ['sharkLevel','s1','s2','prestigeReady'])assert.equal(a[k],b[k],observed.policy+' '+k+' t'+a.seconds);
+      maxFishRelative=Math.max(maxFishRelative,rel(a.fish,b.fish));
+      maxTotalRelative=Math.max(maxTotalRelative,rel(a.totalFish,b.totalFish));
+      maxRateRelative=Math.max(maxRateRelative,rel(a.fishRate,b.fishRate));
+    }
+    assert.ok(Math.max(maxFishRelative,maxTotalRelative,maxRateRelative)<=1e-8,observed.policy+' VM crosscheck above tolerance');
+    const vmActions=expected.actions;
+    assert.equal(observed.actions.level,vmActions.levelBuys);
+    assert.equal(observed.actions.s1,vmActions.s1Buys);
+    assert.equal(observed.actions.s2,vmActions.s2Buys);
+    supplementary.push({policy:observed.policy,maxFishRelative,maxTotalRelative,maxRateRelative,firstS2:observed.firstS2,final:observed.final,actions:observed.actions});
+  }
+  console.log('SHARK_BROWSER_SUPPLEMENTARY_VM_CROSSCHECK='+JSON.stringify(supplementary));
   assert.equal(noS1.firstS2,null,'baseline must remain explicitly censored by 320s');
   assert.ok(reference.firstS2!==null && reference.firstS2<=320,'investment target not observed');
   console.log('SHARK_BROWSER_INDEPENDENT_REFERENCE_OK');
