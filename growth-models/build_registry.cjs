@@ -1,0 +1,146 @@
+'use strict';
+// Normalizes EXISTING evidence into a six-game policy/goal registry, not new gameplay.
+// Values never fabricated; all times retain the experiment scheduler and model scope.
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const data=p=>require(path.join(root,p));
+function finite(x){return typeof x==='number'&&Number.isFinite(x);}
+function time(seconds,unit='game_seconds'){return seconds===null?null:{value:seconds,unit};}
+function metric(value,unit,reason=null){
+ assert.ok(value===null||finite(value),'nonfinite metric');
+ return {metric_value:value,unit,not_applicable:false,missing_reason:value===null?(reason??'goal_not_observed'):null};
+}
+function policy(id,params,goal,event,horizon,extra={}){
+ assert.ok(finite(horizon)&&horizon>0);
+ const observed=event===null?null:event;
+ assert.ok(observed===null||finite(observed)&&observed>=0&&observed<=horizon);
+ return {policy_id:id,policy_params:params,goal_predicate:goal,
+  time_to_event:metric(observed,'game_seconds',observed===null?'not_reached_within_observed_policy_or_not_observed':null),
+  observation_horizon_seconds:horizon,...extra};
+}
+const dd1=data('games/dd/gold-fire-dragon-policy-samples.json');
+const dd2=data('games/dd/adult-dragon-savings-samples.json');
+const ce=data('games/ce/sensitivity.json');
+const shark=data('games/shark/simulation.json');
+const imr=data('games/imr/simulation.json');
+const ad=data('games/ad/sensitivity.json');
+const tptSim=require('../games/tpt/simulate.cjs');
+assert.equal(dd1.scenarios.length,8);assert.equal(dd2.scenarios.length,4);
+assert.equal(ce.outcomes.length,4);assert.equal(ad.rows.length,9);
+const models=[
+ {segment_id:'dd-gold-to-fire-1800s',game_id:'dd',version_id:dd1.source_reference,
+  source_artifacts:['games/dd/gold-fire-dragon-policy-samples.json','games/dd/gold-fire-dragon-policy-probe.cjs'],
+  source_sha256:dd1.source_sha256,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'native purchase/unlock/Decimal functions; source-anchored reduced production expressions',
+  omitted_systems:['full updateSmall modifiers','full updateLarge side effects','browser UI','automation','save/load','offline'],
+  scheduler:'150ms cache + 500ms accrual + one source manual click/s + explicit single/bulk purchase policy',
+  goal_event:'fire_tab_unlock',
+  policies:dd1.scenarios.map(s=>policy('miner-'+s.config.minerPolicy+'-fire1-'+String(s.config.fireUpgrades)+'-adult-'+String(s.config.adultDragon),s.config,
+   'game.unlocks>=2',s.first.fireTab,1800,{
+    milestones:{dragon_unlock:metric(s.first.dragon,'game_seconds'),fire_tab:metric(s.first.fireTab,'game_seconds'),
+     miner50:metric(s.first.miner50,'game_seconds'),adult_dragon:metric(s.first.adult,'game_seconds')},
+    final_state:{miners:s.final.miners,fire_upgrade_1:s.final.fireUpgrade1,gold:s.final.gold,fire:s.final.fire},
+    checkpoint_count:s.checkpoints.length
+   }))},
+ {segment_id:'dd-save-to-adult-14400s',game_id:'dd',version_id:dd2.source_reference,
+  source_artifacts:['games/dd/adult-dragon-savings-samples.json','games/dd/adult-dragon-savings-probe.cjs'],
+  source_sha256:dd2.source_sha256,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'native Miner/Fire1/Dragon purchase calls and source-anchored base rate expressions',
+  omitted_systems:['full game production multipliers','all other Fire upgrades','browser UI','automation','save/load','offline'],
+  scheduler:'150ms cache + 500ms accrual + one click/s; stop Miner buys on Fire unlock; buy adult Dragon if Gold>=2500000',
+  goal_event:'adult_dragon_stage_2',
+  policies:dd2.scenarios.map(s=>policy('miner-'+s.config.minerPolicy+'-fire1-'+String(s.config.fireUpgrades),s.config,
+    'game.dragonStage>=2',s.first.adult,14400,{
+     milestones:{dragon_unlock:metric(s.first.dragon,'game_seconds'),fire_tab:metric(s.first.fireTab,'game_seconds'),
+      adult_dragon:metric(s.first.adult,'game_seconds')},
+     final_state:{miners:s.final.miners,fire_upgrade_1:s.final.fireUpgrade1,fire_per_second:s.final.firePerSecond,gold:s.final.gold},
+     checkpoint_count:s.checkpoints.length}))},
+ {segment_id:'ce-cpu-first-150s',game_id:'ce',version_id:ce.version,
+  source_artifacts:['games/ce/sensitivity.json'],source_sha256:null,
+  evidence_level:'E2',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'pinned source process/cost experiment under four altered rate/cost assumptions',
+  omitted_systems:['whole game progression','player input timing','all late research','offline'],
+  scheduler:'fixed '+ce.dt_ms+'ms steps; experiment variants production×1/1.1 and CPU cost×1/0.9',
+  goal_event:'first_cpu_purchased',
+  policies:ce.outcomes.map(o=>policy('production-'+o.change.production+'-cpuCost-'+o.change.cpuCost,o.change,
+   'first_cpu_purchased_ms is present',o.events.first_cpu_purchased_ms/1000,ce.horizon_ms/1000,{
+    milestones:{cpu_affordable:metric(o.events.first_cpu_affordable_ms/1000,'game_seconds'),
+     base_upgrade_affordable:metric(o.events.first_base_upgrade_affordable_ms/1000,'game_seconds')},
+    input_variation:true,checkpoint_count:0}))},
+ {segment_id:'tpt-prestige-two-15s',game_id:'tpt',version_id:'1.3.1',
+  source_artifacts:['games/tpt/simulate.cjs'],source_sha256:null,
+  evidence_level:'E1',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'pinned Decimal arithmetic, simplified initial prestige and p11 formula; not full original reset engine',
+  omitted_systems:['original full doReset','rowReset','layerDataReset','full layer gain engine','save/load','normal play'],
+  scheduler:'step=0.05s; initial Points=10; points grow 1/s only after purchased p11; delayed policy waits 5s',
+  goal_event:'second_prestige',
+  policies:['immediate','delayed','idle'].map(name=>{
+    const s=tptSim({strategy:name,horizon:15,dt:0.05});
+    const events=s.events.filter(e=>e.event==='prestige');
+    return policy(name,{strategy:name},'second prestige event',events[1]?.t??null,15,{
+      milestones:{first_prestige:metric(events[0]?.t??null,'game_seconds'),second_prestige:metric(events[1]?.t??null,'game_seconds')},
+      first_p11:metric(s.events.find(e=>e.event==='p11')?.t??null,'game_seconds'),
+      final_state:s.samples[s.samples.length-1],checkpoint_count:s.samples.length
+    });
+  })},
+ {segment_id:'shark-early-level-24s',game_id:'shark',version_id:shark.version_id,
+  source_artifacts:['games/shark/simulation.json'],source_sha256:null,
+  evidence_level:'E2',model_level:'M2',start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
+  original_execution_scope:shark.mode+' source VM and constrained automation-free purchase decisions',
+  omitted_systems:['full prestige','Core','later systems','actual user reaction time','offline'],
+  scheduler:'30 ticks/s, 24s; idle vs buy levels each tick vs buy s1 after levels',
+  goal_event:'shark_level_3',
+  policies:shark.strategies.map(s=>policy(s.strategy,{strategy:s.strategy},
+   'first shark-level 3 purchase',s.events.find(e=>e.kind==='shark-level'&&e.level==='3')?.seconds??null,24,{
+    milestones:{first_shark_level:metric(s.events.find(e=>e.kind==='shark-level')?.seconds??null,'game_seconds'),
+      first_s1:metric(s.events.find(e=>e.kind==='s1')?.seconds??null,'game_seconds')},
+    final_state:s.points[s.points.length-1],checkpoint_count:s.points.length
+   }))},
+ {segment_id:'imr-first-rank-60s',game_id:'imr',version_id:imr.version_id,
+  source_artifacts:['games/imr/simulation.json'],source_sha256:null,
+  evidence_level:'E2',model_level:'M2',start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
+  original_execution_scope:imr.mode+' source VM, early Rank and Muscler decisions only',
+  omitted_systems:['later Mass tiers','scaling chains','prestige loops','offline'],
+  scheduler:'20 ticks/s, 60s; idle or first rank and three Muscler buys',
+  goal_event:'first_rank',
+  policies:imr.strategies.map(s=>policy(s.strategy,{strategy:s.strategy},
+   'first original rank transition',s.events.find(e=>e.kind==='rank')?.seconds??null,60,{
+    milestones:{first_muscler:metric(s.events.find(e=>e.kind==='muscler')?.seconds??null,'game_seconds')},
+    final_state:s.points[s.points.length-1],checkpoint_count:s.points.length
+   }))},
+ {segment_id:'ad-second-dimension-300s',game_id:'ad',version_id:'unresolved_in_sensitivity_snapshot',
+  source_artifacts:['games/ad/sensitivity.json'],source_sha256:null,
+  evidence_level:'E1',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
+  original_execution_scope:'reduced two-tier dimension simulator; original complete engine not run',
+  omitted_systems:['all higher dimensions','Galaxy/Infinity','other upgrades','save/load','full automation'],
+  scheduler:'33ms model steps for 300s; second-tier prioritized; nine cost/production param combinations',
+  goal_event:'first_second_tier_purchase',
+  policies:ad.rows.map(r=>policy('cost-'+r.costFactor+'-production-'+r.productionFactor,
+   {costFactor:r.costFactor,productionFactor:r.productionFactor},
+   'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
+    final_state:r.final,checkpoint_count:0,input_variation:true}))}
+];
+assert.equal(models.length,7);
+const policies=models.reduce((n,s)=>n+s.policies.length,0);
+assert.equal(policies,8+4+4+3+3+2+9);
+for(const m of models){
+ assert.ok(m.policies.length>=2);
+ assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));
+ assert.ok(m.omitted_systems.length>0&&!m.independent_reference_crosscheck);
+ for(const p of m.policies){
+  if(p.time_to_event.metric_value===null)assert.equal(typeof p.time_to_event.missing_reason,'string');
+  if(p.time_to_event.metric_value!==null)assert.ok(p.time_to_event.metric_value<=p.observation_horizon_seconds);
+ }
+}
+const output={schema_version:'1.0.0',scope:'legacy partial experiment metadata and measurement normalization; NOT fresh source game execution',
+ model_assertions:{normal_play_verified:0,independent_reference_crosschecked:0,automatic_balance_ready:0},
+ counts:{game_ids:new Set(models.map(m=>m.game_id)).size,segments:models.length,policy_variants:policies,
+  observed_goals:models.reduce((n,m)=>n+m.policies.filter(p=>p.time_to_event.metric_value!==null).length,0)},
+ segments:models};
+if(process.argv.includes('--check')){
+ assert.deepEqual(output,require('./segment-registry.json'),'source-backed growth segment registry changed');
+ console.log(JSON.stringify({verified:'partial_source_policy_evidence_only',...output.counts}));
+}else console.log(JSON.stringify(output));
