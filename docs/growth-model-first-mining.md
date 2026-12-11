@@ -79,7 +79,7 @@
 | `evidence_level`, `model_level`, `limitations` | 증거/모델 상태와 검증되지 않은 보정·조건 |
 | `metrics`, `design_implications` | 공식 정의를 따른 계산 결과와 *근거 제한* 설계 해석 |
 
-실제 샘플을 만들 때 [구간 작업기록 양식](growth-models/SEGMENT-TEMPLATE.md)을 복사한다. 임의 상태로 시작했다면 `start_state_provenance: injected`를 반드시 적고 **정상 플레이 도달 시간**이라는 명칭을 사용하지 않는다.
+실제 샘플을 만들 때 [구간 작업기록 양식](../growth-models/SEGMENT-TEMPLATE.md)을 복사한다. 임의 상태로 시작했다면 `start_state_provenance: injected`를 반드시 적고 **정상 플레이 도달 시간**이라는 명칭을 사용하지 않는다.
 
 ### 6단계 실무 수행
 
