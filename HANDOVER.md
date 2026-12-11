@@ -205,3 +205,8 @@ python -m unittest discover -s tests -v
 
 - [원본 initialStartPoints→첫 doReset→p11 비용·실제 buyUpg→getPointGen→둘째 P](reports/tpt-p11-two-prestige-cycle-20261211.md) · [고정 JSON](games/tpt/first-p11-two-prestige-samples.json) · [코드](games/tpt/first-p11-two-prestige-probe.cjs). 시작 Points10, 첫 P1, p11 비용1 P, 구매 뒤 Points/s1. 25초×5정책: 즉시 구매 둘째 P10초, 2/5초 늦으면 12/15초, 미구매 관측 내 미도달. `--check`를 고정 원본 TPT CI에서 재생.
 - 첫 원본 **연속 생산·구매·리셋 구간**이지만 전체 브라우저 `updateTemp`/업적·저장/정상 플레이 참조를 아직 검증하지 않아 M2. 다음: 실제 브라우저 tick·p11 UI 해금/업그레이드 비용 자동 temp 반영·리셋 후 총 Point 생산량을 원본 참조로 대조.
+
+## IMR 초기 90초 Rank 이후 Muscler 정책 5개 (2026-12-11)
+
+- [원본 VM 성장 경로](reports/imr-rank-muscler-90s-20261211.md) · [고정 JSON](games/imr/rank-muscler-investment-90s-samples.json) · `node games/imr/rank-muscler-investment-90s-probe.cjs --check`. 5개 정책에서 Rank-only 대비 Muscler1회 25.10초, 3회 38.45초 Mass 잔액 역전. 현재 최초 Rank/Muscler(최대3)까지만 확인했다.
+- 다음: 원본 Rank2/3, 각 Rank 요구 Mass 및 reset 효과, 건물 자동화와 장기 Mass 스케일링을 원본 정상 해금 경로로 연결해 M3 후보 상태/목표를 검토. 숫자 부풀리기·가상 20FPS를 실제 플레이로 오해 금지.
