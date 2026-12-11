@@ -54,7 +54,8 @@ function experiment(){
    miners:new D(sourceInitial.miners),minerCost:new D(20),
    fireUpgrade1Bought:new D(sourceInitial.fireUpgrade1),
    platinumUpgradesBought:Array(12).fill(0),magicUpgradesBought:Array(20).fill(false),
-   darkMagicUpgradesBought:Array(20).fill(false),holyTetrahedronUpgradesBought:Array(16).fill(false),
+   darkMagicUpgradesBought:Array(20).fill(false),voidMagicUpgradesBought:Array(20).fill(false),
+   holyTetrahedronUpgradesBought:Array(16).fill(false),
    challengesActive:false,selectedChallenges:[],inHell:false,
    dragonStage:2,unlocks:2,dragonTimeSpent:new D(0),dragonTimeCooldown:0,
    dragonTimeEffect:new D(1),dragonFood:new D(0),dragonFeedCost:new D(10000)};
