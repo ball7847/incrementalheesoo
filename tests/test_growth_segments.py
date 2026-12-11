@@ -23,9 +23,9 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         source = self.registry
         self.assertEqual({s["game_id"] for s in source["segments"]},
                          {"ce", "tpt", "dd", "shark", "imr", "ad"})
-        self.assertEqual(source["counts"]["segments"], 11)
-        self.assertEqual(source["counts"]["policy_variants"], 60)
-        self.assertEqual(source["counts"]["observed_goals"], 46)
+        self.assertEqual(source["counts"]["segments"], 12)
+        self.assertEqual(source["counts"]["policy_variants"], 65)
+        self.assertEqual(source["counts"]["observed_goals"], 48)
         self.assertEqual(source["model_assertions"]["normal_play_verified"], 0)
         self.assertEqual(source["model_assertions"]["automatic_balance_ready"], 0)
         for segment in source["segments"]:
@@ -82,10 +82,23 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
             self.assertIsNone(p["milestones"]["dragon_stage3"]["metric_value"])
             self.assertEqual(p["final_state"]["dragonStage"], 2)
 
+    def test_ce_cpu_and_base_paired_goal_and_incomplete_policies(self):
+        segment = next(s for s in self.registry["segments"] if s["segment_id"] == "ce-cpu-base-reserve-240s")
+        self.assertEqual(segment["start_state_provenance"], "game_initialization")
+        self.assertEqual(segment["model_level"], "M2")
+        self.assertFalse(segment["independent_reference_crosscheck"])
+        rows = {p["policy_id"]: p for p in segment["policies"]}
+        self.assertEqual(len(rows), 5)
+        self.assertEqual(rows["cpu-first"]["time_to_event"]["metric_value"], 136.983)
+        self.assertEqual(rows["base-first"]["time_to_event"]["metric_value"], 144.111)
+        for name in ("cpu-only", "base-only", "no-buy"):
+            self.assertIsNone(rows[name]["time_to_event"]["metric_value"])
+            self.assertIsNotNone(rows[name]["time_to_event"]["missing_reason"])
+
     def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
         self.assertEqual(growth_compare.build(self.registry), self.comparisons)
         self.assertEqual(self.comparisons["summary"], {
-            "within_segment_pairs": 25, "both_reached": 19, "unreached_pair_count": 6})
+            "within_segment_pairs": 29, "both_reached": 20, "unreached_pair_count": 9})
         self.assertFalse(self.comparisons["automatic_balance_ready"])
         self.assertFalse(self.comparisons["normal_play_verified"])
         for x in self.comparisons["comparisons"]:
@@ -114,6 +127,8 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         self.assertEqual(by_id["dd-fire1off-fire5-short-target-tradeoff"]["delta_seconds"], -31)
         self.assertEqual(by_id["dd-fire1on-fire5-short-target-gain"]["delta_seconds"], 9)
         self.assertIsNone(by_id["dd-fire1on-no-investment-unreached"]["delta_seconds"])
+        self.assertEqual(by_id["ce-cpu-first-versus-base-saving-both-bought"]["delta_seconds"], 7.128)
+        self.assertIsNone(by_id["ce-no-buy-missing-both"]["delta_seconds"])
 
 
 if __name__ == "__main__":
