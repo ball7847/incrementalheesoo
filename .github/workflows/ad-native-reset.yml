@@ -1,0 +1,31 @@
+name: AD original Boost and Galaxy request-reset audit
+on:
+  pull_request:
+    paths:
+      - 'games/ad/boost-galaxy-native-reset*'
+      - '.github/workflows/ad-native-reset.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'games/ad/boost-galaxy-native-reset*'
+      - '.github/workflows/ad-native-reset.yml'
+  workflow_dispatch:
+jobs:
+  native-request-reset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Obtain version-pinned original source and dependencies outside repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../work/ad-pin ../work/ad-deps
+          curl -fsSL https://codeload.github.com/IvarK/AntimatterDimensionsSourceCode/tar.gz/0b70035ab849f3d79c3a873e94171c62b3d08cf5 -o ../work/ad-pin.tar.gz
+          tar -xzf ../work/ad-pin.tar.gz --strip-components=1 -C ../work/ad-pin
+          npm install --cache ../work/ad-npm-cache --prefix ../work/ad-deps --no-audit --no-fund acorn@8.15.0 break_infinity.js@2.0.0
+      - name: Original native reset request gate and side effect audit
+        run: NODE_PATH=../work/ad-deps/node_modules node games/ad/boost-galaxy-native-reset.cjs ../work/ad-pin --check
