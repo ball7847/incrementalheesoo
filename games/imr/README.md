@@ -20,3 +20,7 @@
 저장소 루트에서 `node games/imr/analyze.cjs`를 실행해 스냅샷, 대조 수식, 궤적을 다시 확인할 수 있다. `--write`는 관측 기준에 맞는 JSON을 다시 생성한다. 기본 캐시는 인접한 `../work`다. 캐시가 없으면 `python tools/fetch_evidence.py imr`로 기준 해시와 일치하는 배포 파일을 다시 확보할 수 있다.
 
 동적 콘텐츠 등록, 레지스트리 중복 제거, UI와의 전수 대조, Infinity 이후 효과 순서, 오프라인 설정의 저장 및 재개 실제 동작, 장기 성장과 다중 변수 민감도는 검증을 이어갈 범위다.
+
+## Rank→Muscler 90초 원본 VM 정책과 Mass 잔액 역전 (2026-12-11)
+
+[원본 20fps 90초×5정책 실험](../../reports/imr-rank-muscler-90s-20261211.md) · [결과 고정 JSON](rank-muscler-investment-90s-samples.json) · `node games/imr/rank-muscler-investment-90s-probe.cjs --check`. 첫 Rank5.05초, 첫 Muscler15.05초, Lv.3 30.10초; Rank-only 대비 1회 투자 잔액 역전25.10초, 3회 투자 역전38.45초. 가상 매 틱 구매·전체 루프 미포함(M2).
