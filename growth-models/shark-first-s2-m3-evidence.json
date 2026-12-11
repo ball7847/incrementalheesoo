@@ -1,0 +1,61 @@
+{
+  "segment_id": "shark-fresh-start-to-first-s2-320s",
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "status": "SCOPED_SOURCE_REFERENCE_VERIFIED",
+  "evidence_level": "E4",
+  "model_level": "M3",
+  "source_start": "fresh official game initialization",
+  "reference": "original official HTML/Chromium loop and native DOM click compared to pinned original source VM",
+  "source_artifacts": [
+    "games/shark/browser-reference.cjs",
+    "games/shark/browser-s2-policy-summary.json",
+    "games/shark/first-s2-reserve-320s-10hz-samples.json",
+    "sources/deployment-evidence.json"
+  ],
+  "file_count_source_sha256_checked": 56,
+  "policy_scenario": "s1-stop120-s2once",
+  "baseline_policy": "no-s1",
+  "scheduler": "synthetic integer-ms 10Hz active actions + native 30Hz original cadence comparator",
+  "source_reference_checkpoints": 33,
+  "source_vm_max_relative_error": 4.350209075490169e-14,
+  "tolerance": 1e-8,
+  "time_basis": "synthetic_game_seconds",
+  "horizon_seconds": 320,
+  "goal_event": "first valid native s2 purchase",
+  "goal_event_at_seconds": 188.2,
+  "baseline_goal_event_at_seconds": null,
+  "baseline_goal_missing_reason": "not_observed_within_320_game_seconds",
+  "first_level5_seconds": 92.8,
+  "baseline_first_level5_seconds": 215.7,
+  "invested_actions": {
+    "level": 9,
+    "s1": 61,
+    "s2": 1,
+    "s3": 0
+  },
+  "baseline_actions": {
+    "level": 5,
+    "s1": 0,
+    "s2": 0,
+    "s3": 0
+  },
+  "comparison_at_320s": {
+    "invest_fish": "993166152.3964871",
+    "baseline_fish": "16692.199999999695",
+    "fish_balance_ratio": 59498.8169562134,
+    "invest_fish_per_second": "10983113.999999968",
+    "baseline_fish_per_second": "159.99999999999991",
+    "fish_rate_ratio": 68644.46249999983
+  },
+  "normal_source_path_verified": true,
+  "human_real_time_play_verified": false,
+  "offline_verified": false,
+  "save_restore_verified": false,
+  "scope_includes_prestige_reset": false,
+  "all_policy_optimality_verified": false,
+  "all_game_play_verified": false,
+  "automatic_balance_ready": false,
+  "numeric_simulation_ready_for_user_game": false,
+  "limitations": "M3 applies only to the original first-s2 goal under scripted 10Hz actions from fresh start; not actual human time, full Prestige cycles, save/offline or all policies."
+}

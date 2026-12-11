@@ -6,6 +6,8 @@ on:
       - '.github/workflows/shark-browser-reference.yml'
       - 'sources/deployment-evidence.json'
       - 'games/shark/first-s2-reserve-320s-10hz-samples.json'
+      - 'growth-models/certify_shark_first_s2.cjs'
+      - 'growth-models/shark-first-s2-m3-evidence.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,9 +41,12 @@ jobs:
             sleep 1
           done
           node games/shark/browser-reference.cjs "$RUNNER_TEMP/shark" http://127.0.0.1:8765/
+          node growth-models/certify_shark_first_s2.cjs --require-live --live=shark-browser-reference-result.json --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: shark-browser-reference
-          path: shark-browser-reference-result.json
+          path: |
+            shark-browser-reference-result.json
+            growth-models/shark-first-s2-m3-evidence.json
           if-no-files-found: warn
