@@ -94,6 +94,26 @@ async function attempt(browser,policy){
   const output={game_id:'tpt',version_id:'1.3.1',source_commit:sha,source_files_sha_checked:manifest.length,
    time_basis:'synthetic 50ms source game loop in Chromium',actions:'original doReset and buyUpg calls; not UI clicks',
    horizonSeconds:25,model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,results};
+  const fixture=require('./first-p11-browser-summary.json');
+  assert.equal(fixture.source_commit,sha);
+  assert.equal(fixture.source_matches_live,13);
+  assert.equal(fixture.source_live_mismatch.length,1);
+  assert.equal(fixture.source_live_mismatch[0].path,'index.html');
+  assert.equal(fixture.source_live_mismatch[0].github_pinned_sha256,mismatches[0].github_pinned_sha256);
+  assert.equal(fixture.policies.length,results.length);
+  const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(let i=0;i<results.length;i++){
+   const observed=results[i],expected=fixture.policies[i];
+   assert.equal(observed.policy,expected.policy);
+   assert.equal(observed.purchasedAt,expected.purchasedAt);
+   assert.equal(observed.secondPrestigeAvailableAt,expected.secondPrestigeAvailableAt);
+   for(const key of ['p11','canReset'])assert.equal(observed.final[key],expected.final[key]);
+   for(const key of ['points','p','rate'])assert.ok(rel(observed.final[key],expected.final[key])<=1e-8,observed.policy+' '+key+' drift');
+  }
+  assert.equal(results[0].secondPrestigeAvailableAt,10.05);
+  assert.equal(results[1].secondPrestigeAvailableAt,12.05);
+  assert.equal(results[2].secondPrestigeAvailableAt,null);
+  console.log('TPT_FIRST_P11_SOURCE_BROWSER_REFERENCE_OK');
   fs.writeFileSync('tpt-first-p11-browser-result.json',JSON.stringify(output,null,2)+'\n');
   console.log('TPT_FIRST_P11_CHROMIUM='+JSON.stringify(results.map(x=>({policy:x.policy,purchasedAt:x.purchasedAt,secondPrestigeAvailableAt:x.secondPrestigeAvailableAt,final:x.final}))));
  }finally{await browser.close()}
