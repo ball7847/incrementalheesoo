@@ -49,6 +49,7 @@ for(const input of cases){
   s:{unlocked:false},ma:{current:null},points:run('new Decimal('+JSON.stringify(input)+')')};
  ctx.player.p.activeChallenge=31;
  ctx.player.p.pseudoUpgs=[77];
+ ctx.tmp={ma:{mastered:[]}}; // p methods consult tmp.ma before tmp.p is constructed
  ctx.tmp={ma:{mastered:[]},p:{
   row:0,type:'normal',requires:run('new Decimal('+JSON.stringify(required.decimal)+')'),
   baseAmount:ctx.layers.p.baseAmount(),
