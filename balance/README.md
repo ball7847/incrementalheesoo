@@ -51,3 +51,7 @@ python -m unittest discover -s tests -p test_balance.py -v
 같은 목표의 기본 생산과 목표 임계값을 각각 10% 높이면 독립 효과와 동시 효과를 실험할 수 있다. 예시에서 결합 상호작용 `t(동시)-t(생산만)-t(임계만)+t(기준)`은 −0.25초다. 해당 결과에는 0.25초 틱으로 처리한 도달 시간의 반올림 영향도 포함된다. 민감도는 선택한 변경 폭을 적용한 전체 조합을 실행하며, 둘 중 하나라도 미도달이면 시간 차를 null로 기록한다. 한 번에 최대 8개 변수를 지정할 수 있다.
 
 외부 게임의 런타임을 재현하는 검증에는 해당 게임의 수치 엔진, 틱·오프라인 규칙, 효과 순서와 저장 마이그레이션을 별도로 연결해야 한다. 이 도구에서 기록하는 시간은 지정한 모델과 전략의 결과다.
+
+## 원본 VM에서 관측된 첫·두 번째 Prestige 목표시간 선택 (2026-12-11)
+
+[Shark/TPT 원본 정책의 관측 마감시간 전용 CLI](../reports/native-prestige-time-selector-20261211.md) · `python growth-models/native_prestige_time_selector.py --segment shark-first-prestige --deadline 3600`. Shark 첫 Prestige는 상한600 정책에서 3052.4초, TPT 두 번째 Prestige는 p11 즉시 구매에서 10초. 각 **다른 게임의 시작 조건과 서로 다른 가상 시계**를 비교하거나 정상 인간 플레이 시간으로 해석하지 않으며, 미관측 목표는 null, M2 및 자동 밸런싱 불가를 유지한다.
