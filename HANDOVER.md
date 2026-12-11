@@ -1,5 +1,16 @@
 # 작업 재개
 
+## 2026-12-11 Shark/TPT/IMR 마이닝 통합 재개 지점
+
+- **main 병합 완료**: [Shark 첫 Prestige·첫 리셋 및 두 번째 Prestige PR #51](https://github.com/ball7847/incrementalheesoo/pull/51), [IMR 180초 7정책 원본 실행 PR #53](https://github.com/ball7847/incrementalheesoo/pull/53), [TPT 3시계 초기 P→p11 비교 PR #54](https://github.com/ball7847/incrementalheesoo/pull/54). 각 PR은 최신 HEAD 기준 공통 검증과 전용 CI 통과 뒤 병합했다.
+- Shark: 10Hz **첫 Prestige 조건 3052.4초**(상한600 정책), p1 소비 시 다음 Prestige **1238.3초** vs 첫 Shard 저축 **3052.4초**. [원본 VM 리셋·회복 보고서](reports/shark-prestige-native-recovery-20261211.md). 고정 tick vs 캐시 생략 비교와 Decimal 수치 오차 허용치 1e-8을 구분하라.
+- IMR: 기존 90초 5정책과 원본 이벤트·체크포인트 동일성을 검증하고 **180초 7정책**을 새로 고정했다. Muscler 0/1/2/3/5 중 같은 Rank 조건에서 180초 Mass 최고 잔액은 5회 **788.125**. [원본 180초 보고서](reports/imr-rank-muscler-180s-20261211.md).
+- TPT: 원본 p11 5정책을 0.05/0.1/0.5초 가상 틱으로 재실행, 둘째 P 10/12/15초 대비 0.1초 틱에 10.1/12.1/15.1초를 관측. [시계 민감도 보고서](reports/tpt-p11-clock-sensitivity-20261211.md).
+- IMR 파생 정책 [PR #52](https://github.com/ball7847/incrementalheesoo/pull/52)의 [목표 시각 잔액 경계](reports/imr-muscler-horizon-frontier-20261211.md): 같은 첫 Rank5.05초 정책 3개에 한해 1~25초 미구매→26~45초 1회→46~90초 3회가 최고 잔액; 1초 체크포인트 재분석으로 **신규 원본 실행이 아니다**. `node games/imr/muscler-horizon-frontier.cjs --check`로 재생한다.
+- **모두 제한적 원본 VM 정책/파생 M2 자료**이며 독립 정상 브라우저 참조/M3 또는 엄격한 자동 밸런스 적격은 여전히 0. 기존 6게임·14구간·72정책·34쌍·정규화2551/수식47에 실험을 중복 합산하지 않는다.
+- 다음 우선: 독립 30FPS/브라우저 참조를 확보해 M3 첫 증거를 만들고, **CE Quantum, DD Stage3, AD Galaxy/Infinity**의 정상 진입 경로, **IMR 다음 Rank/스케일링**, **TPT 실제 tick 및 UI**를 확대한다.
+
+
 ## 2026-12-11 PR #51 원본 검증·첫 Prestige 회복
 
 - [실제 실행 결과 및 재개 명령](reports/shark-prestige-native-recovery-20261211.md). 기존 CI 실패를 재현하고 s1→s3 캐시 지연, 긴 dt의 Decimal 구매 경계 불일치를 수정했다. 모든 calc(0.1)을 유지하고 고정 캐시만 생략한다.
