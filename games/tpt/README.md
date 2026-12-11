@@ -63,3 +63,7 @@ node --expose-internals games/tpt/test.cjs
 ## 10개 추가 리셋 함수 직접 호출 (2026-12-11)
 
 [원본 10개 doReset × 9개 리셋 주체 × 7개 조건 = 630회](../../reports/tpt-other-reset-callbacks-20261211.md) · [고정 JSON](other-reset-callbacks-samples.json) · `node --expose-internals games/tpt/other-reset-callbacks-probe.cjs --check`. 238회 layerDataReset 호출, 보존 목록 51회, id의 조건부 `addPoints('id',4)` 4회를 기록. 전체 28개 도출 중 직접 실행 시험은 기존5+추가10=15개 콜백에 한정된다.
+
+## 나머지 13개 doReset 콜백도 직접 실행 (2026-12-11)
+
+[원본 13개 콜백 × 12개 리셋 주체 × 6조건 = 936회](../../reports/tpt-remaining-reset-runtime-20261211.md) · [전후 필드 관측 JSON](remaining-reset-callbacks-samples.json) · `node --expose-internals games/tpt/remaining-reset-callbacks-probe.cjs --check`. 전체 소스 선언 doReset 28개 모두를 이제 한 번 이상의 원본 VM 직접 호출로 검증했으나 `layerDataReset`은 해당 테스트에서 스파이로 대체한다. 따라서 UI·rowReset·전체 저장 파일로 전달되는 최종 상태는 별도 검증 대상이다.
