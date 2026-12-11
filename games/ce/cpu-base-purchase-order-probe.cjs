@@ -47,7 +47,7 @@ function experiment(config){
    events.push({at_ms:ms,name:'shopBuy',item:name,from_level:beforeLevel,to_level:afterLevel,
     money_before:before,money_after:run('game.money.toString()')});
   }
-  if(tick===1 || Math.floor(ms/5000)>Math.floor((ms-stepMs)/5000)){
+  if(tick===1 || Math.floor(ms/5000)>Math.floor((ms-stepMs)/5000) || ms+stepMs>seconds*1000){
    checkpoints.push({elapsed_ms:ms,money:run('game.money.toString()'),
     number:run('game.number.toString()'),digits:run('game.digits.toString()'),
     cpu_level:run('game.shopBought[5]'),base_level:run('game.shopBought[0]'),
