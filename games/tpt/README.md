@@ -59,3 +59,7 @@ node --expose-internals games/tpt/test.cjs
 ## 전체 28개 doReset AST 구조 지도 (2026-12-11)
 
 [원본 28개 계층 reset 메서드](../../reports/tpt-all-reset-effect-map-20261211.md) · [함수별 호출·상태 쓰기 원본 위치 JSON](all-reset-effect-map.json) · `node --expose-internals games/tpt/all-reset-effect-map.cjs --check`. 모든 28개에 layerDataReset 호출 구문이 있고 18개에 keep.push가 있으며, 13개 콜백은 player 필드를 직접 수정한다. **정적 소스 감사**로 나머지 23개 함수의 실제 실행을 증명하지 않음.
+
+## 10개 추가 리셋 함수 직접 호출 (2026-12-11)
+
+[원본 10개 doReset × 9개 리셋 주체 × 7개 조건 = 630회](../../reports/tpt-other-reset-callbacks-20261211.md) · [고정 JSON](other-reset-callbacks-samples.json) · `node --expose-internals games/tpt/other-reset-callbacks-probe.cjs --check`. 238회 layerDataReset 호출, 보존 목록 51회, id의 조건부 `addPoints('id',4)` 4회를 기록. 전체 28개 도출 중 직접 실행 시험은 기존5+추가10=15개 콜백에 한정된다.
