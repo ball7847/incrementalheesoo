@@ -173,3 +173,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD Stage2 이후 Fire2·4·5 투자와 목표 시간 역전 (2026-12-11)
 
 [14개 원본 구매·생산 부분 경로](reports/dd-post-adult-fire-investment-14400s-20261211.md)를 4시간 기존 제한 모델 종료 상태에서 추가 4시간 확장하고 [6게임 11구간·60정책 통합 레지스트리](growth-models/segment-registry.json)에 편입했다. Fire1 미구매 상태에서는 Fire2+4 대비 Fire2+4+5가 Gold2천만 목표에 31초 느렸지만 Gold10억 목표에 2904.5초 빨랐다. Stage3 1조 Gold는 14개 전부 미도달; Alchemy/Platinum/전체 UI 경로 미포함으로 M2 유지.
+
+## CE CPU·Base 첫 구매 정책과 성장 구간 12개 (2026-12-11)
+
+[원본 CPU/Base 첫 구매 240초·5정책](reports/ce-cpu-base-purchase-order-240s-20261211.md): CPU 우선은 두 구매를 136.983초에, Base 우선 저축은 144.111초에 완료해 **7.128초 차이**. [공통 성장 레지스트리](growth-models/segment-registry.json) 6게임·12구간·65정책, 29정책 쌍(양쪽 관측20·한쪽 미관측9). 독립 원본 정상 브라우저 진행이나 장기 Reboot/Quantum을 포함하지 않는 M2 부분 결과다.
