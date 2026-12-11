@@ -104,11 +104,21 @@ for(const e of sourceFiles){
   assert.equal(data.firstS2,501.4);
   assert.ok(data.checkpoints.length>=1);
   const frozenFile=path.join(__dirname,'first-prestige-7200-dom-reset-summary.json');
-  if(fs.existsSync(frozenFile)){
+  assert.ok(fs.existsSync(frozenFile),'missing mandatory pinned original Prestige source observation');
+  {
    const frozen=JSON.parse(fs.readFileSync(frozenFile,'utf8'));
    const absRel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
    for(const key of ['firstS2','firstPrestigeReady','resetAt','firstPrestigeMissingReason'])assert.equal(data[key],frozen[key]);
    assert.deepEqual(data.actions,frozen.actions);
+   assert.equal(data.firstPrestigeReady,6387);
+   assert.equal(data.resetAt,6387.1);
+   assert.ok(Number(data.beforeReset.totalFish)>=1e36);
+   assert.equal(data.beforeReset.prestigeTimes,0);
+   assert.equal(data.afterReset.prestigeTimes,1);
+   assert.equal(data.afterReset.prestigeShards,'1');
+   assert.equal(data.afterReset.prestigeTotal,'1');
+   assert.equal(data.afterReset.fish,'1');
+   assert.equal(data.afterReset.totalFish,'0');
    for(const key of ['prestigeTimes','feature','sharkLevel','s1','s2','s3','prestigeReady'])assert.equal(data.final[key],frozen.final[key],key);
    for(const key of ['fish','totalFish','fishRate','prestigeTotal','prestigeShards'])assert.ok(absRel(data.final[key],frozen.final[key])<=1e-8,'source reset drift '+key);
   }
