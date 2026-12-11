@@ -23,4 +23,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tools/fetch_evidence.py tpt --directory ../work
-      - run: node --expose-internals games/tpt/p11-decimal-grid-boundary-probe.cjs
+      - run: node --expose-internals games/tpt/p11-decimal-grid-boundary-probe.cjs --check
