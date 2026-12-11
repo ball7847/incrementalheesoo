@@ -1,0 +1,844 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "source_reference": "games/ce/runtime.cjs deployed SHA-256 verified scripts/progress/quantum.js and dependencies",
+  "scope": "128 isolated original calcQuantumLabGain getter calls with Money/Research Point state injection and only q36 toggle; not full Quantum reset or natural resource acquisition",
+  "model_level": "M1",
+  "evidence_level": "E2",
+  "normal_play_verified": false,
+  "independent_reference_crosscheck": false,
+  "automatic_balance_ready": false,
+  "dimensions": {
+    "money": [
+      "0",
+      "1e80",
+      "1e90",
+      "1e99",
+      "1e100",
+      "1e110",
+      "1e120",
+      "1e140"
+    ],
+    "researchPoint": [
+      "0",
+      "1e9",
+      "9e10",
+      "1e11",
+      "1e12",
+      "1e13",
+      "1e15",
+      "1e20"
+    ],
+    "quantum36": [
+      "standard",
+      "bulk-q36"
+    ]
+  },
+  "functions": [
+    "buyQuantumUpgrade",
+    "calcExtraQubit",
+    "calcQuantum",
+    "calcQuantum2Cap",
+    "calcQuantumAuto",
+    "calcQuantumLabGain",
+    "calcQuantumResetClicks",
+    "calcQubitEffect",
+    "calcQubitSpeed",
+    "calcUsedQubit",
+    "displayQuantumUpgradeDesc",
+    "getMaxQuantumLabGain",
+    "getQuantumReqPow",
+    "getQuantumUpgradeCost",
+    "hideQuantumUpgradeDesc",
+    "quantum",
+    "quantumReset",
+    "quantumRestart",
+    "quantumUpgradeDesc",
+    "quantumUpgradeNames",
+    "quantumUpgradeRespec",
+    "quantumUpgradeRespecConfrim",
+    "quantumUpgradeRestartConfrim"
+  ],
+  "results": [
+    {
+      "variant": "standard",
+      "q36": false,
+      "rows": [
+        {
+          "money": "0",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e12",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e13",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e15",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e20",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e12",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e13",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e15",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e20",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e12",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e13",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e15",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e20",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e12",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e13",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e15",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e20",
+          "labGain": "1",
+          "canGain": true
+        }
+      ]
+    },
+    {
+      "variant": "bulk-q36",
+      "q36": true,
+      "rows": [
+        {
+          "money": "0",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "0",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e80",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e90",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e11",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e12",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e13",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e15",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e99",
+          "researchPoint": "1e20",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e12",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e13",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e15",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e100",
+          "researchPoint": "1e20",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e12",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e13",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e15",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e110",
+          "researchPoint": "1e20",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e12",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e13",
+          "labGain": "3",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e15",
+          "labGain": "3",
+          "canGain": true
+        },
+        {
+          "money": "1e120",
+          "researchPoint": "1e20",
+          "labGain": "3",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "0",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e9",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "9e10",
+          "labGain": "0",
+          "canGain": false
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e11",
+          "labGain": "1",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e12",
+          "labGain": "2",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e13",
+          "labGain": "3",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e15",
+          "labGain": "3",
+          "canGain": true
+        },
+        {
+          "money": "1e140",
+          "researchPoint": "1e20",
+          "labGain": "3",
+          "canGain": true
+        }
+      ]
+    }
+  ]
+}
