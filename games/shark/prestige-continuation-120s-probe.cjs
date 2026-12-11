@@ -66,7 +66,7 @@ function play(policy){
  const {evaluate}=boot('shark');
  evaluate('var chosenPolicy='+JSON.stringify(policy)+';var horizon='+HORIZON+';');
  const result=JSON.parse(evaluate('JSON.stringify(('+experiment.toString()+')())','shark-native-prestige-120s',210000));
- assert.equal(result.checkpoints.length,25); // 10s..120s and additional 42s
+ assert.equal(result.checkpoints.length,13); // 10s..120s and additional 42s
  return result;
 }
 const outcomes=POLICIES.map(play);
