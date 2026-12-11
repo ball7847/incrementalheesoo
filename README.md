@@ -3,9 +3,10 @@
 ## 최신 원본 브라우저 성장 검증 및 투자 설계 근거 (2026-12-11)
 
 - **공식 Shark Chromium 첫s2 E4/M3 단일 구간 인증**: [원본 56파일 SHA-256, 33 체크포인트, 가상 10/30Hz 검증](growth-models/shark-first-s2-m3-evidence.json). 10Hz 조기 s1 구매 정책의 첫 s2 188.2초, 미투자 기준선은 320초 내 미도달. M3는 이 **한 구간**의 라벨이다.
-- **첫 Prestige 원본 경로**: [초기 3600초 2정책 결과](reports/shark-first-prestige-browser-3600s-20261211.md)에서 첫 Prestige 미도달; [6387초 실제 가능 조건 및 UI 리셋](https://github.com/ball7847/incrementalheesoo/pull/76)은 **PR #76 검증·병합 중**이며 본선 완료로 합산하지 않는다.
+- **첫 Prestige 원본 경로**: [초기 3600초 2정책 결과](reports/shark-first-prestige-browser-3600s-20261211.md)에서 첫 Prestige 미도달; [6387초 실제 가능 조건 및 UI 리셋](https://github.com/ball7847/incrementalheesoo/pull/76)은 **PR #76 전체 CI 통과·main 병합 완료**. 첫 가능 조건 6,387.0 가상 게임초, 실제 원본 UI 리셋 6,387.1초, Prestige Shard 1개 지급과 초기화까지 검증했다.
 - **추가 원본 투자 패턴 4종**: [기계 판독 투자 설계 인덱스](growth-models/investment-evidence-extension.json) · [재현 코드](growth-models/build_investment_patterns.py) · [근거와 한계](reports/investment-pattern-evidence-extension-20261211.md). Shark E4/M3, CE E3/M2, DD E2/M1 투자시점/가용재화/전환 문턱/일괄 구매 예외. 기존 6개 설계 패턴에 추가되지만 14구간·72정책 집계와 중복 합산하지 않는다.
-- **다음**: 원본 1e36 문턱을 실제로 달성한 첫 Prestige UI 리셋의 [PR #76](https://github.com/ball7847/incrementalheesoo/pull/76)과 600초 정밀 성장 체크포인트 [PR #78](https://github.com/ball7847/incrementalheesoo/pull/78)의 전체 CI·자료 고정·main 병합. 자동 밸런싱 준비도는 원본 M3와 별도이며 아직 **0개**.
+- **600초 성장 페이싱 검증 완료**: [PR #80](https://github.com/ball7847/incrementalheesoo/pull/80) 전체 CI 통과·main 병합. 600~6,000초의 [원본 체크포인트 10개](games/shark/first-prestige-7200-pacing-checkpoints.json)를 재실행해 정체와 급성장 구간을 구분했다. 원본 첫 Prestige의 사용자 실제 플레이 시간이나 최적성은 증명되지 않았다.
+- **다음**: [TPT 첫 Prestige·p11 독립 원본 브라우저 PR #79](https://github.com/ball7847/incrementalheesoo/pull/79)의 50ms 지연·배포 HTML 불일치 교차검증, 첫 Prestige 이후 Shark 다음 원본 tick·Shard 재투자, 나머지 게임의 원본 정상 구간 확대. 자동 밸런싱 적격은 여전히 **0개**.
 
 ## 6게임 공통 설계 증거 인덱스 (2026-12-11)
 
