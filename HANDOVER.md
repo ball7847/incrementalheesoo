@@ -158,3 +158,9 @@ python -m unittest discover -s tests -v
 
 - [광부 구매를 Fire 탭 해금 후 중단하는 4정책 × 4시간](reports/dd-adult-dragon-savings-14400s-20261211.md) · [원본 관측 480개](games/dd/adult-dragon-savings-samples.json) · `node --expose-internals games/dd/adult-dragon-savings-probe.cjs --check`.
 - single에서 성체 Dragon 최초 진입 7,652초(Fire1 미구매) 또는 7,112초(Fire1 구매); bulk에서는 7,659.5초/7,119.5초. Fire1 구매에 따른 두 정책 모두 540초 단축 관측. Stage2 Fire/s ×100 원본 분기를 실제로 연결했다. 추가 Fire 강화2~5, 정상 UI와 3단계 진입은 미검증.
+
+## TPT 전체 28개 reset 정적 지도 및 10개 추가 실행 (2026-12-11)
+
+- [28개 doReset 함수의 원본 AST 효과 지도](reports/tpt-all-reset-effect-map-20261211.md) · [고정 JSON](games/tpt/all-reset-effect-map.json) · `node --expose-internals games/tpt/all-reset-effect-map.cjs --check`. 28개 모두 layerDataReset 호출 구문, 18개 keep.push, 13개 플레이어 직접 쓰기. AST 분석은 실행 검증이 아님.
+- [추가 10개 원본 doReset×리셋 주체9×조건7=630회](reports/tpt-other-reset-callbacks-20261211.md) · [고정 결과](games/tpt/other-reset-callbacks-samples.json) · `node --expose-internals games/tpt/other-reset-callbacks-probe.cjs --check`. layerDataReset 호출238회, 보존 목록51회, id의 조건부 addPoints4회.
+- 기존 5개 1,040회, 추가 10개 630회에 이어 **나머지 13개까지 936회 원본 실행**하여 총 28개 doReset 메서드의 **2,606회 격리 직접 호출**을 확보했다. [나머지 13개 보고서](reports/tpt-remaining-reset-runtime-20261211.md) · [고정 JSON](games/tpt/remaining-reset-callbacks-samples.json) · `node --expose-internals games/tpt/remaining-reset-callbacks-probe.cjs --check`. 이는 전체 rowReset/실제 저장·정상 진행 완료와 별개. 후속은 원본 layerDataReset까지 통합해 r/n/ge/h의 최종 저장 필드를 검증한다.

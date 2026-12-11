@@ -128,3 +128,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## DD 성체 Dragon 첫 도달 저축 정책
 
 [광부 구매를 중단하고 Gold 250만을 모으는 4개 모델](reports/dd-adult-dragon-savings-14400s-20261211.md)에서 성체 Dragon Stage2 진입과 Fire/s ×100를 원본 코드로 관측했다. Fire 강화1 구매는 검사한 두 광부 정책에서 성체 진입을 540초 앞당겼다.
+
+## TPT 전체 28종 doReset 원본 함수 직접 실행
+
+[28개 `doReset` 정적 효과 지도](reports/tpt-all-reset-effect-map-20261211.md)와 기존 5개 1,040회·[추가 10개 630회](reports/tpt-other-reset-callbacks-20261211.md)·[나머지 13개 936회](reports/tpt-remaining-reset-runtime-20261211.md)를 고정했다. **28개 원본 메서드 합계 2,606회 격리 실행**이며 전체 rowReset·저장·정상 플레이 종단 검증은 아니다.
