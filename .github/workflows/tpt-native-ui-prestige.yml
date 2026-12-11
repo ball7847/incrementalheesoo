@@ -1,0 +1,46 @@
+name: TPT original Vue UI two-Prestige reference
+on:
+  pull_request:
+    paths:
+      - 'games/tpt/tpt-native-ui-prestige.cjs'
+      - 'games/tpt/tpt-native-ui-two-prestige-summary.json'
+      - '.github/workflows/tpt-native-ui-prestige.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-tpt-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Clone source-pinned original TPT
+        run: |
+          git init "$RUNNER_TEMP/tpt"
+          git -C "$RUNNER_TEMP/tpt" remote add origin https://github.com/jacorb90/Prestige-Tree.git
+          git -C "$RUNNER_TEMP/tpt" fetch --depth=1 origin cec9198c8ce9a5c6d107179871cbe84fab92ae0d
+          git -C "$RUNNER_TEMP/tpt" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/tpt" rev-parse HEAD)" = cec9198c8ce9a5c6d107179871cbe84fab92ae0d
+      - name: Install browser and original Vue 2.6.12
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 vue@2.6.12
+          npx playwright install chromium
+      - name: Original visible buttons in fresh Chromium
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/tpt" > "$RUNNER_TEMP/tpt-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/tpt/tpt-native-ui-prestige.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tpt-native-ui-two-prestige
+          path: tpt-native-ui-two-prestige-result.json
+          if-no-files-found: warn
