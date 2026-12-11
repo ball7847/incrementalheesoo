@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '22'
       - run: node games/shark/prestige-projection.cjs --check
-      - run: node --test games/shark/prestige-projection.test.cjs
+      - run: node --test games/shark/prestige-projection.test.cjs games/shark/prestige-native-snapshot.test.cjs
       - run: node games/shark/prestige-native-comparison.cjs --check
   native-sparse:
     runs-on: ubuntu-latest
