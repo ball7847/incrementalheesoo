@@ -34,3 +34,7 @@
 
 - [58개 누적 재화·보상 경계 실험](../../reports/shark-prestige-core-gain-20261210.md) · [원본 실행 고정 데이터](prestige-core-gain-samples.json) · `node games/shark/prestige-core-gain-probe.cjs --check`.
 - 특정 시간의 성장량이 아닌 초기화한 상태에 누적 재화·연구/레벨을 주입해 얻은 보상 함수의 표본이다.
+
+## 원본 VM 42초 s1 투자 정책의 Fish 잔고 역전 (2026-12-11)
+
+[레벨만 구매 / s1 매번 구매 / s1 최초 1회 구매 비교](../../reports/shark-s1-investment-42s-20261211.md) · [실행·명령·초 단위 체크포인트](early-s1-extended-samples.json) · `node games/shark/early-s1-extended-probe.cjs --check`. 30fps 42초, 3개 원본 구매 정책. s1 첫 구매 21.7333초, 1회 구매 정책의 기준선 Fish 잔액 역전 25.9333초(약4.2초 뒤). 반복 구매 정책은 생산량이 증가하더라도 42초 내 잔액 역전이 없었다. 정상 유저 입력이나 정확한 경제 전 범위 투자회수기간으로 해석 금지.

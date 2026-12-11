@@ -1,0 +1,1120 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "42s original Shark VM three active action policies, native updateTemp/calc and Shark level/s1 purchase",
+  "game_time_seconds": 42,
+  "frames_per_second": 30,
+  "origin": "frozen 2026-12-10 pinned-deployment boot; original getPlayerData+temp refresh; no full browser timers",
+  "assumptions": [
+    "one possible Shark-level purchase decision per tick",
+    "s1 decision after level purchase in same tick",
+    "one s1 policy buys once, one buys whenever affordable",
+    "other upgrade/prestige decisions excluded"
+  ],
+  "independent_browser_crosscheck": false,
+  "normal_play_verified": false,
+  "summary": [
+    {
+      "strategy": "level-only",
+      "first_level3": 17.566666666666666,
+      "first_s1": null,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 0,
+      "fish_balance_crossover_against_level_only_seconds": null,
+      "final": {
+        "seconds": 42,
+        "fish": "586.4666666666673",
+        "fish_gain": "23.999999999999993",
+        "shark_level": "3",
+        "s1": "0"
+      }
+    },
+    {
+      "strategy": "level-and-s1",
+      "first_level3": 17.566666666666666,
+      "first_s1": 21.733333333333334,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 18,
+      "fish_balance_crossover_against_level_only_seconds": null,
+      "final": {
+        "seconds": 42,
+        "fish": "19.349353174427648",
+        "fish_gain": "455.99999999999886",
+        "shark_level": "3",
+        "s1": "18"
+      }
+    },
+    {
+      "strategy": "level-and-one-s1",
+      "first_level3": 17.566666666666666,
+      "first_s1": 21.733333333333334,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 1,
+      "fish_balance_crossover_against_level_only_seconds": 25.933333333333334,
+      "final": {
+        "seconds": 42,
+        "fish": "972.8666666666757",
+        "fish_gain": "47.99999999999994",
+        "shark_level": "3",
+        "s1": "1"
+      }
+    }
+  ],
+  "trajectories": [
+    {
+      "strategy": "level-only",
+      "first_level3": 17.566666666666666,
+      "first_s1": null,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 0,
+      "events": [
+        {
+          "kind": "shark-level",
+          "seconds": 0.03333333333333333,
+          "level": "1"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 5.066666666666666,
+          "level": "2"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 17.566666666666666,
+          "level": "3"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 1,
+          "fish": "1.9333333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 2,
+          "fish": "3.9333333333333393",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 3,
+          "fish": "5.933333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 4,
+          "fish": "7.933333333333326",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 5,
+          "fish": "9.93333333333332",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 6,
+          "fish": "7.533333333333319",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 7,
+          "fish": "15.533333333333342",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "23.533333333333317",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 9,
+          "fish": "31.53333333333329",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 11,
+          "fish": "47.53333333333323",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "55.5333333333332",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 13,
+          "fish": "63.533333333333175",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 14,
+          "fish": "71.53333333333315",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 15,
+          "fish": "79.53333333333312",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "87.53333333333309",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 17,
+          "fish": "95.53333333333306",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 18,
+          "fish": "10.466666666666372",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 19,
+          "fish": "34.46666666666637",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 21,
+          "fish": "82.4666666666662",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 22,
+          "fish": "106.46666666666611",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 23,
+          "fish": "130.46666666666607",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 24,
+          "fish": "154.4666666666664",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 25,
+          "fish": "178.46666666666675",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 26,
+          "fish": "202.4666666666671",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 27,
+          "fish": "226.46666666666744",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 28,
+          "fish": "250.46666666666778",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 29,
+          "fish": "274.4666666666681",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 30,
+          "fish": "298.46666666666846",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 31,
+          "fish": "322.4666666666688",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 32,
+          "fish": "346.46666666666914",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 33,
+          "fish": "370.4666666666695",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 34,
+          "fish": "394.4666666666698",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 35,
+          "fish": "418.46666666667016",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 36,
+          "fish": "442.4666666666705",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 37,
+          "fish": "466.46666666667085",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 38,
+          "fish": "490.4666666666712",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 39,
+          "fish": "514.4666666666714",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 40,
+          "fish": "538.46666666667",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 41,
+          "fish": "562.4666666666686",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 42,
+          "fish": "586.4666666666673",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        }
+      ]
+    },
+    {
+      "strategy": "level-and-s1",
+      "first_level3": 17.566666666666666,
+      "first_s1": 21.733333333333334,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 18,
+      "events": [
+        {
+          "kind": "shark-level",
+          "seconds": 0.03333333333333333,
+          "level": "1"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 5.066666666666666,
+          "level": "2"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 17.566666666666666,
+          "level": "3"
+        },
+        {
+          "kind": "s1",
+          "seconds": 21.733333333333334,
+          "level": "1"
+        },
+        {
+          "kind": "s1",
+          "seconds": 24.033333333333335,
+          "level": "2"
+        },
+        {
+          "kind": "s1",
+          "seconds": 25.733333333333334,
+          "level": "3"
+        },
+        {
+          "kind": "s1",
+          "seconds": 27.133333333333333,
+          "level": "4"
+        },
+        {
+          "kind": "s1",
+          "seconds": 28.333333333333332,
+          "level": "5"
+        },
+        {
+          "kind": "s1",
+          "seconds": 29.466666666666665,
+          "level": "6"
+        },
+        {
+          "kind": "s1",
+          "seconds": 30.533333333333335,
+          "level": "7"
+        },
+        {
+          "kind": "s1",
+          "seconds": 31.533333333333335,
+          "level": "8"
+        },
+        {
+          "kind": "s1",
+          "seconds": 32.53333333333333,
+          "level": "9"
+        },
+        {
+          "kind": "s1",
+          "seconds": 33.53333333333333,
+          "level": "10"
+        },
+        {
+          "kind": "s1",
+          "seconds": 34.5,
+          "level": "11"
+        },
+        {
+          "kind": "s1",
+          "seconds": 35.5,
+          "level": "12"
+        },
+        {
+          "kind": "s1",
+          "seconds": 36.5,
+          "level": "13"
+        },
+        {
+          "kind": "s1",
+          "seconds": 37.53333333333333,
+          "level": "14"
+        },
+        {
+          "kind": "s1",
+          "seconds": 38.6,
+          "level": "15"
+        },
+        {
+          "kind": "s1",
+          "seconds": 39.666666666666664,
+          "level": "16"
+        },
+        {
+          "kind": "s1",
+          "seconds": 40.8,
+          "level": "17"
+        },
+        {
+          "kind": "s1",
+          "seconds": 41.96666666666667,
+          "level": "18"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 1,
+          "fish": "1.9333333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 2,
+          "fish": "3.9333333333333393",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 3,
+          "fish": "5.933333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 4,
+          "fish": "7.933333333333326",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 5,
+          "fish": "9.93333333333332",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 6,
+          "fish": "7.533333333333319",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 7,
+          "fish": "15.533333333333342",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "23.533333333333317",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 9,
+          "fish": "31.53333333333329",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 11,
+          "fish": "47.53333333333323",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "55.5333333333332",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 13,
+          "fish": "63.533333333333175",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 14,
+          "fish": "71.53333333333315",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 15,
+          "fish": "79.53333333333312",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "87.53333333333309",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 17,
+          "fish": "95.53333333333306",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 18,
+          "fish": "10.466666666666372",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 19,
+          "fish": "34.46666666666637",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 21,
+          "fish": "82.4666666666662",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 22,
+          "fish": "12.866666666666122",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 23,
+          "fish": "60.86666666666613",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 24,
+          "fish": "108.86666666666596",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 25,
+          "fish": "70.06666666666571",
+          "fish_gain": "71.99999999999979",
+          "shark_level": "3",
+          "s1": "2"
+        },
+        {
+          "seconds": 26,
+          "fish": "27.466666666665482",
+          "fish_gain": "95.99999999999991",
+          "shark_level": "3",
+          "s1": "3"
+        },
+        {
+          "seconds": 27,
+          "fish": "123.46666666666549",
+          "fish_gain": "95.99999999999991",
+          "shark_level": "3",
+          "s1": "3"
+        },
+        {
+          "seconds": 28,
+          "fish": "107.16666666666539",
+          "fish_gain": "119.99999999999996",
+          "shark_level": "3",
+          "s1": "4"
+        },
+        {
+          "seconds": 29,
+          "fish": "96.75666666666518",
+          "fish_gain": "143.99999999999974",
+          "shark_level": "3",
+          "s1": "5"
+        },
+        {
+          "seconds": 30,
+          "fish": "92.5056666666647",
+          "fish_gain": "167.9999999999995",
+          "shark_level": "3",
+          "s1": "6"
+        },
+        {
+          "seconds": 31,
+          "fish": "94.54956666666432",
+          "fish_gain": "191.99999999999983",
+          "shark_level": "3",
+          "s1": "7"
+        },
+        {
+          "seconds": 32,
+          "fish": "102.87785666666394",
+          "fish_gain": "215.99999999999943",
+          "shark_level": "3",
+          "s1": "8"
+        },
+        {
+          "seconds": 33,
+          "fish": "115.71897566666365",
+          "fish_gain": "240.0000000000002",
+          "shark_level": "3",
+          "s1": "9"
+        },
+        {
+          "seconds": 34,
+          "fish": "131.12420656666347",
+          "fish_gain": "263.9999999999999",
+          "shark_level": "3",
+          "s1": "10"
+        },
+        {
+          "seconds": 35,
+          "fish": "147.74996055666236",
+          "fish_gain": "287.99999999999864",
+          "shark_level": "3",
+          "s1": "11"
+        },
+        {
+          "seconds": 36,
+          "fish": "162.43828994566135",
+          "fish_gain": "311.99999999999943",
+          "shark_level": "3",
+          "s1": "12"
+        },
+        {
+          "seconds": 37,
+          "fish": "172.59545227356065",
+          "fish_gain": "335.9999999999997",
+          "shark_level": "3",
+          "s1": "13"
+        },
+        {
+          "seconds": 38,
+          "fish": "174.56833083424985",
+          "fish_gain": "359.99999999999926",
+          "shark_level": "3",
+          "s1": "14"
+        },
+        {
+          "seconds": 39,
+          "fish": "164.41849725100812",
+          "fish_gain": "383.9999999999997",
+          "shark_level": "3",
+          "s1": "15"
+        },
+        {
+          "seconds": 40,
+          "fish": "138.69368030944284",
+          "fish_gain": "408.0000000000009",
+          "shark_level": "3",
+          "s1": "16"
+        },
+        {
+          "seconds": 41,
+          "fish": "91.99638167372133",
+          "fish_gain": "432.0000000000003",
+          "shark_level": "3",
+          "s1": "17"
+        },
+        {
+          "seconds": 42,
+          "fish": "19.349353174427648",
+          "fish_gain": "455.99999999999886",
+          "shark_level": "3",
+          "s1": "18"
+        }
+      ]
+    },
+    {
+      "strategy": "level-and-one-s1",
+      "first_level3": 17.566666666666666,
+      "first_s1": 21.733333333333334,
+      "level_purchase_count": 3,
+      "s1_purchase_count": 1,
+      "events": [
+        {
+          "kind": "shark-level",
+          "seconds": 0.03333333333333333,
+          "level": "1"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 5.066666666666666,
+          "level": "2"
+        },
+        {
+          "kind": "shark-level",
+          "seconds": 17.566666666666666,
+          "level": "3"
+        },
+        {
+          "kind": "s1",
+          "seconds": 21.733333333333334,
+          "level": "1"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds": 1,
+          "fish": "1.9333333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 2,
+          "fish": "3.9333333333333393",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 3,
+          "fish": "5.933333333333333",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 4,
+          "fish": "7.933333333333326",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 5,
+          "fish": "9.93333333333332",
+          "fish_gain": "2.000000000000001",
+          "shark_level": "1",
+          "s1": "0"
+        },
+        {
+          "seconds": 6,
+          "fish": "7.533333333333319",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 7,
+          "fish": "15.533333333333342",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 8,
+          "fish": "23.533333333333317",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 9,
+          "fish": "31.53333333333329",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 10,
+          "fish": "39.53333333333326",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 11,
+          "fish": "47.53333333333323",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 12,
+          "fish": "55.5333333333332",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 13,
+          "fish": "63.533333333333175",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 14,
+          "fish": "71.53333333333315",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 15,
+          "fish": "79.53333333333312",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 16,
+          "fish": "87.53333333333309",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 17,
+          "fish": "95.53333333333306",
+          "fish_gain": "8.000000000000004",
+          "shark_level": "2",
+          "s1": "0"
+        },
+        {
+          "seconds": 18,
+          "fish": "10.466666666666372",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 19,
+          "fish": "34.46666666666637",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 20,
+          "fish": "58.466666666666285",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 21,
+          "fish": "82.4666666666662",
+          "fish_gain": "23.999999999999993",
+          "shark_level": "3",
+          "s1": "0"
+        },
+        {
+          "seconds": 22,
+          "fish": "12.866666666666122",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 23,
+          "fish": "60.86666666666613",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 24,
+          "fish": "108.86666666666596",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 25,
+          "fish": "156.8666666666658",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 26,
+          "fish": "204.86666666666562",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 27,
+          "fish": "252.86666666666545",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 28,
+          "fish": "300.8666666666661",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 29,
+          "fish": "348.8666666666668",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 30,
+          "fish": "396.86666666666747",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 31,
+          "fish": "444.86666666666815",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 32,
+          "fish": "492.86666666666883",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 33,
+          "fish": "540.8666666666695",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 34,
+          "fish": "588.8666666666702",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 35,
+          "fish": "636.8666666666709",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 36,
+          "fish": "684.8666666666716",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 37,
+          "fish": "732.8666666666722",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 38,
+          "fish": "780.8666666666729",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 39,
+          "fish": "828.8666666666736",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 40,
+          "fish": "876.8666666666743",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 41,
+          "fish": "924.866666666675",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        },
+        {
+          "seconds": 42,
+          "fish": "972.8666666666757",
+          "fish_gain": "47.99999999999994",
+          "shark_level": "3",
+          "s1": "1"
+        }
+      ]
+    }
+  ]
+}

@@ -194,3 +194,9 @@ python -m unittest discover -s tests -v
 
 - [원본 p 획득 경계11개](reports/tpt-first-prestige-native-boundaries-20261211.md) · [고정 JSON](games/tpt/first-prestige-native-gates-samples.json) · `node --expose-internals games/tpt/first-prestige-native-gates-probe.cjs --check`. Points10→P1, 40→P2, 90→P3, 1000→P10; 11중8개 성공·3개 미달. original sc softcap 포함, 일부 global update/side row는 스파이/축소.
 - **다음 실제 성장 모델 작업:** p의 실제 초기 생산 해금 `upgrade p11`의 원본 구매 조건 및 점수 생산 시간축을 연결하여 P 첫·둘째 Prestige까지 정상 경로/정책별 목표시간을 검증. 복원한 보상·게이트 전이와 최근 8계층 실제 rowReset 연쇄를 같은 시작 상태에서 결합. 실제 원본 플레이와 독립 대조 전 M3 승격 금지.
+
+## Shark s1 원본 구매 후 Fish 유동성 비교 (2026-12-11)
+
+- [42초 원본 3정책 비교와 잔고 역전](reports/shark-s1-investment-42s-20261211.md) · [고정 데이터](games/shark/early-s1-extended-samples.json) · `node games/shark/early-s1-extended-probe.cjs --check`.
+- 레벨3 도달 17.5667초(동일), 첫 s1 구매21.7333초, 단발 구매의 기준선 대비 Fish 잔액 첫 역전25.9333초. 반복 s1 총18회 구매는 42초 내 잔액 역전 없음. 원본 실제 `updateTemp/calc`와 거래 함수를 사용하며 **30FPS 전틱 행동 정책은 가상**. 전체 Prestige/Core·후기·오프라인 미검증.
+- Shark 다음 목표: 첫 Prestige 진입 이후 보상·리셋·재투자 정책과 이 s1 투자의 목표 시간 기회비용을 연결해 의미 있는 장기 구간으로 확장한다.
