@@ -23,9 +23,9 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         source = self.registry
         self.assertEqual({s["game_id"] for s in source["segments"]},
                          {"ce", "tpt", "dd", "shark", "imr", "ad"})
-        self.assertEqual(source["counts"]["segments"], 7)
-        self.assertEqual(source["counts"]["policy_variants"], 33)
-        self.assertEqual(source["counts"]["observed_goals"], 27)
+        self.assertEqual(source["counts"]["segments"], 8)
+        self.assertEqual(source["counts"]["policy_variants"], 36)
+        self.assertEqual(source["counts"]["observed_goals"], 30)
         self.assertEqual(source["model_assertions"]["normal_play_verified"], 0)
         self.assertEqual(source["model_assertions"]["automatic_balance_ready"], 0)
         for segment in source["segments"]:
@@ -48,6 +48,14 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
                         self.assertIsNone(time["missing_reason"])
                         self.assertLessEqual(time["metric_value"],
                                              row["observation_horizon_seconds"])
+
+    def test_shark_s1_crossover_n_a_and_not_reached_are_different(self):
+        segment = next(s for s in self.registry["segments"] if s["segment_id"] == "shark-s1-investment-42s")
+        rows = {p["policy_id"]: p for p in segment["policies"]}
+        self.assertTrue(rows["level-only"]["fish_balance_crossover_against_level_only"]["not_applicable"])
+        self.assertIsNone(rows["level-and-s1"]["fish_balance_crossover_against_level_only"]["metric_value"])
+        self.assertEqual(rows["level-and-s1"]["fish_balance_crossover_against_level_only"]["missing_reason"], "not_observed_within_42_seconds")
+        self.assertAlmostEqual(rows["level-and-one-s1"]["fish_balance_crossover_against_level_only"]["metric_value"], 25.933333333333334)
 
     def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
         self.assertEqual(growth_compare.build(self.registry), self.comparisons)
