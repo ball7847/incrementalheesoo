@@ -23,9 +23,9 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         source = self.registry
         self.assertEqual({s["game_id"] for s in source["segments"]},
                          {"ce", "tpt", "dd", "shark", "imr", "ad"})
-        self.assertEqual(source["counts"]["segments"], 8)
-        self.assertEqual(source["counts"]["policy_variants"], 36)
-        self.assertEqual(source["counts"]["observed_goals"], 30)
+        self.assertEqual(source["counts"]["segments"], 10)
+        self.assertEqual(source["counts"]["policy_variants"], 46)
+        self.assertEqual(source["counts"]["observed_goals"], 36)
         self.assertEqual(source["model_assertions"]["normal_play_verified"], 0)
         self.assertEqual(source["model_assertions"]["automatic_balance_ready"], 0)
         for segment in source["segments"]:
@@ -57,10 +57,21 @@ class GrowthSegmentRegistryTest(unittest.TestCase):
         self.assertEqual(rows["level-and-s1"]["fish_balance_crossover_against_level_only"]["missing_reason"], "not_observed_within_42_seconds")
         self.assertAlmostEqual(rows["level-and-one-s1"]["fish_balance_crossover_against_level_only"]["metric_value"], 25.933333333333334)
 
+    def test_native_tpt_and_imr_growth_goals_are_appropriately_scoped(self):
+        by = {s["segment_id"]: s for s in self.registry["segments"]}
+        tpt = {p["policy_id"]: p for p in by["tpt-first-p11-two-prestige-25s"]["policies"]}
+        imr = {p["policy_id"]: p for p in by["imr-muscler-level3-90s"]["policies"]}
+        self.assertEqual(tpt["first0_buy0"]["time_to_event"]["metric_value"], 10)
+        self.assertEqual(tpt["first0_buy5"]["time_to_event"]["metric_value"], 15)
+        self.assertIsNone(tpt["first0_no_buy"]["time_to_event"]["metric_value"])
+        self.assertAlmostEqual(imr["rank-three-muscler"]["time_to_event"]["metric_value"], 30.1)
+        self.assertAlmostEqual(imr["rank-delayed10-three"]["time_to_event"]["metric_value"], 35.05)
+        self.assertIsNone(imr["rank-only"]["time_to_event"]["metric_value"])
+
     def test_comparison_snapshot_matches_explicit_within_segment_calculation(self):
         self.assertEqual(growth_compare.build(self.registry), self.comparisons)
         self.assertEqual(self.comparisons["summary"], {
-            "within_segment_pairs": 11, "both_reached": 9, "unreached_pair_count": 2})
+            "within_segment_pairs": 16, "both_reached": 12, "unreached_pair_count": 4})
         self.assertFalse(self.comparisons["automatic_balance_ready"])
         self.assertFalse(self.comparisons["normal_play_verified"])
         for x in self.comparisons["comparisons"]:
