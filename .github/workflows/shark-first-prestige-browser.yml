@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'games/shark/first-prestige-browser.cjs'
+      - 'games/shark/first-prestige-browser-3600s-summary.json'
       - '.github/workflows/shark-first-prestige-browser.yml'
   workflow_dispatch:
 permissions:
