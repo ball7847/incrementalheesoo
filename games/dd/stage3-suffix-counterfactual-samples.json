@@ -1,0 +1,276 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+    "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+    "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+  },
+  "prior_model_reference": "games/dd/adult-dragon-savings-samples.json",
+  "scope": "3600s source-native Stage3 buy vs defer suffix; start reconstructed from 118800s partial source model observation",
+  "start_state_provenance": "reconstituted_from_118800s_checkpoint_of_injected_prior_partial_model",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "independent_browser_reference": false,
+  "constraints": {
+    "inheritedInitialPolicy": "single Miner purchases until Fire tab; no further Miner buys after Fire tab",
+    "startOriginalElapsedSeconds": 133200,
+    "continuationSeconds": 3600,
+    "scheduler": "150ms source-pinned base-rate cache; 500ms original accrual, 1 source click/s; one Fire purchase per 500ms per prioritized upgrade",
+    "firePurchaseUiLimit": "cost < 1e9 per pinned Fire UI, while direct native function would accept larger values",
+    "omitted": [
+      "whole source updateSmall/updateLarge",
+      "all non-baseline modifiers",
+      "alchemy and platinum progression",
+      "Magic",
+      "save/offline",
+      "browser UI timers"
+    ],
+    "goldMilestones": [
+      "2e7",
+      "1e9",
+      "1e12"
+    ],
+    "adultDragonAlreadyPurchased": true
+  },
+  "rulesSource": {
+    "goldBase": "game.goldPerSecond = game.miners.mul(game.fire.div(10).add(1).log10().mul(2).add(1))",
+    "goldFire2": "else {game.goldPerSecond = game.goldPerSecond.mul(new Decimal(1.25).pow(game.fireUpgrade2Bought.pow(0.8)))}",
+    "goldFire4": "else {game.goldPerSecond = game.goldPerSecond.mul(game.fireUpgrade4Bought.pow(1.5).mul(game.miners).div(50).add(1))}",
+    "fireBase": "else {game.firePerSecond = new Decimal(2).pow(game.fireUpgrade1Bought.pow(0.6))}",
+    "fireFire5": "if (game.unlocks >= 2) game.firePerSecond = game.firePerSecond.mul(game.fireUpgrade5Bought.pow(1.5).mul(game.gold.add(1).log10()).div(5).add(1))",
+    "dragon2": "else if (game.dragonStage == 2) game.firePerSecond = game.firePerSecond.mul(100)",
+    "dragon3": "else if (game.dragonStage == 3) game.firePerSecond = game.firePerSecond.mul(10000)",
+    "goldAccrual": "game.gold = game.gold.add(game.goldPerSecond.div(timeDivider))",
+    "fireAccrual": "if (game.unlocks >= 1) game.fire = game.fire.add(game.firePerSecond.div(timeDivider))"
+  },
+  "source_rate_block_lengths": {
+    "gold": 824,
+    "fire": 2021
+  },
+  "source_initials": [
+    {
+      "fire1": true,
+      "final": {
+        "seconds": 14400,
+        "unlocks": 2,
+        "dragonStage": 2,
+        "gold": "990309660133.5403",
+        "miners": "58",
+        "fire": "6029623723.106303",
+        "fireUpgrade1": "23",
+        "goldPerSecond": "10591172.607680256",
+        "firePerSecond": "2036963.416314219",
+        "seconds_from_4h": 118800,
+        "absolute_seconds": 133200,
+        "fire2": "29",
+        "fire4": "46",
+        "fire5": "20"
+      }
+    }
+  ],
+  "scenario_count": 2,
+  "checkpoints": 4,
+  "suffix_start": {
+    "seconds_from_4h": 118800,
+    "absolute_seconds": 133200,
+    "gold": "990309660133.5403",
+    "fire": "6029623723.106303",
+    "goldPerSecond": "10591172.607680256",
+    "firePerSecond": "2036963.416314219",
+    "dragonStage": 2,
+    "fire2": "29",
+    "fire4": "46",
+    "fire5": "20"
+  },
+  "reference_stage3_event": {
+    "seconds": 119709,
+    "action": "upgradeDragon2",
+    "before": "1000000102911.7148",
+    "after": "102911.71484375"
+  },
+  "buyer_reference_relative_differences": {
+    "120600": {
+      "gold": 0,
+      "fire": 0,
+      "goldPerSecond": 0,
+      "firePerSecond": 0
+    },
+    "122400": {
+      "gold": 0,
+      "fire": 0,
+      "goldPerSecond": 0,
+      "firePerSecond": 0
+    }
+  },
+  "scenarios": [
+    {
+      "prior_model_fire1": true,
+      "policy": "buy-stage3",
+      "priority": [
+        2,
+        4,
+        5
+      ],
+      "first": {
+        "alchemyGold20m": 118800.5,
+        "gold1e9": 118800.5,
+        "dragonStage3": 119709,
+        "fire2": 120260,
+        "fire4": 120607.5,
+        "fire5": 119955
+      },
+      "purchaseCounts": {
+        "2": 2,
+        "4": 2,
+        "5": 2
+      },
+      "events": [
+        {
+          "seconds": 119709,
+          "action": "upgradeDragon2",
+          "before": "1000000102911.7148",
+          "after": "102911.71484375"
+        },
+        {
+          "seconds": 119955,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "21"
+        },
+        {
+          "seconds": 120260,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "30"
+        },
+        {
+          "seconds": 120607.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "47"
+        },
+        {
+          "seconds": 121117.5,
+          "action": "buyFireUpgrade",
+          "id": 4,
+          "level": "48"
+        },
+        {
+          "seconds": 121687,
+          "action": "buyFireUpgrade",
+          "id": 2,
+          "level": "31"
+        },
+        {
+          "seconds": 122281.5,
+          "action": "buyFireUpgrade",
+          "id": 5,
+          "level": "22"
+        }
+      ],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 120600,
+          "absolute_seconds": 135000,
+          "gold": "10367445702.77041",
+          "fire": "61678649901.13407",
+          "goldPerSecond": "12858195.853052642",
+          "firePerSecond": "183077717.19559315",
+          "dragonStage": 3,
+          "fire2": "30",
+          "fire4": "46",
+          "fire5": "21"
+        },
+        {
+          "seconds_from_4h": 122400,
+          "absolute_seconds": 136800,
+          "gold": "35130161175.440765",
+          "fire": "24492789910.117462",
+          "goldPerSecond": "14409508.167239884",
+          "firePerSecond": "206579326.19249517",
+          "dragonStage": 3,
+          "fire2": "31",
+          "fire4": "48",
+          "fire5": "22"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 122400,
+        "absolute_seconds": 136800,
+        "gold": "35130161175.440765",
+        "fire": "24492789910.117462",
+        "goldPerSecond": "14409508.167239884",
+        "firePerSecond": "206579326.19249517",
+        "dragonStage": 3,
+        "fire2": "31",
+        "fire4": "48",
+        "fire5": "22"
+      }
+    },
+    {
+      "prior_model_fire1": true,
+      "policy": "defer-stage3",
+      "priority": [
+        2,
+        4,
+        5
+      ],
+      "first": {
+        "alchemyGold20m": 118800.5,
+        "gold1e9": 118800.5,
+        "dragonStage3": null,
+        "fire2": null,
+        "fire4": null,
+        "fire5": null
+      },
+      "purchaseCounts": {
+        "2": 0,
+        "4": 0,
+        "5": 0
+      },
+      "events": [],
+      "checkpoints": [
+        {
+          "seconds_from_4h": 120600,
+          "absolute_seconds": 135000,
+          "gold": "1009602530927.0165",
+          "fire": "9697432343.124895",
+          "goldPerSecond": "10826722.845484667",
+          "firePerSecond": "2038379.6971079034",
+          "dragonStage": 2,
+          "fire2": "29",
+          "fire4": "46",
+          "fire5": "20"
+        },
+        {
+          "seconds_from_4h": 122400,
+          "absolute_seconds": 136800,
+          "gold": "1029241504204.522",
+          "fire": "13367789900.250166",
+          "goldPerSecond": "10985832.508604314",
+          "firePerSecond": "2039793.8587759659",
+          "dragonStage": 2,
+          "fire2": "29",
+          "fire4": "46",
+          "fire5": "20"
+        }
+      ],
+      "final": {
+        "seconds_from_4h": 122400,
+        "absolute_seconds": 136800,
+        "gold": "1029241504204.522",
+        "fire": "13367789900.250166",
+        "goldPerSecond": "10985832.508604314",
+        "firePerSecond": "2039793.8587759659",
+        "dragonStage": 2,
+        "fire2": "29",
+        "fire4": "46",
+        "fire5": "20"
+      }
+    }
+  ]
+}
