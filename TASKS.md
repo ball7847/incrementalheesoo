@@ -1,5 +1,12 @@
 # 실행 목록
 
+## 2026-12-11 CE 원본 Quantum 보상·초기화 분기 (PR #59)
+
+- [x] SHA 고정 원본 calcQuantumLabGain/quantumReset/quantum을 상태 주입 두 재화 조건에서 실제 실행하고 전후 JSON 고정.
+- [x] 함수 분리 확인: quantumReset() 단독은 Money/RP만 초기화·Lab0, 원본 quantum()은 기본 조건 Lab1/q36 보유 조건 Lab3 지급, 재화0으로 초기화 및 q36 보존.
+- [ ] 초기 정상 Reboot→RP/Money→Quantum 도달 경로, 원본 브라우저·저장 대조 전에는 M3·자동 밸런스 투입 금지.
+
+
 ## 2026-12-11 CE Quantum 이중 재화 요구 조건 (PR #58)
 
 - [x] 고정 공식 원본 calcQuantumLabGain()에 Money 8×RP 8×Quantum36 보유 여부 2 = 128개 경계 주입 상태 실행·동결.
