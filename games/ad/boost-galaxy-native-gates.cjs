@@ -53,7 +53,7 @@ function evaluateMode(mode){
   NormalChallenge:id=>({isRunning:id===10?mode.nc10:id===8?mode.nc8:false}),
   InfinityChallenge:id=>({isRunning:id===1?mode.ic1:id===7?mode.ic7:false,isCompleted:id===5?mode.ic5:false}),
   EternityChallenge:id=>({isRunning:id===5?mode.ec5:id===6?mode.ec6:false,reward:0}),
-  Effects:{sum:()=>0,min:v=>v},InfinityUpgrade:{resetBoost:0},TimeStudy:()=>({effectOrDefault:x=>x}),
+  Effects:{sum:()=>0,min:v=>v},InfinityUpgrade:{resetBoost:{chargedEffect:{effectOrDefault:x=>x}}},TimeStudy:()=>({effectOrDefault:x=>x}),
   RealityUpgrade:()=>({effectOrDefault:x=>x}),
   GlyphSacrifice:{power:0},GlyphAlteration:{isAdded:()=>false},
   Ra:{isRunning:mode.ra},Enslaved:{isRunning:false},
