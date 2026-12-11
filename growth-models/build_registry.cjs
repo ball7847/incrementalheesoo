@@ -23,6 +23,7 @@ const dd1=data('games/dd/gold-fire-dragon-policy-samples.json');
 const dd2=data('games/dd/adult-dragon-savings-samples.json');
 const dd3=data('games/dd/post-adult-fire-investment-samples.json');
 const ce=data('games/ce/sensitivity.json');
+const ce240=data('games/ce/cpu-base-purchase-order-samples.json');
 const shark=data('games/shark/simulation.json');
 const shark42=data('games/shark/early-s1-extended-samples.json');
 const imr=data('games/imr/simulation.json');
@@ -95,6 +96,24 @@ const models=[
     milestones:{cpu_affordable:metric(o.events.first_cpu_affordable_ms/1000,'game_seconds'),
      base_upgrade_affordable:metric(o.events.first_base_upgrade_affordable_ms/1000,'game_seconds')},
     input_variation:true,checkpoint_count:0}))},
+ {segment_id:'ce-cpu-base-reserve-240s',game_id:'ce',version_id:ce240.version_id,
+  source_artifacts:['games/ce/cpu-base-purchase-order-samples.json','games/ce/cpu-base-purchase-order-probe.cjs'],
+  source_sha256:null,evidence_level:'E2',model_level:'M2',
+  start_state_provenance:'game_initialization',independent_reference_crosscheck:false,
+  original_execution_scope:'SHA-pinned fresh CE original calcAll, shopBuy(0,5) and calcShopCost with controlled 33ms Memory/Mine scheduler',
+  omitted_systems:['full source browser event loop','manual programme optimization','Reboot/Quantum','save/offline','human purchase timing'],
+  scheduler:'33ms per original calcAll, controlled Memory/Mine policy; reserve Money for first unbought CPU or Base item',
+  goal_event:'first_cpu_and_base_both_purchased',
+  policies:ce240.scenarios.map(row=>policy(row.policy,{order:row.order,reserveFundsForFirstUnbought:true},
+   'first CPU and first Base purchased',row.first.cpuBought!==null&&row.first.baseBought!==null
+    ? Math.max(row.first.cpuBought,row.first.baseBought)/1000:null,240,{
+    milestones:{first_cpu:metric(row.first.cpuBought===null?null:row.first.cpuBought/1000,'game_seconds'),
+     first_base:metric(row.first.baseBought===null?null:row.first.baseBought/1000,'game_seconds'),
+     cpu_affordable:metric(row.first.cpuAffordable/1000,'game_seconds'),
+     base_affordable:metric(row.first.baseAffordable/1000,'game_seconds')},
+    final_state:row.final,checkpoint_count:row.checkpoints.length,
+    purchases:row.buys
+   }))},
  {segment_id:'tpt-prestige-two-15s',game_id:'tpt',version_id:'1.3.1',
   source_artifacts:['games/tpt/simulate.cjs'],source_sha256:null,
   evidence_level:'E1',model_level:'M2',start_state_provenance:'injected',independent_reference_crosscheck:false,
@@ -197,9 +216,9 @@ const models=[
    'first_purchase_ms[1] is a recorded time',r.first_purchase_ms[1]===null?null:r.first_purchase_ms[1]/1000,ad.duration_ms/1000,{
     final_state:r.final,checkpoint_count:0,input_variation:true}))}
 ];
-assert.equal(models.length,11);
+assert.equal(models.length,12);
 const policies=models.reduce((n,s)=>n+s.policies.length,0);
-assert.equal(policies,60);
+assert.equal(policies,65);
 for(const m of models){
  assert.ok(m.policies.length>=2);
  assert.ok(m.source_artifacts.every(x=>!x.startsWith('/')&&!x.includes('..')));

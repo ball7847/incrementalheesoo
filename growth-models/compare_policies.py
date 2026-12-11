@@ -37,6 +37,10 @@ PAIR_SPECS = (
     ("dd-post-adult-fire2-4-5-14400s", "fire1-false-2-4", "fire1-false-5-4-2", "dd-fire1off-second-combo-order"),
     ("dd-post-adult-fire2-4-5-14400s", "fire1-false-none", "fire1-false-fire2", "dd-fire1off-no-investment-unreached"),
     ("dd-post-adult-fire2-4-5-14400s", "fire1-true-none", "fire1-true-2-4-5", "dd-fire1on-no-investment-unreached"),
+    ("ce-cpu-base-reserve-240s", "base-first", "cpu-first", "ce-cpu-first-versus-base-saving-both-bought"),
+    ("ce-cpu-base-reserve-240s", "cpu-only", "cpu-first", "ce-only-cpu-missing-base"),
+    ("ce-cpu-base-reserve-240s", "base-only", "cpu-first", "ce-only-base-missing-cpu"),
+    ("ce-cpu-base-reserve-240s", "no-buy", "cpu-first", "ce-no-buy-missing-both"),
 )
 
 

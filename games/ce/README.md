@@ -52,3 +52,7 @@ flowchart LR
 `trajectory.json`은 빈 초기 상태에서 원본 수치 함수 및 틱 전이를 호출한 33ms 시뮬레이션이다. Time, Money, Number, Digits, CPU를 기록한다. Idle은 첫 cap에서 Mine으로 바꾼 뒤 방치한다. Manual은 Memory를 사용해 최대 Digit까지 늘린 후 Mine으로 전환한다. CPU-first는 같은 경로에서 CPU가 구매 가능해지면 즉시 산다. 정책 전환은 틱 단위이며 오프라인 및 프레스티지 정책은 적용하지 않는다. 후기 프레스티지와 연구·격자 조합의 전체 경로는 미검증이다.
 
 CPU-first 구간에서 생산 +10%와 비용 −10%의 결합이 첫 CPU 구매를 129.822초에서 128.106초로 앞당겼다. 두 변화의 가산 예측과 실측 사이에는 99ms 차이가 있었다. [실험 결과](sensitivity.json)에 개별·결합 결과와 비교 통계를 담았으며 `node games/ce/sensitivity.cjs`로 재생성한다.
+
+## CPU/Base 최초 구매의 저축 우선순위 실험 (2026-12-11)
+
+[240초 원본 CPU/Base 5정책](../../reports/ce-cpu-base-purchase-order-240s-20261211.md) · [5개 고정 상태·이벤트](cpu-base-purchase-order-samples.json) · `node games/ce/cpu-base-purchase-order-probe.cjs --check`. CPU 우선 양쪽 최초 구매 136.983초, Base 우선 저축은 144.111초로 **7.128초 지연**. Base 자체는 Base 우선에서 134.574초로 CPU 우선 136.983초보다 먼저 산다. 이 차이는 정책이 먼저 사고 싶은 항목의 비용을 충분히 저축하기 전 다른 항목을 사지 않도록 명시해야 나타난다. 33ms 제어 프로그램 전환/실제 상점 구매는 원본이나 완전한 UI/후기/저장/사용자 반응 속도 미포함, M2 유지.
