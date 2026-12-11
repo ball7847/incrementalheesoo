@@ -35,10 +35,10 @@ function experiment(){
    if(times.firstS1===null)times.firstS1=t;
    if(s1Buys<=20)emit('s1',t,{level:player.shark_upg.s1.toString()});
   }
-  // Native Prestige requirement uses cumulative Fish, not wallet balance.
-  // Refresh derived temporary state AFTER the player policy's purchases.
-  updateTemp();
+  // Native gate uses cumulative Fish. Only refresh derived Prestige gain
+  // when the gate is actually reached, avoiding a second refresh each tick.
   if(RESETS.prestige.require){
+   updateTemp();
    if(times.firstPrestigeAvailable===null)times.firstPrestigeAvailable=t;
    if(prestigeResets===1&&times.secondPrestigeAvailable===null)times.secondPrestigeAvailable=t;
    const enough=policy.prestige==='first'||(policy.prestige==='two'&&CURRENCIES.prestige.gain.gte(2));
