@@ -1,0 +1,123 @@
+{
+  "game_id": "ce",
+  "version_id": "1.1.37-web",
+  "source_reference": "source hash verified games/ce/runtime.cjs, original calcQuantumLabGain and quantumReset",
+  "scope": "injected Money/RP/q36; compare raw quantumReset with original quantum() action and underfunded no-action; browser UI and normal progression omitted",
+  "model_level": "M2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "results": [
+    {
+      "policy": {
+        "id": "underfunded-rp",
+        "money": "1e100",
+        "rp": "9e10",
+        "q36": false,
+        "invoke": null
+      },
+      "labGainBeforeReset": "0",
+      "before": {
+        "money": "1e+100",
+        "researchPoint": "90000000000",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "after": {
+        "money": "1e+100",
+        "researchPoint": "90000000000",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "calledOriginalAction": null
+    },
+    {
+      "policy": {
+        "id": "reset-only",
+        "money": "1e100",
+        "rp": "1e11",
+        "q36": false,
+        "invoke": "reset"
+      },
+      "labGainBeforeReset": "1",
+      "before": {
+        "money": "1e+100",
+        "researchPoint": "100000000000",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "after": {
+        "money": "0",
+        "researchPoint": "0",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "calledOriginalAction": "reset"
+    },
+    {
+      "policy": {
+        "id": "first-quantum-action",
+        "money": "1e100",
+        "rp": "1e11",
+        "q36": false,
+        "invoke": "quantum"
+      },
+      "labGainBeforeReset": "1",
+      "before": {
+        "money": "1e+100",
+        "researchPoint": "100000000000",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "after": {
+        "money": "0",
+        "researchPoint": "0",
+        "quantumLab": "1",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": []
+      },
+      "calledOriginalAction": "quantum"
+    },
+    {
+      "policy": {
+        "id": "quantum36-action",
+        "money": "1e120",
+        "rp": "1e13",
+        "q36": true,
+        "invoke": "quantum"
+      },
+      "labGainBeforeReset": "3",
+      "before": {
+        "money": "1e+120",
+        "researchPoint": "10000000000000",
+        "quantumLab": "0",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": [
+          "36"
+        ]
+      },
+      "after": {
+        "money": "0",
+        "researchPoint": "0",
+        "quantumLab": "3",
+        "qubit": "0",
+        "number": "0",
+        "quantumUpgrades": [
+          "36"
+        ]
+      },
+      "calledOriginalAction": "quantum"
+    }
+  ]
+}
