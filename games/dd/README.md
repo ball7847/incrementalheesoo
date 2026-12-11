@@ -75,3 +75,7 @@ node --expose-internals games/dd/test.cjs
 ## Adult Dragon까지 저축하는 4시간 원본 함수 궤적
 
 [광부 구매 중단 후 Gold 250만 도달 정책 4개](../../reports/dd-adult-dragon-savings-14400s-20261211.md) · [480개 체크포인트](adult-dragon-savings-samples.json) · `node --expose-internals games/dd/adult-dragon-savings-probe.cjs --check`. 구매 정책/Fire1 정책별 Stage2 해금 시간 7,112~7,659.5초와 Fire/s ×100를 검증했다. 전체 게임 엔진 진행은 아님.
+
+## 성체 Dragon 이후 Fire2·4·5 실제 구매 함수와 4시간 성장 (2026-12-11)
+
+[14개 고정 원본 투자 정책 분석](../../reports/dd-post-adult-fire-investment-14400s-20261211.md) · [전체 1,680 체크포인트](post-adult-fire-investment-samples.json) · [재현 코드](post-adult-fire-investment-probe.cjs). 원본 Gold/Fire 생산 분기와 Fire2/4/5 구매를 실제 실행했으며, 기존 4시간 **부분 모델 종료 상태를 주입**해 추가 4시간 관측했다. Fire1 구매+2/4/5 투자 정책은 Gold2천만 35.5초, Gold10억 717.5초(모두 주입 이후 경과시간). Stage3 요구 Gold1조는 14정책 모두 미도달. Alchemy/Platinum/전체 생산·원본 UI·정상 저장 경로 미실행, M2 유지.
