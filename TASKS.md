@@ -92,3 +92,6 @@
 
 - [x] TPT p 최초 Prestige 원본 `getResetGain/canReset/doReset/sc.js` 11개 요구·보상 경계 검증(10→1, 40→2 등)
 - [ ] TPT p11 업그레이드 원본 구매·초당 점수 생산·첫/둘째 정상 Prestige·원본 UI 대조를 연결하여 시간 모델 완성 검토
+
+- [x] Shark 원본 VM 42초 3정책에서 s1 1회/반복 구매와 Fish 잔고 첫 역전/미도달, 생산량·지출 결과 검증
+- [ ] Shark 첫 Prestige와 Core까지 원본 구매/수익/리셋/회복 시간을 연결해 42초 단기 유동성 결과의 정책 범위를 확대
