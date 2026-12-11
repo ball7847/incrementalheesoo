@@ -1,0 +1,305 @@
+{
+  "game_id": "ad",
+  "version_id": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+  "source_sha256": {
+    "src/core/dimboost.js": "c9b8730dc693fce8a6544787756c5f5646736193d6c1f60f7c46ac997b065c6f",
+    "src/core/galaxy.js": "90f892afe8ae1a1293eb3c2c915a089e92e2c466d895baaefad1745c4c729192"
+  },
+  "model_level": "M1",
+  "evidence_level": "E3",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "scope": "original pinned requestDimensionBoost/requestGalaxyReset -> softReset/galaxyReset at injected dimension amounts, neutral external implementations mocked; not full engine / human time",
+  "source_functions": [
+    "DimBoost.requirement",
+    "Galaxy.requirement",
+    "requestDimensionBoost",
+    "requestGalaxyReset",
+    "softReset",
+    "skipResetsIfPossible",
+    "galaxyReset"
+  ],
+  "external_mocks": [
+    "AntimatterDimensions.reset",
+    "Currency.antimatter",
+    "resetTickspeed",
+    "resetChallengeStuff",
+    "EventHub",
+    "Tutorial",
+    "challenge/perk/achievement bonuses"
+  ],
+  "cases": [
+    {
+      "id": "boost-below-requirement",
+      "kind": "boost",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 4,
+        "required": 20,
+        "owned": 19,
+        "requirementSatisfied": false,
+        "canBeBought": true
+      },
+      "returned": "undefined",
+      "after": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tierOwned": "19",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 0,
+        "dimensionsReset": 0,
+        "tickspeedReset": 0,
+        "challengeReset": 0,
+        "events": [],
+        "tutorial": []
+      }
+    },
+    {
+      "id": "boost-exact-requirement",
+      "kind": "boost",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 4,
+        "required": 20,
+        "owned": 20,
+        "requirementSatisfied": true,
+        "canBeBought": true
+      },
+      "returned": "undefined",
+      "after": {
+        "boosts": 1,
+        "galaxies": 0,
+        "antimatter": "10",
+        "tierOwned": "0",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 1,
+        "dimensionsReset": 1,
+        "tickspeedReset": 1,
+        "challengeReset": 1,
+        "events": [
+          "DIMBOOST_BEFORE",
+          "DIMBOOST_AFTER"
+        ],
+        "tutorial": [
+          "DIMBOOST"
+        ]
+      }
+    },
+    {
+      "id": "boost-above-requirement",
+      "kind": "boost",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 4,
+        "required": 20,
+        "owned": 21,
+        "requirementSatisfied": true,
+        "canBeBought": true
+      },
+      "returned": "undefined",
+      "after": {
+        "boosts": 1,
+        "galaxies": 0,
+        "antimatter": "10",
+        "tierOwned": "0",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 1,
+        "dimensionsReset": 1,
+        "tickspeedReset": 1,
+        "challengeReset": 1,
+        "events": [
+          "DIMBOOST_BEFORE",
+          "DIMBOOST_AFTER"
+        ],
+        "tutorial": [
+          "DIMBOOST"
+        ]
+      }
+    },
+    {
+      "id": "boost-blocked-ra",
+      "kind": "boost",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 4,
+        "required": 20,
+        "owned": 20,
+        "requirementSatisfied": true,
+        "canBeBought": false
+      },
+      "returned": "undefined",
+      "after": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tierOwned": "20",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 0,
+        "dimensionsReset": 0,
+        "tickspeedReset": 0,
+        "challengeReset": 0,
+        "events": [],
+        "tutorial": []
+      }
+    },
+    {
+      "id": "galaxy-below-requirement",
+      "kind": "galaxy",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 8,
+        "required": 80,
+        "owned": 79,
+        "requirementSatisfied": false,
+        "canBeBought": true
+      },
+      "returned": false,
+      "after": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tierOwned": "79",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 0,
+        "dimensionsReset": 0,
+        "tickspeedReset": 0,
+        "challengeReset": 0,
+        "events": [],
+        "tutorial": []
+      }
+    },
+    {
+      "id": "galaxy-exact-requirement",
+      "kind": "galaxy",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 8,
+        "required": 80,
+        "owned": 80,
+        "requirementSatisfied": true,
+        "canBeBought": true
+      },
+      "returned": true,
+      "after": {
+        "boosts": 0,
+        "galaxies": 1,
+        "antimatter": "10",
+        "tierOwned": "0",
+        "noSacrifice": true,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 1,
+        "dimensionsReset": 1,
+        "tickspeedReset": 1,
+        "challengeReset": 1,
+        "events": [
+          "GALAXY_RESET_BEFORE",
+          "DIMBOOST_BEFORE",
+          "DIMBOOST_AFTER",
+          "GALAXY_RESET_AFTER"
+        ],
+        "tutorial": [
+          "GALAXY"
+        ]
+      }
+    },
+    {
+      "id": "galaxy-resets-existing-boosts",
+      "kind": "galaxy",
+      "before": {
+        "boosts": 4,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 8,
+        "required": 80,
+        "owned": 80,
+        "requirementSatisfied": true,
+        "canBeBought": true
+      },
+      "returned": true,
+      "after": {
+        "boosts": 0,
+        "galaxies": 1,
+        "antimatter": "10",
+        "tierOwned": "0",
+        "noSacrifice": true,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 1,
+        "dimensionsReset": 1,
+        "tickspeedReset": 1,
+        "challengeReset": 1,
+        "events": [
+          "GALAXY_RESET_BEFORE",
+          "DIMBOOST_BEFORE",
+          "DIMBOOST_AFTER",
+          "GALAXY_RESET_AFTER"
+        ],
+        "tutorial": [
+          "GALAXY"
+        ]
+      }
+    },
+    {
+      "id": "galaxy-blocked-nc8",
+      "kind": "galaxy",
+      "before": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tier": 8,
+        "required": 80,
+        "owned": 80,
+        "requirementSatisfied": true,
+        "canBeBought": false
+      },
+      "returned": false,
+      "after": {
+        "boosts": 0,
+        "galaxies": 0,
+        "antimatter": "1000000000000",
+        "tierOwned": "80",
+        "noSacrifice": false,
+        "sacrificed": "0"
+      },
+      "calls": {
+        "antimatterReset": 0,
+        "dimensionsReset": 0,
+        "tickspeedReset": 0,
+        "challengeReset": 0,
+        "events": [],
+        "tutorial": []
+      }
+    }
+  ]
+}
