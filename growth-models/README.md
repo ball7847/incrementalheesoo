@@ -31,3 +31,7 @@
 - [동일 구간 정책 비교](policy-comparisons.json): **11쌍**, 양쪽 도달 9쌍·비교 불가 2쌍. [재계산](compare_policies.py) · [전체 평가 보고서](../reports/growth-segment-portfolio-20261211.md).
 - 생성/재현: `node --expose-internals growth-models/build_registry.cjs --check`(TPT 원본 Decimal 캐시 필요)와 `python growth-models/compare_policies.py --check`; Python/Node CI에 연결한다.
 - **중요:** 이들은 **기존 실험의 표준화**, 정상 플레이 재생 또는 독립 실행 모델 정확성 인증이 아니다. 모두 M2 이하로 기록하고 자동 밸런싱 투입 플래그는 끈 상태를 유지한다.
+
+## 원본 E3 부분 통합 증거: TPT 리셋 후 상태 (2026-12-11)
+
+[TPT 초기 8개 계층에서 실제 rowReset+layerDataReset 통합 상태](../reports/tpt-early-integrated-rowreset-20261211.md) 24개를 추가했다. 이는 **일부 원본 함수가 결합된 E3 부분 증거**로서, 원본 시간을 계산하는 M3 성장 구간과 구별한다. 기존 TPT 축소 초기 모델 `tpt-prestige-two-15s`의 수준은 **M2 유지**.
