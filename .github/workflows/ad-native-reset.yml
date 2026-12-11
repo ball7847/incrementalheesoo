@@ -28,4 +28,4 @@ jobs:
           tar -xzf ../work/ad-pin.tar.gz --strip-components=1 -C ../work/ad-pin
           npm install --cache ../work/ad-npm-cache --prefix ../work/ad-deps --no-audit --no-fund acorn@8.15.0 break_infinity.js@2.0.0
       - name: Original native reset request gate and side effect audit
-        run: NODE_PATH=../work/ad-deps/node_modules node games/ad/boost-galaxy-native-reset.cjs ../work/ad-pin
+        run: NODE_PATH=../work/ad-deps/node_modules node games/ad/boost-galaxy-native-reset.cjs ../work/ad-pin --check
