@@ -1,10 +1,17 @@
 # 증분형 게임 설계 지식베이스
 
+## 최신 원본 브라우저 성장 검증 및 투자 설계 근거 (2026-12-11)
+
+- **공식 Shark Chromium 첫s2 E4/M3 단일 구간 인증**: [원본 56파일 SHA-256, 33 체크포인트, 가상 10/30Hz 검증](growth-models/shark-first-s2-m3-evidence.json). 10Hz 조기 s1 구매 정책의 첫 s2 188.2초, 미투자 기준선은 320초 내 미도달. M3는 이 **한 구간**의 라벨이다.
+- **첫 Prestige 원본 경로**: [초기 3600초 2정책 결과](reports/shark-first-prestige-browser-3600s-20261211.md)에서 첫 Prestige 미도달; [6387초 실제 가능 조건 및 UI 리셋](https://github.com/ball7847/incrementalheesoo/pull/76)은 **PR #76 검증·병합 중**이며 본선 완료로 합산하지 않는다.
+- **추가 원본 투자 패턴 4종**: [기계 판독 투자 설계 인덱스](growth-models/investment-evidence-extension.json) · [재현 코드](growth-models/build_investment_patterns.py) · [근거와 한계](reports/investment-pattern-evidence-extension-20261211.md). Shark E4/M3, CE E3/M2, DD E2/M1 투자시점/가용재화/전환 문턱/일괄 구매 예외. 기존 6개 설계 패턴에 추가되지만 14구간·72정책 집계와 중복 합산하지 않는다.
+- **다음**: 원본 1e36 문턱을 실제로 달성한 첫 Prestige UI 리셋의 [PR #76](https://github.com/ball7847/incrementalheesoo/pull/76)과 600초 정밀 성장 체크포인트 [PR #78](https://github.com/ball7847/incrementalheesoo/pull/78)의 전체 CI·자료 고정·main 병합. 자동 밸런싱 준비도는 원본 M3와 별도이며 아직 **0개**.
+
 ## 6게임 공통 설계 증거 인덱스 (2026-12-11)
 
 [원본 동결 데이터로 매번 재계산하는 6개 성장 설계 패턴](growth-models/design-pattern-evidence.json) · [6게임 인과/투자 회수 비교와 한계](reports/cross-game-design-patterns-20261211.md) · [데이터 생성기](growth-models/build_design_pattern_index.py). 환생 보상 투자/저축, 비선형 환생 생산, Stage3 성장·유동성, 투자 마감시간별 정책 역전, 수치 틱 민감도, 해금·리셋 조건을 **각 게임 원본 M1/M2 증거에 연결**해 보관한다. `python growth-models/build_design_pattern_index.py --check`로 재현한다.
 
-**주의:** 이는 원본 함수·제한적 가상 정책을 재분석한 자료다. 독립 정상 플레이 기반 M3=0·엄격 자동 밸런싱 적격0은 그대로이며, 이 자료만으로 사용자 게임의 수치를 자동 확정하지 않는다.
+**주의:** 기존 6게임 설계 패턴 6종은 주로 E2/E3·M1/M2 부분 실험에 근거한다. 이후 **Shark 초기 상태→첫 s2 구매에 한정된 E4/M3 성장 구간 1개**를 [원본 Chromium 교차검증](growth-models/shark-first-s2-m3-evidence.json)으로 인증했다. 게임 전체 M3는 아니며 **엄격 자동 밸런싱 적격0**이다. 이 자료만으로 사용자 게임 수치를 자동 확정하지 않는다.
 
 ## 현재 적용 중인 마이닝 운영 방식 (2026-12-11 전환)
 
