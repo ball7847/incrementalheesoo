@@ -1,5 +1,13 @@
 # 마이닝 진행표
 
+## 2026-12-11 최신 메인 병합 및 미완료 원본 브라우저 비교
+
+- [PR #67](https://github.com/ball7847/incrementalheesoo/pull/67) **main 병합**: 공식 Shark 원본 HTML을 독립 Chromium에 SHA-256 56개 고정해 시작 상태부터 원본 `loop()`, DOM 구매를 가상 10/30Hz 시계로 실행. 10Hz 기존 VM 33 체크포인트 상태 불일치0, 최대 Fish 상대오차4.35e-14, 첫 s2 188.2초, 320초 레벨9/s1 61/s2 1. 새 `--check` 성격의 실패 게이트 포함. 실제 벽시계 유저 평균을 주장하지 않는다.
+- [PR #68](https://github.com/ball7847/incrementalheesoo/pull/68) **main 병합**: CE 1.1.37 원본 `quantum()` 후 60초 `calcAll()` 6궤적(10/30Hz)에서 Lab0/1/3 상태의 60초 Qubit 0/5/12를 관측. `games/ce/quantum-accrual-summary.json` 전체 사건/상태, [보고서](reports/ce-quantum-accrual-20261211.md). Money/RP 조건부 주입, M2 유지.
+- [PR #69](https://github.com/ball7847/incrementalheesoo/pull/69) **CI·병합 대기**: DD Alchemy/Platinum 43개의 가격·해금·변환·상한 원본 함수 격리 호출과 Platinum7 개별 vs max-all 5개의 원본 조건 차이. CI 원본 관측 성공·고정 JSON 기록, 전체 공통 검증 완료 전 합산·완료 선언 금지.
+- [PR #70](https://github.com/ball7847/incrementalheesoo/pull/70) **CI·병합 대기**: Shark 동일 출발 상태·10Hz 행동 정책, s1 투자 시 첫 s2 188.2초 vs s1 미투자 시 320초 내 미도달. 320초 Fish 잔액 993166152.3964871 vs 16692.199999999695. 새 브라우저 동결 스냅샷 재검증 중. 목표 미도달 시간은 null 유지.
+- 기존 레지스트리 **6게임·14구간·72정책·34쌍**, 정규화 **2,551**, 수식 **47** 변화 없음. 별도 실험 중복 합산 금지. 정상 브라우저 구간 증거는 강화됐으나 검증 범위를 엄격히 제한하며 **M3 최종 인증/자동밸런스 적격0**. 다음 우선은 미병합 PR CI 종료·수정/병합, Shark M3 기준 심사, CE Reboot/RP 정상 수급, DD Alchemy/Platinum 정상 경로, AD/TPT 독립 원본 참조.
+ 
 ## 2026-12-11 원본 성장·리셋 인과 분석 및 6게임 설계 인덱스 (현재 재개 지점)
 
 - **병합 완료**: [IMR 20Hz 실제 잔액 회수 PR #61](https://github.com/ball7847/incrementalheesoo/pull/61), [CE Quantum→Qubit/s PR #62](https://github.com/ball7847/incrementalheesoo/pull/62), [DD Stage3 구매/보류·순수 배율 PR #63](https://github.com/ball7847/incrementalheesoo/pull/63), [AD Boost·Galaxy 원본 요청/리셋 PR #64](https://github.com/ball7847/incrementalheesoo/pull/64), [TPT Decimal 임계 한 틱 지연 PR #65](https://github.com/ball7847/incrementalheesoo/pull/65). 각 병합은 해당 HEAD 전체 CI 검증 후 수행.
