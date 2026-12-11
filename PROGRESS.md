@@ -1,5 +1,12 @@
 # 마이닝 진행표
 
+## 2026-12-11 목표 도달 정책 선택기 추가
+
+- [원본 관측 데이터 제한 1차 목표시간 정책 선택기](growth-models/goal_policy_selector.py)를 기존 13구간/69정책 증거·3개 동일 출발 상태 2목표 코호트에 연결. CE·DD·Shark 허용 이벤트/관측값만 선택한다.
+- CE 첫 CPU/Base 목표 선호 역전, DD Fire1 주입 상태 분리, Shark Lv.5 93.4667초/Prestige 120초 미도달을 테스트. 목표 미달을 불가능 판정하거나 초과 구간으로 외삽하지 않는다.
+- 기존 새 게임용 `python -m balance fit`과는 분리되어 원본 외부 게임의 파라미터 역산·정상 플레이 시간 예측/자동 밸런스 인증을 하지 않는다. 신뢰등급 E/M 변경·신규 원본 실행·M3 승격 없음.
+
+
 ## 2026-12-11 Shark 120초 원본 연속 투자 및 Prestige 조건
 
 - 고정 원본 Shark VM의 신선한 시작 상태부터 `updateTemp/calc` 및 Shark 레벨/s1 실제 구매를 30Hz 120초 연속 실행. [4정책 결과](reports/shark-prestige-continuation-120s-20261211.md), [스냅샷](games/shark/prestige-continuation-120s-samples.json), 42초 이전 결과 교차검사.

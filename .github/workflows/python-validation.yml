@@ -26,3 +26,9 @@ jobs:
 
       - name: Verify bounded two-goal policy frontiers
         run: python growth-models/multi_goal_frontiers.py --check
+
+      - name: Verify evidence-bounded policy selection
+        run: |
+          python growth-models/goal_policy_selector.py --segment ce-cpu-base-reserve-240s --goal first_cpu=135 --goal first_base=140 --output /tmp/ce-goal-policy.json
+          python growth-models/goal_policy_selector.py --segment dd-post-adult-fire2-4-5-14400s --cohort fire1-false --goal gold_20m=150 --goal gold_1e9=3000 --output /tmp/dd-goal-policy.json
+          python growth-models/goal_policy_selector.py --segment shark-investment-prestige-120s --goal shark_level_5=100 --action-cap 66 --output /tmp/shark-goal-policy.json
