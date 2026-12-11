@@ -26,5 +26,17 @@ const results=native.results.map(({actual})=>{
 const output={game_id:'shark',version_id:native.version_id,errorDefinition:'abs(projection-native)/max(1,abs(native))',
  source:'prestige-native-sparse-samples.json; not an independent browser reference',results};
 if(process.argv.includes('--write'))fs.writeFileSync(__dirname+'/prestige-native-comparison.json',JSON.stringify(output,null,2)+'\n');
-if(process.argv.includes('--check'))assert.deepEqual(output,require('./prestige-native-comparison.json'));
+if(process.argv.includes('--check')){
+ const expected=require('./prestige-native-comparison.json');
+ // Node 22/24 pow/subtraction produced a 1.65e-15 absolute difference in
+ // this *derived normalized-error statistic*. Keep the original 1e-8
+ // model/native gate above and exact states/times; allow 16 Number ulps
+ // near unit scale for the statistic only, without replacing evidence.
+ for(let i=0;i<output.results.length;i++)for(const key of Object.keys(output.results[i].maxRelativeError)){
+  const a=output.results[i].maxRelativeError[key],b=expected.results[i].maxRelativeError[key];
+  assert.ok(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=16*Number.EPSILON,'error statistic drift: '+key);
+ }
+ const stable=x=>({...x,results:x.results.map(({maxRelativeError,...r})=>r)});
+ assert.deepEqual(stable(output),stable(expected));
+}
 console.log(JSON.stringify(output,null,2));
