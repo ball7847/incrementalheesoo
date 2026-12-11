@@ -25,4 +25,4 @@ jobs:
           python-version: '3.11'
       - run: python tools/fetch_evidence.py dd --directory ../work
       - run: node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check
-      - run: node --expose-internals games/dd/stage3-isolated-rate-probe.cjs
+      - run: node --expose-internals games/dd/stage3-isolated-rate-probe.cjs --check
