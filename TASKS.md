@@ -1,5 +1,14 @@
 # 실행 목록
 
+## 2026-12-11 DD Stage3 구매 대비 보류 (PR #63)
+
+- [DD 원본 48시간 Stage3 경로 118800초 체크포인트에서 3600초 재생](reports/dd-stage3-suffix-counterfactual-20261211.md) · [고정 결과](games/dd/stage3-suffix-counterfactual-samples.json) · `node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check`.
+- 동일 Gold/Fire/강화·원본 구매 정책에서 **Stage3 즉시 구매 vs Gold 1조 지출 보류**. 구매 정책 119709초 Stage3 원본 구매/잔액, 120600/122400초 원본 정기 상태 전체 일치. 보류 정책은 Stage2·Gold 보유를 지속한다.
+- 122400초 Fire/s 구매 206579326 대 보류 2039794(약101.27배), Gold/s 약1.312배, Gold 잔액 구매351.3억 vs 보류1조292.4억. 리셋/구매 효과와 유동성 기회비용을 분리해 보되 Stage3 단독 효과와 연쇄 구매 효과는 아직 분리하지 못함.
+- 이 후속은 이전 **주입된 부분 모델** 체크포인트를 복원한 원본 함수 실험, M2/E3. 실제 브라우저 초기부터의 정상 Stage3 도달 증거/M3/자동 밸런스 인증 아님. 기존 14구간·72정책에 중복 합산 금지.
+- 다음: Stage3 구매 직후 150ms 원본 캐시 업데이트에서 순수 Dragon 단계 ×100 가속과 Fire 강화 연쇄 투자를 분리, Alchemy/Platinum/초기 정상 경로와 브라우저 독립 참조 확보.
+
+
 ## 2026-12-11 DD Stage2→Stage3 실제 원본 장기 전이 (PR #57)
 
 - [x] 앞선 16시간 원본 정책의 모든 32개 공통 체크포인트와 구매 이벤트를 보존하고 최선 정책 48시간 연장.

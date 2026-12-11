@@ -90,3 +90,9 @@ node --expose-internals games/dd/test.cjs
 
 
 
+
+## Stage3 구매/보류 원본 후속 1시간 대조 (2026-12-11)
+
+[이전 Stage3 48시간 원본 경로의 118800초 상태에서 재생한 두 정책](../../reports/dd-stage3-suffix-counterfactual-20261211.md) · [고정 JSON](stage3-suffix-counterfactual-samples.json) · `node --expose-internals games/dd/stage3-suffix-counterfactual-probe.cjs --check`. 구매 정책은 첫 Stage3 119709초·Gold1조 차감을 재현하고 이전 48시간 원본 관측 두 점과 모든 필드 일치. 122400초 Fire/s는 구매 206,579,326 대 보류 2,039,794, Gold는 구매 약351억 대 보류 약1조292억. 부분 모델에서 복원한 상태이며 M2/전체 UI 미검증.
+
+동일 상태에서 `dragonStage=2/3`만 다르게 하는 [원본 생산식 격리 실험](stage3-isolated-rate-samples.json)에서는 Fire/s가 **정확히 100배**, Gold/s는 **동일**했다. 실제 후속 3600초 정책의 Fire/s 약101.275배는 Fire 강화 재투자 효과가 더해진 결과다. 격리 호출 E2/M1은 정상 플레이 증거가 아니다.

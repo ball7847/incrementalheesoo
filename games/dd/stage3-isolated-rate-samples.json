@@ -1,0 +1,30 @@
+{
+  "game_id": "dd",
+  "version_id": "web-1.0.0-2026-12-10",
+  "source_sha256": {
+    "scripts/break_eternity.js": "e6079876d13e558692597c4a579dd16783c7ecf6da4f66852c1a37f072bf80fc",
+    "scripts/constants.js": "404b4040e45b2b1701494a5d96b7eba5a4b345a1022a89b0b2aa4fede87b2cd3",
+    "scripts/gold.js": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+    "scripts/fire.js": "95fd0e9bdb1840d54662436e2ccbeca08ca1c01de6eaa1824807d8e1791db9dd",
+    "scripts/dragon.js": "211dcffce83b443b2762f052d22045b0efa7e290ccbca4e06d25a3e25261df7f",
+    "scripts/script.js": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0"
+  },
+  "provenance": "same recorded 118800s partial model checkpoint; no purchases/time/ticks in this experiment",
+  "experiment": "original source Gold/Fire rate expressions with only dragonStage toggled 2 vs 3",
+  "model_level": "M1",
+  "evidence_level": "E2",
+  "normal_play_verified": false,
+  "automatic_balance_ready": false,
+  "stage2": {
+    "dragonStage": 2,
+    "firePerSecond": "2036963.8088367337",
+    "goldPerSecond": "10591256.335529665"
+  },
+  "stage3": {
+    "dragonStage": 3,
+    "firePerSecond": "203696380.88367337",
+    "goldPerSecond": "10591256.335529665"
+  },
+  "fireRateRatio": 100,
+  "goldRateRelativeDifference": 0
+}
