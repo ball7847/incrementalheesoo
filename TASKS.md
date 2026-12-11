@@ -1,5 +1,13 @@
 # 실행 목록
 
+## 2026-12-11 CE Quantum 이중 재화 요구 조건 (PR #58)
+
+- [x] 고정 공식 원본 calcQuantumLabGain()에 Money 8×RP 8×Quantum36 보유 여부 2 = 128개 경계 주입 상태 실행·동결.
+- [x] 1e100 Money·1e11 RP 기준 Lab1, 1e120 Money·1e13 RP에 q36 Lab3을 원본 함수로 확인.
+- [ ] 실제 Reboot→RP 연구/수급→Quantum 진입과 원본 quantumReset()의 전후 상태/시간축을 연결하여 M3 조건을 검증.
+
+
+
 ## 2026-12-11 DD Stage2 이후 16시간 원본 함수 연장 (PR #55)
 
 - [x] 이전 4시간 원본 32개 겹침 관측값·구매 이벤트와 단위 문자열까지 일치시킨 4정책×16시간 실행.
