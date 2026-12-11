@@ -145,3 +145,7 @@ s1에 이어 s2(Fish)와 p1(Prestige Shards)의 해금 및 구매 금액을 원�
 ## TPT 전체 28종 doReset 원본 함수 직접 실행
 
 [28개 `doReset` 정적 효과 지도](reports/tpt-all-reset-effect-map-20261211.md)와 기존 5개 1,040회·[추가 10개 630회](reports/tpt-other-reset-callbacks-20261211.md)·[나머지 13개 936회](reports/tpt-remaining-reset-runtime-20261211.md)를 고정했다. **28개 원본 메서드 합계 2,606회 격리 실행**이며 전체 rowReset·저장·정상 플레이 종단 검증은 아니다.
+
+## 성장 모델 중심 전환 첫 적용: 6게임 7개 구간 (2026-12-11)
+
+[기존 원본 실험의 성장 구간 레지스트리](growth-models/segment-registry.json)에서 6게임·7구간·33정책을 첫 통합했다. 27개 목표 도달/6개 미관측, [동일 구간 정책 비교 11쌍](growth-models/policy-comparisons.json)(9쌍 양쪽 도달·2쌍 미도달), [정확한 범위·계산 보고서](reports/growth-segment-portfolio-20261211.md)를 포함한다. 이는 **새 정상 플레이 시뮬레이터가 완성된 것이 아니라 기존 부분 실험의 재분류**다. E4/M3·자동 밸런스 입력 적격성으로 승격하지 않는다.
