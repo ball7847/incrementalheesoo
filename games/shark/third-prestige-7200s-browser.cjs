@@ -5,7 +5,8 @@
 // Synthetic time and scripted 10Hz actions; not human play or optimization.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {chromium}=require('playwright');
-const root=process.argv[2],url=process.argv[3];
+const root=process.argv[2],url=process.argv[3],chosen=process.argv[4]||'both';
+assert.ok(['both','save-shard','buy-p1'].includes(chosen),'unknown Shark source policy');
 assert.ok(root&&url,'usage: node second-prestige-browser.cjs SOURCE_DIR URL');
 const sha='7c4003568bc62e070cb35e612674efce9ee2ef90';
 const evidence=require('../../sources/deployment-evidence.json').filter(x=>x.game_id==='shark');
@@ -177,11 +178,22 @@ async function execute(browser,policy){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  try{
   const policies=[];
-  for(const id of ['save-shard','buy-p1'])policies.push(await execute(browser,id));
-  assert.deepEqual(policies[0].initial,policies[1].initial);
-  assert.deepEqual(policies[0].firstUI,policies[1].firstUI);
+  for(const id of (chosen==='both'?['save-shard','buy-p1']:[chosen])){
+   const measured=await execute(browser,id);
+   policies.push(measured);
+   console.log('SHARK_THIRD_RAW_UI_POLICY='+JSON.stringify({
+     policy:measured.policy,firstReset:measured.firstReset,secondReset:measured.secondReset,
+     thirdReadySinceSecondReset:measured.thirdReadySinceSecondReset,
+     thirdReset:measured.thirdReset,thirdMissing:measured.thirdPrestigeMissingReason,
+     thirdActionCounts:measured.actions.third,thirdFinal:measured.final
+   }));
+  }
+  if(policies.length===2){
+   assert.deepEqual(policies[0].initial,policies[1].initial);
+   assert.deepEqual(policies[0].firstUI,policies[1].firstUI);
+  }
   const result={
-   game_id:'shark',version_id:sha,scope:'two separate fresh official Chromium histories through first Prestige, 7200-second post-first cycle and original second Prestige UI if eligible',
+   game_id:'shark',version_id:sha,scope:'fresh official Chromium history through first, second and possible third native UI Prestige reset for a declared source policy',
    source_sha256_files_checked:56,policy_clock_hz:10,after_first_prestige_horizon_seconds:7200,
    source_start:'official fresh Fish 1 with no player injection',
    model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,
@@ -226,7 +238,7 @@ async function execute(browser,policy){
    assert.ok(row,'missing Shark original source policy '+p.policy);
    for(const k of ['firstReady','firstReset','p1BoughtAt','secondReadySinceFirstReset','secondReset'])
     assert.equal(p[k],row[k],'second Prestige source milestone drift '+p.policy+' '+k);
-   assert.deepEqual(p.actions,row.actions);
+   assert.deepEqual({pre:p.actions.pre,post:p.actions.post},row.actions);
    assert.equal(p.checkpoints.length,row.checkpointCount);
    for(const k of ['fish','totalFish','fishRate','shards','lifetimeShards'])
     assert.ok(rel(p.secondTerminal[k],row.final[k])<=1e-8,'second Prestige terminal source drift '+p.policy+' '+k);
@@ -243,7 +255,7 @@ async function execute(browser,policy){
     for(const k of ['sharkLevel','s1','s2','s3','p1','times'])assert.equal(at[k],row.at3600[k]);
    }
   }
-  fs.writeFileSync('shark-third-prestige-browser-result.json',JSON.stringify(result,null,2)+'\n');
+  fs.writeFileSync('shark-third-prestige-'+chosen+'-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('SHARK_THIRD_PRESTIGE='+JSON.stringify(policies.map(x=>({policy:x.policy,firstReset:x.firstReset,secondReset:x.secondReset,thirdReadySinceSecondReset:x.thirdReadySinceSecondReset,thirdReset:x.thirdReset,thirdPrestigeMissingReason:x.thirdPrestigeMissingReason,thirdCheckpoints:x.thirdCheckpoints.length,thirdActions:x.actions.third,final:x.final,thirdUI:x.thirdUI}))));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
