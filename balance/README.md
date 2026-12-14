@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 추가: 여러 정책에 대한 수치 후보 견고성 검증 (2026-12-14)
+
+`python -m balance design-robust balance/examples/reset-recovery-economy.json balance/examples/reset-recovery-policies.json --vary /currencies/coins/rate=1:2:2 --vary /prestiges/ascend/threshold=7:8:2`
+
+2~3개 매개변수 조합(최대 36개)을 2~4개 지정 행동 정책에서 각각 재실행해, **모든 정책 목표 마감시간 만족 여부 및 최악의 상대 시간오차**를 기록한다. 모든 정책을 통과한 경제 후보만 별도 JSON으로 내보낼 수 있다. 수치값·게임 장르 전반에 대한 최적성은 증명하지 않는다. [세부 지표·실행 예](../docs/robust-policy-growth-design.md).
+
+
 ## 신규: 환생 주기·행동 정책별 성장 회복 분석 (2026-12-14)
 
 `python -m balance policy-portfolio balance/examples/reset-recovery-economy.json balance/examples/reset-recovery-policies.json`
