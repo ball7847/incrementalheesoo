@@ -53,6 +53,24 @@ python -m balance simulate /tmp/two-parameter-economy.json --summary
 - `--verify-half-step`는 각 후보를 절반 틱 크기로 재실행한다. `/simulation/...` 변경은 금지하고 재화·행동·마일스톤·환생·잔액 부스트 경로의 숫자만 변경 가능하다. `--best-config`는 최고 후보의 경제 JSON 초안만 별도로 출력하며 `--require-deadlines`는 원래 틱과 선택 시 절반 틱에서 모든 마감시간을 충족해야 출력한다.
 - 정상 게임의 동적 수식 전체를 자동 추출하거나 최적해를 수학적으로 증명하지 않는다. 표본 그리드 밖의 수치는 평가하지 않는다. **원본 런타임 검증 및 자동 밸런싱 승인 플래그는 false**다.
 
+## 추가: 첫 구매·첫 환생·두 번째 환생 목표시간
+
+`design-grid`는 마일스톤 이름뿐 아니라 시뮬레이션 엔진에서 **실제로 발생한 N번째 이벤트 시각**을 목표로 사용할 수 있다.
+
+- `purchase:channel#1` — `channel` 강화의 첫 실제 구매 이벤트
+- `prestige:review#1` — `review`의 첫 실제 환생
+- `prestige:review#2` — 같은 환생의 두 번째 실제 실행
+
+`#N`은 1~50 사이 양의 정수여야 한다. 모델에 해당 행동·환생이 정의돼 있어야 하며, 실행 구간에서 N번째 이벤트가 발생하지 않으면 **null 미도달**로 처리한다. 환생 가능 상태와 실제 리셋 수행 시각은 다를 수 있으므로 후자를 기록한다. 본 기능의 시간은 사용자 정의 경제 모델에서 나온 **시뮬레이션 결과**이며 원본 게임의 정상 플레이 시간이나 사람 평균을 뜻하지 않는다.
+
+예시:
+
+```sh
+python -m balance design-grid balance/sluice.json --goal prestige:review#1=120 --goal prestige:review#2=200 --vary /currencies/flow/rate=0.8:1.2:3 --vary /prestiges/review/threshold=300:400:3 --verify-half-step
+```
+
+이 명령의 목표 시간은 **설계자가 선택한 예시**이며 실제 결과를 보장하지 않는다. 실제 관측·목표 충족 여부는 출력된 후보별 `times`와 `missing_targets`로 확인한다.
+
 ## 결과 해석
 
 각 후보는 기존 엔진의 우선순위·수동·방치 정책을 **동일 조건**으로 재실행하고, 해당 마일스톤의 최초 도달 시각을 비교한다.
