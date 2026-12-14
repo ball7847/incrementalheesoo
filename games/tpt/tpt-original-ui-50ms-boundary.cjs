@@ -49,6 +49,10 @@ async function runPolicy(browser, policy) {
           time, when, points:player.points.toString(), p:player.p.points.toString(),
           p11:hasUpgrade('p',11),
           pointGen: getPointGen().toString(), cachedPointGen:tmp.pointGen.toString(),
+          layerType:tmp.p.type,
+          cachedBaseAmount:tmp.p.baseAmount.toString(),
+          cachedNextAt:tmp.p.nextAt.toString(),
+          cachedBaseAmountBelowNextAt:tmp.p.baseAmount.lt(tmp.p.nextAt),
           canReset:canReset('p'), cachedCanReset:tmp.p.canReset,
           resetVisible:!!button, resetLocked:button?button.classList.contains('locked'):null
         };
@@ -109,6 +113,12 @@ async function runPolicy(browser, policy) {
     assert.ok(before && at, 'the 50ms UI boundary was not captured');
     assert.equal(before.canReset,false,'original native reset became ready before reported clock');
     assert.equal(at.canReset,true,'original native reset did not become ready at reported clock');
+    assert.equal(before.layerType,'static','p source layer type changed');
+    assert.equal(at.layerType,'static','p source layer type changed at reset');
+    assert.equal(before.cachedBaseAmountBelowNextAt,true,
+      'original cached layer baseAmount did not lag UI requirement');
+    assert.equal(at.cachedBaseAmountBelowNextAt,false,
+      'original cached layer baseAmount remained short at the next tick');
     return result;
   } finally {
     await page.close();
