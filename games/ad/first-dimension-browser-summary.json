@@ -1,0 +1,75 @@
+{
+  "game_id": "ad",
+  "version_id": "6872931adbbfd33118a96a12d4d6d25ecd730013",
+  "deployed_first_party_bundle_sha_checked": 3,
+  "source_ci_run": 49189890152,
+  "source_artifact_id": 16707911654,
+  "model_level": "M2-original-browser-candidate",
+  "scope": "fresh original Vue SPA Chromium idle vs real native first Dimension DOM purchase, 10 real wall-clock seconds each",
+  "time_basis": "approximate_wall_seconds",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "idle",
+      "initial": {
+        "antimatter": "10",
+        "bought": 0,
+        "amount": "0",
+        "visibleFirstBuyButtons": 1
+      },
+      "actions": [],
+      "ten_second_snapshots": 10,
+      "first_dimension_bought": 0,
+      "first_dimension_amount": "0",
+      "first_eight_bought": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_final_antimatter_not_deterministic": "10",
+      "options_update_rate_ms": 33,
+      "errors": []
+    },
+    {
+      "policy": "purchase",
+      "initial": {
+        "antimatter": "10",
+        "bought": 0,
+        "amount": "0",
+        "visibleFirstBuyButtons": 1
+      },
+      "actions": [
+        {
+          "type": "native-first-dimension-dom-click",
+          "before": 0,
+          "after": 1,
+          "visible": true,
+          "disabled": false,
+          "text": "Buy 1  Cost: 10 AM"
+        }
+      ],
+      "ten_second_snapshots": 10,
+      "first_dimension_bought": 1,
+      "first_dimension_amount": "1",
+      "first_eight_bought": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed_final_antimatter_not_deterministic": "10.316479999999999",
+      "options_update_rate_ms": 33,
+      "errors": []
+    }
+  ]
+}
