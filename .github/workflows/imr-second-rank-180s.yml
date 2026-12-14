@@ -4,6 +4,7 @@ on:
     paths:
       - 'games/imr/second-rank-180s-browser.cjs'
       - 'games/imr/rank-muscler-dom-100s-summary.json'
+      - 'games/imr/second-rank-180s-summary.json'
       - '.github/workflows/imr-second-rank-180s.yml'
   workflow_dispatch:
 permissions:
