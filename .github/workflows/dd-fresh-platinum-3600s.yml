@@ -8,6 +8,7 @@ on:
       - 'games/dd/fresh-cutoff-sweep-3600s-summary.json'
       - 'games/dd/fresh-fire-alchemy-3600s-summary.json'
       - 'games/dd/fresh-platinum-3600s-summary.json'
+      - 'games/dd/fresh-platinum-3600s-summary.json'
       - 'games/dd/fresh-fire-alchemy-3600s-summary.json'
       - '.github/workflows/dd-fresh-platinum-3600s.yml'
   workflow_dispatch:
