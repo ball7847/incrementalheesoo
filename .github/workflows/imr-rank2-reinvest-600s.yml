@@ -1,0 +1,47 @@
+name: IMR native Rank2 Muscler rebuilding to 600 game seconds
+on:
+  pull_request:
+    paths:
+      - 'games/imr/rank2-reinvest-600s-browser.cjs'
+      - 'games/imr/rank-muscler-dom-100s-summary.json'
+      - 'games/imr/second-rank-180s-summary.json'
+      - '.github/workflows/imr-rank2-reinvest-600s.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-dom-policies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned original IMR
+        run: |
+          git init "$RUNNER_TEMP/imr"
+          git -C "$RUNNER_TEMP/imr" remote add origin https://github.com/MrRedShark77/incremental-mass-rewritten.git
+          git -C "$RUNNER_TEMP/imr" fetch --depth=1 origin be018c7d0864c3a9710724ee287075b9a479a822
+          git -C "$RUNNER_TEMP/imr" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/imr" rev-parse HEAD)" = be018c7d0864c3a9710724ee287075b9a479a822
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Replay original first 180s then Rank2 Muscler postreset rebuilding to 600s
+        run: |
+          python -m http.server 8767 --bind 127.0.0.1 --directory "$RUNNER_TEMP/imr" > "$RUNNER_TEMP/imr-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8767/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/imr/rank2-reinvest-600s-browser.cjs "$RUNNER_TEMP/imr" http://127.0.0.1:8767/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: imr-rank2-muscler-reinvest-600s
+          path: imr-rank2-600s-reinvest-result.json
+          if-no-files-found: warn
