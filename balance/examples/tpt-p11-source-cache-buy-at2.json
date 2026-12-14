@@ -42,13 +42,15 @@
     "duration": "25",
     "step": "0.05",
     "policy": {
-      "mode": "manual",
+      "mode": "priority",
       "priority": [
         "p",
         "p11"
       ],
-      "manual_interval": "2",
-      "max_per_step": 10
+      "max_per_step": 10,
+      "action_earliest_at": {
+        "p11": "2"
+      }
     },
     "prestige_gate_mode": "source_preproduction_cache"
   }
