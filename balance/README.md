@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 두 계층 환생과 지속 재화 통합 예제 (2026-12-14)
+
+`python -m balance policy-portfolio balance/examples/two-layer-prestige-economy.json balance/examples/two-layer-policies.json`
+
+첫 환생에서 보상을 유지하고 두 번째 환생에서 상위 재화를 획득하는 **사용자 정의 2계층 경제**를 실제 엔진에 입력하여, 해금·구매·연속 환생·자원 보존·정책 차이를 회귀 검증한다. 외부 게임의 원본 수치로 오인하지 않는다. [정확한 상태 전이 계약](../docs/two-layer-prestige-economy.md).
+
+
 ## 추가: 여러 정책에 대한 수치 후보 견고성 검증 (2026-12-14)
 
 `python -m balance design-robust balance/examples/reset-recovery-economy.json balance/examples/reset-recovery-policies.json --vary /currencies/coins/rate=1:2:2 --vary /prestiges/ascend/threshold=7:8:2`
