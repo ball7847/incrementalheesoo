@@ -4,6 +4,7 @@ from decimal import Decimal, DecimalException
 import json
 from pathlib import Path
 
+from .designer import design_sweep
 from .experiments import configured_run, fit_deadline, sensitivity
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -35,6 +36,14 @@ def main(argv=None):
     fit.add_argument("low")
     fit.add_argument("high")
     fit.add_argument("--iterations", type=int, default=32)
+    design = commands.add_parser("design", help="rank bounded parameter candidates by multiple pacing goals")
+    design.add_argument("config", type=Path)
+    design.add_argument("--goal", action="append", required=True, metavar="MILESTONE=SECONDS")
+    design.add_argument("--parameter", required=True, help="absolute JSON Pointer to one numeric parameter")
+    design.add_argument("--low", required=True)
+    design.add_argument("--high", required=True)
+    design.add_argument("--samples", type=int, default=9)
+    design.add_argument("--verify-half-step", action="store_true")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -57,6 +66,15 @@ def main(argv=None):
         elif args.command == "fit":
             payload = fit_deadline(config, args.target, args.deadline, args.parameter,
                                    args.low, args.high, iterations=args.iterations)
+        elif args.command == "design":
+            entries = [pair.split("=", 1) for pair in args.goal]
+            if any(len(pair) != 2 or not pair[0] or not pair[1] for pair in entries):
+                raise ValueError("Expected each goal as MILESTONE=SECONDS")
+            goals = dict(entries)
+            if len(entries) != len(goals):
+                raise ValueError("Duplicate design goal")
+            payload = design_sweep(config, goals, args.parameter, args.low, args.high,
+                                   samples=args.samples, verify_half_step=args.verify_half_step)
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
