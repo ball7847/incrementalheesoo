@@ -1,5 +1,12 @@
 # 증분형 게임 설계 지식베이스
 
+## 최신 확장 — 2026-12-14 원본 성장·저장 복귀
+
+- [**범위 제한 E4/M3 검증 구간 전용 인덱스**](growth-models/verified-m3-segments.json): [PR #85](https://github.com/ball7847/incrementalheesoo/pull/85) 전체 CI 8/8 통과·main 병합. 기존 M1/M2 14구간과 별도로 **Shark 첫 s2 / TPT 두 번째 Prestige 총 2구간**을 소스 체크포인트·결측값·경로 한계와 함께 조회할 수 있다. `python growth-models/verified_m3_catalog.py --check --game tpt`로 근거 감사를 실행한다.
+- [**TPT 실제 저장·새로고침·두 번째 Prestige 복귀**](reports/tpt-native-save-reload-second-prestige-20261214.md): [PR #86](https://github.com/ball7847/incrementalheesoo/pull/86) 전체 CI 8/8 통과·main 병합. 공식 고정 GitHub 원본 5초 Points4.99999999999999 상태에서 원본 `save()`→localStorage→페이지 실제 reload→`load()/fixSave()` 이후 10.05초 두 번째 Prestige UI 성공. `offlineProd`는 원본 설정으로 끈 상태라 **오프라인 보상 검증은 아님**. 공개 배포 index.html과 고정 원본 해시 차이 유지.
+- [**Shark 두 번째 Prestige 직접 원본 브라우저**](https://github.com/ball7847/incrementalheesoo/pull/84): 최초 원본 CI 성공. 첫 Shard 저축은 리셋 뒤 3,600 게임초 내 다음 Prestige 미도달(null), p1 즉시 재투자는 **+2,105.7초에 다음 Prestige 가능, +2,105.8초 실제 UI 리셋**. [고정 증거·범위](https://github.com/ball7847/incrementalheesoo/blob/mine/shark-second-prestige-full-native/games/shark/second-prestige-browser-summary.json). **최신 엄격 회귀·공통 CI 검증 및 main 병합 이전에는 본선 확정으로 집계하지 않는다.**
+- **안전 제한**: 현재 인증 E4/M3는 검증된 **두 성장 구간**에만 적용되며, 전체 게임·모든 입력/오프라인·사람 평균 플레이시간을 인증하지 않는다. 엄격 자동 밸런싱 적격 **0개**. 원본 게임 간 재화량의 직접 비교 및 사용자 게임에 원본 수치 임의 적용은 금지한다.
+
 ## 최신 원본 브라우저 성장 검증 및 투자 설계 근거 (2026-12-11)
 
 - **공식 Shark Chromium 첫s2 E4/M3 단일 구간 인증**: [원본 56파일 SHA-256, 33 체크포인트, 가상 10/30Hz 검증](growth-models/shark-first-s2-m3-evidence.json). 10Hz 조기 s1 구매 정책의 첫 s2 188.2초, 미투자 기준선은 320초 내 미도달. M3는 이 **한 구간**의 라벨이다.
