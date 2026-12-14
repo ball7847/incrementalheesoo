@@ -4,6 +4,7 @@ Never upgrades claims of native originality or verifies externally declared
 provenance; a declared source sha is not a checked original source.
 """
 from hashlib import sha256
+from pathlib import Path
 import json
 import re
 
@@ -16,7 +17,7 @@ _SOURCE_KINDS = {"synthetic_fixture", "external_original_runtime"}
 _HASH = re.compile(r"^[a-fA-F0-9]{64}$")
 
 
-def compare_observations(config, reference):
+def compare_observations(config, reference, *, evidence_root=None):
     """Compare 1-24 observed or right-censored timing targets.
 
     Comparisons are invalid across unmatched declared starting state, policy or
@@ -48,6 +49,26 @@ def compare_observations(config, reference):
                 and isinstance(source.get("declared_sha256"), str)
                 and _HASH.fullmatch(source["declared_sha256"])):
             raise ValueError("External claims require a source path and 64-digit declared hash")
+    source_sha_verified = False
+    if evidence_root is not None:
+        if source["kind"] != "external_original_runtime":
+            raise ValueError("Explicit source verification requires external_original_runtime")
+        root = Path(evidence_root).resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("Evidence root must be a directory")
+        relative = Path(source["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Evidence path must remain relative to the declared root")
+        evidence = (root / relative).resolve(strict=True)
+        if not evidence.is_relative_to(root) or not evidence.is_file():
+            raise ValueError("Evidence file must stay inside declared root")
+        if evidence.stat().st_size > 10_000_000:
+            raise ValueError("Evidence file exceeds 10MB verification limit")
+        actual_sha = sha256(evidence.read_bytes()).hexdigest()
+        if actual_sha.lower() != source["declared_sha256"].lower():
+            raise ValueError("Evidence SHA-256 does not match the declared source hash")
+        source_sha_verified = True
+
     records = reference.get("observations")
     if not isinstance(records, list) or not 1 <= len(records) <= 24:
         raise ValueError("Provide 1 to 24 observations")
@@ -129,7 +150,7 @@ def compare_observations(config, reference):
         "all_observed_rows_within_tolerance": observed_count > 0 and matched_count == observed_count,
         "rows": rows,
         "comparison_contract_only_declared_not_independently_verified": True,
-        "external_source_sha_verified": False,
+        "external_source_sha_verified": source_sha_verified,
         "original_runtime_verified": False,
         "automatic_balance_ready": False,
     }
