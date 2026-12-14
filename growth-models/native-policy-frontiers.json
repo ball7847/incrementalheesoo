@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "analysis": "within-game observed Pareto frontiers; no cross-game currency comparison",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "independent_reference_crosscheck": false,
+  "limitations": [
+    "Derived only from two previously executed original Chromium M2 policy experiments.",
+    "Only terminal currency and production (IMR) or Dragon time and Gold (DD) are compared.",
+    "DD missing Dragon times are right-censored within 600 synthetic seconds, not infinity.",
+    "Policies have different action budgets and investment paths; objective dominance does not mean overall gameplay preference.",
+    "IMR 100s and DD 600s are different games, resource scales and input regimes.",
+    "DD GitHub source has two recorded deployed-file SHA conflicts.",
+    "Not evidence of human time, global optimality, save/offline behavior or automatic balance readiness."
+  ],
+  "games": [
+    {
+      "game_id": "imr",
+      "source_path": "games/imr/rank-muscler-dom-100s-summary.json",
+      "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+      "model_level": "M2",
+      "horizon_game_seconds": 100,
+      "objective_directions": {
+        "terminal_currency": "max",
+        "terminal_production": "max"
+      },
+      "policies": [
+        {
+          "policy_id": "idle",
+          "objectives": {
+            "terminal_currency": 199.99999999999292,
+            "terminal_production": 2
+          },
+          "action_observations": {
+            "rank_bought_at": null,
+            "first_muscler_at": null
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "rank-muscler-3",
+            "rank-muscler-5",
+            "delayed10-muscler-3"
+          ],
+          "frontier_status": "dominated_observed"
+        },
+        {
+          "policy_id": "rank-only",
+          "objectives": {
+            "terminal_currency": 94.89999999999675,
+            "terminal_production": 1
+          },
+          "action_observations": {
+            "rank_bought_at": 5.1,
+            "first_muscler_at": null
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "idle",
+            "rank-muscler-1",
+            "rank-muscler-3",
+            "rank-muscler-5",
+            "delayed10-muscler-3"
+          ],
+          "frontier_status": "dominated_observed"
+        },
+        {
+          "policy_id": "rank-muscler-1",
+          "objectives": {
+            "terminal_currency": 169.79999999999464,
+            "terminal_production": 2
+          },
+          "action_observations": {
+            "rank_bought_at": 5.1,
+            "first_muscler_at": 15.1
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "idle",
+            "rank-muscler-3",
+            "rank-muscler-5",
+            "delayed10-muscler-3"
+          ],
+          "frontier_status": "dominated_observed"
+        },
+        {
+          "policy_id": "rank-muscler-3",
+          "objectives": {
+            "terminal_currency": 279.4999999999926,
+            "terminal_production": 4
+          },
+          "action_observations": {
+            "rank_bought_at": 5.1,
+            "first_muscler_at": 15.1
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "rank-muscler-5"
+          ],
+          "frontier_status": "dominated_observed"
+        },
+        {
+          "policy_id": "rank-muscler-5",
+          "objectives": {
+            "terminal_currency": 307.82500000000584,
+            "terminal_production": 6
+          },
+          "action_observations": {
+            "rank_bought_at": 5.1,
+            "first_muscler_at": 15.1
+          },
+          "complete_objectives": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "delayed10-muscler-3",
+          "objectives": {
+            "terminal_currency": 259.8999999999937,
+            "terminal_production": 4
+          },
+          "action_observations": {
+            "rank_bought_at": 10,
+            "first_muscler_at": 20
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "rank-muscler-3",
+            "rank-muscler-5"
+          ],
+          "frontier_status": "dominated_observed"
+        }
+      ]
+    },
+    {
+      "game_id": "dd",
+      "source_path": "games/dd/fresh-miner-dragon-600s-summary.json",
+      "version_id": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+      "model_level": "M2",
+      "horizon_game_seconds": 600,
+      "objective_directions": {
+        "first_dragon_seconds": "min",
+        "terminal_currency": "max"
+      },
+      "policies": [
+        {
+          "policy_id": "idle",
+          "objectives": {
+            "first_dragon_seconds": null,
+            "terminal_currency": 0
+          },
+          "action_observations": {
+            "click": 0,
+            "minerSingle": 0,
+            "minerBulk": 0,
+            "dragon": 0
+          },
+          "complete_objectives": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_censored_goal"
+        },
+        {
+          "policy_id": "click-only",
+          "objectives": {
+            "first_dragon_seconds": null,
+            "terminal_currency": 600
+          },
+          "action_observations": {
+            "click": 600,
+            "minerSingle": 0,
+            "minerBulk": 0,
+            "dragon": 0
+          },
+          "complete_objectives": false,
+          "dominated_by": [],
+          "frontier_status": "unassessable_censored_goal"
+        },
+        {
+          "policy_id": "miner-one",
+          "objectives": {
+            "first_dragon_seconds": 120,
+            "terminal_currency": 2198.622585280958
+          },
+          "action_observations": {
+            "click": 600,
+            "minerSingle": 1,
+            "minerBulk": 0,
+            "dragon": 1
+          },
+          "complete_objectives": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        },
+        {
+          "policy_id": "miner-buy-max",
+          "objectives": {
+            "first_dragon_seconds": 166,
+            "terminal_currency": 6330.160662452497
+          },
+          "action_observations": {
+            "click": 600,
+            "minerSingle": 0,
+            "minerBulk": 62,
+            "dragon": 1,
+            "minerBulkAttempts": 63,
+            "minerBulkNoops": 1
+          },
+          "complete_objectives": true,
+          "dominated_by": [
+            "miner-reinvest"
+          ],
+          "frontier_status": "dominated_observed"
+        },
+        {
+          "policy_id": "miner-reinvest",
+          "objectives": {
+            "first_dragon_seconds": 165,
+            "terminal_currency": 6646.092243667511
+          },
+          "action_observations": {
+            "click": 600,
+            "minerSingle": 62,
+            "minerBulk": 0,
+            "dragon": 1
+          },
+          "complete_objectives": true,
+          "dominated_by": [],
+          "frontier_status": "nondominated_observed"
+        }
+      ]
+    }
+  ]
+}
