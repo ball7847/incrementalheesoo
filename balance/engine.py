@@ -14,6 +14,7 @@ class Policy:
     requires: str | None = None
     manual_interval: Decimal | str | int = ONE
     max_per_step: int = 100
+    action_earliest_at: dict | None = None
 
 
 def cost(action, level):
@@ -75,6 +76,9 @@ class Simulation:
                 return
 
     def attempt(self, key, time):
+        starts = self.policy.action_earliest_at or {}
+        if key in starts and time < amount(starts[key]):
+            return False
         if key in self.model.actions:
             action = self.model.actions[key]
             level = self.levels[key]
@@ -144,6 +148,15 @@ def run(model: Model, policy: Policy, duration, step, *, record_samples=True,
         raise ValueError("Use a positive step and at most 1000000 ticks")
     if prestige_gate_mode not in {"current_balance", "source_preproduction_cache"}:
         raise ValueError("Unknown Prestige gate mode")
+    starts = policy.action_earliest_at or {}
+    if not isinstance(starts, dict):
+        raise ValueError("Action start times must be an object")
+    if set(starts) - model.actions.keys():
+        raise ValueError("Only registered purchases can have action_earliest_at")
+    for key, timestamp in starts.items():
+        begin = amount(timestamp)
+        if begin < ZERO or begin > duration:
+            raise ValueError("Purchase earliest-at must fall within simulation duration")
     if set(policy.priority) - (model.actions.keys() | model.prestiges.keys()):
         raise ValueError("Unknown policy priority")
     if policy.requires is not None and policy.requires not in model.milestones:
@@ -196,6 +209,7 @@ def run(model: Model, policy: Policy, duration, step, *, record_samples=True,
             "priority": list(policy.priority), "activate_at": amount(policy.activate_at),
             "activation_milestone": policy.requires, "manual_interval": amount(policy.manual_interval),
             "max_per_step": policy.max_per_step, "precision": model.precision,
+            "action_earliest_at": {key: amount(time) for key, time in (policy.action_earliest_at or {}).items()},
             "milestones": state.achieved, "levels": state.levels,
             "events": state.events, "samples": samples, "diagnostics": state.diagnostics,
         }
