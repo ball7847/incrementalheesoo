@@ -179,6 +179,24 @@ async function run(browser,policy){
     for(const k of ['unlocks','dragonStage'])assert.equal(got[k],want[k]);
    }
   }
+  const stop=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-stop-reinvest-3600s-summary.json'),'utf8'));
+  assert.equal(stop.source_commit,sha);
+  assert.equal(stop.policy_id,'miner-reinvest-stop-at1200');
+  assert.equal(stop.investment_cutoff_seconds,1200);
+  assert.equal(stop.full_checkpoint_count,3600);
+  assert.equal(stop.stored_120s_checkpoint_count,30);
+  assert.equal(stop.checkpoints120s.length,30);
+  const p=policies[0];
+  for(const k of ['firstMiner','firstDragon','firstGold200'])assert.equal(p[k],stop[k]);
+  assert.deepEqual(p.calls,stop.calls);
+  const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
+  for(let i=0;i<30;i++){
+   const a=p.checkpoints[(i+1)*120-1],q=stop.checkpoints120s[i];
+   assert.equal(a.seconds,q.seconds);
+   for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+    assert.ok(rel(a[k],q[k])<=1e-8,'3600s save-policy drift at '+a.seconds+' '+k);
+   for(const k of ['unlocks','dragonStage'])assert.equal(a[k],q[k]);
+  }
   fs.writeFileSync('dd-fresh-stop-reinvest-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_STOP_REINVEST='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,firstGold200:p.firstGold200,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
