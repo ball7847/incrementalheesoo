@@ -89,7 +89,7 @@ class DesignGridTests(unittest.TestCase):
             self.assertTrue(payload["best_sample"]["meets_all_deadlines"])
             economy = json.loads(output.read_text(encoding="utf-8"))
             self.assertEqual(economy["currencies"]["coins"]["rate"], "2")
-            self.assertEqual(economy["milestones"]["first_upgrade"]["threshold"], 6)
+            self.assertEqual(Decimal(economy["milestones"]["first_upgrade"]["threshold"]), Decimal(6))
             achieved = configured_run(economy, record_samples=False)["milestones"]
             self.assertEqual(achieved, {"first_upgrade": Decimal(3), "second_unlock": Decimal(6)})
 
