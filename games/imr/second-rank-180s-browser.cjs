@@ -131,6 +131,21 @@ async function run(browser,policy){
     fixed_first_100s_reference:'games/imr/rank-muscler-dom-100s-summary.json',
     model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,
     policies};
+  const frozen=JSON.parse(fs.readFileSync(path.join(__dirname,'second-rank-180s-summary.json'),'utf8'));
+  assert.equal(frozen.version_id,sha);
+  assert.equal(frozen.horizon_game_seconds,180);
+  assert.equal(frozen.policies.length,4);
+  const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(let i=0;i<4;i++){
+   const a=policies[i],z=frozen.policies[i];
+   assert.equal(a.policy,z.policy);
+   for(const k of ['firstRankAt','secondRankCanAt','secondRankAt'])assert.equal(a[k],z[k],a.policy+' '+k);
+   assert.deepEqual(a.counts,z.counts);
+   for(const at of ['at100','final']){
+    for(const k of ['mass','massPerSecond','musclerCost'])assert.ok(rel(a[at][k],z[at][k])<=1e-8,'original state '+a.policy+' '+at+' '+k);
+    for(const k of ['rank','muscler','rankCan','musclerUnlocked'])assert.equal(a[at][k],z[at][k],a.policy+' '+at+' '+k);
+   }
+  }
   fs.writeFileSync('imr-second-rank-180s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('IMR_NATIVE_SECOND_RANK_180S='+JSON.stringify(policies.map(p=>({
     policy:p.policy,firstRankAt:p.firstRankAt,secondRankCanAt:p.secondRankCanAt,
