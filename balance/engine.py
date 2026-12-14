@@ -14,6 +14,7 @@ class Policy:
     requires: str | None = None
     manual_interval: Decimal | str | int = ONE
     max_per_step: int = 100
+    action_earliest_at: dict | None = None
 
 
 def cost(action, level):
@@ -48,10 +49,12 @@ def grant(balance, delta, currency):
 
 
 class Simulation:
-    def __init__(self, model, policy):
+    def __init__(self, model, policy, prestige_gate_mode):
         self.model = model
         self.policy = policy
+        self.prestige_gate_mode = prestige_gate_mode
         self.balances = {key: currency.initial for key, currency in model.currencies.items()}
+        self.prestige_gate_balance = self.balances.copy()
         self.levels = dict.fromkeys(model.actions, 0)
         self.achieved = {}
         self.events = []
@@ -73,6 +76,9 @@ class Simulation:
                 return
 
     def attempt(self, key, time):
+        starts = self.policy.action_earliest_at or {}
+        if key in starts and time < amount(starts[key]):
+            return False
         if key in self.model.actions:
             action = self.model.actions[key]
             level = self.levels[key]
@@ -91,7 +97,9 @@ class Simulation:
 
         prestige = self.model.prestiges[key]
         current = self.balances[prestige.currency]
-        if current < prestige.threshold or not self.achieved.keys() >= set(prestige.requires):
+        gate_balance = (self.prestige_gate_balance[prestige.currency]
+                        if self.prestige_gate_mode == "source_preproduction_cache" else current)
+        if gate_balance < prestige.threshold or not self.achieved.keys() >= set(prestige.requires):
             return False
         reward = ((current / prestige.threshold) ** prestige.exponent).to_integral_value(
             rounding=ROUND_FLOOR
@@ -99,6 +107,9 @@ class Simulation:
         for currency in prestige.reset_currencies:
             item = self.model.currencies[currency]
             self.balances[currency] = item.reset_to if item.reset_to is not None else item.initial
+            # An actual reset invalidates the old eligibility cache immediately.
+            # Otherwise an already-ready source cache could repeat resets in the same tick.
+            self.prestige_gate_balance[currency] = self.balances[currency]
         for action in prestige.reset_actions:
             self.levels[action] = 0
         self.balances[prestige.reward] = grant(
@@ -130,10 +141,22 @@ class Simulation:
             self.diagnostics.append({"type": "transaction_budget", "time": time})
 
 
-def run(model: Model, policy: Policy, duration, step, *, record_samples=True):
+def run(model: Model, policy: Policy, duration, step, *, record_samples=True,
+        prestige_gate_mode="current_balance"):
     duration, step = amount(duration), amount(step)
     if not step or duration > step * 1_000_000:
         raise ValueError("Use a positive step and at most 1000000 ticks")
+    if prestige_gate_mode not in {"current_balance", "source_preproduction_cache"}:
+        raise ValueError("Unknown Prestige gate mode")
+    starts = policy.action_earliest_at or {}
+    if not isinstance(starts, dict):
+        raise ValueError("Action start times must be an object")
+    if set(starts) - model.actions.keys():
+        raise ValueError("Only registered purchases can have action_earliest_at")
+    for key, timestamp in starts.items():
+        begin = amount(timestamp)
+        if begin < ZERO or begin > duration:
+            raise ValueError("Purchase earliest-at must fall within simulation duration")
     if set(policy.priority) - (model.actions.keys() | model.prestiges.keys()):
         raise ValueError("Unknown policy priority")
     if policy.requires is not None and policy.requires not in model.milestones:
@@ -145,12 +168,16 @@ def run(model: Model, policy: Policy, duration, step, *, record_samples=True):
     integer(policy.max_per_step, 1)
     with localcontext() as context:
         context.prec = model.precision
-        state = Simulation(model, policy)
+        state = Simulation(model, policy, prestige_gate_mode)
         time = ZERO
         samples = []
         while True:
             state.milestones(time)
             state.transact(time)
+            if prestige_gate_mode == "source_preproduction_cache":
+                # Mimic preproduction updateTemp cache: eligibility at this time
+                # used the previous snapshot; this tick refreshes it for next time.
+                state.prestige_gate_balance = state.balances.copy()
             rates, softcapped = production(model, state.balances, state.levels)
             for key in sorted(softcapped - state.softcapped):
                 state.events.append({"time": time, "type": "softcap", "id": key})
@@ -178,9 +205,11 @@ def run(model: Model, policy: Policy, duration, step, *, record_samples=True):
             state.diagnostics.append({"type": "zero_final_production"})
         return {
             "duration": duration, "step": step, "mode": policy.mode,
+            "prestige_gate_mode": prestige_gate_mode,
             "priority": list(policy.priority), "activate_at": amount(policy.activate_at),
             "activation_milestone": policy.requires, "manual_interval": amount(policy.manual_interval),
             "max_per_step": policy.max_per_step, "precision": model.precision,
+            "action_earliest_at": {key: amount(time) for key, time in (policy.action_earliest_at or {}).items()},
             "milestones": state.achieved, "levels": state.levels,
             "events": state.events, "samples": samples, "diagnostics": state.diagnostics,
         }

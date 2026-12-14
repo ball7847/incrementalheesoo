@@ -14,9 +14,11 @@ def configured_run(config, mode=None, *, record_samples=True):
         activate_at=options.get("activate_at", 0), requires=options.get("requires"),
         manual_interval=options.get("manual_interval", 1),
         max_per_step=options.get("max_per_step", 100),
+        action_earliest_at=options.get("action_earliest_at", {}),
     )
     return run(build_model(config), policy, settings["duration"], settings["step"],
-               record_samples=record_samples)
+               record_samples=record_samples,
+               prestige_gate_mode=settings.get("prestige_gate_mode", "current_balance"))
 
 
 def replace_number(config, path, value=None, *, factor=None):
