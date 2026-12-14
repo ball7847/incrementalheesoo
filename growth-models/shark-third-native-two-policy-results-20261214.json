@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "game_id": "shark",
+  "source_commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_files_sha256_checked": 56,
+  "source_original_workflow_run_id": 49233745050,
+  "source_original_workflow_url": "https://github.com/ball7847/incrementalheesoo/actions/runs/49233745050",
+  "time_basis": "original 30fps game loop, 10Hz scripted source UI actions, synthetic game seconds",
+  "experimental_scope": "two fresh official original Chromium policy runs each through three actual UI Prestige resets",
+  "policies": [
+    {
+      "policy": "buy-p1",
+      "original_artifact_id": 16726556635,
+      "original_source_result_sha256": "c44c6e4f6b93b410b1c73b99d8c1a60d0418103edd3cb31fb84aa52f88badb1f",
+      "first_UI_reset_seconds": "6387.1",
+      "second_UI_reset_seconds": "8492.9",
+      "third_UI_ready_since_second_seconds": "2105.7",
+      "third_UI_reset_seconds": "10598.7",
+      "third_UI_reset_since_second_seconds": "2105.8",
+      "third_regular_purchase_actions": {
+        "shark-button": 19,
+        "su-s1-cost": 797,
+        "su-s2-cost": 15,
+        "su-s3-cost": 4
+      },
+      "third_post_UI": {
+        "fish": "1",
+        "totalFish": "0",
+        "fish_rate": "6.924892499732278e33",
+        "p1": "1",
+        "shards": "2",
+        "lifetime_shards": "3",
+        "prestige_times": 3
+      },
+      "source_checkpoint_count_since_second": 7
+    },
+    {
+      "policy": "save-shard",
+      "original_artifact_id": 16727420944,
+      "original_source_result_sha256": "235115b54def79a67df22a5986da895d160ac1ca06cc413f87d1be062d4cee65",
+      "first_UI_reset_seconds": "6387.1",
+      "second_UI_reset_seconds": "12774.3",
+      "third_UI_ready_since_second_seconds": "6387.1",
+      "third_UI_reset_seconds": "19161.5",
+      "third_UI_reset_since_second_seconds": "6387.2",
+      "third_regular_purchase_actions": {
+        "shark-button": 19,
+        "su-s1-cost": 797,
+        "su-s2-cost": 15,
+        "su-s3-cost": 4
+      },
+      "third_post_UI": {
+        "fish": "1",
+        "totalFish": "0",
+        "fish_rate": "2.3082974999103807e33",
+        "p1": "0",
+        "shards": "3",
+        "lifetime_shards": "3",
+        "prestige_times": 3
+      },
+      "source_checkpoint_count_since_second": 21
+    }
+  ],
+  "buy_p1_cycle_advantage_game_seconds": "4281.4",
+  "buy_p1_cycle_advantage_percent_of_saving": "67.03093687374749498997995991983967935872",
+  "buy_p1_policy_third_UI_total_game_seconds_advantage": "8562.8",
+  "evidence_level": "M2 source-native bounded third Prestige observation, not newly certified E4/M3",
+  "new_scoped_M3_certifications": 0,
+  "full_game_verified": false,
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false
+}
