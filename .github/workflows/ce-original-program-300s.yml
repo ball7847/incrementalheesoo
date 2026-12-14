@@ -4,6 +4,7 @@ on:
     paths:
       - 'games/ce/original-program-300s-browser.cjs'
       - 'games/ce/program-schedules-browser-summary.json'
+      - 'games/ce/original-program-300s-summary.json'
       - '.github/workflows/ce-original-program-300s.yml'
   workflow_dispatch:
 permissions:
