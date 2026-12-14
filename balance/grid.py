@@ -3,7 +3,7 @@
 Supports only user-authored economies. All candidates are independently simulated,
 with observed non-arrivals explicitly recorded; no global optimum is inferred.
 """
-from decimal import Decimal
+from decimal import Decimal, ROUND_CEILING
 from itertools import product
 
 from .experiments import configured_run, replace_number
@@ -46,6 +46,8 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
     for pointer, spec in variations.items():
         if not isinstance(pointer, str) or not pointer.startswith("/") or len(pointer) < 2:
             raise ValueError("Parameter must be an absolute JSON Pointer")
+        if not pointer.startswith(("/currencies/", "/actions/", "/milestones/", "/prestiges/", "/boost_by_balance/")):
+            raise ValueError("Only economic parameters can be varied; simulation settings are fixed")
         if len(spec) != 3:
             raise ValueError("Each parameter requires (low, high, sample_count)")
         low, high, steps = spec
@@ -60,6 +62,14 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
             raise ValueError(f"Candidate count {count} exceeds budget {max_candidates}")
         axes[pointer] = [low + (high - low) * Decimal(i) / Decimal(steps - 1)
                          for i in range(steps)]
+
+    fixed_step = amount(config["simulation"]["step"])
+    if fixed_step <= 0:
+        raise ValueError("Simulation step must be positive")
+    ticks_per_run = int((horizon / fixed_step).to_integral_value(rounding=ROUND_CEILING)) + 1
+    total_tick_budget = count * ticks_per_run * (3 if verify_half_step else 1)
+    if total_tick_budget > 5_000_000:
+        raise ValueError(f"Estimated tick budget {total_tick_budget} exceeds 5000000")
 
     candidates = []
     paths = tuple(axes)
@@ -109,6 +119,7 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
         "parameters": paths,
         "axes": axes,
         "candidate_count": len(ranked),
+        "estimated_max_total_ticks": total_tick_budget,
         "duration_seconds": horizon,
         "best_sample": ranked[0],
         "candidates": ranked,
