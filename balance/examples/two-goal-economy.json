@@ -1,0 +1,26 @@
+{
+  "name": "두 단계 성장 페이싱 - 최소 재현 예시",
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    }
+  },
+  "milestones": {
+    "first_upgrade": {
+      "currency": "coins",
+      "threshold": "6"
+    },
+    "second_unlock": {
+      "currency": "coins",
+      "threshold": "12"
+    }
+  },
+  "simulation": {
+    "duration": "12",
+    "step": "1",
+    "policy": {
+      "mode": "idle",
+      "priority": []
+    }
+  }
+}

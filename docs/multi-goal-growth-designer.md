@@ -1,0 +1,45 @@
+# 다중 성장 목표 설계 후보 탐색
+
+**범위:** 이 명령은 사용자가 작성한 신규 경제 JSON에서 **한 수치 매개변수의 유한한 후보들**을 실제 `balance` 시뮬레이터로 실행·비교한다. 원본 증분형 게임의 전체 수치가 자동으로 복제되는 기능이 아니며, 전역 최적점이나 실제 플레이어 소요 시간을 보장하지 않는다.
+
+## 실행
+
+최소 재현 가능한 신규 경제 예시(기본 생산 1coin/s, 첫 목표 6coin, 둘째 목표 12coin):
+
+```sh
+python -m balance design balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --parameter /currencies/coins/rate --low 1 --high 3 --samples 3 --verify-half-step
+```
+
+이 예시는 초당 생산량 **2**일 때 두 목표를 각각 3초·6초에 충족하는지 검증할 수 있다. 원본 게임에서 채굴한 수치가 아닌 설계 도구의 독립 동작 예제다.
+
+
+```sh
+python -m balance design balance/sluice.json --goal first_collection=6 --goal collection_unlocked=30 --parameter /currencies/flow/rate --low 0.5 --high 3 --samples 11 --verify-half-step --output /tmp/design-candidates.json
+python -m unittest discover -s tests -p 'test_balance_designer.py' -v
+```
+
+- `--goal MILESTONE=SECONDS`: 이미 모델에 등록된 마일스톤의 희망 도달 시간. 여러 번 지정 가능(최대 12개). 목표값은 0보다 크고 시뮬레이션 길이 이하여야 한다.
+- `--parameter`: 한 번에 수정할 경제 수치의 절대 JSON Pointer. 예: `/currencies/flow/rate`, `/actions/channel/cost/flow`.
+- `--low`, `--high`: 0 이상인 유한한 수치 후보 탐색 범위(`low < high`).
+- `--samples`: 2~101개의 균등 간격 표본. 미검증 구간을 보간해 최적값으로 선언하지 않는다.
+- `--verify-half-step`: 후보마다 같은 경제를 절반 틱 크기로 추가 실행하여 목표 도달 시각 차이를 기록한다. CPU 비용이 대략 2배 증가할 수 있다.
+
+## 결과 해석
+
+각 후보는 기존 엔진의 우선순위·수동·방치 정책을 **동일 조건**으로 재실행하고, 해당 마일스톤의 최초 도달 시각을 비교한다.
+
+- `complete`: 목표 마일스톤을 모두 주어진 실행 구간 안에 관측했는가.
+- `meets_all_deadlines`: 모든 마일스톤이 지정 목표 시각 **이전 또는 그 시각까지** 관측됐는가.
+- `deviations_seconds`: 관측 시간 - 목표 시간. 양수는 지연, 음수는 조기 도달.
+- `normalized_absolute_timing_error`: 모든 목표가 관측된 후보에서만 `sum(abs(observed_i - target_i) / target_i)`. **조기 도달도 희망 페이싱에서의 차이**로 평가한다.
+- `missing_targets`: 미관측 목표 명단. 결측을 0이나 무한 시간의 가짜 관측값으로 바꾸지 않는다.
+- `half_step_times` 및 `tick_disagreement_seconds`: 절반 틱 재실행 결과와 원래 틱 결과의 차이. 차이가 0이어도 다양한 틱·정책에서 동일함을 증명한 것은 아니다.
+- `best_sample`: 모든 목표를 관측한 후보를 우선으로, 그 안에서 상대적 시간 편차 합이 가장 작은 **측정된 표본**. 목표 마감시간 준수만으로 순위를 지정하지는 않으므로 필요 시 `meets_all_deadlines`도 확인한다.
+
+## 검증 및 한계
+
+사용자가 직접 작성한 시스템의 수치 계산용 도구다. 외부 게임 원본의 환생, 다중 자동화 큐, 오프라인 처리, 비선형 비용을 해당 JSON에 옮기려면 별도 출처·상태·틱 정합성 증거가 필요하다.
+
+**새 원본 런타임 검증 아님.** 탐색되는 매개변수는 1개이며 표본 수와 구간 밖의 최적성은 보장하지 않는다. `automatic_balance_ready`, `original_runtime_verified`, `global_optimum_proven`은 모두 `false`로 반환한다. 기존 마이닝 인증(E4/M3 제한 2구간)이나 완성률을 올리지 않는다.
+
+다음 도구 개발 단계는 사용자 입력 스키마 검증 강화, 복수 매개변수 후보의 제한된 조합 탐색, 목표 이벤트를 여러 게임 구간에 이어 붙이는 성장 모델 계약, 원본 독립 실행과의 오차 측정이다.
