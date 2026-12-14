@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 성장 곡선 수치 대조: 관측 재화·생산율 vs 설계 모델
+
+`python -m balance compare-curve balance/examples/tpt-p11-source-cache-buy-now.json balance/examples/curve-synthetic-checkpoints.json --require-within-tolerance`
+
+같은 초기 상태·정책·게임초 기준의 여러 체크포인트에 대해 모델 재화 잔액과 초당 생산율을 실제 값과 대조한다. 체크포인트의 사건 처리 단계와 허용 절대 오차, 원본 경로 해시를 명시한다. **동봉한 예제는 인위적인 회귀 검증용 자료**이고 외부 원본 인증을 자동으로 수행하지 않는다. [입력 계약 및 출처 제한](../docs/generic-currency-curve-comparison.md).
+
+
 ## 원본 TPT의 직전 캐시 기반 환생 가능 판정 (2026-12-14)
 
 `simulation.prestige_gate_mode = "source_preproduction_cache"`를 명시한 경제에서는 직전 생산 반영 이전 캐시를 이용해 환생 자격을 판단한다. 기존 기본 `current_balance`는 유지한다. 이 설정은 원본 TPT 1.3.1의 두 번째 P 버튼이 실제 잔액 임계치보다 50ms 후 열리는 현상을 계측해 제한적으로 구현한 것이다. [원본 상태와 일치 검증](../docs/tpt-source-preproduction-reset-gate.md). 게임 전체 원본 동등성이나 자동 밸런싱 승인을 뜻하지 않는다.
