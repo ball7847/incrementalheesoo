@@ -24,7 +24,7 @@ async function run(browser,policy){
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
   try{
    await page.waitForFunction(()=>typeof window.player!=='undefined'&&window.player.dimensions?.antimatter?.length===8&&
-    !!document.querySelector('button.o-primary-btn--buy-single-ad'),{timeout:22000});
+    !![...document.querySelectorAll('button.o-primary-btn--new')].find(b=>b.textContent.includes('Buy 1')&&b.textContent.includes('Cost: 10 AM')),{timeout:22000});
   }catch(err){
    const diagnostic=await page.evaluate(()=>({
     title:document.title,readyState:document.readyState,
@@ -42,14 +42,14 @@ async function run(browser,policy){
    antimatter:player.antimatter.toString(),
    bought:player.dimensions.antimatter[0].bought,
    amount:player.dimensions.antimatter[0].amount.toString(),
-   visibleFirstBuyButtons:[...document.querySelectorAll('button.o-primary-btn--buy-single-ad')].length
+   visibleFirstBuyButtons:[...document.querySelectorAll('button.o-primary-btn--new')].filter(b=>b.textContent.includes('Buy 1')).length
   }));
   assert.equal(initial.bought,0,'not fresh original dimension state');
   assert.equal(initial.amount,'0');
   const actions=[];
   if(policy==='purchase'){
    const purchase=await page.evaluate(()=>{
-    const btn=document.querySelector('button.o-primary-btn--buy-single-ad');
+    const btn=[...document.querySelectorAll('button.o-primary-btn--new')].find(b=>b.textContent.includes('Buy 1')&&b.textContent.includes('Cost: 10 AM'));
     if(!btn)throw Error('missing original button');
     const before=player.dimensions.antimatter[0].bought;
     const visible=btn.getClientRects().length>0;
