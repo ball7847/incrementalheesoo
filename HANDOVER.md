@@ -11,7 +11,7 @@
 ### 이어서 진행 중인 PR
 
 - [#114 Shark 첫 Prestige 후 Shard1 저축 7200게임초](https://github.com/ball7847/incrementalheesoo/pull/114): 3600초 기존 원본과 필수 대조, 첫 p1 구매는 +2105.8초 두 번째 Prestige 원본 reset 반복. **최신 HEAD 전용 원본+전체 CI 성공을 확인하고 JSON 결과 동결 후 병합**. 7200초 신규 두 번째 Prestige 도달 여부는 결과가 나올 때까지 미확정.
-- [#115 CE 899.91게임초 프로그램 비교](https://github.com/ball7847/incrementalheesoo/pull/115): 299.97초 동결 원본에서 909×30 ticks 연장, Increment/Mine 대 Increment/Memory/Mine 2정책. 전용 원본 CI 관측이 나왔더라도 마지막 커밋 전체 CI 성공·동결 검증 후 병합해야 함.
+- [#115 CE 899.91게임초 프로그램 비교](https://github.com/ball7847/incrementalheesoo/pull/115): 299.97초 동결 원본에서 909×30 ticks 연장, Increment/Mine 대 Increment/Memory/Mine 2정책. **최신 HEAD 전체 CI 11/11 성공 후 main 병합 완료**(`fc2f702`). [Money·Digits 동결](games/ce/original-program-900s-summary.json).
 
 ### 재개 시 안전 조건
 
