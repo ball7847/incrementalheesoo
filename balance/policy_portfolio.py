@@ -11,7 +11,8 @@ from .goal_events import goal_times, validate_goal
 from .model import amount, integer
 
 _ALLOWED_POLICY_FIELDS = frozenset({
-    "mode", "priority", "activate_at", "requires", "manual_interval", "max_per_step"
+    "mode", "priority", "activate_at", "requires", "manual_interval", "max_per_step",
+    "action_earliest_at"
 })
 
 
