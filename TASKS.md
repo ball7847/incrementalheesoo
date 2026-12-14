@@ -1,5 +1,14 @@
 # 실행 목록
 
+## 2026-12-14 이번 턴 최종 인수인계 — PR #83·#84·#85·#86·#87 병합
+
+- **전체 CI 8/8 확인 후 main 병합**: [#83 TPT 고정 GitHub 원본 첫 두 P E4/M3](https://github.com/ball7847/incrementalheesoo/pull/83) `6cafbafaed0e26b2d433c295a73741f04069afca`; [#84 Shark 원본 두 번째 Prestige 실제 UI](https://github.com/ball7847/incrementalheesoo/pull/84) `2d6ef2da765a225be372b687b24a51b6089e7def`; [#85 E4/M3 정확히 두 인증 구간 데이터베이스](https://github.com/ball7847/incrementalheesoo/pull/85) `108d58616c02f0ebc2af32d5d176ff823407aea4`; [#86 TPT 원본 save/load/reload/두 번째 P](https://github.com/ball7847/incrementalheesoo/pull/86) `827b52cd3e5a098b9c587daa5a40d2fcd858ab1c`; [#87 IMR 전체 원본 Chromium Rank 비교](https://github.com/ball7847/incrementalheesoo/pull/87) `2c51755ac3414757ce9246ee0041c00b5edbf3d2`. 모두 병합 완료, 미병합 PR #84/#87이라는 아래 이전 진행 기록은 역사적 상태이며 현재 유효하지 않음.
+- **Shark 첫 두 Prestige 원본 결과**: 첫 UI 리셋6387.1 가상 게임초·Shard1 지급; 첫 Shard 즉시 p1 구매 시 +2105.7초에 두 번째 가능·+2105.8초 실제 UI 리셋, 누적 Shard2와 p1Lv1 유지. 첫 Shard 저축은 +3600초까지 다음 Prestige **미관측(null)**, 실제 소요를 추측하면 안 됨. [고정 JSON](games/shark/second-prestige-browser-summary.json) · [원본 보고서](reports/shark-second-prestige-source-native-20261214.md). 해당 두 회차 성장 실험은 정책·가상 시간 한정 M2, 별도 M3 인증이나 자동 밸런싱 적격 증가는 아님.
+- **TPT 고정 GitHub 원본 검증**: 실제 Vue UI 첫 P·p11·두 번째 P 10.05/12.05초 및 p11 미구매 25초 내 미관측. 47개 참조 체크포인트로 범위 제한 E4/M3 인증. 원본 save/localStorage→5초 reload→10.05초 두 번째 P와 상태 보존까지 추가 실측. 오프라인 생산은 원본 설정으로 끄고 저장 복원만 검증. 공개 배포와 고정 GitHub index.html SHA 차이(13/14 동일) 명시.
+- **IMR 새 브라우저 검증**: SHA46 고정 원본 새 시작 Chromium 20Hz 두 정책 90초씩, 첫 Rank 허용/원본 함수 reset 5.10초, 기존 VM5.05초보다 정확히 50ms 늦음. 방치 90초 Mass≈180, Rank1 정책 Mass≈84.9, Rank 정책의 최대 잔액 상대오차5%. [동결 요약](games/imr/first-rank-browser-90s-summary.json), [보고서](reports/imr-first-rank-original-chromium-20261214.md). 아직 실제 Rank DOM 버튼 클릭·저장·오프라인 미검증(M2).
+- **확정 집계**: 조사대상6게임, 정규화2551·수식47, 기존 제한적14성장 구간·72정책·34비교쌍 **그대로 유지**. 독립 E4/M3 인증 **2개만**([검증 인덱스](growth-models/verified-m3-segments.json)); 전체게임 E4/M3=0, 엄격 자동 밸런싱 적격0. 인증 인덱스 재현 `python growth-models/verified_m3_catalog.py --check`.
+- **다음 최우선**: IMR 실제 Rank UI·Muscler0/1/3/5 구매 정책과 후속 Rank, Shark 두 번째 Prestige p1 구매 지연/다른 Shard 강화·세 번째 리셋, TPT 오프라인 설정 켜고 저장/복귀 및 해당 보상 경계, CE 정상 Reboot/RP→Quantum, DD 초기 Gold→Alchemy/Platinum 실제 전체 원본 브라우저. 미검증 목표시간·정책 최적성·수익률을 단정하지 말 것.
+
 ## 2026-12-14 최신 확정 상태 — 본선 인증과 진행 중 2회차 Prestige
 
 - **[TPT #83](https://github.com/ball7847/incrementalheesoo/pull/83) 확정 병합** `6cafbafaed0e26b2d433c295a73741f04069afca`: 고정 원본 Chromium 실제 Vue P 노드/첫 Prestige/Begin p11/두 번째 Prestige UI, 원본 함수 참조와 **47개 체크포인트**, 10.05/12.05초 및 25초 미관측 기준선. TPT 배포 index.html과 고정 GitHub 원본 14개 파일 중 1개 SHA 불일치 공개.
