@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "record_type": "native source browser observational comparison; NOT full-game M3",
+  "games": [
+    {
+      "game_id": "shark",
+      "original_commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "native_browser_source": "games/shark/second-prestige-browser-summary.json",
+      "source_status": "all 56 pinned files match original deployed source",
+      "goal_event": "second Prestige gate after first original UI reset",
+      "goal_time_detail": "prestige gate reached, reset executes 0.1s later",
+      "horizon_seconds": 3600,
+      "goal_time_basis": "synthetic game seconds (not real human wall time)",
+      "currency_unit": null,
+      "evidence_level": "M2",
+      "tested_policy_count": 2,
+      "first_goal_within_tested_policies": {
+        "policy_id": "buy-p1",
+        "goal_at_seconds": 2105.7
+      },
+      "highest_ending_money_within_tested_policies": null,
+      "policy_rows": [
+        {
+          "policy_id": "save-shard",
+          "goal_observed": false,
+          "goal_at_seconds": null,
+          "right_censored_at_seconds": 3600,
+          "ending_money": null,
+          "ending_income_per_second": null,
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "buy-p1",
+          "goal_observed": true,
+          "goal_at_seconds": 2105.7,
+          "right_censored_at_seconds": null,
+          "ending_money": null,
+          "ending_income_per_second": null,
+          "ending_secondary_currency": null
+        }
+      ],
+      "automatic_balance_ready": false
+    },
+    {
+      "game_id": "tpt",
+      "original_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+      "native_browser_source": "games/tpt/tpt-native-ui-two-prestige-summary.json",
+      "source_status": "13 of 14 source files match deployed; original index.html differs",
+      "goal_event": "second Prestige native Vue UI reset",
+      "goal_time_detail": "10.05s/12.05s source-native 50ms gate",
+      "horizon_seconds": 25,
+      "goal_time_basis": "synthetic game seconds (not real human wall time)",
+      "currency_unit": null,
+      "evidence_level": "M3 scoped",
+      "tested_policy_count": 3,
+      "first_goal_within_tested_policies": {
+        "policy_id": "buy-now",
+        "goal_at_seconds": 10.05
+      },
+      "highest_ending_money_within_tested_policies": null,
+      "policy_rows": [
+        {
+          "policy_id": "buy-now",
+          "goal_observed": true,
+          "goal_at_seconds": 10.05,
+          "right_censored_at_seconds": null,
+          "ending_money": null,
+          "ending_income_per_second": null,
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "buy-at2",
+          "goal_observed": true,
+          "goal_at_seconds": 12.05,
+          "right_censored_at_seconds": null,
+          "ending_money": null,
+          "ending_income_per_second": null,
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "no-p11",
+          "goal_observed": false,
+          "goal_at_seconds": null,
+          "right_censored_at_seconds": 25,
+          "ending_money": null,
+          "ending_income_per_second": null,
+          "ending_secondary_currency": null
+        }
+      ],
+      "automatic_balance_ready": false
+    },
+    {
+      "game_id": "imr",
+      "original_commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+      "native_browser_source": "games/imr/rank-muscler-dom-100s-summary.json",
+      "source_status": "all 46 source files match deployed",
+      "goal_event": "first Rank HTML click",
+      "goal_time_detail": "20Hz original Chromium source native DOM purchases",
+      "horizon_seconds": 100,
+      "goal_time_basis": "synthetic game seconds (not real human wall time)",
+      "currency_unit": "Mass",
+      "evidence_level": "M2",
+      "tested_policy_count": 6,
+      "first_goal_within_tested_policies": {
+        "policy_id": "rank-only",
+        "goal_at_seconds": 5.1
+      },
+      "highest_ending_money_within_tested_policies": {
+        "policy_id": "rank-muscler-5",
+        "balance": "307.82500000000584",
+        "unit": "Mass",
+        "horizon_seconds": 100
+      },
+      "policy_rows": [
+        {
+          "policy_id": "idle",
+          "goal_observed": false,
+          "goal_at_seconds": null,
+          "right_censored_at_seconds": 100,
+          "ending_money": "199.99999999999292",
+          "ending_income_per_second": "2",
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "rank-only",
+          "goal_observed": true,
+          "goal_at_seconds": 5.1,
+          "right_censored_at_seconds": null,
+          "ending_money": "94.89999999999675",
+          "ending_income_per_second": "1",
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "rank-muscler-1",
+          "goal_observed": true,
+          "goal_at_seconds": 5.1,
+          "right_censored_at_seconds": null,
+          "ending_money": "169.79999999999464",
+          "ending_income_per_second": "2",
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "rank-muscler-3",
+          "goal_observed": true,
+          "goal_at_seconds": 5.1,
+          "right_censored_at_seconds": null,
+          "ending_money": "279.4999999999926",
+          "ending_income_per_second": "4",
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "rank-muscler-5",
+          "goal_observed": true,
+          "goal_at_seconds": 5.1,
+          "right_censored_at_seconds": null,
+          "ending_money": "307.82500000000584",
+          "ending_income_per_second": "6",
+          "ending_secondary_currency": null
+        },
+        {
+          "policy_id": "delayed10-muscler-3",
+          "goal_observed": true,
+          "goal_at_seconds": 10,
+          "right_censored_at_seconds": null,
+          "ending_money": "259.8999999999937",
+          "ending_income_per_second": "4",
+          "ending_secondary_currency": null
+        }
+      ],
+      "automatic_balance_ready": false
+    },
+    {
+      "game_id": "dd",
+      "original_commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+      "native_browser_source": "games/dd/fresh-miner-dragon-600s-summary.json",
+      "source_status": "20 of 22 deployed files match; original index.html and script.js differ",
+      "goal_event": "first Dragon native unlock DOM click",
+      "goal_time_detail": "150ms and 500ms original timers, one manual Gold click/s",
+      "horizon_seconds": 600,
+      "goal_time_basis": "synthetic game seconds (not real human wall time)",
+      "currency_unit": "Gold",
+      "evidence_level": "M2",
+      "tested_policy_count": 5,
+      "first_goal_within_tested_policies": {
+        "policy_id": "miner-one",
+        "goal_at_seconds": 120
+      },
+      "highest_ending_money_within_tested_policies": {
+        "policy_id": "miner-reinvest",
+        "balance": "6646.092243667511",
+        "unit": "Gold",
+        "horizon_seconds": 600
+      },
+      "policy_rows": [
+        {
+          "policy_id": "idle",
+          "goal_observed": false,
+          "goal_at_seconds": null,
+          "right_censored_at_seconds": 600,
+          "ending_money": "0",
+          "ending_income_per_second": "0",
+          "ending_secondary_currency": "0"
+        },
+        {
+          "policy_id": "click-only",
+          "goal_observed": false,
+          "goal_at_seconds": null,
+          "right_censored_at_seconds": 600,
+          "ending_money": "600",
+          "ending_income_per_second": "0",
+          "ending_secondary_currency": "0"
+        },
+        {
+          "policy_id": "miner-one",
+          "goal_observed": true,
+          "goal_at_seconds": 120,
+          "right_censored_at_seconds": null,
+          "ending_money": "2198.622585280958",
+          "ending_income_per_second": "4.380392160057028",
+          "ending_secondary_currency": "480"
+        },
+        {
+          "policy_id": "miner-buy-max",
+          "goal_observed": true,
+          "goal_at_seconds": 166,
+          "right_censored_at_seconds": null,
+          "ending_money": "6330.160662452497",
+          "ending_income_per_second": "266.2754882942129",
+          "ending_secondary_currency": "434"
+        },
+        {
+          "policy_id": "miner-reinvest",
+          "goal_observed": true,
+          "goal_at_seconds": 165,
+          "right_censored_at_seconds": null,
+          "ending_money": "6646.092243667511",
+          "ending_income_per_second": "266.3966413616355",
+          "ending_secondary_currency": "435"
+        }
+      ],
+      "automatic_balance_ready": false
+    }
+  ],
+  "game_count": 4,
+  "policy_count": 16,
+  "competing_goals_not_comparable_across_games": true,
+  "human_play_time_verified": false,
+  "strict_auto_balance_ready_count": 0,
+  "legacy_registry_unchanged": true
+}
