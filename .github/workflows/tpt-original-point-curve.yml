@@ -44,6 +44,7 @@ jobs:
           done
           node games/tpt/tpt-original-ui-point-curve.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
           python growth-models/tpt_native_point_curve_compare.py --trace tpt-original-point-curve.json --output tpt-original-point-curve-comparison.json --check
+          python growth-models/tpt_original_to_generic_curve.py --trace tpt-original-point-curve.json --output tpt-original-generic-curve-comparison.json --check
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,4 +52,5 @@ jobs:
           path: |
             tpt-original-point-curve.json
             tpt-original-point-curve-comparison.json
+            tpt-original-generic-curve-comparison.json
           if-no-files-found: warn
