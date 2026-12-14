@@ -36,7 +36,7 @@ def data_for(game):
     file = ROOT / SOURCES[game]
     require(file.is_file(), f"missing source {file}")
     value = json.loads(file.read_text(encoding="utf-8"))
-    version = value.get("version_id", value.get("source_commit"))
+    version = value.get("source_commit", value.get("version_id"))
     target, number = EXPECT[game]
     require(value["game_id"] == game, f"wrong game source {game}")
     require(version == target, f"wrong original pinned SHA {game}")
