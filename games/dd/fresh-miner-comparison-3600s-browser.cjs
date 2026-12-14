@@ -179,6 +179,27 @@ async function run(browser,policy){
     for(const k of ['unlocks','dragonStage'])assert.equal(got[k],want[k]);
    }
   }
+  // Freeze both 3600s original browser continuations after 600/1200s gates.
+  const long=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-miner-comparison-3600s-summary.json'),'utf8'));
+  assert.equal(long.source_commit,sha);
+  assert.equal(long.full_checkpoint_count,7200);
+  assert.equal(long.stored_120s_checkpoint_count,60);
+  const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
+  assert.equal(long.policies.length,2);
+  for(const p of policies){
+   const q=long.policies.find(x=>x.policy===p.policy);
+   assert.ok(q,'missing frozen original comparison policy '+p.policy);
+   for(const k of ['firstMiner','firstDragon','firstGold200'])assert.equal(p[k],q[k]);
+   assert.deepEqual(p.calls,q.calls);
+   assert.equal(q.checkpoints120s.length,30);
+   for(let i=0;i<30;i++){
+    const actual=p.checkpoints[(i+1)*120-1],expected=q.checkpoints120s[i];
+    assert.equal(actual.seconds,expected.seconds);
+    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+     assert.ok(rel(actual[k],expected[k])<=1e-8,'original 3600s drift '+p.policy+' '+actual.seconds+' '+k);
+    for(const k of ['unlocks','dragonStage'])assert.equal(actual[k],expected[k]);
+   }
+  }
   fs.writeFileSync('dd-fresh-miner-comparison-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_COMPARISON='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,firstGold200:p.firstGold200,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
