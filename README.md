@@ -1,5 +1,11 @@
 # 증분형 게임 설계 지식베이스
 
+## 최신 독립 원본 게임 3종 브라우저 진행 (2026-12-14)
+
+- **IMR 원본 첫 Rank 직접 검증**: [PR #87](https://github.com/ball7847/incrementalheesoo/pull/87) 전체 CI 8/8 통과·main 병합. [공식 소스46개 SHA 고정 Chromium 20Hz](games/imr/first-rank-browser-90s-summary.json)으로 90초×방치·첫 Rank 정책을 비교했다. 첫 Rank 허용 및 원본 `RANKS.reset('rank')` 실행 5.10게임초(기존 부분 VM은5.05초), 방치 Mass180 근처, Rank 후 Mass84.9. [근거·오차 보고서](reports/imr-first-rank-original-chromium-20261214.md). 원본 함수 직접 호출이며 실제 UI 클릭은 미검증(M2), 자동 밸런싱 적격 false.
+- **Shark 2회차 Prestige 실제 UI**: [PR #84](https://github.com/ball7847/incrementalheesoo/pull/84) 전체 CI 8/8 성공·main 병합. [첫 Shard 재투자/저축 원본 두 정책](games/shark/second-prestige-browser-summary.json) 중 p1 재투자 정책은 첫 Prestige 후2,105.7초에 다음 Prestige 가능, 2,105.8초 원본 UI 리셋 성공; 저축은3,600초 내 미도달(null).
+- **공식 범위 제한 E4/M3 구간은 여전히 2개**: [검증 전용 인덱스](growth-models/verified-m3-segments.json)에서 Shark 첫 s2와 TPT 첫 두 Prestige를 분리한다. 추가 Shark/IMR 원본 실험을 자동 M3 인증에 중복 산입하지 않는다. 기존 6게임 레거시14구간·72정책·34정책비교 및 자동 밸런싱 적격0 유지.
+
 ## 최신 확장 — 2026-12-14 원본 성장·저장 복귀
 
 - [**범위 제한 E4/M3 검증 구간 전용 인덱스**](growth-models/verified-m3-segments.json): [PR #85](https://github.com/ball7847/incrementalheesoo/pull/85) 전체 CI 8/8 통과·main 병합. 기존 M1/M2 14구간과 별도로 **Shark 첫 s2 / TPT 두 번째 Prestige 총 2구간**을 소스 체크포인트·결측값·경로 한계와 함께 조회할 수 있다. `python growth-models/verified_m3_catalog.py --check --game tpt`로 근거 감사를 실행한다.
