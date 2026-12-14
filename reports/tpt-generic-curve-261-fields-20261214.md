@@ -1,5 +1,17 @@
 # 원본 TPT 87개 성장 곡선 체크포인트의 범용 도구 재검증
 
+## 실제 신규 CI 교차 검증 결과
+
+[원본 Chromium + 기존 전용 비교 + 범용 숫자 비교 CI #49232464347](https://github.com/ball7847/incrementalheesoo/actions/runs/49232464347)에서 다음을 기록했다.
+
+- 공식 TPT 1.3.1 동일 핀 원본 Vue **87 체크포인트·261 수치 비교 통과**, SHA 검증 `true`.
+- 최대 Points 절대 오차: 즉시 p11 및 2초 지연 정책 각각 `2e-14`, p11 미구매 `0`. 초당 생산율·P 포인트 잔액 차이 `0`.
+- 완전히 별도 실행된 [앞선 TPT CI #49229889906](https://github.com/ball7847/incrementalheesoo/actions/runs/49229889906)의 원본 `tpt-original-point-curve.json` **25,392바이트와 SHA-256 `3940826da70f8a1994152ae4d122c800c8a1c257616c2be274a543810cb7ac89`가 이번 재실행과 정확히 같았다**. 파생 전용 비교 JSON 역시 SHA-256 `a15523aee7453a7adbcb09155b6ab75b9fdd7d966eeae87626225f928bd728b4`로 일치했다.
+- 이번 범용 비교 결과: SHA-256 `cb1dc9d478d38c1c8bf8c2133e17221aee5c2ff4788c19811c1fc5790a7bcee1`. [3종 원본/모델/범용 대조 아티팩트 #16726195470](https://github.com/ball7847/incrementalheesoo/actions/runs/49232464347/artifacts/16726195470).
+
+**두 번의 고정 원본 브라우저 실행에서 원본 체크포인트 파일 바이트와 전용 대조 결과까지 일치한 것**이며, 이 출처 검증이 전체 게임 플레이를 증명하거나 사람 플레이 데이터를 만든 것은 아니다.
+
+
 2026-12-14의 [직접 Chromium/Vue 원본 87개 체크포인트](../reports/tpt-original-point-curve-20261214.md)를 전용 TPT 스크립트뿐 아니라 신규 `balance compare-curve`의 **공통 데이터 계약**으로 옮겨 별도 검증한다.
 
 ```sh
