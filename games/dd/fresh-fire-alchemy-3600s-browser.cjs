@@ -191,7 +191,9 @@ async function run(browser,policy){
    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
     assert.ok(rel(at[k],prior.final[k])<=1e-8,'600s original source drift '+p.policy+' '+k);
    for(const k of ['unlocks','dragonStage'])assert.equal(at[k],prior.final[k]);
-   for(const k of ['firstMiner','firstDragon','firstGold200'])assert.equal(p[k],prior[k]);
+   for(const k of ['firstMiner','firstDragon'])assert.equal(p[k],prior[k]);
+   // Frozen 600s summary did not contain firstGold200, so do not
+   // compare its missing property to an observed native browser event.
    assert.equal(p.calls.click,3600);
    assert.equal(p.calls.minerSingle,62);
   }
