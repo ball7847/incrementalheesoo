@@ -6,7 +6,7 @@
 
 | 게임 | 최근 공식 원본 검증 구간 | 증거 | 게임 균형 모델 구축 전 중요한 미검증 |
 |---|---|---|---|
-| Calculator Evolution (CE) | 33ms 원본 루프, 첫 Program 5정책 89.1초, 2정책 299.97초 및 이후 899.91초 실험 PR 진행 | [299.97초 원본 관측](../games/ce/original-program-300s-summary.json) · [899.91초 PR #115](https://github.com/ball7847/incrementalheesoo/pull/115) | CPU·Base 구매가 포함된 원본 장기 자동성장, Reboot→Quantum 단계 |
+| Calculator Evolution (CE) | 33ms 원본 루프, 첫 Program 5정책 89.1초, 2정책 299.97초 및 이후 899.91초 원본 CI·병합 완료 | [299.97초 원본 관측](../games/ce/original-program-300s-summary.json) · [899.91초 병합 #115](https://github.com/ball7847/incrementalheesoo/pull/115) | CPU·Base 구매가 포함된 원본 장기 자동성장, Reboot→Quantum 단계 |
 | Prestige Tree Rewritten (TPT) | 첫 두 P 원본 범위 제한 인증, Vue 원본 save/reload, offlineProd on/off 7200초, 원본 유효 1000시간 오프라인 상한 | [첫 두 P E4/M3 검증](../growth-models/verified-m3-segments.json) · [오프라인 경계 결과](../games/tpt/tpt-offline-limit-boundaries-summary.json) | 실제 사용자 1h/2h 벽시계 경과, 장기 오프라인과 다른 Prestige 계층, 원본/배포 index.html SHA 차이 |
 | Antimatter Dimensions (AD) | 빌드된 원본 Vue SPA 3파일 SHA 일치, 신선한 첫 Dimension 실제 DOM 구매 후 10초 실시간 관측 | [첫 차원 원본 동결](../games/ad/first-dimension-browser-summary.json) | 여러 차원 투자/Dimension Boost/Infinity 경로, 루프의 게임초 가상화, 원본 source와 번들 대응 |
 | Incremental Mass Rewritten (IMR) | 고정 SHA46 원본 Chromium Rank/Muscler, Rank2 reset 후 600초 Muscler 재투자 | [Rank2 600초 동결](../games/imr/rank2-reinvest-600s-summary.json) | 원본 저장/오프라인, Rank3 이후 및 주요 프레스티지, 전체 투자비용 비교 |
@@ -31,4 +31,4 @@
 
 ## 다음 우선순위
 
-가장 먼저 [Shark #114](https://github.com/ball7847/incrementalheesoo/pull/114), [CE #115](https://github.com/ball7847/incrementalheesoo/pull/115)의 **최신 HEAD 원본 CI와 전체 Checks 성공 여부**를 점검해 동결·병합한다. 이어 AD 다차원 경제의 실제 원본 브라우저 장기 생산/구매 경로와 IMR Rank3 이후, CE CPU/Base 실제 구매, Shark 세 번째 Prestige, DD 상위 경제 해금의 source-based milestone을 검증한다. 최적 수익률·예상 사용자 소요시간·전체 설계 진척률은 검증 전에 임의 숫자로 제시하지 않는다.
+가장 먼저 [Shark #114](https://github.com/ball7847/incrementalheesoo/pull/114)의 **최신 HEAD 원본 CI와 전체 Checks 성공 여부**를 점검해 동결·병합한다. CE #115는 최신 CI 11/11 성공 후 이미 병합됐다. 이어 AD 다차원 경제의 실제 원본 브라우저 장기 생산/구매 경로와 IMR Rank3 이후, CE CPU/Base 실제 구매, Shark 세 번째 Prestige, DD 상위 경제 해금의 source-based milestone을 검증한다. 최적 수익률·예상 사용자 소요시간·전체 설계 진척률은 검증 전에 임의 숫자로 제시하지 않는다.
