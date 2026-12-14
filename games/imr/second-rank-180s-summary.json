@@ -1,0 +1,136 @@
+{
+  "game_id": "imr",
+  "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+  "source_ci_run": 49192432671,
+  "source_job_id": 151330524696,
+  "source_sha256_files_checked": 46,
+  "horizon_game_seconds": 180,
+  "time_basis": "synthetic_original_20Hz_loop",
+  "first_100s_reference": "games/imr/rank-muscler-dom-100s-summary.json",
+  "source_experiment": "four independent fresh Chromium native DOM Rank2 purchase/hold experiments",
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "rank3-hold",
+      "firstRankAt": 5.1,
+      "secondRankCanAt": 100.05,
+      "secondRankAt": null,
+      "counts": {
+        "rank": 1,
+        "muscler": 3
+      },
+      "at100": {
+        "seconds": 100,
+        "mass": "279.4999999999926",
+        "massPerSecond": "4",
+        "rank": "1",
+        "muscler": "3",
+        "rankCan": true,
+        "musclerCost": "33.75",
+        "musclerUnlocked": true
+      },
+      "final": {
+        "seconds": 180,
+        "mass": "599.4999999999993",
+        "massPerSecond": "4",
+        "rank": "1",
+        "muscler": "3",
+        "rankCan": true,
+        "musclerCost": "33.75",
+        "musclerUnlocked": true
+      }
+    },
+    {
+      "policy": "rank3-buy",
+      "firstRankAt": 5.1,
+      "secondRankCanAt": 100.05,
+      "secondRankAt": 100.05,
+      "counts": {
+        "rank": 2,
+        "muscler": 3
+      },
+      "at100": {
+        "seconds": 100,
+        "mass": "279.4999999999926",
+        "massPerSecond": "4",
+        "rank": "1",
+        "muscler": "3",
+        "rankCan": true,
+        "musclerCost": "33.75",
+        "musclerUnlocked": true
+      },
+      "final": {
+        "seconds": 180,
+        "mass": "79.9499999999976",
+        "massPerSecond": "1",
+        "rank": "2",
+        "muscler": "0",
+        "rankCan": false,
+        "musclerCost": "10",
+        "musclerUnlocked": true
+      }
+    },
+    {
+      "policy": "rank5-hold",
+      "firstRankAt": 5.1,
+      "secondRankCanAt": 100.05,
+      "secondRankAt": null,
+      "counts": {
+        "rank": 1,
+        "muscler": 5
+      },
+      "at100": {
+        "seconds": 100,
+        "mass": "307.82500000000584",
+        "massPerSecond": "6",
+        "rank": "1",
+        "muscler": "5",
+        "rankCan": true,
+        "musclerCost": "75.9375",
+        "musclerUnlocked": true
+      },
+      "final": {
+        "seconds": 180,
+        "mass": "787.8249999999717",
+        "massPerSecond": "6",
+        "rank": "1",
+        "muscler": "5",
+        "rankCan": true,
+        "musclerCost": "75.9375",
+        "musclerUnlocked": true
+      }
+    },
+    {
+      "policy": "rank5-buy",
+      "firstRankAt": 5.1,
+      "secondRankCanAt": 100.05,
+      "secondRankAt": 100.05,
+      "counts": {
+        "rank": 2,
+        "muscler": 5
+      },
+      "at100": {
+        "seconds": 100,
+        "mass": "307.82500000000584",
+        "massPerSecond": "6",
+        "rank": "1",
+        "muscler": "5",
+        "rankCan": true,
+        "musclerCost": "75.9375",
+        "musclerUnlocked": true
+      },
+      "final": {
+        "seconds": 180,
+        "mass": "79.9499999999976",
+        "massPerSecond": "1",
+        "rank": "2",
+        "muscler": "0",
+        "rankCan": false,
+        "musclerCost": "10",
+        "musclerUnlocked": true
+      }
+    }
+  ]
+}
