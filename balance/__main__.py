@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .designer import design_sweep
-from .experiments import configured_run, fit_deadline, sensitivity
+from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
 
@@ -44,6 +44,8 @@ def main(argv=None):
     design.add_argument("--high", required=True)
     design.add_argument("--samples", type=int, default=9)
     design.add_argument("--verify-half-step", action="store_true")
+    design.add_argument("--best-config", type=Path, help="export complete best sampled economy config")
+    design.add_argument("--require-deadlines", action="store_true", help="require best export to meet all deadlines (and half-step if checked)")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -75,6 +77,16 @@ def main(argv=None):
                 raise ValueError("Duplicate design goal")
             payload = design_sweep(config, goals, args.parameter, args.low, args.high,
                                    samples=args.samples, verify_half_step=args.verify_half_step)
+            if args.best_config:
+                selected = payload["best_sample"]
+                if not selected["complete"]:
+                    raise ValueError("Cannot export a candidate with missing milestones")
+                if args.require_deadlines and (not selected["meets_all_deadlines"] or
+                         (args.verify_half_step and not selected["half_step_meets_all_deadlines"])):
+                    raise ValueError("Best sampled candidate does not meet every required deadline")
+                candidate_config = replace_number(config, args.parameter, value=selected["value"])
+                args.best_config.write_text(json.dumps(candidate_config, default=encode,
+                                                       ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)

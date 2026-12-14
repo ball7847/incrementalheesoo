@@ -24,6 +24,19 @@ python -m unittest discover -s tests -p 'test_balance_designer.py' -v
 - `--samples`: 2~101개의 균등 간격 표본. 미검증 구간을 보간해 최적값으로 선언하지 않는다.
 - `--verify-half-step`: 후보마다 같은 경제를 절반 틱 크기로 추가 실행하여 목표 도달 시각 차이를 기록한다. CPU 비용이 대략 2배 증가할 수 있다.
 
+## 추천 후보를 실행 가능한 경제 설정으로 저장하기
+
+기존 `design` 명령의 **표본 내 최소 오차 후보**가 모든 목표를 관측했다면 별도 JSON 설정 파일로 내보낼 수 있다. 다음 명령은 마감시간도 충족해야 내보내도록 제한한다.
+
+```sh
+python -m balance design balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --parameter /currencies/coins/rate --low 1 --high 3 --samples 3 --verify-half-step --require-deadlines --best-config /tmp/two-goal-candidate.json
+python -m balance simulate /tmp/two-goal-candidate.json --summary
+```
+
+- `--best-config PATH`: 완결된 최상위 표본 후보의 변경된 설정 JSON을 기록한다. 입력 파일은 변경하지 않는다. 목표 미관측 후보는 출력하지 않는다.
+- `--require-deadlines`: 위 내보내기 옵션을 사용할 때 목표 시간 이내 달성 검사를 추가한다. 절반 틱 검증을 켰다면 두 실행 모두 마감시간을 충족해야 한다.
+- 이 출력은 **검토·편집 가능한 신규 경제 초안**이지 게임에 자동 반영되는 파일이 아니다. 원본 게임과의 정합성이나 모든 정책·틱에서의 성공을 보장하지 않는다.
+
 ## 결과 해석
 
 각 후보는 기존 엔진의 우선순위·수동·방치 정책을 **동일 조건**으로 재실행하고, 해당 마일스톤의 최초 도달 시각을 비교한다.
