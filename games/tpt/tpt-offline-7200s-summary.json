@@ -1,0 +1,91 @@
+{
+  "game_id": "tpt",
+  "original_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "source_ci_run": 49201325421,
+  "source_job_id": 151359346842,
+  "source_sha256_files_checked": 14,
+  "matching_deployed_sha256": 13,
+  "source_deployed_conflicts": [
+    "index.html"
+  ],
+  "source_mode": "original native Vue P/p11 DOM, localStorage save/reload; browser-only Date.now jump 7200s",
+  "reported_offline_limit_hours": 1,
+  "harness_offline_wall_seconds": 7200,
+  "model_level": "M2",
+  "human_wall_clock_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "offline-enabled",
+      "original_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+      "synthetic_offline_wall_seconds": 7200,
+      "clock_input_method": "sessionStorage harness marker and Date.now override only, no game player or save injection",
+      "original_one_hour_limit_seconds": 3600,
+      "initial_saved": {
+        "points": "4.99999999999999",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": true,
+        "saveName": "save1",
+        "originalOfflineLimitHours": 1
+      },
+      "restored": {
+        "points": "4.99999999999999",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": true,
+        "saveName": "save1",
+        "originalOfflineLimitHours": 1,
+        "offTimeRemainSeconds": 7200,
+        "canPrestige": false
+      },
+      "afterOneLoop": {
+        "points": "725.05",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": true,
+        "offTimeRemainSeconds": 6480,
+        "canPrestige": false
+      }
+    },
+    {
+      "policy": "offline-disabled",
+      "original_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+      "synthetic_offline_wall_seconds": 7200,
+      "clock_input_method": "sessionStorage harness marker and Date.now override only, no game player or save injection",
+      "original_one_hour_limit_seconds": 3600,
+      "initial_saved": {
+        "points": "4.99999999999999",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": false,
+        "saveName": "save1",
+        "originalOfflineLimitHours": 1
+      },
+      "restored": {
+        "points": "4.99999999999999",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": false,
+        "saveName": "save1",
+        "originalOfflineLimitHours": 1,
+        "offTimeRemainSeconds": null,
+        "canPrestige": false
+      },
+      "afterOneLoop": {
+        "points": "5.04999999999999",
+        "p": "0",
+        "p11": true,
+        "rate": "1",
+        "offlineProd": false,
+        "offTimeRemainSeconds": null,
+        "canPrestige": false
+      }
+    }
+  ]
+}
