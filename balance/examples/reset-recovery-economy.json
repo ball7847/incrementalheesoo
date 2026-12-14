@@ -1,0 +1,47 @@
+{
+  "name": "환생 후 생산속도 회복 실험 경제",
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    },
+    "shards": {}
+  },
+  "actions": {
+    "generator": {
+      "cost": {
+        "coins": "1"
+      },
+      "ratio": "1",
+      "production": {
+        "coins": "3"
+      },
+      "max_level": 1
+    }
+  },
+  "prestiges": {
+    "ascend": {
+      "currency": "coins",
+      "threshold": "7",
+      "reward": "shards",
+      "exponent": "1",
+      "reset_currencies": [
+        "coins"
+      ],
+      "reset_actions": [
+        "generator"
+      ]
+    }
+  },
+  "simulation": {
+    "duration": "12",
+    "step": "1",
+    "policy": {
+      "mode": "priority",
+      "priority": [
+        "ascend",
+        "generator"
+      ],
+      "max_per_step": 10
+    }
+  }
+}
