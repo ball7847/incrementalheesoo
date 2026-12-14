@@ -26,6 +26,7 @@ class DesignGridTests(unittest.TestCase):
             "/milestones/first_upgrade/threshold": (6, 8, 2),
         }, verify_half_step=True)
         self.assertEqual(report["candidate_count"], 6)
+        self.assertEqual(report["estimated_max_total_ticks"], 6 * 13 * 3)
         best = report["best_sample"]
         self.assertEqual(best["values"], {
             "/currencies/coins/rate": Decimal(2),
@@ -57,6 +58,20 @@ class DesignGridTests(unittest.TestCase):
         })
         self.assertTrue(all(not row["complete"] for row in output["candidates"]))
         self.assertTrue(all(row["normalized_absolute_timing_error"] is None for row in output["candidates"]))
+
+    def test_tick_budget_and_fixed_scheduler(self):
+        raw = fixture()
+        raw["simulation"]["step"] = "0.000001"
+        with self.assertRaisesRegex(ValueError, "Estimated tick budget"):
+            design_grid(raw, {"first_upgrade": 3}, {
+                "/currencies/coins/rate": (1, 2, 2),
+                "/milestones/first_upgrade/threshold": (6, 8, 2),
+            }, verify_half_step=True)
+        with self.assertRaisesRegex(ValueError, "simulation settings are fixed"):
+            design_grid(fixture(), {"first_upgrade": 3}, {
+                "/simulation/duration": (12, 20, 2),
+                "/currencies/coins/rate": (1, 3, 2),
+            })
 
     def test_cli_export_remains_simulatable(self):
         with tempfile.TemporaryDirectory() as temp:
