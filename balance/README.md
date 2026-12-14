@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 신규: 환생 주기·행동 정책별 성장 회복 분석 (2026-12-14)
+
+`python -m balance policy-portfolio balance/examples/reset-recovery-economy.json balance/examples/reset-recovery-policies.json`
+
+동일한 사용자 경제에서 투자/수동/방치 등 2~6개 정책의 구매·환생 도달 시각, 종료 잔액과 생산율을 비교한다. 환생 전 **마지막 틱 생산속도**를 회복하는 데 걸린 게임 시뮬레이션 시간도 계산할 수 있다. 실제 환생 직전 순간 생산율과는 구분하며 제3자 원본 게임 플레이 시간으로 해석하지 않는다. [계산 규칙과 예제](../docs/policy-cycle-recovery-audit.md).
+
+
 ## 추가: 다중 수치 조합 탐색 (2026-12-14)
 
 `python -m balance design-grid balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --vary /currencies/coins/rate=1:3:3 --vary /milestones/first_upgrade/threshold=6:8:2 --verify-half-step`
