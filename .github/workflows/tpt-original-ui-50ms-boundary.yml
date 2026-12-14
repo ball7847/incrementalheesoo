@@ -1,0 +1,48 @@
+name: TPT original Vue UI 50ms boundary and cached Point generation
+
+on:
+  pull_request:
+    paths:
+      - 'games/tpt/tpt-original-ui-50ms-boundary.cjs'
+      - '.github/workflows/tpt-original-ui-50ms-boundary.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pinned-original-ui-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch fixed official TPT GitHub source
+        run: |
+          git init "$RUNNER_TEMP/tpt"
+          git -C "$RUNNER_TEMP/tpt" remote add origin https://github.com/jacorb90/Prestige-Tree.git
+          git -C "$RUNNER_TEMP/tpt" fetch --depth=1 origin cec9198c8ce9a5c6d107179871cbe84fab92ae0d
+          git -C "$RUNNER_TEMP/tpt" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/tpt" rev-parse HEAD)" = cec9198c8ce9a5c6d107179871cbe84fab92ae0d
+      - name: Install exact browser and original Vue
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1 vue@2.6.12
+          npx playwright install chromium
+      - name: Run original Vue UI and compare pinned events
+        run: |
+          python -m http.server 8766 --bind 127.0.0.1 --directory "$RUNNER_TEMP/tpt" > "$RUNNER_TEMP/tpt-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8766/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/tpt/tpt-original-ui-50ms-boundary.cjs "$RUNNER_TEMP/tpt" http://127.0.0.1:8766/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tpt-original-ui-boundary-50ms
+          path: tpt-original-ui-boundary-50ms.json
+          if-no-files-found: warn
