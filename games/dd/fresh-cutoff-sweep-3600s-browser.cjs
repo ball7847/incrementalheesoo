@@ -180,6 +180,26 @@ async function run(browser,policy){
     for(const k of ['unlocks','dragonStage'])assert.equal(got[k],want[k]);
    }
   }
+  const freeze=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-cutoff-sweep-3600s-summary.json'),'utf8'));
+  assert.equal(freeze.source_commit,sha);
+  assert.equal(freeze.full_checkpoint_count,10800);
+  assert.equal(freeze.stored_120s_checkpoint_count,90);
+  assert.equal(freeze.policies.length,3);
+  const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(const p of policies){
+   const z=freeze.policies.find(x=>x.policy===p.policy);
+   assert.ok(z,'missing frozen source cutoff '+p.policy);
+   for(const k of ['firstMiner','firstDragon','firstGold200'])assert.equal(p[k],z[k]);
+   assert.deepEqual(p.calls,z.calls);
+   assert.equal(z.checkpoints120s.length,30);
+   for(let i=0;i<30;i++){
+    const a=p.checkpoints[(i+1)*120-1],b=z.checkpoints120s[i];
+    assert.equal(a.seconds,b.seconds);
+    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+     assert.ok(rel(a[k],b[k])<=1e-8,'original source 3600s cutoff drift '+p.policy+' '+a.seconds+' '+k);
+    for(const k of ['unlocks','dragonStage'])assert.equal(a[k],b[k]);
+   }
+  }
   fs.writeFileSync('dd-fresh-cutoff-sweep-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_CUTOFF_SWEEP='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,firstGold200:p.firstGold200,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
