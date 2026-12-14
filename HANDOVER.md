@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-14 최신 확정 상태 — 본선 인증과 진행 중 2회차 Prestige
+
+- **[TPT #83](https://github.com/ball7847/incrementalheesoo/pull/83) 확정 병합** `6cafbafaed0e26b2d433c295a73741f04069afca`: 고정 원본 Chromium 실제 Vue P 노드/첫 Prestige/Begin p11/두 번째 Prestige UI, 원본 함수 참조와 **47개 체크포인트**, 10.05/12.05초 및 25초 미관측 기준선. TPT 배포 index.html과 고정 GitHub 원본 14개 파일 중 1개 SHA 불일치 공개.
+- **[인증 인덱스 #85](https://github.com/ball7847/incrementalheesoo/pull/85) 전체 CI 8/8 성공·main 병합** `108d58616c02f0ebc2af32d5d176ff823407aea4`: `growth-models/verified-m3-segments.json`과 `python growth-models/verified_m3_catalog.py --check`; **범위 제한 E4/M3 2구간 (Shark 첫 s2·TPT 첫 두 P)**만 독립 관리. 이전 14 레거시 M2 부분 구간·72정책·34쌍은 별개, 자동 밸런싱 적격0 유지.
+- **[TPT 저장 복귀 #86](https://github.com/ball7847/incrementalheesoo/pull/86) 전체 CI 8/8 성공·main 병합** `827b52cd3e5a098b9c587daa5a40d2fcd858ab1c`: 원본 UI 최초 P/p11 구매→5초(Points4.99999999999999) `save()`→localStorage→실제 새로고침과 원본 `load/fixSave`→복원 후 동일한 게임시각10.05초 실제 두 번째 P 리셋. `offlineProd`는 게임 `toggleOpt`로 비활성화해 **오프라인 생산 검증은 포함하지 않음**. 별도 M3 구간 수 증가 아님.
+- **[Shark 두 번째 Prestige PR #84](https://github.com/ball7847/incrementalheesoo/pull/84) 원본 최초 CI 성공·최신 엄격 CI 및 병합 대기**: 공식 고정 SHA56 원본 게임 처음부터 각 정책 별도 Chromium. 첫 Prestige 가능 6387.0게임초·원본 UI 리셋6387.1초 공통. 이후 첫 Shard **저축 정책은 추가3600초 내 다음 Prestige 미도달(null)**, **p1 즉시 UI 구매는 추가2105.7초 다음 Prestige 가능, 2105.8초 원본 버튼 리셋 완료**(게임 전체8492.9초), p1레벨1 유지, 누적 Shard2개. 원본 최초 [CI #49182559792](https://github.com/ball7847/incrementalheesoo/actions/runs/49182559792) 성공·JSON 아티팩트16704239134·SHA `8b837b124df621ee3d8469e297cb15bd57b2dce919ae085b3079c1e581abb944`. [정량 동결 요약](https://github.com/ball7847/incrementalheesoo/blob/mine/shark-second-prestige-full-native/games/shark/second-prestige-browser-summary.json); HEAD CI 최종8/8 통과 전까지 본선 병합 금지. 두 정책은 실제 10Hz 가상 행동 예산, 사용자 평균/최적성 아님.
+- **다음 실행**: #84 HEAD workflow `Shark native second Prestige browser` 및 8개 전체 CI 상태 점검→실패 로그로 정확히 수정→8/8 성공 시 PR head SHA를 고정해 squash merge. 병합 후 README·PROGRESS·HANDOVER의 PR 상태 업데이트. 이어 Shark 두 번째 Prestige 신선한 원본 경로의 p1 투자 시점/초기 저축 반례, TPT 오프라인 저장 복원, IMR 정상 원본 20Hz UI 구간을 별도 증거로 넓힐 것.
+
 ## 2026-12-14 원본 두 번째 Prestige·M3 인덱스·저장 복귀 연장
 
 - **최신 확정 본선**: [TPT 첫 두 Prestige E4/M3 #83](https://github.com/ball7847/incrementalheesoo/pull/83) HEAD CI 8/8 성공, main squash `6cafbafaed0e26b2d433c295a73741f04069afca`. 원본 GitHub 고정 소스 `cec9198`, 신선한 Points10부터 실제 Vue P 노드·첫 Prestige·p11·두 번째 Prestige 화면 버튼, 원본 함수 직접 호출 참조와 총 **47개 체크포인트 대조**. p11 즉시 구매 둘째 P 10.05초, 2초 지연12.05초, 미구매25초 내 미도달. 배포/고정 원본 index.html SHA 차이 별도 제한. 공식 범위 제한 E4/M3 구간 **2개(Shark 첫s2, TPT 첫 두 Prestige)**, 자동 밸런스 적격 **0개**.
