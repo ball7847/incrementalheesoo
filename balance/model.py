@@ -95,9 +95,10 @@ def build_model(raw):
             softcap_power=amount(data.get("softcap_power", 1)),
             reset_to=amount(data["reset_to"]) if "reset_to" in data else None,
         )
-        if currency.cap is not None and (currency.initial > currency.cap or
-                                         (currency.reset_to is not None and currency.reset_to > currency.cap)):
-            raise ValueError(f"Starting or reset balance exceeds hardcap: {key}")
+        if currency.cap is not None and currency.initial > currency.cap:
+            raise ValueError(f"Initial balance exceeds hardcap: {key}")
+        if currency.cap is not None and currency.reset_to is not None and currency.reset_to > currency.cap:
+            raise ValueError(f"Reset balance exceeds hardcap: {key}")
         if currency.softcap_start == ZERO or not ZERO < currency.softcap_power <= ONE:
             raise ValueError(f"Invalid production softcap: {key}")
         currencies[key] = currency
