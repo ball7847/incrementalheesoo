@@ -170,6 +170,24 @@ async function run(browser,policy){
     for(const k of ['rank','muscler','rankCan','musclerUnlocked'])assert.equal(a[at][k],z[at][k],a.policy+' '+at+' '+k);
    }
   }
+  const observed=JSON.parse(fs.readFileSync(path.join(__dirname,'rank2-reinvest-600s-summary.json'),'utf8'));
+  assert.equal(observed.version_id,sha);
+  assert.equal(observed.source_sha256_files_checked,46);
+  assert.equal(observed.horizon_game_seconds,600);
+  assert.equal(observed.policies.length,4);
+  const diff=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(const a of policies){
+   const b=observed.policies.find(x=>x.policy===a.policy);
+   assert.ok(b,'missing pinned 600s source policy '+a.policy);
+   for(const field of ['firstRankAt','secondRankAt','secondRankCanAt','postRank2FirstMusclerAt'])assert.equal(a[field],b[field]);
+   assert.deepEqual(a.counts,b.counts);
+   for(const checkpoint of ['at100','at180','final']){
+    for(const k of ['mass','massPerSecond','musclerCost'])
+     assert.ok(diff(a[checkpoint][k],b[checkpoint][k])<=1e-8,'original 600s drift '+a.policy+' '+checkpoint+' '+k);
+    for(const k of ['rank','muscler','rankCan','musclerUnlocked'])
+     assert.equal(a[checkpoint][k],b[checkpoint][k]);
+   }
+  }
   fs.writeFileSync('imr-rank2-600s-reinvest-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('IMR_NATIVE_RANK2_600S_REINVEST='+JSON.stringify(policies.map(p=>({
     policy:p.policy,firstRankAt:p.firstRankAt,secondRankCanAt:p.secondRankCanAt,
