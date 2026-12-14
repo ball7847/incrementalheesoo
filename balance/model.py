@@ -34,6 +34,7 @@ class Currency:
     cap: Decimal | None = None
     softcap_start: Decimal | None = None
     softcap_power: Decimal = ONE
+    reset_to: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -92,9 +93,11 @@ def build_model(raw):
             cap=amount(data["cap"]) if "cap" in data else None,
             softcap_start=amount(data["softcap_start"]) if "softcap_start" in data else None,
             softcap_power=amount(data.get("softcap_power", 1)),
+            reset_to=amount(data["reset_to"]) if "reset_to" in data else None,
         )
-        if currency.cap is not None and currency.initial > currency.cap:
-            raise ValueError(f"Initial balance exceeds hardcap: {key}")
+        if currency.cap is not None and (currency.initial > currency.cap or
+                                         (currency.reset_to is not None and currency.reset_to > currency.cap)):
+            raise ValueError(f"Starting or reset balance exceeds hardcap: {key}")
         if currency.softcap_start == ZERO or not ZERO < currency.softcap_power <= ONE:
             raise ValueError(f"Invalid production softcap: {key}")
         currencies[key] = currency
@@ -163,7 +166,9 @@ def validate_references(model):
             raise ValueError(f"Unknown prestige currency: {prestige.id}")
         if set(prestige.reset_actions) - action_ids:
             raise ValueError(f"Unknown reset action: {prestige.id}")
-        if model.currencies[prestige.currency].initial >= prestige.threshold:
+        currency = model.currencies[prestige.currency]
+        reset_balance = currency.reset_to if currency.reset_to is not None else currency.initial
+        if reset_balance >= prestige.threshold:
             raise ValueError(f"Prestige would remain ready immediately after reset: {prestige.id}")
     for source, targets in model.boost_by_balance.items():
         if source not in currency_ids or targets.keys() - currency_ids:
