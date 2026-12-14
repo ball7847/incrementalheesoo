@@ -1,5 +1,12 @@
 # 작업 재개
 
+## 2026-12-14 최신 설계 도구 재개 지점 — PR #124~#127
+
+- 신규 증분형 게임 **설계 CLI**와 원본 6게임 **마이닝 증거**는 다른 검증 레일이다. [신규 상세 인수인계](docs/design-tool-current-handover-20261214.md)를 먼저 읽는다.
+- [#124 두 계층 환생 회귀 테스트](https://github.com/ball7847/incrementalheesoo/pull/124): 최신 전체 CI 성공 후 병합. [#125 관측 시간/검열 비교](https://github.com/ball7847/incrementalheesoo/pull/125), [#126 SHA 파일 무결성](https://github.com/ball7847/incrementalheesoo/pull/126), [#127 환생 주기 목표](https://github.com/ball7847/incrementalheesoo/pull/127)는 선행 기능에 의존하므로 최신 CI/병합 상태부터 다시 확인한다.
+- 재현 `python -m unittest discover -s tests -v`. 현재 핵심 미완료: 고정 **원본 실제 이벤트**와 신규 경제 모델의 동일 시작 상태·정책·시간단위로 검증된 1개 성장 구간 연결. 테스트용 인위적 경제 성공을 E4/M3로 승격하지 않는다.
+- 기존 공식 범위 제한 E4/M3 2개/전체게임 인증0/자동 밸런스 적격0 유지.
+
 ## 최신 2026-12-14 원본 마이닝 인수인계 — 이전 상태표 대신 참조
 
 ### 실제 main 병합 완료
