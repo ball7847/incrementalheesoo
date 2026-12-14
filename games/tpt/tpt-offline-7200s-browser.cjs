@@ -90,7 +90,7 @@ async function run(browser,policy){
    const afterOneLoop={points:player.points.toString(),p:player.p.points.toString(),
     p11:hasUpgrade('p',11),rate:getPointGen().toString(),offlineProd:player.offlineProd,
     offTimeRemainSeconds:player.offTime===null||player.offTime===undefined?null:player.offTime.remain,
-    canPrestige:canReset('p'),sourceTimeMs:Date.now()};
+    canPrestige:canReset('p')};
    return {restored,afterOneLoop};
   });
   assert.deepEqual(errors,[],'source original TPT Vue page exception');
@@ -118,6 +118,21 @@ async function run(browser,policy){
    scope:'original source Vue native P Prestige and P11 DOM, original save/localStorage, full page reload and 7200 seconds harness clock-only skip',
    time_basis:'two-hour simulated wall absence followed by source 50ms callback; not real human elapsed time',
    model_level:'M2',automatic_balance_ready:false,normal_human_play_verified:false,policies};
+  // Source result must replay the saved localStorage state and the first
+  // original economic callback after a 7200-second browser-only clock gap.
+  const frozen=JSON.parse(fs.readFileSync(path.join(__dirname,'tpt-offline-7200s-summary.json'),'utf8'));
+  assert.equal(frozen.original_commit,sha);
+  assert.equal(frozen.reported_offline_limit_hours,1);
+  assert.equal(frozen.harness_offline_wall_seconds,7200);
+  assert.equal(frozen.policies.length,2);
+  for(const p of policies){
+   const ref=frozen.policies.find(x=>x.policy===p.policy);
+   assert.ok(ref,'missing TPT original offline source cohort '+p.policy);
+   assert.deepEqual(p.initial_saved,ref.initial_saved);
+   assert.deepEqual(p.restored,ref.restored);
+   assert.deepEqual(p.afterOneLoop,ref.afterOneLoop);
+   assert.equal(p.synthetic_offline_wall_seconds,7200);
+  }
   fs.writeFileSync('tpt-native-offline-7200s-result.json',JSON.stringify(output,null,2)+'\n');
   console.log('TPT_NATIVE_OFFLINE_7200S='+JSON.stringify(policies));
  }finally{await browser.close()}
