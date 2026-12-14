@@ -115,7 +115,8 @@ assert.equal(prior.policies.find(x=>x.policy==='buy-now').readyAt,10.05);
    human_play_verified:false,offline_simulation_verified:false,automatic_balance_ready:false,
    model_level:'M3-save-restore-candidate'};
   const frozen=path.join(__dirname,'tpt-save-reload-two-prestige-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'mandatory original TPT save/reload reference missing');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(result.source_commit,expected.source_commit);
    assert.equal(result.saved_at_seconds,expected.saved_at_seconds);
