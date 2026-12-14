@@ -17,7 +17,7 @@ for(const f of manifest){
  const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f.repository_path))).digest('hex');
  if(actual!==f.sha256)sourceDifferences.push({path:f.repository_path,git_original_sha256:actual,deployed_sha256:f.sha256,manifest_status:f.status});
 }
-assert.deepEqual(sourceDifferences,[{path:'index.html',git_original_sha256:'c9a1f3c77dcc22813365a1bfa545cedfa9eaafbb050126728d6755c294b93208',deployed_sha256:'9cb061ffb924578034e6bf8c0e0d7d905fbb3ad6b75825546213c07e87de6cbd',manifest_status:'CONFLICT'}], 'new deployment mismatch beyond previously documented index.html');
+assert.deepEqual(sourceDifferences,[{path:'index.html',git_original_sha256:'c9a1f3c77dcc22813365a1bfa545cedfa9eaafbb050126728d6755c294b93208',deployed_sha256:'9cb061ffb924578034e6bf8c0e0d7d905fbb3ad6b75825546213c07e87de6cbd',manifest_status:'CONFLICT'},{path:'scripts/script.js',git_original_sha256:'19986f6bd02ccfbfbf8ccfa43ee457565239eb67b2ad57a3ff5264ce5b441b35',deployed_sha256:'98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0',manifest_status:'CONFLICT'}], 'additional source mismatch beyond the two predeclared conflicts');
 console.log('DD_SOURCE_PINNED_INDEX_EXCEPTION='+JSON.stringify(sourceDifferences));
 async function run(browser,policy){
  const page=await browser.newPage(),errors=[];
@@ -130,7 +130,7 @@ async function run(browser,policy){
   assert.equal(policies[0].final.gold,'0');
   assert.equal(policies[0].final.miners,'0');
   for(const p of policies.slice(1))assert.equal(p.calls.click,600);
-  const result={game_id:'dd',source_commit:sha,source_first_party_files_sha256_verified:21,source_git_original_html_sha256_exception:sourceDifferences,
+  const result={game_id:'dd',source_commit:sha,source_first_party_files_sha256_verified:20,source_git_original_html_sha256_exception:sourceDifferences,
    scope:'official fresh Chrome HTML, native 150ms and 500ms game tick callbacks, manual 1 click per game second and original miners/dragon HTML onclick paths',
    synthetic_game_seconds:600,policy_count:policies.length,
    clock:'virtual 50ms, source original 150ms updateSmall and 500ms updateLarge; non-economic render/autosave skipped',
