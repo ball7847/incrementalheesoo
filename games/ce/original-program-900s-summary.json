@@ -1,7 +1,7 @@
 {
   "game_id": "ce",
   "version_id": "5915cc2917923b8c7c5e646c5304a7ae9db3379f",
-  "source_ci_run": null,
+  "source_ci_run": 49205013297,
   "source_job_id": 151371140786,
   "source_sha256_files_checked": 13,
   "original_29997s_reference": "games/ce/original-program-300s-summary.json",
