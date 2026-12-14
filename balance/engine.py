@@ -97,7 +97,8 @@ class Simulation:
             rounding=ROUND_FLOOR
         )
         for currency in prestige.reset_currencies:
-            self.balances[currency] = self.model.currencies[currency].initial
+            item = self.model.currencies[currency]
+            self.balances[currency] = item.reset_to if item.reset_to is not None else item.initial
         for action in prestige.reset_actions:
             self.levels[action] = 0
         self.balances[prestige.reward] = grant(
