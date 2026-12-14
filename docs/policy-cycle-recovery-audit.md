@@ -45,6 +45,7 @@ python -m unittest discover -s tests -p 'test_balance_policy_portfolio.py' -v
 - `goal_delta_vs_baseline_seconds`: 첫 번째 등록 정책을 기준으로 `정책 시간 - 기준 정책 시간`. 한쪽 미도달이면 `null`.
 - `meets_all_deadlines`: 모든 목표가 관측되고 사용자 지정 시간 이내에 발생했는가.
 - `transaction_counts`: 각 구매·환생 이벤트 수.
+- `prestige_cycle_intervals_seconds`: 같은 Prestige에서 실제 연속한 N번째·N+1번째 리셋 사이 시간(`t[N+1] - t[N]`). 최초 환생까지의 전체 게임시간과 구분한다.
 - `final_balances`, `final_rates`: **같은 시뮬레이션 종료 시각**의 재화 잔고와 생산속도. 구매비를 고려한 순자산이나 향후 수익률의 대용이 아님.
 - `rate_recovery`: 앞에서 정의한 환생 직후 생산속도 회복 시간.
 - `diagnostics`: 하드캡·미도달·같은 틱 거래 순환 등 기존 엔진 진단.
