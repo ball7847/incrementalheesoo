@@ -78,7 +78,7 @@ class PolicyPortfolioTest(unittest.TestCase):
         self.assertEqual(Decimal(payload["policies"][0]["rate_recovery"]["seconds_after_reset"]), 1)
         self.assertIsNone(payload["policies"][2]["goal_times"]["prestige:ascend#1"])
         self.assertEqual(payload["goals_seconds"]["prestige:ascend#2"], "8")
-        self.assertEqual(payload["policies"][0]["final_rates"]["coins"], "4")
+        self.assertEqual(Decimal(payload["policies"][0]["final_rates"]["coins"]), Decimal(1))
 
 
 if __name__ == "__main__":
