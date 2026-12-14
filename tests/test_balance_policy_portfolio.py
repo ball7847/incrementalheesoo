@@ -30,6 +30,7 @@ class PolicyPortfolioTest(unittest.TestCase):
         self.assertEqual(fast["goal_times"]["purchase:generator#1"], Decimal(1))
         self.assertEqual(fast["goal_times"]["prestige:ascend#1"], Decimal(3))
         self.assertEqual(fast["goal_times"]["prestige:ascend#2"], Decimal(6))
+        self.assertEqual(fast["prestige_cycle_intervals_seconds"]["ascend"][0]["seconds"], Decimal(3))
         self.assertEqual(fast["rate_recovery"], {
             "status": "recovered", "reset_time": Decimal(3),
             "reference_time": Decimal(2), "reference_rate": Decimal(4),
