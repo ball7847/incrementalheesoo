@@ -1,5 +1,13 @@
 # 성장 모델 자료 운영
 
+## 최신 원본 정상 경로 인증 인덱스 (2026-12-14)
+
+**현재 범위 제한 E4/M3 인증 성장 구간은 정확히 2개**다. [Shark 새 게임→첫 s2](shark-first-s2-m3-evidence.json)와 [Prestige Tree Rewritten 공식 고정 GitHub 원본 첫 P→p11→두 번째 P](tpt-scoped-two-prestige-m3-evidence.json)이다. [검증 구간 전용 DB](verified-m3-segments.json)는 원본 증거에서 자동 재계산되고 `python growth-models/verified_m3_catalog.py --check`로 확인한다. 별도 [인증 검토 보고서](../reports/scoped-verified-m3-portfolio-20261214.md)에 실제 원본 해시와 한계를 명시했다.
+
+TPT 공식 GitHub 고정 버전은 14개 첫 페이지 자산 중 공개 배포 `index.html`과 1개 SHA 불일치가 있으므로 공개 배포 화면까지 인증한 것은 아니다. [실제 원본 저장/페이지 새로고침/복귀](../reports/tpt-native-save-reload-second-prestige-20261214.md)는 **오프라인 보상 기능을 끈 뒤** 5초 저장→10.05초 두 번째 Prestige를 검증한 동일 구간 후속이며, 별도의 신규 M3 구간으로 중복 집계하지 않는다.
+
+아래 문서의 6게임·14 레거시 성장 구간·72정책·34쌍은 기존 **제한적 부분 모델**의 관리 통계이고 E4/M3 2개와 동일한 집계가 아니다. 게임 전체 인증도 아니며, `tools/design_readiness_audit.py`의 엄격 자동 밸런싱 적격은 **0개**다.
+
 [신규 마이닝 운영 기준](../docs/growth-model-first-mining.md) · [구간 작업 템플릿](SEGMENT-TEMPLATE.md) · [공통 지표 계약](../comparisons/metric-contracts.md)
 
 ## 역할
