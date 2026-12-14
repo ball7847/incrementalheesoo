@@ -1,5 +1,14 @@
 # 증분형 게임 설계 지식베이스
 
+## 2026-12-14 새 원본 경로·병합 현황 (이 항목이 아래 역사적 진행 기록보다 최신)
+
+- **DD 원본 상위 성장 경로 병합**: [#108 Fire/Alchemy](https://github.com/ball7847/incrementalheesoo/pull/108) · [#109 Platinum 3정책](https://github.com/ball7847/incrementalheesoo/pull/109) · [#110 Adult Dragon2](https://github.com/ball7847/incrementalheesoo/pull/110) · [#112 Adult Dragon2×Platinum](https://github.com/ball7847/incrementalheesoo/pull/112). 고정 원본 SHA 22파일·배포 SHA 충돌2건 유지. Dragon2 1,955게임초, Alchemy 2,250게임초, 이후 자동 Platinum만으로 Upgrade1 20회 가능한 정책을 원본 Chromium에서 확인. [정식 동결](games/dd/fresh-adult-platinum-3600s-summary.json).
+- **TPT 원본 오프라인 단위 오류 경계 병합**: [#111 7,200초](https://github.com/ball7847/incrementalheesoo/pull/111) · [#113 1,800~3,600,001초](https://github.com/ball7847/incrementalheesoo/pull/113). 공식 설정 1시간 vs 첫 경제틱 원본 유효 제한 1,000시간을 원본 저장/페이지 재로드/브라우저 시계 입력으로 확인. [6정책 동결](games/tpt/tpt-offline-limit-boundaries-summary.json). 실제 사람이 1,000시간 기다린 자료는 아님.
+- **IMR 초기 Rank2**: [#97](https://github.com/ball7847/incrementalheesoo/pull/97) · [#105](https://github.com/ball7847/incrementalheesoo/pull/105), 실제 Muscler0 리셋 후 600게임초 재구매 및 Mass 잔액 격차 검증. **CE** [#106](https://github.com/ball7847/incrementalheesoo/pull/106) 299.97초 원본 2정책. **DD** 원본 3,600초 투자 보유액·속도 [#99](https://github.com/ball7847/incrementalheesoo/pull/99) · [#101](https://github.com/ball7847/incrementalheesoo/pull/101) · [#102](https://github.com/ball7847/incrementalheesoo/pull/102) · [#103](https://github.com/ball7847/incrementalheesoo/pull/103) · [7정책 파레토 #107](https://github.com/ball7847/incrementalheesoo/pull/107).
+- **CE 899.91초 원본 확장 병합 완료**: [#115](https://github.com/ball7847/incrementalheesoo/pull/115), 전체 CI 11/11 후 본선 병합. [Money·Digits 고정 원본](games/ce/original-program-900s-summary.json). **Shark 저축 7200초 #114도 원본 56파일·최신 CI 11/11 성공 후 main 병합**(`ffd820b`). [둘째 Prestige 동결](games/shark/second-prestige-7200s-summary.json): 저축 시 첫 Prestige 이후 +6387.1초, p1 즉시 구매 시 +2105.7초에 둘째 Prestige 가능.
+- [**6게임 원본 마이닝 범위·미검증 목록**](reports/native-six-game-research-coverage-20261214.md). 이전 6게임·정규화 2551·수식47·레거시14구간/72정책/34비교쌍은 기존 DB 수치이며 새 원본 실험과 합산 금지. **독립 E4/M3 인증 2개 구간, 전체 게임 인증0, 엄격 자동 밸런스 적격0** 유지.
+
+
 ## 2026-12-14 원본 브라우저 마이닝 최신 병합 결과
 
 - **IMR 원본 Rank·Muscler 6정책**: [#88](https://github.com/ball7847/incrementalheesoo/pull/88) · [100초 원본 결과](games/imr/rank-muscler-dom-100s-summary.json). 고정 46파일 SHA와 실제 HTML onclick Rank/Muscler를 Chromium 20Hz로 검증, M2.

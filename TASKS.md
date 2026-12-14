@@ -1,5 +1,17 @@
 # 실행 목록
 
+## 2026-12-14 실제 원본 게임 6종 현재 과제 (최신)
+
+- [x] **DD 원본 상위 성장 경로**: 최초 Gold/Miner/Dragon → Fire(601s) → Alchemy(2719s 또는 Dragon2 시2250s) → 자동 Platinum 및 수동 전환·업그레이드. #108·#109·#110·#112 원본 Chromium M2, 고정 SHA 결과와 정책당 체크포인트 동결. [6게임 범위표](reports/native-six-game-research-coverage-20261214.md).
+- [x] **TPT 오프라인 상한 원본 경계**: 원본 Vue P/p11 구매·save/reload, offlineProd true/false, 1800/3600/7200/3600000/3600001초 clock-only 테스트. 설정1h vs 실제 1000h 첫틱 상한 버그 확인 #111·#113. 현실 벽시계 1000h 테스트는 미완료.
+- [x] **IMR Rank2→Muscler 재건**: #97·#105, 원본 Rank/Muscler HTML 버튼과 600초 Mass 잔액/생산량 검증.
+- [x] **DD 동일 시점 투자정지 파레토**: #99·#101·#102·#103·#107, 3600초 Gold 잔액·Gold/s·첫 Dragon 시간을 원본 분리 목적함수로 처리. 파생 분석과 원본 신규 실행을 중복 합산하지 않음.
+- [x] **Shark 첫 Prestige 후 저축7200초 원본**: [#114](https://github.com/ball7847/incrementalheesoo/pull/114), 최신 CI 11/11 후 main `ffd820b` 병합. 저축 +6387.1초 둘째 Prestige 가능 확인, p1 즉시 구매 +2105.7초. [동결 원본](games/shark/second-prestige-7200s-summary.json). 다음 과제는 셋째 Prestige.
+- [x] **CE 899.91초 프로그램 두 정책**: [#115](https://github.com/ball7847/incrementalheesoo/pull/115) 최신 CI 11/11 성공 후 main `fc2f702` 병합, [동결 원본](games/ce/original-program-900s-summary.json). 다음 원본 CPU/Base 실제 구매 및 Reboot 목표.
+- [ ] **AD 첫 차원 이후 실제 Vue 구매·다중 차원 장기 경제**: 원본 첫 실제 Dimension1 UI 구매 #90 이후 확장 필요. 게임 루프 가상시계로 관측한 시각과 실제 벽시계 데이터를 동일시하지 않기.
+- [ ] 여섯 게임 전역 성장 최적화·오프라인·모든 계층/버전/구매행동·독립 M3 인증 근거 확보. 현재 **범위 제한 E4/M3 2구간/전체 게임 인증0/엄격 자동 밸런싱 적격0** 유지.
+
+
 ## 2026-12-14 추가 완료 항목 — 원본 UI 성장과 파생 분석 분리
 
 - [x] IMR Rank/Muscler 6정책 100게임초 원본 Chromium DOM: #88.
