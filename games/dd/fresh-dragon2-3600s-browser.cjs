@@ -210,7 +210,7 @@ async function run(browser,policy){
   const frozen=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-fire-alchemy-3600s-summary.json'),'utf8'));
   const baseline=frozen.policies.find(x=>x.policy==='fire-upgrades');
   assert.ok(baseline&&frozen.source_commit===sha);
-  const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+
   const hold=policies.find(x=>x.policy==='fire-hold-dragon1');
   for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
    assert.ok(rel(hold.final[k],baseline.final[k])<=1e-8,'original Dragon1 fire control drift '+k);
