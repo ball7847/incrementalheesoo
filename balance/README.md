@@ -1,5 +1,11 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 실제 원본 TPT 이벤트 관측값 어댑터 (2026-12-14)
+
+`python growth-models/tpt_to_balance_observations.py --policy buy-now --output /tmp/tpt-observations.json`
+
+고정된 TPT 1.3.1 원본 Vue UI 실험의 첫/두 번째 Prestige와 p11 구매 시간을, 설계 모델 비교를 위한 관측 JSON으로 변환한다. 이미 측정한 게임초를 전사하는 **자료 연결**이며 새 모델의 원본 등가성 증명이 아니다. [원본 핀·검열·전제조건](../docs/tpt-source-observation-adapter.md).
+
 ## 첫·두 번째 환생 사이 목표시간 지정 (2026-12-14)
 
 `cycle:ascend#1`은 첫 환생에서 두 번째 환생까지의 **시간 간격**이다. `prestige:ascend#2`(게임 시작부터 두 번째 환생까지의 누적 시각)와 구분된다. 기존 `design-grid`·`policy-portfolio`·`design-robust` 목표에 사용할 수 있으며, N+1번째 환생 미관측은 `null` 처리한다. [사용법](../docs/multi-goal-growth-designer.md).
