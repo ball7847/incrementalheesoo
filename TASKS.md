@@ -1,5 +1,14 @@
 # 실행 목록
 
+## 2026-12-14 신규 성장 구조 설계 도구 연결 작업
+
+- [x] 2계층 환생 모델: [#124](https://github.com/ball7847/incrementalheesoo/pull/124) — 사용자 테스트 경제의 ore/cores/crystals/insight, 실제 재투자·리셋·보상 보존, 정책 비교 검증.
+- [ ] 관측값 대 모델 시간 오차 계약: [#125](https://github.com/ball7847/incrementalheesoo/pull/125) — 데이터·테스트 등록, 최신 CI/병합 확인 필요.
+- [ ] 실제 증거 파일 바이트 SHA-256 검사: [#126](https://github.com/ball7847/incrementalheesoo/pull/126) — 원본 런타임 인증과 분리, 최신 CI/병합 확인 필요.
+- [ ] `cycle:<prestige-id>#N` 환생 N→N+1 주기 목표: [#127](https://github.com/ball7847/incrementalheesoo/pull/127) — 최신 CI/병합 확인 필요.
+- [ ] **다음 핵심**: 위 기능을 진짜 원본 게임 1개 **동일 초기 상태·정책·시간축**의 독립 원본 이벤트 로그와 대조하고, 수치 오차/검열/상태 차이를 보고한다. 원본 게임 자체를 독립 검증하지 않고 E4/M3로 승격하거나 자동 밸런싱 승인하지 않는다.
+- [인수인계·명령 및 검증 경계](docs/design-tool-current-handover-20261214.md). 신규 경제 설계기와 6게임 원본 마이닝은 통계 합산하지 않는다.
+
 ## 2026-12-14 실제 원본 게임 6종 현재 과제 (최신)
 
 - [x] **DD 원본 상위 성장 경로**: 최초 Gold/Miner/Dragon → Fire(601s) → Alchemy(2719s 또는 Dragon2 시2250s) → 자동 Platinum 및 수동 전환·업그레이드. #108·#109·#110·#112 원본 Chromium M2, 고정 SHA 결과와 정책당 체크포인트 동결. [6게임 범위표](reports/native-six-game-research-coverage-20261214.md).
