@@ -16,7 +16,8 @@ def configured_run(config, mode=None, *, record_samples=True):
         max_per_step=options.get("max_per_step", 100),
     )
     return run(build_model(config), policy, settings["duration"], settings["step"],
-               record_samples=record_samples)
+               record_samples=record_samples,
+               prestige_gate_mode=settings.get("prestige_gate_mode", "current_balance"))
 
 
 def replace_number(config, path, value=None, *, factor=None):
