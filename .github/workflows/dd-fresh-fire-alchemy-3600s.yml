@@ -7,6 +7,7 @@ on:
       - 'games/dd/fresh-miner-dragon-1200s-summary.json'
       - 'games/dd/fresh-cutoff-sweep-3600s-summary.json'
       - 'games/dd/fresh-fire-alchemy-3600s-summary.json'
+      - 'games/dd/fresh-fire-alchemy-3600s-summary.json'
       - '.github/workflows/dd-fresh-fire-alchemy-3600s.yml'
   workflow_dispatch:
 permissions:
