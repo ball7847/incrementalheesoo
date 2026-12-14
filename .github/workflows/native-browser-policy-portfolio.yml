@@ -1,0 +1,27 @@
+name: Original native browser policy portfolio
+on:
+  pull_request:
+    paths:
+      - 'growth-models/native_browser_policy_portfolio.py'
+      - 'growth-models/native-browser-policy-portfolio.json'
+      - 'tests/test_native_browser_policy_portfolio.py'
+      - '.github/workflows/native-browser-policy-portfolio.yml'
+      - 'games/shark/second-prestige-browser-summary.json'
+      - 'games/tpt/tpt-native-ui-two-prestige-summary.json'
+      - 'games/imr/rank-muscler-dom-100s-summary.json'
+      - 'games/dd/fresh-miner-dragon-600s-summary.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-native-portfolios:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify original source-bound policy reference catalog
+        run: python growth-models/native_browser_policy_portfolio.py --check
+      - name: Check censored objectives, units and source policy cohorts
+        run: python -m unittest discover -s tests -p 'test_native_browser_policy_portfolio.py' -v
