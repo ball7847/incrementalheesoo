@@ -48,6 +48,22 @@ class SharkOriginalThirdAnalysisTest(unittest.TestCase):
             paths.append(file)
         return stack,paths
 
+    def test_pinned_original_buy_p1_third_ui_is_independently_grounded(self):
+        actual=json.loads((ROOT/"growth-models/shark-third-buy-p1-source-20261214.json").read_text())
+        self.assertEqual(actual["version_id"],MOD.PIN)
+        self.assertEqual(actual["source_files_sha256_checked"],56)
+        self.assertEqual(Decimal(actual["third_prestige_UI_seconds"])-
+                         Decimal(actual["second_prestige_UI_seconds"]),
+                         Decimal(actual["third_cycle_elapsed_seconds"]))
+        self.assertEqual(Decimal(actual["third_cycle_elapsed_seconds"])-
+                         Decimal(actual["third_prestige_ready_since_second_seconds"]),
+                         Decimal("0.1"))
+        self.assertEqual(actual["third_after_UI"]["times"],3)
+        self.assertEqual(actual["third_after_UI"]["lifetimeShards"],"3")
+        self.assertEqual(actual["third_after_UI"]["p1"],"1")
+        self.assertFalse(actual["new_M3_certification"])
+        self.assertEqual(len(actual["source_original_file_sha256"]),64)
+
     def test_synthetic_observed_paths_compute_cycle_delta(self):
         # Times below are synthetic TEST INPUTS ONLY, not native third-cycle data.
         stack,paths=self.cases(10598.7,19161.5)
