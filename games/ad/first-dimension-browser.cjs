@@ -93,17 +93,25 @@ async function run(browser,policy){
    model_level:'M2-original-browser-candidate',normal_human_play_verified:false,save_reload_verified:false,
    all_dimensions_verified:false,automatic_balance_ready:false,policies};
   const frozen=path.join(__dirname,'first-dimension-browser-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'mandatory original 3-asset SPA browser reference missing');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(expected.version_id,commit);
+   assert.equal(expected.deployed_first_party_bundle_sha_checked,3);
    assert.equal(expected.policies.length,2);
    for(let i=0;i<2;i++){
     const a=policies[i],b=expected.policies[i];
     assert.equal(a.policy,b.policy);
-    assert.equal(a.initial.bought,b.initial.bought);
+    assert.deepEqual(a.initial,b.initial);
+    assert.deepEqual(a.actions,b.actions);
+    assert.deepEqual(a.errors,b.errors);
     assert.equal(a.actions.length,b.actions.length);
     assert.equal(a.snapshots.length,10);
-    assert.equal(a.final.bought,b.final.bought);
+    assert.equal(a.final.bought,b.first_dimension_bought);
+    assert.equal(a.final.amount,b.first_dimension_amount);
+    assert.deepEqual(a.final.firstEightBought,b.first_eight_bought);
+    assert.equal(a.final.optionsRate,b.options_update_rate_ms);
+    assert.equal(a.snapshots.length,b.ten_second_snapshots);
     // Mass/Antimatter production varies with actual browser wall time.
     // Never assert exact final Antimatter or timestamp equality here.
    }
