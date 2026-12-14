@@ -1,5 +1,14 @@
 # 실행 목록
 
+## 원본 장기 성장과 공통 수치 곡선 검증 — 2026-12-14
+
+- [x] [#136](https://github.com/ball7847/incrementalheesoo/pull/136) TPT 공식 Vue 50ms 원본 3정책 87 체크포인트 실제 재생·잔액/생산율 1e-10 절대 오차 제한 통과 및 main 병합.
+- [x] [#138](https://github.com/ball7847/incrementalheesoo/pull/138) `compare-curve` 일반화: 시작 상태·정책·단위·틱·사건 단계 강제, 재화별 오차·SHA 검사·CI 실패 판정.
+- [ ] [#139](https://github.com/ball7847/incrementalheesoo/pull/139) TPT 87×3=261 숫자 원본 교차검증, 전용 소스 CI 성공·남은 최신 전체 검사 및 main 병합 여부 확인.
+- [ ] [#137](https://github.com/ball7847/incrementalheesoo/pull/137) 원본 Shark 세 번째 실제 Prestige UI의 두 정책 결과/결측/보상/행동·단위 검증, 전용 CI와 전체 체크 성공 후 main 병합.
+- [ ] Shark 원본 세 번째 환생 확인 후 정책별 10Hz 체크포인트·p1/Shard 재투자 여부를 비교하고, AD 복수 Dimension, CE CPU/Base 정상 구매 등 다른 원본 게임의 중간 성장 곡선을 확대. 사후에 목표 시각을 수식에 맞춰 넣는 보정은 금지.
+- 변동 없는 공식 인증: 제한 E4/M3 2구간, 전체 게임 인증 0, 엄격 자동 밸런스 적격0.
+
 ## 최신 성장 설계/원본 일치 검증 — 2026-12-14
 
 - [x] 원본 TPT 50ms UI에서 실제 Points10 이상일 때 `tmp.p.baseAmount`가 이전 틱인 현상과 버튼 잠금을 직접 재현; 고정 JSON·회귀테스트 및 신규 원본 Actions 실험.

@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-14 원본 성장 곡선 수치 대조 및 세 번째 Shark Prestige
+
+- **main 병합 완료:** [#136 TPT 원본 UI Points·생산율 87 체크포인트](https://github.com/ball7847/incrementalheesoo/pull/136) HEAD 8/8 CI 통과. 공식 GitHub TPT 1.3.1 SHA `cec9198...` 고정 새 Chromium에서 즉시 p11 22개·2초 지연29개·미구매36개를 측정. 최대 Points 절대 오차 2×10^-14(정책별), 생산율 오차0, 소스 측정 아티팩트 SHA 고정. [실측 보고서](reports/tpt-original-point-curve-20261214.md).
+- **main 병합 완료:** [#138 범용 성장 곡선 대조 CLI](https://github.com/ball7847/incrementalheesoo/pull/138) HEAD CI 7/7 통과. `python -m balance compare-curve MODEL OBSERVATIONS --require-within-tolerance`가 같은 시작/정책/틱/단계의 잔액·생산율 오차를 확인한다. [스키마](docs/generic-currency-curve-comparison.md).
+- **후속 진행:** [#139 TPT 원본 87체크포인트×3숫자=261개를 범용 CLI로 재대조](https://github.com/ball7847/incrementalheesoo/pull/139). 독립 새 원본 CI에서 261개 수치 일치와 원본 바이트 SHA 확인에 성공했지만 **전체 공통 CI 성공·main 병합 여부는 최신 상태 재조회**.
+- **후속 진행:** [#137 Shark 원본 첫/둘째 UI 환생 다시 검증 후 세 번째 Prestige](https://github.com/ball7847/incrementalheesoo/pull/137). 두 정책 `buy-p1`/`save-shard`를 30fps 원본 10Hz 행동으로 새 게임부터 각각 실행, 둘째 리셋 후 추가7200게임초 관측. 세 번째 시각은 CI 확인 전 **추정·확정 금지**.
+- 여전히 독립 범위 제한 E4/M3 2구간, 원본 전체 6게임 인증0, 자동 밸런싱 적격0. 사용자 게임의 밸런스 숫자 자동 승인 금지.
+
 ## 현재 우선 — 성장 모델과 원본 실측 교차 검증 (2026-12-14)
 
 [최신 원본↔설계 엔진 검증 인수인계](docs/source-to-designer-handover-20261214.md)에서 시작한다. 공식 TPT 1.3.1 원본 Vue UI의 50ms 캐시 지연을 **Chromium 실행·실제 Points·tmp.p.baseAmount·리셋 버튼 상태**로 검증했다. 원본 대응 정책에만 `prestige_gate_mode=source_preproduction_cache`를 선택해 쓰며, 2초 지연 p11 구매는 `policy.action_earliest_at`로 별도 지정한다. [구현 PR #134](https://github.com/ball7847/incrementalheesoo/pull/134)는 현재 HEAD CI·병합을 다시 확인한다. 외부 전체 게임 재현 및 자동 밸런싱 승인으로 일반화하지 않는다.
