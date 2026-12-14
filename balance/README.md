@@ -1,5 +1,11 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 실제 원본 Shark 두 번째 Prestige 시간 관측 어댑터 (2026-12-14)
+
+`python growth-models/shark_to_balance_observations.py --policy buy-p1 --output /tmp/shark-observations.json`
+
+고정된 원본 Shark 첫·두 번째 Prestige 실제 UI 리셋, 구매 p1 정책, 재투자 대비 저축 및 검열 기록을 설계 모델 관측 포맷으로 변환한다. **해당 원본 2회차는 M2**, 별도 첫 s2 E4/M3 인증과 구분한다. 새 브라우저 실행·수치 자동 재현 없음. [공식 SHA/정책별 시간 계약](../docs/shark-source-observation-adapter.md).
+
 ## 실제 원본 TPT 이벤트 관측값 어댑터 (2026-12-14)
 
 `python growth-models/tpt_to_balance_observations.py --policy buy-now --output /tmp/tpt-observations.json`
