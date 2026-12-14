@@ -1,5 +1,11 @@
 # Shark 공식 원본 세 번째 Prestige: p1 즉시 투자·Shard 저축 경로
 
+## 첫 실행 검증 코드 오류와 수정
+
+첫 [원본 브라우저 시도 CI #49230864058](https://github.com/ball7847/incrementalheesoo/actions/runs/49230864058)는 두 정책의 첫·둘째·셋째 환생 구간을 계산한 후 **두 번째 환생까지만 존재하는 기준 `actions.pre/post`와 새 `actions.third`를 포함한 전체 객체를 동일 비교하여 실패**했다. 이는 새 세 번째 환생 결과의 실패 판정이 아니며 **실제 시각은 해당 실패 로그에서 출력되지 않았으므로 확인 불가**다.
+
+수정된 회귀에서는 기존 동결 자료와 `pre/post`만 비교하고, `third` 구매 기록은 별도로 저장한다. 또한 `buy-p1`과 `save-shard`는 GitHub Actions의 독립된 병렬 원본 실행으로 분리하고, **각 정책 계산 직후 로그와 아티팩트를 먼저 기록**하도록 했다. 최신 HEAD의 두 정책 전용 CI 및 전체 기존 회귀 성공 전까지 값을 확정하거나 병합하지 않는다.
+
 ## 검증 범위
 
 공식 고정 GitHub 소스 SHA `7c4003568bc62e070cb35e612674efce9ee2ef90`의 HTML/JS 원본 56개 파일을 SHA-256 검증하고 **별도 새 Chromium 페이지 두 개**를 시작한다. 실험은 기존 [첫·둘째 Prestige 원본 동결](../games/shark/second-prestige-7200s-summary.json)의 수치와 상태를 재확인하면서 **세 번째 Prestige 가능/실제 버튼 리셋**을 추적한다.
