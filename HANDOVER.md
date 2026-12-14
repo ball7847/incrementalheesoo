@@ -1,5 +1,13 @@
 # 작업 재개
 
+## 2026-12-14 신규 병합 검증 인수인계 — 원본 브라우저 성장/정책
+
+- 검증 후 main 병합: [#88 IMR 100초 Rank/Muscler](https://github.com/ball7847/incrementalheesoo/pull/88), [#89 DD 원본 600초](https://github.com/ball7847/incrementalheesoo/pull/89), [#90 AD 첫 차원 UI](https://github.com/ball7847/incrementalheesoo/pull/90), [#91 두 목적 정책 경계](https://github.com/ball7847/incrementalheesoo/pull/91), [#92 DD 1200초](https://github.com/ball7847/incrementalheesoo/pull/92), [#93 CE 프로그램 5정책](https://github.com/ball7847/incrementalheesoo/pull/93), [#94 목적 조건 검색](https://github.com/ball7847/incrementalheesoo/pull/94), [#95 4게임 16원본 정책 포트폴리오](https://github.com/ball7847/incrementalheesoo/pull/95), [#96 DD 1200초 유동성 기록](https://github.com/ball7847/incrementalheesoo/pull/96), [#98 DD 50개 60초 원본 시계열](https://github.com/ball7847/incrementalheesoo/pull/98), [#100 IMR/DD 목표시각 vs 보유량 경계](https://github.com/ball7847/incrementalheesoo/pull/100). **모두 해당 HEAD에서 전체 Actions 체크 성공 후 병합**.
+- 재현 질의: `python growth-models/native_browser_policy_portfolio.py --check`, `python growth-models/native_policy_frontiers.py --check`, `python growth-models/dd_native_1200s_pacing_ledger.py --check`, `python -m unittest discover -s tests -v`.
+- 저장소 6게임 정규화 2551·수식47, 레거시14구간·72정책·34비교쌍과 범위 제한 E4/M3 2구간은 **분리 집계**한다. 현재 엄격 자동 밸런싱 적격 0. DD GitHub 고정 원본과 공개 배포 2 SHA 차이, TPT index.html SHA 차이, 가상 게임초와 실제 벽시계 시간 차이를 보존한다.
+- 다음 원본 우선순위: IMR 실제 Rank2·Muscler 초기화 경로, DD Gold 투자 중단 시점별 3600초 연속 성장, TPT 오프라인 생산 켜기/복귀, Shark 세 번째 Prestige, CE CPU/Base 최초 실제 UI 구매, AD 복수 Dimension 경제의 장기 원본 재생. **이들은 기존 병합 완료와 별개로 신규 검증 필요**.
+
+
 ## 2026-12-14 최신 후속 — IMR #88 및 DD #89 병합
 
 - #88은 원본 Chromium Rank/Muscler 여섯 정책 DOM 클릭 실험으로 CI 성공 후 main `d32cc18` 병합.
