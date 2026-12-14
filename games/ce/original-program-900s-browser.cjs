@@ -133,7 +133,7 @@ async function run(browser,policy){
     assert.equal(a.events.filter(x=>x.at<89.1).length,b.event_count);
     for(const k of ['number','money','base','digits','cpuHz','moneyPerSecond'])assert.ok(rel(a.checkpoints[89][k],b.final[k])<=1e-8,a.policy+' 89.1s '+k);
     assert.deepEqual(a.checkpoints[89].active,b.final.active);
-    assert.equal(a.checkpoints.length,303);
+    assert.equal(a.checkpoints.length,909);
    }
   }
   // Strictly reproduce both prior original 299.97s browser paths
