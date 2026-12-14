@@ -35,6 +35,16 @@ python -m unittest discover -s tests -p 'test_balance_observations.py' -v
 
 1~24개 이벤트를 지정할 수 있다. 이벤트 이름은 기존 `prestige:xxx#N`, `purchase:xxx#N` 또는 등록된 마일스톤 ID를 사용한다. 목표 시간과 관측 종료는 모델의 동일 게임초 시뮬레이션 구간을 넘지 않아야 한다.
 
+## 선택: 선언된 증거 파일의 실제 바이트 무결성 검사
+
+`--verify-evidence-root`를 명시하면 참조 JSON에서 외부 원본으로 선언한 `source.path`의 바이트를 해당 디렉터리 안에서만 읽어 SHA-256을 계산하고 `declared_sha256`와 비교한다.
+
+```sh
+python -m balance compare-observations MY-MODEL.json MY-OBSERVATIONS.json --verify-evidence-root /path/to/evidence
+```
+
+SHA가 다르면 즉시 오류로 종료하며, 절대 경로·상위 디렉터리 이동(`..`)·증거 루트 밖 경로·10MB 초과 파일은 거절한다. 실제 바이트 대조가 완료되었을 때만 `external_source_sha_verified=true`를 반환한다. **단, 해시 무결성은 원본 게임을 독립 실행했다는 증거가 아니며** `original_runtime_verified=false`는 그대로 유지한다. 파일 자체가 실제 원본 게임의 실행 로그인지, 비교 시나리오가 동일했는지는 별도 인증 절차가 필요하다.
+
 ## 비교의 한계
 
 - 시계 단위는 `game_seconds`만 받는다. 월드 시간, 실제 사용자 플레이 시간, 프레임/틱 단위는 변환 및 별도 일치 증명이 필요하다.

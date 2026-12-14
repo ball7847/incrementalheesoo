@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 관측 출처 파일 SHA-256 무결성 검사 (2026-12-14)
+
+`python -m balance compare-observations MY-MODEL.json MY-OBSERVATIONS.json --verify-evidence-root /path/to/evidence`
+
+외부 원본 실행 로그로 **선언된 파일이 지정된 디렉터리 내부에 존재하고 선언한 SHA-256과 바이트 단위로 일치하는지** 선택적으로 검증한다. 파일 바이트의 무결성과 그 파일이 실제 원본 게임을 독립 재현했다는 사실은 별개다. 자동 원본 런타임 인증은 하지 않는다. [검증 범위](../docs/observation-timing-comparator.md).
+
+
 ## 조건 일치·검열 구분 원본 관측 시간 대조 (2026-12-14)
 
 `python -m balance compare-observations balance/examples/observation-contract-economy.json balance/examples/observation-contract-reference.json`

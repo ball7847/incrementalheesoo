@@ -71,6 +71,7 @@ def main(argv=None):
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
+    compare.add_argument("--verify-evidence-root", type=Path, help="verify declared evidence SHA-256 against bytes within this directory")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -171,7 +172,7 @@ def main(argv=None):
                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
-            payload = compare_observations(config, reference)
+            payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
