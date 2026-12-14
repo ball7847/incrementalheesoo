@@ -77,7 +77,7 @@ class MultiGoalDesignerTest(unittest.TestCase):
             self.assertEqual(run.returncode, 0, run.stderr)
             data = json.loads(run.stdout)
             self.assertEqual(data["best_sample"]["value"], "2")
-            self.assertEqual(data["best_sample"]["half_step_times"]["late"], "6")
+            self.assertEqual(Decimal(data["best_sample"]["half_step_times"]["late"]), Decimal(6))
 
 
 if __name__ == "__main__":
