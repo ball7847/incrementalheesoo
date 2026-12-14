@@ -1,0 +1,36 @@
+{
+  "policies": [
+    {
+      "name": "immediate-reinvest",
+      "mode": "priority",
+      "priority": [
+        "ascend",
+        "generator"
+      ]
+    },
+    {
+      "name": "manual-every-2s",
+      "mode": "manual",
+      "priority": [
+        "ascend",
+        "generator"
+      ],
+      "manual_interval": "2"
+    },
+    {
+      "name": "idle",
+      "mode": "idle",
+      "priority": []
+    }
+  ],
+  "goals": {
+    "purchase:generator#1": "2",
+    "prestige:ascend#1": "4",
+    "prestige:ascend#2": "8"
+  },
+  "recovery": {
+    "prestige": "ascend",
+    "currency": "coins",
+    "occurrence": 1
+  }
+}
