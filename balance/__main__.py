@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .designer import design_sweep
 from .grid import design_grid, apply_candidate
+from .policy_portfolio import policy_portfolio
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -55,6 +56,9 @@ def main(argv=None):
     grid.add_argument("--verify-half-step", action="store_true")
     grid.add_argument("--best-config", type=Path)
     grid.add_argument("--require-deadlines", action="store_true")
+    portfolio = commands.add_parser("policy-portfolio", help="compare policy variants and post-reset production recovery")
+    portfolio.add_argument("config", type=Path)
+    portfolio.add_argument("variants", type=Path, help="JSON with policies, goals and optional recovery scope")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -124,6 +128,12 @@ def main(argv=None):
                 exported = apply_candidate(config, chosen["values"])
                 args.best_config.write_text(json.dumps(exported, default=encode,
                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "policy-portfolio":
+            definitions = load_config(args.variants)
+            if not isinstance(definitions, dict) or set(definitions) - {"policies", "goals", "recovery"}:
+                raise ValueError("Portfolio file must define policies, goals and optional recovery")
+            payload = policy_portfolio(config, definitions["policies"], definitions["goals"],
+                                       definitions.get("recovery"))
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
