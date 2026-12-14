@@ -1,0 +1,48 @@
+name: Calculator Evolution full original Chromium program policies
+on:
+  pull_request:
+    paths:
+      - 'games/ce/original-program-900s-browser.cjs'
+      - 'games/ce/program-schedules-browser-summary.json'
+      - 'games/ce/original-program-300s-summary.json'
+      - 'games/ce/original-program-900s-summary.json'
+      - '.github/workflows/ce-original-program-900s.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-ce-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch 13 pinned official Calculator Evolution sources
+        run: |
+          git init "$RUNNER_TEMP/ce"
+          git -C "$RUNNER_TEMP/ce" remote add origin https://github.com/Spotky1004/Calculator-Evolution.git
+          git -C "$RUNNER_TEMP/ce" fetch --depth=1 origin 5915cc2917923b8c7c5e646c5304a7ae9db3379f
+          git -C "$RUNNER_TEMP/ce" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ce" rev-parse HEAD)" = 5915cc2917923b8c7c5e646c5304a7ae9db3379f
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Run native source program DOM strategies
+        run: |
+          python -m http.server 8770 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ce" > "$RUNNER_TEMP/ce-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8770/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/ce/original-program-900s-browser.cjs "$RUNNER_TEMP/ce" http://127.0.0.1:8770/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-program-900s-native-browser
+          path: ce-original-program-900s-result.json
+          if-no-files-found: warn
