@@ -1,0 +1,154 @@
+{
+  "game_id": "dd",
+  "source_commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+  "original_git_files_checked": 22,
+  "matching_deployed_sha256": 20,
+  "source_deployment_conflicts": [
+    {
+      "path": "index.html",
+      "git_original_sha256": "c9a1f3c77dcc22813365a1bfa545cedfa9eaafbb050126728d6755c294b93208",
+      "deployed_sha256": "9cb061ffb924578034e6bf8c0e0d7d905fbb3ad6b75825546213c07e87de6cbd",
+      "manifest_status": "CONFLICT"
+    },
+    {
+      "path": "scripts/script.js",
+      "git_original_sha256": "19986f6bd02ccfbfbf8ccfa43ee457565239eb67b2ad57a3ff5264ce5b441b35",
+      "deployed_sha256": "98e504f52209ab05ebf98949c277fc97798b665426ec19dc05a7897631aeebf0",
+      "manifest_status": "CONFLICT"
+    }
+  ],
+  "source_ci_run": 49188544570,
+  "source_artifact_id": 16706209543,
+  "scope": "original fresh source Chromium, native 150ms small and 500ms large tick, one manual Gold DOM click every virtual second, miner/dragon native buttons",
+  "time_basis": "synthetic_game_seconds",
+  "horizon_seconds": 600,
+  "model_level": "M2",
+  "full_deployment_html_verified": false,
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policy_checkpoint_count": 3000,
+  "policies": [
+    {
+      "policy": "idle",
+      "firstMiner": null,
+      "firstDragon": null,
+      "firstGold200": null,
+      "calls": {
+        "click": 0,
+        "minerSingle": 0,
+        "minerBulk": 0,
+        "dragon": 0
+      },
+      "final": {
+        "seconds": 600,
+        "gold": "0",
+        "goldPerSecond": "0",
+        "goldPerClick": "1",
+        "miners": "0",
+        "minerCost": "20",
+        "unlocks": 0,
+        "dragonStage": 1,
+        "fire": "0"
+      },
+      "checkpoint_count": 600
+    },
+    {
+      "policy": "click-only",
+      "firstMiner": null,
+      "firstDragon": null,
+      "firstGold200": 200,
+      "calls": {
+        "click": 600,
+        "minerSingle": 0,
+        "minerBulk": 0,
+        "dragon": 0
+      },
+      "final": {
+        "seconds": 600,
+        "gold": "600",
+        "goldPerSecond": "0",
+        "goldPerClick": "1",
+        "miners": "0",
+        "minerCost": "20",
+        "unlocks": 0,
+        "dragonStage": 1,
+        "fire": "0"
+      },
+      "checkpoint_count": 600
+    },
+    {
+      "policy": "miner-one",
+      "firstMiner": 20,
+      "firstDragon": 120,
+      "firstGold200": 120,
+      "calls": {
+        "click": 600,
+        "minerSingle": 1,
+        "minerBulk": 0,
+        "dragon": 1
+      },
+      "final": {
+        "seconds": 600,
+        "gold": "2198.622585280958",
+        "goldPerSecond": "4.380392160057028",
+        "goldPerClick": "1",
+        "miners": "1",
+        "minerCost": "22",
+        "unlocks": 1,
+        "dragonStage": 1,
+        "fire": "480"
+      },
+      "checkpoint_count": 600
+    },
+    {
+      "policy": "miner-buy-max",
+      "firstMiner": 20,
+      "firstDragon": 166,
+      "firstGold200": 166,
+      "calls": {
+        "click": 600,
+        "minerSingle": 0,
+        "minerBulk": 62,
+        "dragon": 1,
+        "minerBulkAttempts": 63,
+        "minerBulkNoops": 1
+      },
+      "final": {
+        "seconds": 600,
+        "gold": "6330.160662452497",
+        "goldPerSecond": "266.2754882942129",
+        "goldPerClick": "1",
+        "miners": "62",
+        "minerCost": "7368",
+        "unlocks": 1,
+        "dragonStage": 1,
+        "fire": "434"
+      },
+      "checkpoint_count": 600
+    },
+    {
+      "policy": "miner-reinvest",
+      "firstMiner": 20,
+      "firstDragon": 165,
+      "firstGold200": 165,
+      "calls": {
+        "click": 600,
+        "minerSingle": 62,
+        "minerBulk": 0,
+        "dragon": 1
+      },
+      "final": {
+        "seconds": 600,
+        "gold": "6646.092243667511",
+        "goldPerSecond": "266.3966413616355",
+        "goldPerClick": "1",
+        "miners": "62",
+        "minerCost": "7368",
+        "unlocks": 1,
+        "dragonStage": 1,
+        "fire": "435"
+      },
+      "checkpoint_count": 600
+    }
+  ]
+}
