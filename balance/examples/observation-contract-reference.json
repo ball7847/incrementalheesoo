@@ -1,0 +1,30 @@
+{
+  "scenario": {
+    "initial_state_id": "fresh-start-v1",
+    "policy_id": "idle-no-purchases",
+    "time_unit": "game_seconds"
+  },
+  "source": {
+    "kind": "synthetic_fixture",
+    "identifier": "two-target-analytic-observation"
+  },
+  "observations": [
+    {
+      "label": "early",
+      "status": "observed",
+      "seconds": "3",
+      "tolerance_seconds": "0"
+    },
+    {
+      "label": "late",
+      "status": "observed",
+      "seconds": "7",
+      "tolerance_seconds": "1"
+    },
+    {
+      "label": "never",
+      "status": "right_censored",
+      "observed_until_seconds": "10"
+    }
+  ]
+}

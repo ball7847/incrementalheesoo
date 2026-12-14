@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 조건 일치·검열 구분 원본 관측 시간 대조 (2026-12-14)
+
+`python -m balance compare-observations balance/examples/observation-contract-economy.json balance/examples/observation-contract-reference.json`
+
+동일한 시작 상태·정책 식별자·게임초 단위를 명시한 자료에서 관측된 이벤트 시각과 모델 시각을 비교한다. 관측 종료 시까지 미도달한 데이터는 우측 검열로 취급한다. 관측 출처 및 해시는 **선언값일 뿐 자동 검증하지 않으며**, 원본 게임 인증 또는 자동 밸런싱 승인으로 표시하지 않는다. [조건/오차/검열 계약](../docs/observation-timing-comparator.md).
+
+
 ## 두 계층 환생과 지속 재화 통합 예제 (2026-12-14)
 
 `python -m balance policy-portfolio balance/examples/two-layer-prestige-economy.json balance/examples/two-layer-policies.json`

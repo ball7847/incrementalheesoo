@@ -8,6 +8,7 @@ from .designer import design_sweep
 from .grid import design_grid, apply_candidate
 from .policy_portfolio import policy_portfolio
 from .robust import policy_robust_grid
+from .observations import compare_observations
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -67,6 +68,9 @@ def main(argv=None):
     robust.add_argument("--max-candidates", type=int, default=36)
     robust.add_argument("--max-total-ticks", type=int, default=120000)
     robust.add_argument("--best-config", type=Path)
+    compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
+    compare.add_argument("config", type=Path)
+    compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -165,6 +169,9 @@ def main(argv=None):
                 exported = apply_candidate(config, best["values"])
                 args.best_config.write_text(json.dumps(exported, default=encode,
                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "compare-observations":
+            reference = load_config(args.observations)
+            payload = compare_observations(config, reference)
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
