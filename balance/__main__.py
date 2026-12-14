@@ -9,6 +9,7 @@ from .grid import design_grid, apply_candidate
 from .policy_portfolio import policy_portfolio
 from .robust import policy_robust_grid
 from .observations import compare_observations
+from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -72,6 +73,11 @@ def main(argv=None):
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
     compare.add_argument("--verify-evidence-root", type=Path, help="verify declared evidence SHA-256 against bytes within this directory")
+    curve = commands.add_parser("compare-curve", help="compare declared source numeric checkpoints with policy model")
+    curve.add_argument("config", type=Path)
+    curve.add_argument("observations", type=Path)
+    curve.add_argument("--verify-evidence-root", type=Path)
+    curve.add_argument("--require-within-tolerance", action="store_true", help="fail rather than only report mismatched numeric samples")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -173,6 +179,11 @@ def main(argv=None):
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
+        elif args.command == "compare-curve":
+            reference = load_config(args.observations)
+            payload = compare_curve(config, reference, evidence_root=args.verify_evidence_root)
+            if args.require_within_tolerance and not payload["all_compared_fields_within_tolerance"]:
+                raise ValueError("Numeric source curve exceeds declared absolute tolerance")
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
