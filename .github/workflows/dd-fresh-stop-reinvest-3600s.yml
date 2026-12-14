@@ -5,6 +5,7 @@ on:
       - 'games/dd/fresh-stop-reinvest-3600s-browser.cjs'
       - 'games/dd/fresh-miner-dragon-600s-summary.json'
       - 'games/dd/fresh-miner-dragon-1200s-summary.json'
+      - 'games/dd/fresh-stop-reinvest-3600s-summary.json'
       - '.github/workflows/dd-fresh-stop-reinvest-3600s.yml'
   workflow_dispatch:
 permissions:
