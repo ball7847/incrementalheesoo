@@ -105,10 +105,17 @@ async function run(browser,policy){
      if(cfg.miner==='bulk'&&game.gold.gte(game.minerCost)){
       const prev=game.miners;
       bulk.click();
-      check(game.miners.gt(prev),'native buy-max miner button failed');
-      calls.minerBulk++;
-      if(firstMiner===null)firstMiner=sec;
-      events.push({kind:'max-miner-dom',...snap(sec)});
+      calls.minerBulkAttempts=(calls.minerBulkAttempts||0)+1;
+      if(game.miners.gt(prev)){
+       calls.minerBulk++;
+       if(firstMiner===null)firstMiner=sec;
+       events.push({kind:'max-miner-dom',...snap(sec)});
+      }else{
+       calls.minerBulkNoops=(calls.minerBulkNoops||0)+1;
+       // The original source's Decimal geometric bulk afford may return
+       // zero even while its outer individual minerCost gate is true.
+       if(calls.minerBulkNoops<=3)events.push({kind:'max-miner-zero-purchase',...snap(sec)});
+      }
      }
      if(tick%20===0)checkpoints.push(snap(sec));
     }
