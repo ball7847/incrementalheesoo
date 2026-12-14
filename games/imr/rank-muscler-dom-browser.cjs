@@ -127,20 +127,25 @@ async function runPolicy(browser,policy){
      massBreakevenVsRankOnlyWholeSeconds:breakeven(p),
      final:p.final}))};
   const frozen=path.join(__dirname,'rank-muscler-dom-100s-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'mandatory original source DOM Rank/Muscler reference missing');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(expected.version_id,sha);
+   assert.equal(expected.policy_snapshot_count,600);
+   assert.deepEqual(out.comparisons,expected.comparisons,'source policy crossovers and final balances drift');
    assert.equal(expected.policies.length,policies.length);
    for(let i=0;i<policies.length;i++){
     const a=policies[i],b=expected.policies[i];
     assert.equal(a.policy,b.policy);
     for(const field of ['rankCanAt','rankBoughtAt','firstMusclerAt','thirdMusclerAt','fifthMusclerAt'])assert.equal(a[field],b[field],a.policy+' '+field);
     assert.deepEqual(a.counts,b.counts);
+    assert.equal(a.snapshots.length,b.snapshot_count);
     for(const k of ['mass','massPerSecond','musclerCost'])assert.ok(rel(a.final[k],b.final[k])<=1e-8,a.policy+' '+k);
     for(const k of ['rank','muscler','rankCan','musclerUnlocked'])assert.equal(a.final[k],b.final[k],a.policy+' '+k);
    }
   }
   fs.writeFileSync('imr-rank-muscler-dom-result.json',JSON.stringify(out,null,2)+'\n');
   console.log('IMR_RANK_MUSCLER_DOM='+JSON.stringify(out.comparisons));
+  console.log('IMR_NATIVE_BUTTON_VISIBILITY='+JSON.stringify(policies.map(p=>({policy:p.policy,events:p.events.filter(x=>x.kind.endsWith('dom-click')).map(x=>({kind:x.kind,seconds:x.seconds,domVisible:x.domVisible}))}))));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
