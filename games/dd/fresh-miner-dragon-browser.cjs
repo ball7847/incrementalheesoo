@@ -144,15 +144,22 @@ async function run(browser,policy){
    model_level:'M2',human_wall_time_play_verified:false,full_normal_ui_visibility_verified:false,
    source_autosave_replay_verified:false,automatic_balance_ready:false,policies};
   const frozen=path.join(__dirname,'fresh-miner-dragon-600s-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'missing mandatory original pinned DodecaDragons source browser reference');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(expected.source_commit,sha);
+   assert.equal(expected.original_git_files_checked,22);
+   assert.equal(expected.matching_deployed_sha256,20);
+   assert.deepEqual(expected.source_deployment_conflicts,sourceDifferences);
+   assert.equal(expected.policy_checkpoint_count,3000);
    assert.equal(expected.policies.length,policies.length);
    for(let i=0;i<policies.length;i++){
     const a=policies[i],b=expected.policies[i];
     for(const k of ['policy','firstMiner','firstDragon','firstGold200'])assert.equal(a[k],b[k]);
     assert.deepEqual(a.calls,b.calls);
     assert.equal(a.checkpoints.length,b.checkpoint_count);
+    assert.equal(a.checkpoints[0].seconds,1);
+    assert.equal(a.checkpoints.at(-1).seconds,600);
     const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
     for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])assert.ok(rel(a.final[k],b.final[k])<=1e-8,a.policy+' '+k);
     for(const k of ['unlocks','dragonStage'])assert.equal(a.final[k],b.final[k]);
@@ -160,5 +167,6 @@ async function run(browser,policy){
   }
   fs.writeFileSync('dd-fresh-miner-dragon-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_BROWSER_MINER_DRAGON='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,firstGold200:p.firstGold200,calls:p.calls,final:p.final}))));
+  console.log('DD_NATIVE_GROWTH_60S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%60===0)}))));
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
