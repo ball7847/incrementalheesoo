@@ -1,0 +1,64 @@
+{
+  "game_id": "ce",
+  "version_id": "5915cc2917923b8c7c5e646c5304a7ae9db3379f",
+  "source_ci_run": null,
+  "source_job_id": 151371140786,
+  "source_sha256_files_checked": 13,
+  "original_29997s_reference": "games/ce/original-program-300s-summary.json",
+  "scope": "two native source Program schedules Increment/Mine vs Increment/Memory/Mine, 33ms original clock, 909*30 ticks",
+  "horizon_ticks_per_policy": 27270,
+  "horizon_game_seconds": 899.91,
+  "policy_count": 2,
+  "checkpoint_count_per_policy": 909,
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "alternate-inc-mine",
+      "firstMoneyPositive": 1.023,
+      "firstDigitTwo": null,
+      "eventCount": 909,
+      "final": {
+        "seconds": 899.91,
+        "number": "1",
+        "money": "0.01498167",
+        "base": "2",
+        "digits": "1",
+        "active": [
+          1,
+          0,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0.000033333333333333333333",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      }
+    },
+    {
+      "policy": "rotate-inc-memory-mine",
+      "firstMoneyPositive": 2.013,
+      "firstDigitTwo": 3.993,
+      "eventCount": 909,
+      "final": {
+        "seconds": 899.91,
+        "number": "63",
+        "money": "0.45719289",
+        "base": "2",
+        "digits": "6",
+        "active": [
+          0,
+          1,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0.0021",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      }
+    }
+  ]
+}
