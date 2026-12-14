@@ -228,6 +228,28 @@ async function run(browser,policy){
    assert.equal(p.firstDragon,baseline.firstDragon);
    assert.equal(p.fireUnlockedAt,601);
   }
+  // Freeze all 120s source samples and original Dragon2/Alchemy events.
+  const observed=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-dragon2-3600s-summary.json'),'utf8'));
+  assert.equal(observed.source_commit,sha);
+  assert.equal(observed.full_checkpoint_count,7200);
+  assert.equal(observed.stored_120s_checkpoint_count,60);
+  assert.equal(observed.policies.length,2);
+  for(const p of policies){
+   const ref=observed.policies.find(x=>x.policy===p.policy);
+   assert.ok(ref,'missing source Dragon2 observed policy '+p.policy);
+   for(const k of ['firstDragon','fireUnlockedAt','dragon2At','firstAlchemyGoldAt','alchemyAt'])
+    assert.equal(p[k],ref[k],p.policy+' milestone drift '+k);
+   assert.deepEqual(p.calls,ref.calls);
+   assert.equal(ref.checkpoints120s.length,30);
+   for(let i=0;i<30;i++){
+    const a=p.checkpoints[(i+1)*120-1],z=ref.checkpoints120s[i];
+    assert.equal(a.seconds,z.seconds);
+    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+     assert.ok(rel(a[k],z[k])<=1e-8,'Dragon2 source path drift '+p.policy+' '+a.seconds+' '+k);
+    for(const k of ['unlocks','dragonStage'])assert.equal(a[k],z[k]);
+    assert.deepEqual(a.fireUpgradesBought,z.fireUpgradesBought);
+   }
+  }
   fs.writeFileSync('dd-fresh-dragon2-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_DRAGON2='+JSON.stringify(policies.map(p=>({policy:p.policy,firstDragon:p.firstDragon,fireUnlockedAt:p.fireUnlockedAt,dragon2At:p.dragon2At,firstAlchemyGoldAt:p.firstAlchemyGoldAt,alchemyAt:p.alchemyAt,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
