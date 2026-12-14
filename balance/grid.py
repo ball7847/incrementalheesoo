@@ -8,6 +8,7 @@ from itertools import product
 
 from .experiments import configured_run, replace_number
 from .model import amount, integer
+from .goal_events import validate_goal, goal_times
 
 
 def apply_candidate(config, values):
@@ -33,9 +34,9 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
         raise ValueError("Maximum candidate budget is 625")
     horizon = amount(config["simulation"]["duration"])
     desired = {}
+    validation = {}
     for milestone, time in goals.items():
-        if milestone not in config.get("milestones", {}):
-            raise ValueError(f"Unknown goal milestone: {milestone}")
+        validation[milestone] = validate_goal(config, milestone)
         target = amount(time)
         if not 0 < target <= horizon:
             raise ValueError(f"Goal time outside positive simulation horizon: {milestone}")
@@ -76,8 +77,8 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
     for selection in product(*(axes[path] for path in paths)):
         values = dict(zip(paths, selection))
         case = apply_candidate(config, values)
-        normal = configured_run(case, record_samples=False)["milestones"]
-        observed = {key: normal.get(key) for key in desired}
+        normal = configured_run(case, record_samples=False)
+        observed = goal_times(normal, validation)
         missing = [key for key in desired if observed[key] is None]
         complete = not missing
         deviations = {key: (observed[key] - target if observed[key] is not None else None)
@@ -95,8 +96,8 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
         }
         if verify_half_step:
             case["simulation"]["step"] = amount(case["simulation"]["step"]) / 2
-            refined = configured_run(case, record_samples=False)["milestones"]
-            refined_times = {key: refined.get(key) for key in desired}
+            refined = configured_run(case, record_samples=False)
+            refined_times = goal_times(refined, validation)
             entry["half_step_times"] = refined_times
             entry["tick_disagreement_seconds"] = {
                 key: (abs(observed[key] - refined_times[key])
@@ -116,6 +117,8 @@ def design_grid(config, goals, variations, *, verify_half_step=False, max_candid
     ))
     return {
         "goals_seconds": desired,
+        "goal_definitions": {key: {"type": kind, "id": ident, "occurrence": ordinal}
+                             for key, (kind, ident, ordinal) in validation.items()},
         "parameters": paths,
         "axes": axes,
         "candidate_count": len(ranked),
