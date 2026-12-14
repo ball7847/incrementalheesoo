@@ -117,7 +117,7 @@ def main():
     payload = build(*(json.loads(SOURCES[g].read_text(encoding="utf-8")) for g in ("imr", "dd")))
     serialized = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     if args.check:
-        if OUTPUT.read_text(encoding="utf-8") != serialized:
+        if json.loads(OUTPUT.read_text(encoding="utf-8")) != payload:
             raise SystemExit("native policy frontiers output is stale")
     else:
         OUTPUT.write_text(serialized, encoding="utf-8")
