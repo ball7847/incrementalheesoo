@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'games/tpt/tpt-offline-7200s-browser.cjs'
-      - 'games/tpt/tpt-native-offline-7200s-summary.json'
+      - 'games/tpt/tpt-offline-7200s-summary.json'
       - '.github/workflows/tpt-offline-7200s-browser.yml'
   workflow_dispatch:
 permissions:
