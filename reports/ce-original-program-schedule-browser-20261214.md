@@ -2,7 +2,7 @@
 
 ## 실측 근거
 
-[공식 Calculator Evolution 고정 소스](https://github.com/Calculator-Evolution/Calculator-Evolution) 비교 커밋 `5915cc2917923b8c7c5e646c5304a7ae9db3379f`의 첫 페이지 13개 파일을 기록된 배포 SHA-256으로 전부 확인하고 Chromium에서 원본 프로그램 버튼과 게임 `calcAll(dt)` 콜백을 호출한 결과다. [고정 수치 JSON](../games/ce/program-schedules-browser-summary.json) · [원본 실행 코드](../games/ce/program-schedules-browser.cjs) · [성공한 첫 원본 CI](https://github.com/ball7847/incrementalheesoo/actions/runs/49190799690).
+[공식 Calculator Evolution 고정 소스](https://github.com/Spotky1004/Calculator-Evolution/tree/5915cc2917923b8c7c5e646c5304a7ae9db3379f) 비교 커밋 `5915cc2917923b8c7c5e646c5304a7ae9db3379f`의 첫 페이지 13개 파일을 기록된 배포 SHA-256으로 전부 확인하고 Chromium에서 원본 프로그램 버튼과 게임 `calcAll(dt)` 콜백을 호출한 결과다. [고정 수치 JSON](../games/ce/program-schedules-browser-summary.json) · [원본 실행 코드](../games/ce/program-schedules-browser.cjs) · [성공한 첫 원본 CI](https://github.com/ball7847/incrementalheesoo/actions/runs/49190799690).
 
 각 독립 정책은 원본 초기 Number 0/Money 0/Base 2/Digits 1에서 시작한다. 프로그램 0·1·2의 원본 HTML `onclick=activeProgram(...)`을 클릭했으며, 33ms 가상 시계로 원본 콜백을 **2700틱(89.1 게임초)** 실행한다. 정책마다 90개 시점 체크포인트가 아티팩트에 있다. 수동 입력과 저장/오프라인, 외부 자원/수치 주입은 다르며 원본 자원과 수치는 주입하지 않았다.
 
