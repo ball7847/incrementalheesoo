@@ -125,8 +125,11 @@ async function run(browser,policy){
     assert.ok(b,'missing reference');
     assert.equal(a.policy,b.policy);
     assert.equal(a.events.filter(x=>x.at<89.1).length,b.event_count);
-    assert.equal(a.firstMoneyPositive,b.firstMoneyPositive);
-    assert.equal(a.firstDigitTwo,b.firstDigitTwo);
+    // Early null is censored at 89.1s, not a claim of never progressing.
+    for(const field of ['firstMoneyPositive','firstDigitTwo']){
+     if(b[field]===null)assert.ok(a[field]===null||a[field]>89.1,field+' early censored event drift');
+     else assert.equal(a[field],b[field],field+' early event drift');
+    }
     assert.equal(a.events.filter(x=>x.at<89.1).length,b.event_count);
     for(const k of ['number','money','base','digits','cpuHz','moneyPerSecond'])assert.ok(rel(a.checkpoints[89][k],b.final[k])<=1e-8,a.policy+' 89.1s '+k);
     assert.deepEqual(a.checkpoints[89].active,b.final.active);
