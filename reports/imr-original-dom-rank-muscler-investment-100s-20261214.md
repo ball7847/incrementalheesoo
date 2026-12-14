@@ -4,7 +4,7 @@
 
 공식 [Incremental Mass Rewritten 원본 고정 커밋](https://github.com/MrRedShark77/incremental-mass-rewritten/tree/be018c7d0864c3a9710724ee287075b9a479a822)의 첫 페이지 소스 파일 **46개 SHA-256을 직접 확인**하고 원본 HTML·JS를 Chromium에서 실행했다. 서로 독립적인 여섯 개 새 플레이어 Mass0/Rank0/Muscler0에서 시작해 원본 `loop()`를 **50ms(20Hz)** 간격으로 호출했다. 정상 자원·업그레이드 상태를 주입하거나 보상 `quotes`를 추가하지 않았다.
 
-각 정책은 원본 `button#ranks_0` 및 `button#building_btn_mass_1`의 **진짜 HTML onclick 이벤트를 `.click()`으로 실행**했다. 최초 원본 브라우저 CI에서 이 버튼들의 존재와 onclick 매핑, 실제 Rank/Building 수 증가까지 확인했고, 그 뒤 고정 참조와 재실행한 CI에서도 **13회의 실제 구매 DOM 이벤트 모두 화면 배치 영역이 존재함**(`getClientRects().length>0`)을 확인했다. 이는 사람 입력·실제 마우스 클릭이 아니라 원본 DOM에서 이벤트를 발생시킨 테스트다.
+각 정책은 원본 `button#ranks_0` 및 `button#building_btn_mass_1`의 **진짜 HTML onclick 이벤트를 `.click()`으로 실행**했다. 최초 원본 브라우저 CI에서 이 버튼들의 존재와 onclick 매핑, 실제 Rank/Building 수 증가까지 확인했고, 그 뒤 고정 참조와 재실행한 CI에서도 **17회의 실제 구매 DOM 이벤트 모두 화면 배치 영역이 존재함**(`getClientRects().length>0`)을 확인했다. 이는 사람 입력·실제 마우스 클릭이 아니라 원본 DOM에서 이벤트를 발생시킨 테스트다.
 
 [원본 실행 소스](../games/imr/rank-muscler-dom-browser.cjs) · [6정책 동결 결과](../games/imr/rank-muscler-dom-100s-summary.json) · [원본 600개 1초 스냅샷 아티팩트](https://github.com/ball7847/incrementalheesoo/actions/runs/49187693854) (아티팩트 ID `16707250877`).
 
@@ -27,7 +27,7 @@
 
 - Rank+Muscler1: 최초 Muscler15.10초, 비교 기준선 추월(1초 관측점) **26초**.
 - Rank+Muscler3: 최초 Muscler15.10초, 기준선 추월 **39초**.
-- Rank+Muscler5: 최초 Muscler15.10초, 기준선 추월 **47초**.
+- Rank+Muscler5: 최초 Muscler15.10초, 기준선 추월 **47초**. **다섯 번째 Muscler 구매는 48.70초로 추월보다 늦다.** 따라서 47초를 5개 구매비용의 전액 회수시점으로 간주하면 안 된다.
 - 10초 지연 Rank+Muscler3: 기준선 추월 **45초**.
 
 **주의:** 이 수치는 최초 1개 Muscler 또는 누적 5개 Muscler의 개별 지출액을 회수하는 정확한 시각이 아니다. 여러 차례 구매하고 보유 잔액을 비교한 **고정 정책의 동시간 상대 추월시점**이다. 마지막 정책은 Rank 구매 시각 자체가 달라 추가 비용·첫 수입·구매 기회의 차이가 함께 반영된다.
