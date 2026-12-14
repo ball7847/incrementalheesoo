@@ -1,5 +1,26 @@
 # 작업 재개
 
+## 최신 2026-12-14 원본 마이닝 인수인계 — 이전 상태표 대신 참조
+
+### 실제 main 병합 완료
+
+- DD Gold/Miner 중단·누적 투자 정책과 7목표 비교: #99, #101, #102, #103, #107. 신규 원본 경로는 **Fire/Alchemy #108 → Platinum 3정책 #109 → 성체 Dragon2 #110 → Dragon2×Platinum 3정책 #112**로 정리됐다. Dragon2 첫 구매1955초, Alchemy 해금2250초, 자동 획득 Platinum만으로 Upgrade1 2300초 첫 구매 후20회 상한에 도달하는 원본 경로가 검증됐다. [90개 동결 체크포인트](games/dd/fresh-adult-platinum-3600s-summary.json).
+- TPT 원본 Vue P/p11→save(localStorage)→reload 후 offlineProd 2시간 #111 및 30분/1시간/2시간/1000시간/1000시간+1초 #113. `js/utils.js`는 경과를 초로 기록하지만 `js/game.js`는 `offlineLimit*3600000`과 비교하는 단위 오류를 원본에서 재현했다. 복귀 순간에는 3,600,001초 그대로이고 첫 경제틱에서 3,600,000초로 자른다는 점을 구별. [경계 동결](games/tpt/tpt-offline-limit-boundaries-summary.json).
+- IMR Rank2 리셋/기본 생산 Muscler 재건 #97, #105, CE 299.97초 원본 프로그램 #106, DD 7정책 파레토 #107도 각각 당시 HEAD 전체 CI 후 main 병합됐다.
+
+### 이어서 진행 중인 PR
+
+- [#114 Shark 첫 Prestige 후 Shard1 저축 7200게임초](https://github.com/ball7847/incrementalheesoo/pull/114): 3600초 기존 원본과 필수 대조, 첫 p1 구매는 +2105.8초 두 번째 Prestige 원본 reset 반복. **최신 HEAD 전용 원본+전체 CI 성공을 확인하고 JSON 결과 동결 후 병합**. 7200초 신규 두 번째 Prestige 도달 여부는 결과가 나올 때까지 미확정.
+- [#115 CE 899.91게임초 프로그램 비교](https://github.com/ball7847/incrementalheesoo/pull/115): 299.97초 동결 원본에서 909×30 ticks 연장, Increment/Mine 대 Increment/Memory/Mine 2정책. 전용 원본 CI 관측이 나왔더라도 마지막 커밋 전체 CI 성공·동결 검증 후 병합해야 함.
+
+### 재개 시 안전 조건
+
+1. PR 메타데이터의 **최신 head SHA**와 `/commits/{head}/check-runs`의 전체 성공 개수 확인. 과거 성공 로그만으로 후속 수정 커밋을 병합하지 않는다.
+2. 코드/원본 SHA 차이: DD 원본 GitHub 22파일 중 배포 불일치2건, TPT 14파일 중 index.html 불일치1건, AD 원본 공개 빌드3개 SHA. 가상 게임초/실제 인간 시간, 새 원본 실행/파생 분석은 명시적으로 분리.
+3. 재현 `python -m unittest discover -s tests -v`, `python growth-models/dd_native_seven_policy_frontier.py --check`, `python growth-models/verified_m3_catalog.py --check`. [6게임별 보유 증거/결손](reports/native-six-game-research-coverage-20261214.md) 참조.
+4. 기존 정규화 DB 2551·수식47·레거시14구간/72정책/34쌍은 변경한 것이 아니다. **E4/M3 범위 제한2구간·전체 게임 인증0·엄격 자동 밸런스 적격0** 불변. 신규 M2 원본 브라우저 성공을 전체 게임이나 새 E4/M3로 승격하지 않는다.
+
+
 ## 2026-12-14 신규 병합 검증 인수인계 — 원본 브라우저 성장/정책
 
 - 검증 후 main 병합: [#88 IMR 100초 Rank/Muscler](https://github.com/ball7847/incrementalheesoo/pull/88), [#89 DD 원본 600초](https://github.com/ball7847/incrementalheesoo/pull/89), [#90 AD 첫 차원 UI](https://github.com/ball7847/incrementalheesoo/pull/90), [#91 두 목적 정책 경계](https://github.com/ball7847/incrementalheesoo/pull/91), [#92 DD 1200초](https://github.com/ball7847/incrementalheesoo/pull/92), [#93 CE 프로그램 5정책](https://github.com/ball7847/incrementalheesoo/pull/93), [#94 목적 조건 검색](https://github.com/ball7847/incrementalheesoo/pull/94), [#95 4게임 16원본 정책 포트폴리오](https://github.com/ball7847/incrementalheesoo/pull/95), [#96 DD 1200초 유동성 기록](https://github.com/ball7847/incrementalheesoo/pull/96), [#98 DD 50개 60초 원본 시계열](https://github.com/ball7847/incrementalheesoo/pull/98), [#100 IMR/DD 목표시각 vs 보유량 경계](https://github.com/ball7847/incrementalheesoo/pull/100). **모두 해당 HEAD에서 전체 Actions 체크 성공 후 병합**.
