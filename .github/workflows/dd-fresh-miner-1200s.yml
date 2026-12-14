@@ -4,6 +4,7 @@ on:
     paths:
       - 'games/dd/fresh-miner-dragon-1200s-browser.cjs'
       - 'games/dd/fresh-miner-dragon-600s-summary.json'
+      - 'games/dd/fresh-miner-dragon-1200s-summary.json'
       - '.github/workflows/dd-fresh-miner-1200s.yml'
   workflow_dispatch:
 permissions:
