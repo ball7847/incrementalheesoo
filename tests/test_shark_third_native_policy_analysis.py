@@ -64,6 +64,35 @@ class SharkOriginalThirdAnalysisTest(unittest.TestCase):
         self.assertFalse(actual["new_M3_certification"])
         self.assertEqual(len(actual["source_original_file_sha256"]),64)
 
+    def test_actual_two_original_native_third_prestige_cycles_and_shards(self):
+        records=json.loads((ROOT/"growth-models/shark-third-native-two-policy-results-20261214.json").read_text())
+        self.assertEqual(records["source_commit"],MOD.PIN)
+        self.assertEqual(records["source_files_sha256_checked"],56)
+        self.assertEqual(records["source_original_workflow_run_id"],49233745050)
+        policies={entry["policy"]:entry for entry in records["policies"]}
+        self.assertEqual(set(policies),{"buy-p1","save-shard"})
+        for name,row in policies.items():
+            with self.subTest(policy=name):
+                self.assertEqual(Decimal(row["third_UI_reset_seconds"])-
+                                 Decimal(row["second_UI_reset_seconds"]),
+                                 Decimal(row["third_UI_reset_since_second_seconds"]))
+                self.assertEqual(Decimal(row["third_UI_reset_since_second_seconds"])-
+                                 Decimal(row["third_UI_ready_since_second_seconds"]),Decimal("0.1"))
+                self.assertEqual(row["third_post_UI"]["prestige_times"],3)
+                self.assertEqual(row["third_post_UI"]["lifetime_shards"],"3")
+                self.assertEqual(len(row["original_source_result_sha256"]),64)
+        self.assertEqual(Decimal(records["buy_p1_cycle_advantage_game_seconds"]),
+                         Decimal(policies["save-shard"]["third_UI_reset_since_second_seconds"])-
+                         Decimal(policies["buy-p1"]["third_UI_reset_since_second_seconds"]))
+        self.assertEqual(Decimal(records["buy_p1_cycle_advantage_percent_of_saving"]),
+                         Decimal("67.03093687374749498997995991983967935872"))
+        self.assertEqual(Decimal(records["buy_p1_policy_third_UI_total_game_seconds_advantage"]),
+                         Decimal("8562.8"))
+        self.assertEqual(policies["buy-p1"]["third_post_UI"]["p1"],"1")
+        self.assertEqual(policies["save-shard"]["third_post_UI"]["p1"],"0")
+        self.assertFalse(records["automatic_balance_ready"])
+        self.assertEqual(records["new_scoped_M3_certifications"],0)
+
     def test_synthetic_observed_paths_compute_cycle_delta(self):
         # Times below are synthetic TEST INPUTS ONLY, not native third-cycle data.
         stack,paths=self.cases(10598.7,19161.5)
