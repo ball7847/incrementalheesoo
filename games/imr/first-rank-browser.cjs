@@ -101,9 +101,14 @@ async function run(browser,policy){
    model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,policies,
    comparison_to_existing_partial_vm:diff};
   const frozen=path.join(__dirname,'first-rank-browser-90s-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'missing mandatory original IMR browser reference');
+  {
    const baseline=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(baseline.version_id,result.version_id);
+   assert.equal(result.source_files_checked,baseline.source_file_count);
+   assert.deepEqual(result.comparison_to_existing_partial_vm,baseline.comparison_to_existing_partial_vm);
+   assert.equal(result.policies[1].rankBoughtAt,5.1);
+   assert.equal(result.comparison_to_existing_partial_vm[1].partial_vm_first_rank,5.05);
    for(let i=0;i<2;i++){
     const a=policies[i],b=baseline.policies[i];
     assert.equal(a.policy,b.policy);
