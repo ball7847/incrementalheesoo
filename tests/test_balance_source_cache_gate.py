@@ -57,6 +57,25 @@ class SourceCachedPrestigeGateTests(unittest.TestCase):
         self.assertEqual([e["time"] for e in cached["events"] if e["type"] == "prestige"][:2],
                          [Decimal(0), Decimal("10.05")])
 
+    def test_delayed_purchase_does_not_delay_prestige_tick_check(self):
+        raw = economy("buy-at2", "source_preproduction_cache")
+        self.assertEqual(raw["simulation"]["policy"]["mode"], "priority")
+        self.assertEqual(raw["simulation"]["policy"]["action_earliest_at"], {"p11": "2"})
+        result = configured_run(raw, record_samples=False)
+        purchases = [event["time"] for event in result["events"]
+                     if event["type"] == "purchase" and event["id"] == "p11"]
+        self.assertEqual(purchases, [Decimal(2)])
+        resets = [event["time"] for event in result["events"]
+                  if event["type"] == "prestige" and event["id"] == "p"]
+        self.assertEqual(resets[:2], [Decimal(0), Decimal("12.05")])
+
+    def test_purchase_delay_rejects_unknown_or_outside_horizon(self):
+        for starts in ({"not-p11": "2"}, {"p11": "-1"}, {"p11": "26"}):
+            raw = economy("buy-at2", "source_preproduction_cache")
+            raw["simulation"]["policy"]["action_earliest_at"] = starts
+            with self.subTest(starts=starts), self.assertRaises(ValueError):
+                configured_run(raw, record_samples=False)
+
     def test_unknown_mode_rejected(self):
         raw = economy("buy-now", "current_balance")
         raw["simulation"]["prestige_gate_mode"] = "fake-delay"
