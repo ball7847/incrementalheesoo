@@ -1,0 +1,191 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_ci_run": 49204443862,
+  "source_job_id": 151369316296,
+  "source_files_sha256_checked": 56,
+  "first_prestige_original_seconds": 6387.1,
+  "source_3600s_reference": "games/shark/second-prestige-browser-summary.json",
+  "after_first_prestige_observation_limit_seconds": 7200,
+  "clock": "original source 30fps loop, scripted 10Hz foreground native HTML UI clicks",
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "save-shard",
+      "firstReady": 6387,
+      "firstReset": 6387.1,
+      "p1BoughtAt": null,
+      "secondReadySinceFirstReset": 6387.1,
+      "secondReset": 12774.3,
+      "actions": {
+        "pre": {
+          "shark-button": 19,
+          "su-s1-cost": 797,
+          "su-s2-cost": 15,
+          "su-s3-cost": 4
+        },
+        "post": {
+          "shark-button": 19,
+          "su-s1-cost": 797,
+          "su-s2-cost": 15,
+          "su-s3-cost": 4
+        }
+      },
+      "final": {
+        "seconds": 12774.3,
+        "sinceFirstReset": 6387.2,
+        "fish": "1",
+        "totalFish": "0",
+        "fishRate": "2.3082974999103807e33",
+        "sharkLevel": "0",
+        "s1": "0",
+        "s2": "0",
+        "s3": "0",
+        "p1": "0",
+        "shards": "2",
+        "lifetimeShards": "2",
+        "times": 2,
+        "feature": 1,
+        "canPrestige": false
+      },
+      "reset": {
+        "before": {
+          "seconds": 12774.3,
+          "sinceFirstReset": null,
+          "fish": "2.1078399799244014e34",
+          "totalFish": "1.000407956019787e36",
+          "fishRate": "2.3082974999103807e33",
+          "sharkLevel": "19",
+          "s1": "797",
+          "s2": "15",
+          "s3": "4",
+          "p1": "0",
+          "shards": "1",
+          "lifetimeShards": "1",
+          "times": 1,
+          "feature": 1,
+          "canPrestige": true
+        },
+        "after": {
+          "seconds": 12774.3,
+          "sinceFirstReset": null,
+          "fish": "1",
+          "totalFish": "0",
+          "fishRate": "2.3082974999103807e33",
+          "sharkLevel": "0",
+          "s1": "0",
+          "s2": "0",
+          "s3": "0",
+          "p1": "0",
+          "shards": "2",
+          "lifetimeShards": "2",
+          "times": 2,
+          "feature": 1,
+          "canPrestige": false
+        }
+      },
+      "checkpointCount": 53,
+      "at3600": {
+        "seconds": 9987.1,
+        "sinceFirstReset": 3600,
+        "fish": "1.8053260034204643e31",
+        "totalFish": "3.8141491963846277e32",
+        "fishRate": "1.1619763729412715e30",
+        "sharkLevel": "18",
+        "s1": "714",
+        "s2": "14",
+        "s3": "3",
+        "p1": "0",
+        "shards": "1",
+        "lifetimeShards": "1",
+        "times": 1,
+        "feature": 1,
+        "canPrestige": false
+      },
+      "postResetHorizonSeconds": 7200,
+      "secondPrestigeMissingReason": null
+    },
+    {
+      "policy": "buy-p1",
+      "firstReady": 6387,
+      "firstReset": 6387.1,
+      "p1BoughtAt": 6387.2,
+      "secondReadySinceFirstReset": 2105.7,
+      "secondReset": 8492.9,
+      "actions": {
+        "pre": {
+          "shark-button": 19,
+          "su-s1-cost": 797,
+          "su-s2-cost": 15,
+          "su-s3-cost": 4
+        },
+        "post": {
+          "su-p1-cost": 1,
+          "shark-button": 19,
+          "su-s1-cost": 797,
+          "su-s2-cost": 15,
+          "su-s3-cost": 4
+        }
+      },
+      "final": {
+        "seconds": 8492.9,
+        "sinceFirstReset": 2105.8,
+        "fish": "1",
+        "totalFish": "0",
+        "fishRate": "6.924892499732278e33",
+        "sharkLevel": "0",
+        "s1": "0",
+        "s2": "0",
+        "s3": "0",
+        "p1": "1",
+        "shards": "1",
+        "lifetimeShards": "2",
+        "times": 2,
+        "feature": 1,
+        "canPrestige": false
+      },
+      "reset": {
+        "before": {
+          "seconds": 8492.9,
+          "sinceFirstReset": null,
+          "fish": "2.174313434502463e34",
+          "totalFish": "1.0010726905656728e36",
+          "fishRate": "6.924892499732278e33",
+          "sharkLevel": "19",
+          "s1": "797",
+          "s2": "15",
+          "s3": "4",
+          "p1": "1",
+          "shards": "0",
+          "lifetimeShards": "1",
+          "times": 1,
+          "feature": 1,
+          "canPrestige": true
+        },
+        "after": {
+          "seconds": 8492.9,
+          "sinceFirstReset": null,
+          "fish": "1",
+          "totalFish": "0",
+          "fishRate": "6.924892499732278e33",
+          "sharkLevel": "0",
+          "s1": "0",
+          "s2": "0",
+          "s3": "0",
+          "p1": "1",
+          "shards": "1",
+          "lifetimeShards": "2",
+          "times": 2,
+          "feature": 1,
+          "canPrestige": false
+        }
+      },
+      "checkpointCount": 17,
+      "at3600": null,
+      "postResetHorizonSeconds": 7200,
+      "secondPrestigeMissingReason": null
+    }
+  ]
+}
