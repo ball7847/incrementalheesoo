@@ -1,5 +1,9 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 원본 TPT 초기 상태·환생 후 상태 구분 및 50ms 오차 사례
+
+새 재화 설정 `reset_to`를 사용하면 게임 시작 잔고와 환생 후 복구 잔고를 별도로 지정할 수 있다. 기존 `initial` 단독 모델의 의미는 유지한다. [TPT 제한 대응 경제](../docs/tpt-bounded-p11-model-comparison.md)에서는 원본 첫 P·p11 구매 시각은 맞지만 두 번째 P 실제 UI 리셋은 두 정책 모두 **원본보다 0.05게임초 빠르게 계산**됨을 기록한다. 이 차이를 임의 보정 없이 남긴다.
+
 ## 실제 원본 Shark 두 번째 Prestige 시간 관측 어댑터 (2026-12-14)
 
 `python growth-models/shark_to_balance_observations.py --policy buy-p1 --output /tmp/shark-observations.json`

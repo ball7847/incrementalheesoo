@@ -1,5 +1,9 @@
 # 성장 구조 설계 도구 — 검증 경계 및 다음 개발 인수인계 (2026-12-14)
 
+## 첫 원본 경제 모델 대응: TPT 새 게임 Points10과 환생 후 0 분리
+
+[TPT 최소 대응 모델과 50ms 불일치 보고서](tpt-bounded-p11-model-comparison.md) · 경제 스키마 `currencies.points.initial=10`, `reset_to=0`. 첫 P→p11은 원본 UI 시각과 맞지만 두 번째 P는 10.00/12.00게임초로 원본 10.05/12.05보다 0.05초 이르다. **정확한 원본 효과·틱·UI 순서 확인 전에는 자동으로 +0.05 보정하거나 M3 인증을 추가하지 말 것**. 해당 모델은 단순화한 신규 설계 경제이며 원본 6게임 완전 동등성 검증이 아니다.
+
 ## 두 번째 원본 연결 파일: Shark 두 번째 Prestige M2 자료
 
 [Shark 공식 원본 6,387.1 → 8,492.9/12,774.3게임초 관측 변환](shark-source-observation-adapter.md) · `python growth-models/shark_to_balance_observations.py --policy buy-p1`. 실제 프레스티지 **가능 시각과 UI 리셋 시각의 0.1초 차이**를 유지한다. 이 2회차 소스 자료는 M2이고 별도 첫 s2 E4/M3 범위 인증과 섞지 않는다. 대응하는 실제 Shark 경제 모델의 독립 검증은 아직 필요하다.
