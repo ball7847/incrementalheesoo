@@ -1,5 +1,15 @@
 # 증분형 게임 설계 지식베이스
 
+## 2026-12-14 원본 브라우저 마이닝 최신 병합 결과
+
+- **IMR 원본 Rank·Muscler 6정책**: [#88](https://github.com/ball7847/incrementalheesoo/pull/88) · [100초 원본 결과](games/imr/rank-muscler-dom-100s-summary.json). 고정 46파일 SHA와 실제 HTML onclick Rank/Muscler를 Chromium 20Hz로 검증, M2.
+- **DD 최초 Dragon/Gold 투자 600초 5정책 → 1200초 3정책**: [#89](https://github.com/ball7847/incrementalheesoo/pull/89) · [#92](https://github.com/ball7847/incrementalheesoo/pull/92) · [1200초 실제 원본 고정 관측](games/dd/fresh-miner-dragon-1200s-summary.json). 3600개 1초 체크포인트, 공개 배포와 고정 GitHub 원본 해시2개 차이 유지.
+- **CE 최초 89.1게임초 프로그램 전환 원본**: [#93](https://github.com/ball7847/incrementalheesoo/pull/93) · [관측 JSON](games/ce/program-schedules-browser-summary.json). 원본 33ms 게임 루프와 HTML Program 클릭 5정책, M2.
+- **AD 실제 첫 Antimatter Dimension 구매**: [#90](https://github.com/ball7847/incrementalheesoo/pull/90) · [관측 JSON](games/ad/first-dimension-browser-summary.json). 원본 3개 배포 SHA 확인 및 새 Vue UI 구매·생산 시작, M2.
+- **정책 설계 조회·분석 통합**: [#91](https://github.com/ball7847/incrementalheesoo/pull/91) · [#94](https://github.com/ball7847/incrementalheesoo/pull/94) · [#95](https://github.com/ball7847/incrementalheesoo/pull/95) · [#96](https://github.com/ball7847/incrementalheesoo/pull/96) · [#98](https://github.com/ball7847/incrementalheesoo/pull/98) · [#100](https://github.com/ball7847/incrementalheesoo/pull/100). 원본 4게임·16정책 유형별 인덱스, DD 60초 유동성 관측 및 목표별 파레토/조건 질의. **원본 새 실행과 파생 분석의 결과 건수 중복 합산 금지**.
+- **엄격 상태 유지**: 6게임·정규화 2551·수식47, 레거시 M1/M2 14구간·72정책·34비교쌍, 별도 범위 제한 E4/M3 **2구간만**, 전체 게임 완전 인증0·엄격 자동 밸런싱 적격0. 신규 브라우저 실행을 자동 M3 승격하지 않는다.
+
+
 ## 2026-12-14 원본 브라우저 정책 마이닝 추가
 
 - [IMR 원본 DOM Rank/Muscler #88](https://github.com/ball7847/incrementalheesoo/pull/88): 100초×6정책, 600개 관측 체크포인트, 20Hz, main 병합 `d32cc18`. [동결 데이터](games/imr/rank-muscler-dom-100s-summary.json).

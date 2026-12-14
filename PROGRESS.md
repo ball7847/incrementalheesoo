@@ -1,5 +1,12 @@
 # 마이닝 진행표
 
+## 2026-12-14 원본 Chromium 후속 검증 집계 원칙
+
+[IMR Rank/Muscler 원본](games/imr/rank-muscler-dom-100s-summary.json), [DD 600초/1200초 원본](games/dd/fresh-miner-dragon-1200s-summary.json), [CE 프로그램 5정책 원본](games/ce/program-schedules-browser-summary.json), [AD 첫 차원 원본](games/ad/first-dimension-browser-summary.json)과 [4게임 16정책 원본 인덱스](growth-models/native-browser-policy-portfolio.json)를 추가 검증했다. [파레토 분석](growth-models/native-policy-frontiers.json), [DD 1200초 페이싱](growth-models/dd-native-1200s-pacing-ledger.json), [DD 600초 60초 단위 원본 시계열](games/dd/fresh-miner-dragon-60s-checkpoints.json)은 기존 원본의 2차 가공 또는 세부 표본이다. **중복된 정책과 동일 체크포인트를 총 마이닝 완료율로 더하지 않는다.**
+
+상위 검증 등급은 별도 [범위 제한 E4/M3 인증 인덱스](growth-models/verified-m3-segments.json)의 정확히 2개(Shark 첫 s2, TPT 두 번째 Prestige). 기존 14개 제한 성장 구간·72정책·34비교쌍과 2,551 정규화 레코드·47 대표 수식은 유지한다. 현재 자동 밸런싱 적격0이며 전수 완성도는 산정 불가다.
+
+
 ## 2026-12-14 이번 턴 최종 인수인계 — PR #83·#84·#85·#86·#87 병합
 
 - **전체 CI 8/8 확인 후 main 병합**: [#83 TPT 고정 GitHub 원본 첫 두 P E4/M3](https://github.com/ball7847/incrementalheesoo/pull/83) `6cafbafaed0e26b2d433c295a73741f04069afca`; [#84 Shark 원본 두 번째 Prestige 실제 UI](https://github.com/ball7847/incrementalheesoo/pull/84) `2d6ef2da765a225be372b687b24a51b6089e7def`; [#85 E4/M3 정확히 두 인증 구간 데이터베이스](https://github.com/ball7847/incrementalheesoo/pull/85) `108d58616c02f0ebc2af32d5d176ff823407aea4`; [#86 TPT 원본 save/load/reload/두 번째 P](https://github.com/ball7847/incrementalheesoo/pull/86) `827b52cd3e5a098b9c587daa5a40d2fcd858ab1c`; [#87 IMR 전체 원본 Chromium Rank 비교](https://github.com/ball7847/incrementalheesoo/pull/87) `2c51755ac3414757ce9246ee0041c00b5edbf3d2`. 모두 병합 완료, 미병합 PR #84/#87이라는 아래 이전 진행 기록은 역사적 상태이며 현재 유효하지 않음.
