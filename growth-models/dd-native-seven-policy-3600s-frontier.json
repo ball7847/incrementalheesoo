@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "source_game": "dd",
+  "source_commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+  "source_paths": {
+    "one_and_bulk": "games/dd/fresh-miner-comparison-3600s-summary.json",
+    "reinvest": "games/dd/fresh-miner-reinvest-3600s-summary.json",
+    "stop1200": "games/dd/fresh-stop-reinvest-3600s-summary.json",
+    "sweep": "games/dd/fresh-cutoff-sweep-3600s-summary.json"
+  },
+  "source_ci_runs": {
+    "one_and_bulk": 49193267568,
+    "reinvest": 49192785039,
+    "stop1200": 49193960545,
+    "sweep": 49194530158
+  },
+  "horizon_game_seconds": 3600,
+  "time_basis": "synthetic_game_seconds",
+  "source_git_files_sha256_checked": 22,
+  "source_matches_deployed": 20,
+  "recorded_source_deployment_conflicts": 2,
+  "policy_count": 7,
+  "new_original_runtime_executed": false,
+  "model_level": "M2",
+  "automatic_balance_ready": false,
+  "normal_human_play_verified": false,
+  "objective_sets": {
+    "wealth_vs_rate": {
+      "gold_balance_at_3600": "max",
+      "gold_per_second_at_3600": "max"
+    },
+    "dragon_wealth_rate": {
+      "first_dragon_seconds": "min",
+      "gold_balance_at_3600": "max",
+      "gold_per_second_at_3600": "max"
+    }
+  },
+  "policies": [
+    {
+      "policy_id": "miner-one",
+      "source_key": "one_and_bulk",
+      "objectives": {
+        "gold_balance_at_3600": "21684.95866919029",
+        "gold_per_second_at_3600": "6.085650853918359",
+        "first_dragon_seconds": 120
+      },
+      "terminal_miners": "1",
+      "terminal_fire": "3480",
+      "clicks": 3600,
+      "miner_single_purchases": 1,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "dominated_observed",
+          "dominated_by": [
+            "miner-buy-max",
+            "miner-reinvest",
+            "cutoff600",
+            "cutoff1200",
+            "cutoff1800",
+            "cutoff2400"
+          ]
+        },
+        "dragon_wealth_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        }
+      }
+    },
+    {
+      "policy_id": "miner-buy-max",
+      "source_key": "one_and_bulk",
+      "objectives": {
+        "gold_balance_at_3600": "36149.30607062171",
+        "gold_per_second_at_3600": "564.8937445573807",
+        "first_dragon_seconds": 166
+      },
+      "terminal_miners": "93",
+      "terminal_fire": "3434",
+      "clicks": 3600,
+      "miner_single_purchases": 0,
+      "miner_bulk_successes": 93,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": 94,
+      "miner_bulk_noop_calls": 1,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "dominated_observed",
+          "dominated_by": [
+            "miner-reinvest"
+          ]
+        },
+        "dragon_wealth_rate": {
+          "status": "dominated_observed",
+          "dominated_by": [
+            "miner-reinvest"
+          ]
+        }
+      }
+    },
+    {
+      "policy_id": "miner-reinvest",
+      "source_key": "reinvest",
+      "objectives": {
+        "gold_balance_at_3600": "36824.344268022694",
+        "gold_per_second_at_3600": "564.9171960813179",
+        "first_dragon_seconds": 165
+      },
+      "terminal_miners": "93",
+      "terminal_fire": "3435",
+      "clicks": 3600,
+      "miner_single_purchases": 93,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        },
+        "dragon_wealth_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        }
+      }
+    },
+    {
+      "policy_id": "cutoff600",
+      "source_key": "sweep",
+      "objectives": {
+        "gold_balance_at_3600": "1026940.9773352992",
+        "gold_per_second_at_3600": "376.611464054212",
+        "first_dragon_seconds": 165
+      },
+      "terminal_miners": "62",
+      "terminal_fire": "3435",
+      "clicks": 3600,
+      "miner_single_purchases": 62,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "dominated_observed",
+          "dominated_by": [
+            "cutoff1200"
+          ]
+        },
+        "dragon_wealth_rate": {
+          "status": "dominated_observed",
+          "dominated_by": [
+            "cutoff1200"
+          ]
+        }
+      }
+    },
+    {
+      "policy_id": "cutoff1200",
+      "source_key": "stop1200",
+      "objectives": {
+        "gold_balance_at_3600": "1045567.13112099",
+        "gold_per_second_at_3600": "455.57838393654674",
+        "first_dragon_seconds": 165
+      },
+      "terminal_miners": "75",
+      "terminal_fire": "3435",
+      "clicks": 3600,
+      "miner_single_purchases": 75,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        },
+        "dragon_wealth_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        }
+      }
+    },
+    {
+      "policy_id": "cutoff1800",
+      "source_key": "sweep",
+      "objectives": {
+        "gold_balance_at_3600": "890289.2462936846",
+        "gold_per_second_at_3600": "498.09903310395777",
+        "first_dragon_seconds": 165
+      },
+      "terminal_miners": "82",
+      "terminal_fire": "3435",
+      "clicks": 3600,
+      "miner_single_purchases": 82,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        },
+        "dragon_wealth_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        }
+      }
+    },
+    {
+      "policy_id": "cutoff2400",
+      "source_key": "sweep",
+      "objectives": {
+        "gold_balance_at_3600": "631640.8360492544",
+        "gold_per_second_at_3600": "528.4709253663942",
+        "first_dragon_seconds": 165
+      },
+      "terminal_miners": "87",
+      "terminal_fire": "3435",
+      "clicks": 3600,
+      "miner_single_purchases": 87,
+      "miner_bulk_successes": 0,
+      "dragon_unlock_purchases": 1,
+      "miner_bulk_attempts": null,
+      "miner_bulk_noop_calls": null,
+      "frontiers": {
+        "wealth_vs_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        },
+        "dragon_wealth_rate": {
+          "status": "nondominated_observed",
+          "dominated_by": []
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Original Chromium source observations are pinned to a Git SHA; two public deployed files differ.",
+    "Same initial game, 3600 synthetic seconds and Gold click budget; Miner purchase budgets vary.",
+    "Dominance is calculated only within seven observed strategies and only selected objectives.",
+    "Higher wallet Gold is not cumulative gross Gold earned; earlier Miner spending can make balances fluctuate.",
+    "Human time, UI accessibility, other investments, save/offline, Alchemy and global optimality unverified.",
+    "No new E4/M3 certification or automatic balance approval."
+  ]
+}
