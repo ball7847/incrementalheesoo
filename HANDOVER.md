@@ -1,5 +1,9 @@
 # 작업 재개
 
+## 현재 우선 — 성장 모델과 원본 실측 교차 검증 (2026-12-14)
+
+[최신 원본↔설계 엔진 검증 인수인계](docs/source-to-designer-handover-20261214.md)에서 시작한다. 공식 TPT 1.3.1 원본 Vue UI의 50ms 캐시 지연을 **Chromium 실행·실제 Points·tmp.p.baseAmount·리셋 버튼 상태**로 검증했다. 원본 대응 정책에만 `prestige_gate_mode=source_preproduction_cache`를 선택해 쓰며, 2초 지연 p11 구매는 `policy.action_earliest_at`로 별도 지정한다. [구현 PR #134](https://github.com/ball7847/incrementalheesoo/pull/134)는 현재 HEAD CI·병합을 다시 확인한다. 외부 전체 게임 재현 및 자동 밸런싱 승인으로 일반화하지 않는다.
+
 ## 2026-12-14 최신 설계 도구 재개 지점 — PR #124~#127
 
 - 신규 증분형 게임 **설계 CLI**와 원본 6게임 **마이닝 증거**는 다른 검증 레일이다. [신규 상세 인수인계](docs/design-tool-current-handover-20261214.md)를 먼저 읽는다.
