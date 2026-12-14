@@ -104,6 +104,18 @@ def policy_portfolio(config, policies, goals, recovery=None):
             if event["type"] in ("purchase", "prestige"):
                 key = f'{event["type"]}:{event["id"]}'
                 event_counts[key] = event_counts.get(key, 0) + 1
+        prestige_events = {}
+        for event in result["events"]:
+            if event["type"] == "prestige":
+                prestige_events.setdefault(event["id"], []).append(event["time"])
+        prestige_cycle_intervals = {
+            key: [
+                {"from_occurrence": i + 1, "to_occurrence": i + 2,
+                 "seconds": times[i + 1] - times[i]}
+                for i in range(len(times) - 1)
+            ]
+            for key, times in prestige_events.items()
+        }
         terminal = result["samples"][-1]
         entry = {
             "name": name, "effective_policy": case["simulation"]["policy"],
@@ -115,6 +127,7 @@ def policy_portfolio(config, policies, goals, recovery=None):
             "final_balances": terminal["balances"],
             "final_rates": terminal["rates"],
             "transaction_counts": event_counts,
+            "prestige_cycle_intervals_seconds": prestige_cycle_intervals,
             "diagnostics": result["diagnostics"],
         }
         if recovery_spec:
