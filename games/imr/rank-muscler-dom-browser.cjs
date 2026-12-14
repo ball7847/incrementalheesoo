@@ -116,11 +116,14 @@ async function runPolicy(browser,policy){
    }
    return null;
   }
+  const allDomActions=policies.flatMap(p=>p.events.filter(x=>x.kind.endsWith('dom-click')));
+  assert.equal(allDomActions.length,17,'native visible click event count changed');
+  assert.equal(allDomActions.filter(x=>!x.domVisible).length,0,'native purchase clicked hidden DOM controls');
   const out={game_id:'imr',version_id:sha,source_sha256_checked:46,
    scope:'official source from fresh original player, 20Hz full loop, native HTML onclick rank and muscler',
    time_basis:'synthetic 20Hz game time; DOM click invoked by scripted 20Hz policy',
    horizon_seconds:100,model_level:'M2',human_wall_clock_verified:false,
-   original_ui_dom_clicked:true,visible_control_verified:false,offline_verified:false,
+   original_ui_dom_clicked:true,original_controls_have_visible_layout:true,offline_verified:false,
    automatic_balance_ready:false,policies,
    comparisons:policies.map(p=>({policy:p.policy,rankAt:p.rankBoughtAt,
      firstMusclerAt:p.firstMusclerAt,thirdMusclerAt:p.thirdMusclerAt,fifthMusclerAt:p.fifthMusclerAt,
