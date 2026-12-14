@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "source_commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+  "source_path": "games/dd/fresh-miner-dragon-1200s-summary.json",
+  "reference_600s": "games/dd/fresh-miner-dragon-600s-summary.json",
+  "source_ci_run": 49190221883,
+  "time_basis": "synthetic_game_seconds",
+  "resolution_seconds": 60,
+  "policy_scope": [
+    "miner-one",
+    "miner-buy-max",
+    "miner-reinvest"
+  ],
+  "model_level": "M2",
+  "new_original_runtime_executed": false,
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "ledger": [
+    {
+      "policy_id": "miner-one",
+      "first_dragon_seconds": 120,
+      "original_click_calls": 1200,
+      "miner_single_success": 1,
+      "miner_bulk_success": 0,
+      "observed_gold_600": 2198.622585,
+      "observed_gold_1200": 5662.493179,
+      "observed_gold_gain_600_to_1200": 3463.870593,
+      "observed_gold_1200_over_600": 2.575473,
+      "observed_production_600": 4.380392,
+      "observed_production_1200": 5.074853,
+      "observed_miners_1200": 1,
+      "negative_gold_change_sample_end_seconds": [
+        120
+      ],
+      "negative_gold_change_sample_count": 1
+    },
+    {
+      "policy_id": "miner-buy-max",
+      "first_dragon_seconds": 166,
+      "original_click_calls": 1200,
+      "miner_single_success": 0,
+      "miner_bulk_success": 75,
+      "observed_gold_600": 6330.160662,
+      "observed_gold_1200": 24474.487686,
+      "observed_gold_gain_600_to_1200": 18144.327023,
+      "observed_gold_1200_over_600": 3.86633,
+      "observed_production_600": 266.275488,
+      "observed_production_1200": 377.805075,
+      "observed_miners_1200": 75,
+      "negative_gold_change_sample_end_seconds": [
+        300,
+        540,
+        720,
+        780,
+        960,
+        1140
+      ],
+      "negative_gold_change_sample_count": 6
+    },
+    {
+      "policy_id": "miner-reinvest",
+      "first_dragon_seconds": 165,
+      "original_click_calls": 1200,
+      "miner_single_success": 75,
+      "miner_bulk_success": 0,
+      "observed_gold_600": 6646.092244,
+      "observed_gold_1200": 24936.519112,
+      "observed_gold_gain_600_to_1200": 18290.426869,
+      "observed_gold_1200_over_600": 3.752057,
+      "observed_production_600": 266.396641,
+      "observed_production_1200": 377.867444,
+      "observed_miners_1200": 75,
+      "negative_gold_change_sample_end_seconds": [
+        300,
+        540,
+        720,
+        780,
+        960,
+        1140
+      ],
+      "negative_gold_change_sample_count": 6
+    }
+  ],
+  "observed_60s_comparisons": [
+    {
+      "seconds": 60,
+      "gold_by_policy": {
+        "miner-one": 80,
+        "miner-buy-max": 18.6878,
+        "miner-reinvest": 22
+      },
+      "reinvest_minus_bulk_gold": 3.3122,
+      "reinvest_minus_one_gold": -58,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 120,
+      "gold_by_policy": {
+        "miner-one": 0,
+        "miner-buy-max": 42.016537,
+        "miner-reinvest": 64
+      },
+      "reinvest_minus_bulk_gold": 21.983463,
+      "reinvest_minus_one_gold": 64,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 180,
+      "gold_by_policy": {
+        "miner-one": 185.774288,
+        "miner-buy-max": 103.621248,
+        "miner-reinvest": 160.68197
+      },
+      "reinvest_minus_bulk_gold": 57.060722,
+      "reinvest_minus_one_gold": -25.092317,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 240,
+      "gold_by_policy": {
+        "miner-one": 424.835954,
+        "miner-buy-max": 387.639828,
+        "miner-reinvest": 514.600112
+      },
+      "reinvest_minus_bulk_gold": 126.960284,
+      "reinvest_minus_one_gold": 89.764158,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 300,
+      "gold_by_policy": {
+        "miner-one": 688.939264,
+        "miner-buy-max": 339.972186,
+        "miner-reinvest": 514.067822
+      },
+      "reinvest_minus_bulk_gold": 174.095637,
+      "reinvest_minus_one_gold": -174.871441,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 360,
+      "gold_by_policy": {
+        "miner-one": 969.807946,
+        "miner-buy-max": 1420.175222,
+        "miner-reinvest": 1632.626125
+      },
+      "reinvest_minus_bulk_gold": 212.450903,
+      "reinvest_minus_one_gold": 662.818179,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 420,
+      "gold_by_policy": {
+        "miner-one": 1263.320129,
+        "miner-buy-max": 2287.027192,
+        "miner-reinvest": 2532.899815
+      },
+      "reinvest_minus_bulk_gold": 245.872622,
+      "reinvest_minus_one_gold": 1269.579686,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 480,
+      "gold_by_policy": {
+        "miner-one": 1566.991387,
+        "miner-buy-max": 4144.500025,
+        "miner-reinvest": 4416.874809
+      },
+      "reinvest_minus_bulk_gold": 272.374785,
+      "reinvest_minus_one_gold": 2849.883422,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 540,
+      "gold_by_policy": {
+        "miner-one": 1879.157005,
+        "miner-buy-max": 3514.40033,
+        "miner-reinvest": 3808.703896
+      },
+      "reinvest_minus_bulk_gold": 294.303566,
+      "reinvest_minus_one_gold": 1929.54689,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 600,
+      "gold_by_policy": {
+        "miner-one": 2198.622585,
+        "miner-buy-max": 6330.160662,
+        "miner-reinvest": 6646.092244
+      },
+      "reinvest_minus_bulk_gold": 315.931581,
+      "reinvest_minus_one_gold": 4447.469658,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 660,
+      "gold_by_policy": {
+        "miner-one": 2524.48896,
+        "miner-buy-max": 7458.088436,
+        "miner-reinvest": 7790.409814
+      },
+      "reinvest_minus_bulk_gold": 332.321378,
+      "reinvest_minus_one_gold": 5265.920854,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 720,
+      "gold_by_policy": {
+        "miner-one": 2856.054576,
+        "miner-buy-max": 6229.567043,
+        "miner-reinvest": 6587.273729
+      },
+      "reinvest_minus_bulk_gold": 357.706687,
+      "reinvest_minus_one_gold": 3731.219154,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 780,
+      "gold_by_policy": {
+        "miner-one": 3192.7567,
+        "miner-buy-max": 1863.428455,
+        "miner-reinvest": 2241.819496
+      },
+      "reinvest_minus_bulk_gold": 378.391041,
+      "reinvest_minus_one_gold": -950.937204,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 840,
+      "gold_by_policy": {
+        "miner-one": 3534.133876,
+        "miner-buy-max": 7873.979619,
+        "miner-reinvest": 8263.130248
+      },
+      "reinvest_minus_bulk_gold": 389.150629,
+      "reinvest_minus_one_gold": 4728.996372,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 900,
+      "gold_by_policy": {
+        "miner-one": 3879.800812,
+        "miner-buy-max": 13245.313847,
+        "miner-reinvest": 13648.976504
+      },
+      "reinvest_minus_bulk_gold": 403.662656,
+      "reinvest_minus_one_gold": 9769.175691,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 960,
+      "gold_by_policy": {
+        "miner-one": 4229.430947,
+        "miner-buy-max": 452.721507,
+        "miner-reinvest": 872.092025
+      },
+      "reinvest_minus_bulk_gold": 419.370518,
+      "reinvest_minus_one_gold": -3357.338921,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 1020,
+      "gold_by_policy": {
+        "miner-one": 4582.743956,
+        "miner-buy-max": 2347.003438,
+        "miner-reinvest": 2776.623348
+      },
+      "reinvest_minus_bulk_gold": 429.61991,
+      "reinvest_minus_one_gold": -1806.120609,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 1080,
+      "gold_by_policy": {
+        "miner-one": 4939.496583,
+        "miner-buy-max": 2890.372153,
+        "miner-reinvest": 3334.16757
+      },
+      "reinvest_minus_bulk_gold": 443.795417,
+      "reinvest_minus_one_gold": -1605.329012,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 1140,
+      "gold_by_policy": {
+        "miner-one": 5299.475729,
+        "miner-buy-max": 1861.680492,
+        "miner-reinvest": 2319.857059
+      },
+      "reinvest_minus_bulk_gold": 458.176567,
+      "reinvest_minus_one_gold": -2979.61867,
+      "reinvest_more_gold_than_bulk": true
+    },
+    {
+      "seconds": 1200,
+      "gold_by_policy": {
+        "miner-one": 5662.493179,
+        "miner-buy-max": 24474.487686,
+        "miner-reinvest": 24936.519112
+      },
+      "reinvest_minus_bulk_gold": 462.031427,
+      "reinvest_minus_one_gold": 19274.025934,
+      "reinvest_more_gold_than_bulk": true
+    }
+  ],
+  "limitations": [
+    "Derived from one pinned original Chromium run and its frozen 60s samples, not a new source execution.",
+    "Negative 60s net Gold changes cannot identify or count individual purchases or instantaneous production dips.",
+    "All three strategies include one scripted Gold click per synthetic game second and different Miner actions.",
+    "No inference about unsampled seconds, public deployed SHA-mismatched files, human time or global optimality.",
+    "Cross-game currency comparison, automatic balance and additional E4/M3 certification disallowed."
+  ]
+}
