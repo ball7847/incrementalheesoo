@@ -37,6 +37,22 @@ python -m balance simulate /tmp/two-goal-candidate.json --summary
 - `--require-deadlines`: 위 내보내기 옵션을 사용할 때 목표 시간 이내 달성 검사를 추가한다. 절반 틱 검증을 켰다면 두 실행 모두 마감시간을 충족해야 한다.
 - 이 출력은 **검토·편집 가능한 신규 경제 초안**이지 게임에 자동 반영되는 파일이 아니다. 원본 게임과의 정합성이나 모든 정책·틱에서의 성공을 보장하지 않는다.
 
+## 신규: 2~3개 매개변수의 유한 조합 탐색
+
+`design-grid`는 기존 `design`의 한 변수 제약을 넘어, 모델에 실제 존재하는 숫자 두세 개를 한 번에 조절한다.
+
+```sh
+python -m balance design-grid balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --vary /currencies/coins/rate=1:3:3 --vary /milestones/first_upgrade/threshold=6:8:2 --verify-half-step --require-deadlines --best-config /tmp/two-parameter-economy.json
+python -m balance simulate /tmp/two-parameter-economy.json --summary
+```
+
+- `--vary POINTER=LOW:HIGH:COUNT`를 2회 또는 3회 지정한다. 각 축은 균등 간격 2~25개 값이다.
+- 기본 평가 상한은 **총 125개 후보**, `--max-candidates`로 낮추거나 최대 625개까지 높일 수 있다. 조합 수가 예산보다 크면 실행 전에 중단한다. 또한 고정된 시뮬레이션 틱과 후보 수를 바탕으로 정상·절반 틱 실행 합산 최대 500만 틱을 넘는 경우 시작 전에 거부한다.
+- 목표는 기존 `--goal` 형식이며 1~12개를 받는다. 목표 시각은 양수이고 시뮬레이션 종료 시각 이내여야 한다.
+- 동일한 시뮬레이션 정책으로 모든 조합을 별도 실행하고, **목표 전부 관측 → 정규화 절대 시간 오차 합 최소 → 변수값 순**으로 정렬한다.
+- `--verify-half-step`는 각 후보를 절반 틱 크기로 재실행한다. `/simulation/...` 변경은 금지하고 재화·행동·마일스톤·환생·잔액 부스트 경로의 숫자만 변경 가능하다. `--best-config`는 최고 후보의 경제 JSON 초안만 별도로 출력하며 `--require-deadlines`는 원래 틱과 선택 시 절반 틱에서 모든 마감시간을 충족해야 출력한다.
+- 정상 게임의 동적 수식 전체를 자동 추출하거나 최적해를 수학적으로 증명하지 않는다. 표본 그리드 밖의 수치는 평가하지 않는다. **원본 런타임 검증 및 자동 밸런싱 승인 플래그는 false**다.
+
 ## 결과 해석
 
 각 후보는 기존 엔진의 우선순위·수동·방치 정책을 **동일 조건**으로 재실행하고, 해당 마일스톤의 최초 도달 시각을 비교한다.

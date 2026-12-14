@@ -1,5 +1,11 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 추가: 다중 수치 조합 탐색 (2026-12-14)
+
+`python -m balance design-grid balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --vary /currencies/coins/rate=1:3:3 --vary /milestones/first_upgrade/threshold=6:8:2 --verify-half-step`
+
+기존 단일 수치 `design`과 별도로 **2~3개의 값**을 최대 125개 기본 조합(최대 625개 허용)으로 동시에 조정한다. 원본 게임의 전체 밸런스를 자동 추정하는 기능은 아니며, 지표·결측·목표 편차 및 오차 확인은 [운영 가이드](../docs/multi-goal-growth-designer.md)에 설명한다.
+
 ## 신규: 여러 목표 시각을 함께 맞추는 성장 설계 후보 탐색 (2026-12-14)
 
 `python -m balance design balance/sluice.json --goal first_collection=6 --goal collection_unlocked=30 --parameter /currencies/flow/rate --low 0.5 --high 3 --samples 11 --verify-half-step`

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .designer import design_sweep
+from .grid import design_grid, apply_candidate
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -46,6 +47,14 @@ def main(argv=None):
     design.add_argument("--verify-half-step", action="store_true")
     design.add_argument("--best-config", type=Path, help="export complete best sampled economy config")
     design.add_argument("--require-deadlines", action="store_true", help="require best export to meet all deadlines (and half-step if checked)")
+    grid = commands.add_parser("design-grid", help="exhaustively sample 2-3 parameters under a hard evaluation budget")
+    grid.add_argument("config", type=Path)
+    grid.add_argument("--goal", action="append", required=True, metavar="MILESTONE=SECONDS")
+    grid.add_argument("--vary", action="append", required=True, metavar="POINTER=LOW:HIGH:COUNT")
+    grid.add_argument("--max-candidates", type=int, default=125)
+    grid.add_argument("--verify-half-step", action="store_true")
+    grid.add_argument("--best-config", type=Path)
+    grid.add_argument("--require-deadlines", action="store_true")
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -87,6 +96,34 @@ def main(argv=None):
                 candidate_config = replace_number(config, args.parameter, value=selected["value"])
                 args.best_config.write_text(json.dumps(candidate_config, default=encode,
                                                        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "design-grid":
+            goal_pairs = [pair.split("=", 1) for pair in args.goal]
+            if any(len(pair) != 2 or not pair[0] or not pair[1] for pair in goal_pairs):
+                raise ValueError("Expected each goal as MILESTONE=SECONDS")
+            goals = dict(goal_pairs)
+            if len(goals) != len(goal_pairs):
+                raise ValueError("Duplicate design goal")
+            variations = {}
+            for raw in args.vary:
+                path, sep, detail = raw.partition("=")
+                fields = detail.split(":")
+                if not sep or not path or len(fields) != 3 or not all(fields):
+                    raise ValueError("Expected --vary POINTER=LOW:HIGH:COUNT")
+                if path in variations:
+                    raise ValueError("Duplicate design parameter")
+                variations[path] = (fields[0], fields[1], int(fields[2]))
+            payload = design_grid(config, goals, variations, verify_half_step=args.verify_half_step,
+                                  max_candidates=args.max_candidates)
+            if args.best_config:
+                chosen = payload["best_sample"]
+                if not chosen["complete"]:
+                    raise ValueError("Cannot export a candidate with missing milestones")
+                if args.require_deadlines and (not chosen["meets_all_deadlines"] or
+                        (args.verify_half_step and not chosen["half_step_meets_all_deadlines"])):
+                    raise ValueError("Best sampled candidate does not meet every required deadline")
+                exported = apply_candidate(config, chosen["values"])
+                args.best_config.write_text(json.dumps(exported, default=encode,
+                                             ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
