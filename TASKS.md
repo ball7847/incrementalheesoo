@@ -7,7 +7,7 @@
 - [x] **IMR Rank2→Muscler 재건**: #97·#105, 원본 Rank/Muscler HTML 버튼과 600초 Mass 잔액/생산량 검증.
 - [x] **DD 동일 시점 투자정지 파레토**: #99·#101·#102·#103·#107, 3600초 Gold 잔액·Gold/s·첫 Dragon 시간을 원본 분리 목적함수로 처리. 파생 분석과 원본 신규 실행을 중복 합산하지 않음.
 - [ ] **Shark 첫 Prestige 후 저축7200초 원본**: [#114](https://github.com/ball7847/incrementalheesoo/pull/114) 최신 전체 CI·원본 로그·Frozen 결과 확인 후 main 병합. 이후 셋째 Prestige 조건 검증.
-- [ ] **CE 899.91초 프로그램 두 정책**: [#115](https://github.com/ball7847/incrementalheesoo/pull/115) 최신 전체 CI 성공 확인 후 병합. 다음 원본 CPU/Base 실제 구매 및 Reboot 목표.
+- [x] **CE 899.91초 프로그램 두 정책**: [#115](https://github.com/ball7847/incrementalheesoo/pull/115) 최신 CI 11/11 성공 후 main `fc2f702` 병합, [동결 원본](games/ce/original-program-900s-summary.json). 다음 원본 CPU/Base 실제 구매 및 Reboot 목표.
 - [ ] **AD 첫 차원 이후 실제 Vue 구매·다중 차원 장기 경제**: 원본 첫 실제 Dimension1 UI 구매 #90 이후 확장 필요. 게임 루프 가상시계로 관측한 시각과 실제 벽시계 데이터를 동일시하지 않기.
 - [ ] 여섯 게임 전역 성장 최적화·오프라인·모든 계층/버전/구매행동·독립 M3 인증 근거 확보. 현재 **범위 제한 E4/M3 2구간/전체 게임 인증0/엄격 자동 밸런싱 적격0** 유지.
 
