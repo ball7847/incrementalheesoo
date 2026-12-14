@@ -1,0 +1,51 @@
+{
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "source_file_count": 14,
+  "matching_deployed_files": 13,
+  "source_exception": [
+    {
+      "path": "index.html",
+      "source_sha256": "5264d5f5849befaaa4cccf1a5de4230a57934fd833dcdc1d2732ebda4bf7d4b4",
+      "deployed_sha256": "7b9354798edd239ec7f9e0feae73cf0e630a98e5c537382c704bcedffd3f994c"
+    }
+  ],
+  "scope": "official fresh Vue UI first P and p11 at t0, native save+localStorage reload at t5, second P Vue UI at t10.05",
+  "time_basis": "synthetic 50ms game time; native original offlineProd disabled before save via toggleOpt",
+  "saved_at_seconds": 5,
+  "after_save_restore": {
+    "points": "4.99999999999999",
+    "p": "0",
+    "p11": true,
+    "canReset": false,
+    "rate": "1",
+    "offlineProd": false,
+    "saveName": "save1"
+  },
+  "immediately_before_save": {
+    "points": "4.99999999999999",
+    "p": "0",
+    "p11": true,
+    "canReset": false,
+    "rate": "1",
+    "offlineProd": false,
+    "saveName": "save1"
+  },
+  "second_prestige_ready_seconds": 10.05,
+  "second_prestige_ui_reset_seconds": 10.05,
+  "cached_10s_gate": {
+    "points": "10.000000000000007",
+    "canReset": false
+  },
+  "final": {
+    "points": "0",
+    "p": "1",
+    "p11": true,
+    "offlineProd": false
+  },
+  "human_play_verified": false,
+  "offline_simulation_verified": false,
+  "automatic_balance_ready": false,
+  "model_level": "M3-save-restore-candidate"
+}
