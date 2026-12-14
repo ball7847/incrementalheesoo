@@ -53,6 +53,16 @@ python -m balance simulate /tmp/two-parameter-economy.json --summary
 - `--verify-half-step`는 각 후보를 절반 틱 크기로 재실행한다. `/simulation/...` 변경은 금지하고 재화·행동·마일스톤·환생·잔액 부스트 경로의 숫자만 변경 가능하다. `--best-config`는 최고 후보의 경제 JSON 초안만 별도로 출력하며 `--require-deadlines`는 원래 틱과 선택 시 절반 틱에서 모든 마감시간을 충족해야 출력한다.
 - 정상 게임의 동적 수식 전체를 자동 추출하거나 최적해를 수학적으로 증명하지 않는다. 표본 그리드 밖의 수치는 평가하지 않는다. **원본 런타임 검증 및 자동 밸런싱 승인 플래그는 false**다.
 
+### 환생 간격을 누적 시간과 분리해서 목표로 지정
+
+`cycle:review#1`은 **첫 번째 review 환생과 두 번째 review 환생 사이** 소요 게임초를 뜻한다. `cycle:review#2`는 두 번째와 세 번째 환생 사이 간격이다. `prestige:review#2`는 게임 시작부터 두 번째 환생까지 누적 시간이다. 두 값을 혼동하지 말 것.
+
+```sh
+python -m balance design-grid balance/examples/reset-recovery-economy.json --goal prestige:ascend#1=3 --goal cycle:ascend#1=3 --vary /currencies/coins/rate=1:2:2 --vary /prestiges/ascend/threshold=7:8:2
+```
+
+환생이 충분히 발생하지 않았으면 `null` 미도달로 처리하며, 환생 간격이 적합하더라도 첫 환생 시각까지 적합하다는 뜻은 아니므로 두 목표를 함께 입력할 수 있다. 이 확장은 `policy-portfolio`, `design-grid`, `design-robust` 및 관측 대조의 목표 해석에도 동일하게 적용된다. 이벤트 횟수 `N`은 1~50이고 추가로 N+1번째 환생이 관측되어야 한다.
+
 ## 추가: 첫 구매·첫 환생·두 번째 환생 목표시간
 
 `design-grid`는 마일스톤 이름뿐 아니라 시뮬레이션 엔진에서 **실제로 발생한 N번째 이벤트 시각**을 목표로 사용할 수 있다.
