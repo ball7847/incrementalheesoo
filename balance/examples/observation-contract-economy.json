@@ -1,0 +1,35 @@
+{
+  "name": "관측 대조 회귀 테스트 경제",
+  "comparison_contract": {
+    "initial_state_id": "fresh-start-v1",
+    "policy_id": "idle-no-purchases",
+    "time_unit": "game_seconds"
+  },
+  "currencies": {
+    "coins": {
+      "rate": "2"
+    }
+  },
+  "milestones": {
+    "early": {
+      "currency": "coins",
+      "threshold": "6"
+    },
+    "late": {
+      "currency": "coins",
+      "threshold": "12"
+    },
+    "never": {
+      "currency": "coins",
+      "threshold": "100"
+    }
+  },
+  "simulation": {
+    "duration": "10",
+    "step": "1",
+    "policy": {
+      "mode": "idle",
+      "priority": []
+    }
+  }
+}
