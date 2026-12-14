@@ -1,5 +1,13 @@
 # 실행 목록
 
+## 최신 성장 설계/원본 일치 검증 — 2026-12-14
+
+- [x] 원본 TPT 50ms UI에서 실제 Points10 이상일 때 `tmp.p.baseAmount`가 이전 틱인 현상과 버튼 잠금을 직접 재현; 고정 JSON·회귀테스트 및 신규 원본 Actions 실험.
+- [ ] [#134](https://github.com/ball7847/incrementalheesoo/pull/134) `source_preproduction_cache` 기반 환생 판정 및 `action_earliest_at` 구매 보류의 최신 HEAD CI 성공·main 병합 확인.
+- [ ] 실제 공식 원본 TPT의 연속 Points/생산율 체크포인트를 별도 동결하고, 신규 경제 모델의 구간별 수치 오차까지 비교한다. 도달시간만 같다는 이유로 M3 증거 등급을 올리지 말 것.
+- [ ] Shark 30fps/10Hz 원본 정책의 누적 Fish·Shard·p1 구매/환생 규칙 대응 모델 구축·검증. 기존 두 번째 Prestige는 M2 증거.
+- [상세 실행 가이드](docs/source-to-designer-handover-20261214.md), 현재 전체게임 인증0/자동밸런스 적격0 유지.
+
 ## 2026-12-14 신규 성장 구조 설계 도구 연결 작업
 
 - [x] 2계층 환생 모델: [#124](https://github.com/ball7847/incrementalheesoo/pull/124) — 사용자 테스트 경제의 ore/cores/crystals/insight, 실제 재투자·리셋·보상 보존, 정책 비교 검증.
