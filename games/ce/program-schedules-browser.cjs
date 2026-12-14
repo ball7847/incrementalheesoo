@@ -36,8 +36,18 @@ async function run(browser,policy){
   };
  });
  try{
-  await page.goto(url,{waitUntil:'load',timeout:30000});
-  await page.waitForFunction(()=>window.__nativeLoop.callback!==null&&typeof game!=='undefined'&&typeof calcAll==='function'&&document.querySelectorAll('#programs .program').length>=3,{timeout:15000});
+  await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
+  try{
+   await page.waitForFunction(()=>window.__nativeLoop.callback!==null&&typeof game!=='undefined'&&typeof calcAll==='function'&&document.querySelectorAll('#programs .program').length>=3,{timeout:16000});
+  }catch(err){
+   const diag=await page.evaluate(()=>({title:document.title,readyState:document.readyState,
+    loopFound:window.__nativeLoop.callback!==null,period:window.__nativeLoop.period,
+    gamePresent:typeof game!=='undefined',appLoaded:typeof calcAll==='function',
+    programButtons:[...document.querySelectorAll('#programs .program')].map(x=>x.getAttribute('onclick')),
+    body:document.body.innerText.slice(0,600)}));
+   console.log('CE_SOURCE_BROWSER_DIAGNOSTIC='+JSON.stringify({diag,errors}));
+   throw err;
+  }
   const output=await page.evaluate(policy=>{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)};
    check(window.__nativeLoop.period===33,'original source 33ms clock changed');
