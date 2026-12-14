@@ -1,8 +1,8 @@
 """Query only recorded M2 original-browser policy outcomes, without extrapolation.
 
 Examples:
- python growth-models/native_goal_query.py --game dd --constraint first_dragon_seconds<=150 --constraint terminal_currency>=2000
- python growth-models/native_goal_query.py --game imr --constraint terminal_currency>=300 --constraint terminal_production>=5
+ python growth-models/native_goal_query.py --game dd --constraint 'first_dragon_seconds<=150' --constraint 'terminal_currency>=2000'
+ python growth-models/native_goal_query.py --game imr --constraint 'terminal_currency>=300' --constraint 'terminal_production>=5'
 
 Requires same-game snapshots. Censored targets remain UNKNOWN, not infeasible.
 """
