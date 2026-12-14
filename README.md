@@ -1,5 +1,12 @@
 # 증분형 게임 설계 지식베이스
 
+## 2026-12-14 원본 브라우저 정책 마이닝 추가
+
+- [IMR 원본 DOM Rank/Muscler #88](https://github.com/ball7847/incrementalheesoo/pull/88): 100초×6정책, 600개 관측 체크포인트, 20Hz, main 병합 `d32cc18`. [동결 데이터](games/imr/rank-muscler-dom-100s-summary.json).
+- [DD Gold/Miner/Dragon #89](https://github.com/ball7847/incrementalheesoo/pull/89): 600초×5정책, 3,000개 관측 체크포인트, 원본 코드 SHA 22개 중 배포 대조 2개 충돌, main 병합 `4ba2937`. [동결 데이터](games/dd/fresh-miner-dragon-600s-summary.json).
+- [두 게임 목표별 경계 보고서](reports/native-policy-two-objective-frontiers-20261214.md) · [재현 JSON](growth-models/native-policy-frontiers.json) · [검증 스크립트](growth-models/native_policy_frontiers.py). 새로운 원본 실행이 아닌 M2 관측치 파생 분석이며 E4/M3 인증 2구간 및 자동 밸런스 적격 0 유지.
+
+
 ## 최신 독립 원본 게임 3종 브라우저 진행 (2026-12-14)
 
 - **IMR 원본 첫 Rank 직접 검증**: [PR #87](https://github.com/ball7847/incrementalheesoo/pull/87) 전체 CI 8/8 통과·main 병합. [공식 소스46개 SHA 고정 Chromium 20Hz](games/imr/first-rank-browser-90s-summary.json)으로 90초×방치·첫 Rank 정책을 비교했다. 첫 Rank 허용 및 원본 `RANKS.reset('rank')` 실행 5.10게임초(기존 부분 VM은5.05초), 방치 Mass180 근처, Rank 후 Mass84.9. [근거·오차 보고서](reports/imr-first-rank-original-chromium-20261214.md). 원본 함수 직접 호출이며 실제 UI 클릭은 미검증(M2), 자동 밸런싱 적격 false.
