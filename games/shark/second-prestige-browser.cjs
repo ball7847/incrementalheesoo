@@ -137,7 +137,7 @@ async function execute(browser,policy){
   for(const key of ['fish','totalFish','fishRate'])
    assert.ok(rel(checkpoint120[key],frozen.final[key])<=1e-8,'120s source regression drift '+policy+' '+key);
   for(const key of ['sharkLevel','s1','s2','s3','p1','times'])
-   assert.equal(checkpoint120[key],key==='times'?String(frozen.final.prestigeTimes):frozen.final[key],policy+' 120s '+key);
+   assert.equal(checkpoint120[key],key==='times'?frozen.final.prestigeTimes:frozen.final[key],policy+' 120s '+key);
   return out;
  }finally{await page.close()}
 }
