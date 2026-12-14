@@ -33,12 +33,12 @@ class PinnedOriginalVueBoundaryEvidence(unittest.TestCase):
             with self.subTest(row=row["policy"]):
                 before, after = row["preceding"], row["reached"]
                 self.assertEqual(after["time"] - before["time"], Decimal("0.05"))
-                self.assertEqual(before["points"], Decimal("10.000000000000007"))
-                self.assertEqual(before["cachedBaseAmount"], Decimal("9.950000000000006"))
-                self.assertEqual(after["cachedBaseAmount"], before["points"])
-                self.assertEqual(after["points"], Decimal("10.050000000000008"))
-                self.assertEqual(before["cachedRequires"], Decimal(10))
-                self.assertEqual(after["cachedRequires"], Decimal(10))
+                self.assertEqual(Decimal(before["points"]), Decimal("10.000000000000007"))
+                self.assertEqual(Decimal(before["cachedBaseAmount"]), Decimal("9.950000000000006"))
+                self.assertEqual(Decimal(after["cachedBaseAmount"]), Decimal(before["points"]))
+                self.assertEqual(Decimal(after["points"]), Decimal("10.050000000000008"))
+                self.assertEqual(Decimal(before["cachedRequires"]), Decimal(10))
+                self.assertEqual(Decimal(after["cachedRequires"]), Decimal(10))
                 self.assertEqual(before["layerType"], "normal")
                 self.assertTrue(before["cachedBaseAmountBelowRequires"])
                 self.assertFalse(after["cachedBaseAmountBelowRequires"])
