@@ -1,0 +1,28 @@
+name: Verified scoped original M3 evidence catalog
+on:
+  pull_request:
+    paths:
+      - 'growth-models/verified_m3_catalog.py'
+      - 'growth-models/verified-m3-segments.json'
+      - '.github/workflows/verified-m3-catalog.yml'
+      - 'growth-models/shark-first-s2-m3-evidence.json'
+      - 'growth-models/tpt-scoped-two-prestige-m3-evidence.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verified-source-scope:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recompute strict source bounded M3 catalog
+        run: python growth-models/verified_m3_catalog.py --check > verified-m3-catalog-recomputed.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verified-m3-catalog-recomputed
+          path: verified-m3-catalog-recomputed.json
+          if-no-files-found: warn

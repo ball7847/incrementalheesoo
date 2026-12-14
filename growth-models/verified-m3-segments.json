@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "scope": "strictly bounded independently original-browser referenced E4/M3 paths, not legacy partial models",
+  "derived_only": true,
+  "automatic_balance_ready": false,
+  "cross_game_raw_currency_ranking_allowed": false,
+  "certified_segments": 2,
+  "games_with_scoped_m3": [
+    "shark",
+    "tpt"
+  ],
+  "legacy_segment_registry_unchanged": true,
+  "segments": [
+    {
+      "segment_id": "shark-fresh-start-to-first-s2-320s",
+      "game_id": "shark",
+      "source_commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "evidence_level": "E4",
+      "model_level": "M3",
+      "source_evidence": "growth-models/shark-first-s2-m3-evidence.json",
+      "source_files_checked": 56,
+      "verified_scope": "official fresh game initial state -> first s2 original DOM purchase",
+      "time_basis": "synthetic_game_seconds",
+      "scheduler": "synthetic integer-ms 10Hz active actions + native 30Hz original cadence comparator",
+      "goal": {
+        "event": "first valid native s2 purchase",
+        "time_seconds": 188.2
+      },
+      "baseline": {
+        "policy": "no-s1",
+        "time_seconds": null,
+        "horizon_seconds": 320,
+        "reason": "not_observed_within_320_game_seconds"
+      },
+      "checkpoint_count": 33,
+      "max_reference_relative_error": 4.350209075490169e-14,
+      "coverage": "official pinned live deployment source (56/56 SHA match)",
+      "verified_policies": [
+        "s1-stop120-s2once",
+        "no-s1"
+      ],
+      "unverified": [
+        "full game",
+        "all policies",
+        "Prestige reset within this segment",
+        "save/offline",
+        "human time"
+      ],
+      "automatic_balance_ready": false
+    },
+    {
+      "segment_id": "tpt-fresh-start-p11-second-prestige-25s",
+      "game_id": "tpt",
+      "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+      "evidence_level": "E4",
+      "model_level": "M3",
+      "source_evidence": "growth-models/tpt-scoped-two-prestige-m3-evidence.json",
+      "source_files_checked": 14,
+      "verified_scope": "official pinned GitHub original: first P UI -> p11 UI -> second P UI reset",
+      "time_basis": "synthetic 50ms source loop, not real-human elapsed wall-clock",
+      "scheduler": "full original 50ms game loop with virtual Date.now",
+      "goal": {
+        "event": "second original Prestige UI reset after p11 original Vue Begin purchase",
+        "time_seconds": 10.05,
+        "policy": "buy-now"
+      },
+      "baseline": {
+        "policy": "no-p11",
+        "time_seconds": null,
+        "horizon_seconds": 25,
+        "reason": "not_observed_within_25_game_seconds"
+      },
+      "checkpoint_count": 47,
+      "max_reference_relative_error": 0,
+      "coverage": "official pinned GitHub source; 13/14 deployed first-party SHA files match; deployed index.html differs",
+      "verified_policies": [
+        "buy-now",
+        "buy-at2",
+        "no-p11"
+      ],
+      "unverified": [
+        "public deployed index.html exact equivalence",
+        "other layers",
+        "save/offline",
+        "human time"
+      ],
+      "automatic_balance_ready": false
+    }
+  ]
+}
