@@ -159,6 +159,26 @@ async function run(browser,policy){
    for(const k of ['firstMiner','firstDragon','firstGold200'])
     assert.equal(p[k],prev[k],'first 600s original milestone drift '+k);
   }
+  // Freeze the 1200s source observation separately from the 600s gate.
+  const extended=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-miner-dragon-1200s-summary.json'),'utf8'));
+  assert.equal(extended.source_commit,sha);
+  assert.equal(extended.full_checkpoint_count,3600);
+  assert.equal(extended.stored_every_60s_checkpoint_count,60);
+  for(const p of policies){
+   const ref=extended.policies.find(x=>x.policy===p.policy);
+   assert.ok(ref,'missing frozen 1200s policy '+p.policy);
+   const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
+   for(const k of ['firstMiner','firstDragon','firstGold200'])assert.equal(p[k],ref[k]);
+   assert.deepEqual(p.calls,ref.calls);
+   assert.equal(ref.checkpoints60s.length,20);
+   for(let i=0;i<20;i++){
+    const got=p.checkpoints[(i+1)*60-1],want=ref.checkpoints60s[i];
+    assert.equal(got.seconds,want.seconds);
+    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+     assert.ok(rel(got[k],want[k])<=1e-8,'1200s source drift '+p.policy+' '+got.seconds+' '+k);
+    for(const k of ['unlocks','dragonStage'])assert.equal(got[k],want[k]);
+   }
+  }
   fs.writeFileSync('dd-fresh-miner-dragon-1200s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_BROWSER_MINER_DRAGON='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,firstGold200:p.firstGold200,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_60S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%60===0)}))));
