@@ -1,0 +1,24 @@
+name: Original source policy Pareto frontier
+on:
+  pull_request:
+    paths:
+      - 'growth-models/native_policy_pareto.py'
+      - 'growth-models/native-policy-pareto-frontier.json'
+      - 'growth-models/native-browser-policy-portfolio.json'
+      - 'tests/test_native_policy_pareto.py'
+      - '.github/workflows/native-policy-pareto.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-source-frontier:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Recompute two-objective source policy frontier
+        run: python growth-models/native_policy_pareto.py --check
+      - name: Validate explicit censoring and source-limited investment choices
+        run: python -m unittest discover -s tests -p 'test_native_policy_pareto.py' -v

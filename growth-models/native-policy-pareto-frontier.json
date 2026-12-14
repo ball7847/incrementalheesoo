@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "scope": "only observed native Chromium 100s IMR Rank and 600s DD Dragon source policies",
+  "games": [
+    {
+      "game_id": "imr",
+      "source_commit": "be018c7d0864c3a9710724ee287075b9a479a822",
+      "source_file": "growth-models/native-browser-policy-portfolio.json",
+      "goal_event": "first Rank HTML click",
+      "goal_direction": "minimize seconds to native source objective",
+      "money_unit": "Mass",
+      "money_direction": "maximize ending balance at same horizon",
+      "horizon_seconds": 100,
+      "goal_time_basis": "synthetic source game seconds",
+      "tested_policy_count": 6,
+      "achieved_count": 5,
+      "censored_policy_ids": [
+        "idle"
+      ],
+      "excluded_censored_from_pareto": true,
+      "frontier_policy_ids": [
+        "rank-muscler-5"
+      ],
+      "scored": [
+        {
+          "policy_id": "rank-only",
+          "goal_at_seconds": 5.1,
+          "ending_money": "94.89999999999675",
+          "pareto_efficient_in_observed_policies": false,
+          "dominated_by": [
+            "rank-muscler-1",
+            "rank-muscler-3",
+            "rank-muscler-5"
+          ]
+        },
+        {
+          "policy_id": "rank-muscler-1",
+          "goal_at_seconds": 5.1,
+          "ending_money": "169.79999999999464",
+          "pareto_efficient_in_observed_policies": false,
+          "dominated_by": [
+            "rank-muscler-3",
+            "rank-muscler-5"
+          ]
+        },
+        {
+          "policy_id": "rank-muscler-3",
+          "goal_at_seconds": 5.1,
+          "ending_money": "279.4999999999926",
+          "pareto_efficient_in_observed_policies": false,
+          "dominated_by": [
+            "rank-muscler-5"
+          ]
+        },
+        {
+          "policy_id": "rank-muscler-5",
+          "goal_at_seconds": 5.1,
+          "ending_money": "307.82500000000584",
+          "pareto_efficient_in_observed_policies": true,
+          "dominated_by": []
+        },
+        {
+          "policy_id": "delayed10-muscler-3",
+          "goal_at_seconds": 10,
+          "ending_money": "259.8999999999937",
+          "pareto_efficient_in_observed_policies": false,
+          "dominated_by": [
+            "rank-muscler-3",
+            "rank-muscler-5"
+          ]
+        }
+      ],
+      "complete_optimum_across_all_possible_policies": false,
+      "automatic_balance_ready": false
+    },
+    {
+      "game_id": "dd",
+      "source_commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+      "source_file": "growth-models/native-browser-policy-portfolio.json",
+      "goal_event": "first Dragon native unlock DOM click",
+      "goal_direction": "minimize seconds to native source objective",
+      "money_unit": "Gold",
+      "money_direction": "maximize ending balance at same horizon",
+      "horizon_seconds": 600,
+      "goal_time_basis": "synthetic source game seconds",
+      "tested_policy_count": 5,
+      "achieved_count": 3,
+      "censored_policy_ids": [
+        "idle",
+        "click-only"
+      ],
+      "excluded_censored_from_pareto": true,
+      "frontier_policy_ids": [
+        "miner-one",
+        "miner-reinvest"
+      ],
+      "scored": [
+        {
+          "policy_id": "miner-one",
+          "goal_at_seconds": 120,
+          "ending_money": "2198.622585280958",
+          "pareto_efficient_in_observed_policies": true,
+          "dominated_by": []
+        },
+        {
+          "policy_id": "miner-buy-max",
+          "goal_at_seconds": 166,
+          "ending_money": "6330.160662452497",
+          "pareto_efficient_in_observed_policies": false,
+          "dominated_by": [
+            "miner-reinvest"
+          ]
+        },
+        {
+          "policy_id": "miner-reinvest",
+          "goal_at_seconds": 165,
+          "ending_money": "6646.092243667511",
+          "pareto_efficient_in_observed_policies": true,
+          "dominated_by": []
+        }
+      ],
+      "complete_optimum_across_all_possible_policies": false,
+      "automatic_balance_ready": false
+    }
+  ],
+  "game_count": 2,
+  "source_policy_count": 16,
+  "censored_policy_count": 3,
+  "cross_game_raw_money_comparison_allowed": false,
+  "all_strategy_optimality_verified": false,
+  "strict_auto_balance_ready_count": 0
+}
