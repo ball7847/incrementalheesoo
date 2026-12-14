@@ -136,6 +136,26 @@ async function run(browser,policy){
     assert.equal(a.checkpoints.length,303);
    }
   }
+  // Pin both 299.97s original source endpoints; early 89.1s reference
+  // is independently replayed above and must remain unchanged.
+  const endpoint=JSON.parse(fs.readFileSync(path.join(__dirname,'original-program-300s-summary.json'),'utf8'));
+  assert.equal(endpoint.version_id,sha);
+  assert.equal(endpoint.checkpoint_count_per_policy,303);
+  assert.equal(endpoint.ticks_per_policy,9090);
+  assert.equal(endpoint.policies.length,2);
+  const tol=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
+  for(const a of policies){
+   const b=endpoint.policies.find(p=>p.policy===a.policy);
+   assert.ok(b,'missing frozen CE source 299.97s policy '+a.policy);
+   for(const key of ['firstMoneyPositive','firstDigitTwo'])assert.equal(a[key],b[key],key+' native outcome');
+   assert.equal(a.events.length,b.eventCount);
+   for(const key of ['number','money','base','digits','cpuHz','moneyPerSecond'])
+    assert.ok(tol(a.final[key],b.final[key])<=1e-8,'299.97s original source '+a.policy+' '+key);
+   for(const key of ['firstCpuUpgrade','firstBaseUpgrade','runtime'])
+    assert.equal(a.final[key],b.final[key]);
+   assert.deepEqual(a.final.active,b.final.active);
+   assert.equal(a.checkpoints.length,303);
+  }
   fs.writeFileSync('ce-original-program-300s-result.json',JSON.stringify(report,null,2)+'\n');
   console.log('CE_ORIGINAL_PROGRAM_300S='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMoneyPositive:p.firstMoneyPositive,firstDigitTwo:p.firstDigitTwo,eventCount:p.events.length,final:p.final}))));
  }finally{await browser.close()}
