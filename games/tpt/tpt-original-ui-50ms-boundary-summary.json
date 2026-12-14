@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "game_id": "tpt",
+  "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "original_game_executed": true,
+  "original_Vue_UI_clicked": true,
+  "CI_workflow_run_id": 49219799373,
+  "CI_workflow_name": "TPT original Vue UI 50ms boundary and cached Point generation",
+  "model_level": "M2 scoped boundary observation; no new E4/M3 certification",
+  "full_game_verified": false,
+  "human_time_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "buy-now",
+      "readyAt": 10.05,
+      "clickedAt": 10.05,
+      "preceding": {
+        "time": 10,
+        "when": "post-vue",
+        "points": "10.000000000000007",
+        "p": "0",
+        "p11": true,
+        "pointGen": "1",
+        "cachedPointGen": "1",
+        "layerType": "normal",
+        "cachedBaseAmount": "9.950000000000006",
+        "cachedRequires": "10",
+        "cachedBaseAmountBelowRequires": true,
+        "canReset": false,
+        "cachedCanReset": false,
+        "resetVisible": true,
+        "resetLocked": true
+      },
+      "reached": {
+        "time": 10.05,
+        "when": "post-vue",
+        "points": "10.050000000000008",
+        "p": "0",
+        "p11": true,
+        "pointGen": "1",
+        "cachedPointGen": "1",
+        "layerType": "normal",
+        "cachedBaseAmount": "10.000000000000007",
+        "cachedRequires": "10",
+        "cachedBaseAmountBelowRequires": false,
+        "canReset": true,
+        "cachedCanReset": true,
+        "resetVisible": true,
+        "resetLocked": false
+      }
+    },
+    {
+      "policy": "buy-at2",
+      "readyAt": 12.05,
+      "clickedAt": 12.05,
+      "preceding": {
+        "time": 12,
+        "when": "post-vue",
+        "points": "10.000000000000007",
+        "p": "0",
+        "p11": true,
+        "pointGen": "1",
+        "cachedPointGen": "1",
+        "layerType": "normal",
+        "cachedBaseAmount": "9.950000000000006",
+        "cachedRequires": "10",
+        "cachedBaseAmountBelowRequires": true,
+        "canReset": false,
+        "cachedCanReset": false,
+        "resetVisible": true,
+        "resetLocked": true
+      },
+      "reached": {
+        "time": 12.05,
+        "when": "post-vue",
+        "points": "10.050000000000008",
+        "p": "0",
+        "p11": true,
+        "pointGen": "1",
+        "cachedPointGen": "1",
+        "layerType": "normal",
+        "cachedBaseAmount": "10.000000000000007",
+        "cachedRequires": "10",
+        "cachedBaseAmountBelowRequires": false,
+        "canReset": true,
+        "cachedCanReset": true,
+        "resetVisible": true,
+        "resetLocked": false
+      }
+    }
+  ]
+}
