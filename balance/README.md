@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 신규: 여러 목표 시각을 함께 맞추는 성장 설계 후보 탐색 (2026-12-14)
+
+`python -m balance design balance/sluice.json --goal first_collection=6 --goal collection_unlocked=30 --parameter /currencies/flow/rate --low 0.5 --high 3 --samples 11 --verify-half-step`
+
+기존 `simulate`/`fit`/`sensitivity`를 보존하면서, 한 개 수치 매개변수의 후보들을 공통 정책으로 실행하여 여러 해금 목표 시간의 편차를 함께 평가한다. 미도달은 결측으로 보고하고 절반 틱 재검증을 선택할 수 있다. **원본 게임 수치 자동 추론·전역 최적·자동 밸런스 승인 기능이 아니다.** [상세 계약 및 한계](../docs/multi-goal-growth-designer.md).
+
+
 ## 원본 기반 Shark 첫 s2 구매 목표 조회 (2026-12-11)
 
 `python growth-models/goal_policy_selector.py --segment shark-first-s2-reserve-320s --goal first_s2=200 --goal shark_level_7=180`는 같은 10Hz 원본 부분 실험의 3정책에서 **s1-stop120-s2once**만을 관측된 목표 달성 후보로 반환한다. [근거 보고서](../reports/shark-first-s2-reserve-320s-20261211.md). 새 경제의 가격을 생성하지 않으며, 사용자 게임의 생산·해금·비용 조정에는 별도의 `python -m balance fit`과 승인된 경제 모델이 필요하다.
