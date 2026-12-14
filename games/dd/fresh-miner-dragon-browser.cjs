@@ -11,11 +11,14 @@ assert.ok(root&&url,'usage: node games/dd/fresh-miner-dragon-browser.cjs SOURCE_
 const sha='0ed545495bc779077a41832b24b164e6d85eeaa1';
 const manifest=require('../../sources/deployment-evidence.json').filter(x=>x.game_id==='dd');
 assert.equal(manifest.length,22);
+const sourceDifferences=[];
 for(const f of manifest){
  assert.equal(f.comparison_commit,sha,'wrong original GitHub version');
- assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f.repository_path))).digest('hex'),f.sha256,
-  'source deployment hash mismatch '+f.repository_path);
+ const actual=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,f.repository_path))).digest('hex');
+ if(actual!==f.sha256)sourceDifferences.push({path:f.repository_path,git_original_sha256:actual,deployed_sha256:f.sha256,manifest_status:f.status});
 }
+assert.deepEqual(sourceDifferences,[{path:'index.html',git_original_sha256:'c9a1f3c77dcc22813365a1bfa545cedfa9eaafbb050126728d6755c294b93208',deployed_sha256:'9cb061ffb924578034e6bf8c0e0d7d905fbb3ad6b75825546213c07e87de6cbd',manifest_status:'CONFLICT'}], 'new deployment mismatch beyond previously documented index.html');
+console.log('DD_SOURCE_PINNED_INDEX_EXCEPTION='+JSON.stringify(sourceDifferences));
 async function run(browser,policy){
  const page=await browser.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
@@ -127,7 +130,7 @@ async function run(browser,policy){
   assert.equal(policies[0].final.gold,'0');
   assert.equal(policies[0].final.miners,'0');
   for(const p of policies.slice(1))assert.equal(p.calls.click,600);
-  const result={game_id:'dd',source_commit:sha,source_first_party_files_sha256_verified:22,
+  const result={game_id:'dd',source_commit:sha,source_first_party_files_sha256_verified:21,source_git_original_html_sha256_exception:sourceDifferences,
    scope:'official fresh Chrome HTML, native 150ms and 500ms game tick callbacks, manual 1 click per game second and original miners/dragon HTML onclick paths',
    synthetic_game_seconds:600,policy_count:policies.length,
    clock:'virtual 50ms, source original 150ms updateSmall and 500ms updateLarge; non-economic render/autosave skipped',
