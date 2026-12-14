@@ -111,14 +111,19 @@ async function run(browser,policy){
    schedule_switch_interval_ticks:30,model_level:'M2-original-browser-reference',normal_human_play_verified:false,
    browser_render_and_source_timer_crosscheck:true,save_offline_verified:false,automatic_balance_ready:false,policies};
   const frozen=path.join(__dirname,'program-schedules-browser-summary.json');
-  if(fs.existsSync(frozen)){
+  assert.ok(fs.existsSync(frozen),'mandatory frozen original CE Chromium program policies missing');
+  {
    const expected=JSON.parse(fs.readFileSync(frozen,'utf8'));
    assert.equal(expected.version_id,sha);
+   assert.equal(expected.source_sha256_files_checked,13);
+   assert.equal(expected.checkpoint_count_per_policy,90);
+   assert.equal(expected.observed_end_seconds,89.1);
    assert.equal(expected.policies.length,5);
    const rel=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)));
    for(let i=0;i<5;i++){
     const a=policies[i],b=expected.policies[i];
     assert.equal(a.policy,b.policy);
+    assert.equal(a.events.length,b.event_count);
     assert.equal(a.firstMoneyPositive,b.firstMoneyPositive);
     assert.equal(a.firstDigitTwo,b.firstDigitTwo);
     assert.equal(a.events.length,b.event_count);
