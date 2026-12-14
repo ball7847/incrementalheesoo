@@ -10,7 +10,7 @@
 | Prestige Tree Rewritten (TPT) | 첫 두 P 원본 범위 제한 인증, Vue 원본 save/reload, offlineProd on/off 7200초, 원본 유효 1000시간 오프라인 상한 | [첫 두 P E4/M3 검증](../growth-models/verified-m3-segments.json) · [오프라인 경계 결과](../games/tpt/tpt-offline-limit-boundaries-summary.json) | 실제 사용자 1h/2h 벽시계 경과, 장기 오프라인과 다른 Prestige 계층, 원본/배포 index.html SHA 차이 |
 | Antimatter Dimensions (AD) | 빌드된 원본 Vue SPA 3파일 SHA 일치, 신선한 첫 Dimension 실제 DOM 구매 후 10초 실시간 관측 | [첫 차원 원본 동결](../games/ad/first-dimension-browser-summary.json) | 여러 차원 투자/Dimension Boost/Infinity 경로, 루프의 게임초 가상화, 원본 source와 번들 대응 |
 | Incremental Mass Rewritten (IMR) | 고정 SHA46 원본 Chromium Rank/Muscler, Rank2 reset 후 600초 Muscler 재투자 | [Rank2 600초 동결](../games/imr/rank2-reinvest-600s-summary.json) | 원본 저장/오프라인, Rank3 이후 및 주요 프레스티지, 전체 투자비용 비교 |
-| Shark Incremental | SHA56 원본 첫 Prestige 6387.1초·p1 구매 후 2105.8초 두 번째 UI Prestige, Shard 저축 추가 7200초 실험 진행 | [둘째 Prestige 3600초 M2 동결](../games/shark/second-prestige-browser-summary.json) · [저축 확대 PR #114](https://github.com/ball7847/incrementalheesoo/pull/114) | 저축 정책 둘째 Prestige 도달 여부 7200초 원본 결과 확정 전, 셋째 Prestige, Core·자동화 계층 |
+| Shark Incremental | SHA56 원본 첫 Prestige 6387.1초·p1 구매 후 2105.8초 두 번째 UI Prestige, Shard 저축 추가 7200초 원본 CI/병합 완료 | [둘째 Prestige 3600초 M2 동결](../games/shark/second-prestige-browser-summary.json) · [저축 확대 병합 #114](https://github.com/ball7847/incrementalheesoo/pull/114) | 저축 정책 둘째 Prestige +6387.1초 도달 확인, 셋째 Prestige, Core·자동화 계층 |
 | DodecaDragons (DD) | SHA22 원본 Fresh Gold→Miner→Dragon→Fire→Alchemy→Platinum(자동 획득/수동 전환/강화), Adult Dragon2와 교차 3정책 | [성체 Dragon2 원본](../games/dd/fresh-dragon2-3600s-summary.json) · [Dragon2+Platinum 3정책 동결](../games/dd/fresh-adult-platinum-3600s-summary.json) · [동일 시점 7정책 파레토](../growth-models/dd-native-seven-policy-3600s-frontier.json) | 공개 배포본 index.html/script.js SHA 충돌 2건, 3600초 이후 장기 상위 자원 계층, 가변 인간 클릭 수와 최적 정책 |
 
 ## 이번 단계에서 확인된 설계용 교훈 (근거 범위 명시)
@@ -31,4 +31,4 @@
 
 ## 다음 우선순위
 
-가장 먼저 [Shark #114](https://github.com/ball7847/incrementalheesoo/pull/114)의 **최신 HEAD 원본 CI와 전체 Checks 성공 여부**를 점검해 동결·병합한다. CE #115는 최신 CI 11/11 성공 후 이미 병합됐다. 이어 AD 다차원 경제의 실제 원본 브라우저 장기 생산/구매 경로와 IMR Rank3 이후, CE CPU/Base 실제 구매, Shark 세 번째 Prestige, DD 상위 경제 해금의 source-based milestone을 검증한다. 최적 수익률·예상 사용자 소요시간·전체 설계 진척률은 검증 전에 임의 숫자로 제시하지 않는다.
+Shark #114와 CE #115는 각각 최신 HEAD 11/11 전체 CI 성공 후 main에 병합됐다. 다음으로 셋째 Shark Prestige·CE CPU/Base·AD 다차원 원본 경로를 검증한다. 이어 AD 다차원 경제의 실제 원본 브라우저 장기 생산/구매 경로와 IMR Rank3 이후, CE CPU/Base 실제 구매, Shark 세 번째 Prestige, DD 상위 경제 해금의 source-based milestone을 검증한다. 최적 수익률·예상 사용자 소요시간·전체 설계 진척률은 검증 전에 임의 숫자로 제시하지 않는다.
