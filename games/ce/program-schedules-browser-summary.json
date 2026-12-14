@@ -1,0 +1,143 @@
+{
+  "game_id": "ce",
+  "version_id": "5915cc2917923b8c7c5e646c5304a7ae9db3379f",
+  "source_sha256_files_checked": 13,
+  "source_ci_run": 49190799690,
+  "source_ci_job": 151325217439,
+  "artifact_id": 16707653117,
+  "scope": "five fresh original Chromium source 33ms programs DOM onclick input policies",
+  "time_basis": "synthetic_33ms_ticks",
+  "ticks_per_policy": 2700,
+  "checkpoint_count_per_policy": 90,
+  "observed_end_seconds": 89.1,
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "idle",
+      "firstMoneyPositive": null,
+      "firstDigitTwo": null,
+      "eventCount": 0,
+      "final": {
+        "seconds": 89.1,
+        "number": "0",
+        "money": "0",
+        "base": "2",
+        "digits": "1",
+        "active": [
+          0,
+          0,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      },
+      "checkpoint_count": 90,
+      "event_count": 0
+    },
+    {
+      "policy": "increment-only",
+      "firstMoneyPositive": null,
+      "firstDigitTwo": null,
+      "eventCount": 1,
+      "final": {
+        "seconds": 89.1,
+        "number": "1",
+        "money": "0",
+        "base": "2",
+        "digits": "1",
+        "active": [
+          1,
+          0,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0.000033333333333333333333",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      },
+      "checkpoint_count": 90,
+      "event_count": 1
+    },
+    {
+      "policy": "mine-only",
+      "firstMoneyPositive": null,
+      "firstDigitTwo": null,
+      "eventCount": 1,
+      "final": {
+        "seconds": 89.1,
+        "number": "0",
+        "money": "0",
+        "base": "2",
+        "digits": "1",
+        "active": [
+          0,
+          1,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      },
+      "checkpoint_count": 90,
+      "event_count": 1
+    },
+    {
+      "policy": "alternate-inc-mine",
+      "firstMoneyPositive": 1.023,
+      "firstDigitTwo": null,
+      "eventCount": 90,
+      "final": {
+        "seconds": 89.1,
+        "number": "1",
+        "money": "0.00148467",
+        "base": "2",
+        "digits": "1",
+        "active": [
+          0,
+          1,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0.000033333333333333333333",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      },
+      "checkpoint_count": 90,
+      "event_count": 90
+    },
+    {
+      "policy": "rotate-inc-memory-mine",
+      "firstMoneyPositive": 2.013,
+      "firstDigitTwo": 3.993,
+      "eventCount": 90,
+      "final": {
+        "seconds": 89.1,
+        "number": "0",
+        "money": "0.00506385",
+        "base": "2",
+        "digits": "5",
+        "active": [
+          0,
+          1,
+          0
+        ],
+        "cpuHz": "1",
+        "moneyPerSecond": "0",
+        "firstCpuUpgrade": 0,
+        "firstBaseUpgrade": 0,
+        "runtime": 1
+      },
+      "checkpoint_count": 90,
+      "event_count": 90
+    }
+  ]
+}
