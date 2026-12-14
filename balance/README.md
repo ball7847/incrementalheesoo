@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 원본 TPT의 직전 캐시 기반 환생 가능 판정 (2026-12-14)
+
+`simulation.prestige_gate_mode = "source_preproduction_cache"`를 명시한 경제에서는 직전 생산 반영 이전 캐시를 이용해 환생 자격을 판단한다. 기존 기본 `current_balance`는 유지한다. 이 설정은 원본 TPT 1.3.1의 두 번째 P 버튼이 실제 잔액 임계치보다 50ms 후 열리는 현상을 계측해 제한적으로 구현한 것이다. [원본 상태와 일치 검증](../docs/tpt-source-preproduction-reset-gate.md). 게임 전체 원본 동등성이나 자동 밸런싱 승인을 뜻하지 않는다.
+
+
 ## 원본 TPT 초기 상태·환생 후 상태 구분 및 50ms 오차 사례
 
 새 재화 설정 `reset_to`를 사용하면 게임 시작 잔고와 환생 후 복구 잔고를 별도로 지정할 수 있다. 기존 `initial` 단독 모델의 의미는 유지한다. [TPT 제한 대응 경제](../docs/tpt-bounded-p11-model-comparison.md)에서는 원본 첫 P·p11 구매 시각은 맞지만 두 번째 P 실제 UI 리셋은 두 정책 모두 **원본보다 0.05게임초 빠르게 계산**됨을 기록한다. 이 차이를 임의 보정 없이 남긴다.
