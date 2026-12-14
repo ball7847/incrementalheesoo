@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 첫·두 번째 환생 사이 목표시간 지정 (2026-12-14)
+
+`cycle:ascend#1`은 첫 환생에서 두 번째 환생까지의 **시간 간격**이다. `prestige:ascend#2`(게임 시작부터 두 번째 환생까지의 누적 시각)와 구분된다. 기존 `design-grid`·`policy-portfolio`·`design-robust` 목표에 사용할 수 있으며, N+1번째 환생 미관측은 `null` 처리한다. [사용법](../docs/multi-goal-growth-designer.md).
+
+
 ## 관측 출처 파일 SHA-256 무결성 검사 (2026-12-14)
 
 `python -m balance compare-observations MY-MODEL.json MY-OBSERVATIONS.json --verify-evidence-root /path/to/evidence`
