@@ -7,6 +7,7 @@ from pathlib import Path
 from .designer import design_sweep
 from .grid import design_grid, apply_candidate
 from .policy_portfolio import policy_portfolio
+from .robust import policy_robust_grid
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
 from .model import load_config
 from .reporting import dependency_graph, plot_growth, summarize
@@ -59,6 +60,13 @@ def main(argv=None):
     portfolio = commands.add_parser("policy-portfolio", help="compare policy variants and post-reset production recovery")
     portfolio.add_argument("config", type=Path)
     portfolio.add_argument("variants", type=Path, help="JSON with policies, goals and optional recovery scope")
+    robust = commands.add_parser("design-robust", help="score finite economic designs across multiple policy variants")
+    robust.add_argument("config", type=Path)
+    robust.add_argument("variants", type=Path, help="JSON containing goals and 2 to 4 policies")
+    robust.add_argument("--vary", action="append", required=True, metavar="POINTER=LOW:HIGH:COUNT")
+    robust.add_argument("--max-candidates", type=int, default=36)
+    robust.add_argument("--max-total-ticks", type=int, default=120000)
+    robust.add_argument("--best-config", type=Path)
     graph = commands.add_parser("graph")
     graph.add_argument("config", type=Path)
     for command in commands.choices.values():
@@ -134,6 +142,29 @@ def main(argv=None):
                 raise ValueError("Portfolio file must define policies, goals and optional recovery")
             payload = policy_portfolio(config, definitions["policies"], definitions["goals"],
                                        definitions.get("recovery"))
+        elif args.command == "design-robust":
+            definitions = load_config(args.variants)
+            if not isinstance(definitions, dict) or not set(definitions) >= {"policies", "goals"}:
+                raise ValueError("Robust variants require policies and goals")
+            variations = {}
+            for raw in args.vary:
+                path, sep, detail = raw.partition("=")
+                fields = detail.split(":")
+                if not sep or not path or len(fields) != 3 or not all(fields):
+                    raise ValueError("Expected --vary POINTER=LOW:HIGH:COUNT")
+                if path in variations:
+                    raise ValueError("Duplicate robust parameter")
+                variations[path] = (fields[0], fields[1], int(fields[2]))
+            payload = policy_robust_grid(config, definitions["goals"], variations,
+                                         definitions["policies"], max_candidates=args.max_candidates,
+                                         max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                best = payload["best_sample"]
+                if not best["all_policies_meet_deadlines"]:
+                    raise ValueError("Cannot export a design that misses any policy deadline")
+                exported = apply_candidate(config, best["values"])
+                args.best_config.write_text(json.dumps(exported, default=encode,
+                                             ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             payload = dependency_graph(config)
         output = payload if isinstance(payload, str) else json.dumps(payload, default=encode, ensure_ascii=False, indent=2)
