@@ -1,5 +1,12 @@
 # 마이닝 진행표
 
+## 2026-12-14 확정 신규 원본 2회차 Prestige / IMR 초기 경로
+
+- **[Shark 실제 2회차 Prestige PR #84](https://github.com/ball7847/incrementalheesoo/pull/84) main 병합 완료** `2d6ef2da765a225be372b687b24a51b6089e7def`, HEAD 8개 CI 전부 성공. 공식56개 SHA 고정 원본, 각 정책 별도 새 Chromium에서 첫 Prestige UI6387.1초, 첫 Shard 저축은 그 뒤 3600초 내 두 번째 Prestige 미도달(`null`), 첫 Shard 즉시 p1 구매는 +2105.7초에 두 번째 가능,+2105.8초 UI 리셋까지 완료(전체8492.9초), 누적 Shard2개, p1 레벨1 유지. [JSON 요약](games/shark/second-prestige-browser-summary.json), [보고서](reports/shark-second-prestige-source-native-20261214.md). 캐시/가상10Hz 입력/단일 정책의 차이를 주의. 신규 독립 M3 인증 아님.
+- **[IMR 전체 원본 Chromium 20Hz 첫 Rank PR #87](https://github.com/ball7847/incrementalheesoo/pull/87) 최신 CI/병합 대기**: 원본 SHA46개, 90초×방치/첫 Rank 두 정책, 새 게임 전체 브라우저 `loop` 실행. 첫 Rank 가능 및 원본 `RANKS.reset('rank')`은 5.10게임초로 이전 부분 VM 5.05초보다 정확히 0.05초 늦음. 방치90초 Mass179.99999999999406, 첫Rank 정책 Mass84.89999999999732. 방치 전체 체크포인트 원본 VM과 일치, 첫Rank 일부 Mass 최대 상대오차5%. [고정 요약](https://github.com/ball7847/incrementalheesoo/blob/mine/imr-fresh-browser-rank-90s/games/imr/first-rank-browser-90s-summary.json), 최초 전용 CI #49185017189 성공, 90개씩 source checkpoint 생성·동결. Rank는 실제 DOM 클릭이 아니라 **원본 함수 직접 호출**이므로 M2로 보수적 유지. 전체 HEAD CI 8/8과 main 병합 이후 본선 확정.
+- **확정 레지스트리**: `growth-models/verified-m3-segments.json`은 공식 E4/M3 인증 Shark 첫s2와 TPT 첫 두 P **2개만** 기록한다. 이번 Shark 다음 Prestige와 IMR 초기 Rank 원본 실행은 별도 M2 경로 실험으로 관리, 기존 부분14구간/72정책/34비교쌍과 중복 합산 금지. 자동 밸런스 적격0.
+- **다음 우선**: PR #87 남은 통합 CI `Four-game pinned runtime verification` 검사 후 8/8 성공 시 squash merge, GitHub 본선 README/인수인계 갱신. 후속은 IMR 실제 Rank DOM 버튼, Muscler 1/3/5 구매 정책 원본 전체 브라우저, Shark p1 재투자 시점 민감도, TPT 오프라인 보상과 저장 경계. 미검증 시스템 값을 임의 추론하지 않는다.
+
 ## 2026-12-14 IMR 원본 독립 브라우저와 새 진행
 
 - **[PR #87](https://github.com/ball7847/incrementalheesoo/pull/87) IMR 공식 46파일 SHA 원본 Chromium 20Hz 첫 Rank + 방치**: 신선한 Mass0/Rank0에서 실제 원본 `loop()->updateTemp/updateHTML/calc`를 20Hz 가상 게임 시간90초 구동, 두 정책에서 각 90개 1초 체크포인트. 첫 Rank 가능/원본 함수 `RANKS.reset('rank')` 실행은 **5.10게임초**로 기존 부분 VM **5.05초보다 원본 1틱(50ms) 늦음**. 방치 최종 Mass179.99999999999406, Rank 정책84.89999999999732. 기존 부분 VM 대비 방치 전체 Mass/수익률 체크포인트 정확 일치, Rank 정책 최대 Mass 상대오차5%, Rank 초단위 상태 일치. 최초 Chromium CI #49185017189 성공, [실제 요약](https://github.com/ball7847/incrementalheesoo/blob/mine/imr-fresh-browser-rank-90s/games/imr/first-rank-browser-90s-summary.json) 고정·최신 회귀/공통 CI 및 병합 대기. **Rank 버튼은 직접 UI 클릭이 아니라 공식 원본 함수 호출**이며 M2/자동밸런스 false.
