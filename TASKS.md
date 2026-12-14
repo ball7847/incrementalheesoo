@@ -1,5 +1,13 @@
 # 실행 목록
 
+## 2026-12-14 원본 성장 실험 추가 확정
+
+- [x] IMR #88 원본 DOM Rank/Muscler 6정책·600 스냅샷, CI 성공, main `d32cc18`.
+- [x] DD #89 원본 Gold/Miner/Dragon 5정책·3,000 스냅샷, CI 11개 성공, main `4ba2937`.
+- [x] 위 두 M2 결과의 목표별 분석·결측 보수 처리: [보고서](reports/native-policy-two-objective-frontiers-20261214.md), [JSON](growth-models/native-policy-frontiers.json), [테스트](tests/test_native_policy_frontiers.py). 인증 2구간·자동 밸런스 적격0 불변.
+- [ ] DD Alchemy 정상 진입, IMR Rank2/저장 복귀, Shark 세 번째 Prestige, TPT 오프라인 생산 검증.
+
+
 ## 2026-12-14 이번 턴 최종 인수인계 — PR #83·#84·#85·#86·#87 병합
 
 - **전체 CI 8/8 확인 후 main 병합**: [#83 TPT 고정 GitHub 원본 첫 두 P E4/M3](https://github.com/ball7847/incrementalheesoo/pull/83) `6cafbafaed0e26b2d433c295a73741f04069afca`; [#84 Shark 원본 두 번째 Prestige 실제 UI](https://github.com/ball7847/incrementalheesoo/pull/84) `2d6ef2da765a225be372b687b24a51b6089e7def`; [#85 E4/M3 정확히 두 인증 구간 데이터베이스](https://github.com/ball7847/incrementalheesoo/pull/85) `108d58616c02f0ebc2af32d5d176ff823407aea4`; [#86 TPT 원본 save/load/reload/두 번째 P](https://github.com/ball7847/incrementalheesoo/pull/86) `827b52cd3e5a098b9c587daa5a40d2fcd858ab1c`; [#87 IMR 전체 원본 Chromium Rank 비교](https://github.com/ball7847/incrementalheesoo/pull/87) `2c51755ac3414757ce9246ee0041c00b5edbf3d2`. 모두 병합 완료, 미병합 PR #84/#87이라는 아래 이전 진행 기록은 역사적 상태이며 현재 유효하지 않음.
