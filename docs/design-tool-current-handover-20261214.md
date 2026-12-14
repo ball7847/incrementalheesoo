@@ -1,5 +1,9 @@
 # 성장 구조 설계 도구 — 검증 경계 및 다음 개발 인수인계 (2026-12-14)
 
+## 두 번째 원본 연결 파일: Shark 두 번째 Prestige M2 자료
+
+[Shark 공식 원본 6,387.1 → 8,492.9/12,774.3게임초 관측 변환](shark-source-observation-adapter.md) · `python growth-models/shark_to_balance_observations.py --policy buy-p1`. 실제 프레스티지 **가능 시각과 UI 리셋 시각의 0.1초 차이**를 유지한다. 이 2회차 소스 자료는 M2이고 별도 첫 s2 E4/M3 범위 인증과 섞지 않는다. 대응하는 실제 Shark 경제 모델의 독립 검증은 아직 필요하다.
+
 ## 첫 원본 연결 파일: TPT 공식 UI 관측값 변환
 
 [고정 원본 TPT 1.3.1 P→p11→P 경로 어댑터](tpt-source-observation-adapter.md) · `python growth-models/tpt_to_balance_observations.py --policy buy-now`. 원본 UI 이벤트의 0/10.05/12.05게임초 및 no-p11 25초 검열을 `compare-observations` 입력 계약으로 그대로 변환한다. **사용자 경제 모델 자체는 아직 원본 TPT 경제 및 UI 50ms 캐시/딜레이를 재현하지 않으므로** 모델 오차 검증은 추후 별도 구현해야 한다. 자료 어댑터 성공으로 신규 E4/M3나 자동 밸런스 승인을 추가하지 않는다.
