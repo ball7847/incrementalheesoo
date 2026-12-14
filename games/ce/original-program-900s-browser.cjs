@@ -159,6 +159,26 @@ async function run(browser,policy){
    }
    assert.equal(p.checkpoints.length,909);
   }
+  // Freeze source 899.91s outcomes only after the independent 299.97s
+  // game-state checkpoint regression above succeeds.
+  const observed=JSON.parse(fs.readFileSync(path.join(__dirname,'original-program-900s-summary.json'),'utf8'));
+  assert.equal(observed.version_id,sha);
+  assert.equal(observed.horizon_ticks_per_policy,27270);
+  assert.equal(observed.horizon_game_seconds,899.91);
+  assert.equal(observed.checkpoint_count_per_policy,909);
+  assert.equal(observed.policies.length,2);
+  for(const a of policies){
+   const b=observed.policies.find(x=>x.policy===a.policy);
+   assert.ok(b,'missing source 899.91s CE policy');
+   for(const key of ['firstMoneyPositive','firstDigitTwo'])assert.equal(a[key],b[key],key+' drift');
+   assert.equal(a.events.length,b.eventCount);
+   assert.equal(a.checkpoints.length,909);
+   for(const key of ['number','money','base','digits','cpuHz','moneyPerSecond'])
+    assert.ok(tol(a.final[key],b.final[key])<=1e-8,'899.91s source outcome drift '+a.policy+' '+key);
+   for(const key of ['firstCpuUpgrade','firstBaseUpgrade','runtime'])
+    assert.equal(a.final[key],b.final[key]);
+   assert.deepEqual(a.final.active,b.final.active);
+  }
   fs.writeFileSync('ce-original-program-900s-result.json',JSON.stringify(report,null,2)+'\n');
   console.log('CE_ORIGINAL_PROGRAM_900S='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMoneyPositive:p.firstMoneyPositive,firstDigitTwo:p.firstDigitTwo,eventCount:p.events.length,final:p.final}))));
  }finally{await browser.close()}
