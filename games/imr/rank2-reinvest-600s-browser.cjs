@@ -122,7 +122,7 @@ async function run(browser,policy){
    assert.ok(rel(out.at100[k],reference.final[k])<=1e-8,'100s frozen policy drift '+policy+' '+k);
   for(const k of ['rank','muscler','rankCan','musclerUnlocked'])
    assert.equal(out.at100[k],reference.final[k],'100s frozen source state drift '+policy+' '+k);
-  assert.equal(out.counts.muscler,Number(reference.final.muscler));
+  assert.equal(out.counts.muscler,Number(reference.final.muscler)*(policy.endsWith('-buy')?2:1), 'cumulative original DOM purchase count differs from held Muscler');
   return out;
  }finally{await page.close()}
 }
