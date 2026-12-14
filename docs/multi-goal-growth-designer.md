@@ -4,6 +4,15 @@
 
 ## 실행
 
+최소 재현 가능한 신규 경제 예시(기본 생산 1coin/s, 첫 목표 6coin, 둘째 목표 12coin):
+
+```sh
+python -m balance design balance/examples/two-goal-economy.json --goal first_upgrade=3 --goal second_unlock=6 --parameter /currencies/coins/rate --low 1 --high 3 --samples 3 --verify-half-step
+```
+
+이 예시는 초당 생산량 **2**일 때 두 목표를 각각 3초·6초에 충족하는지 검증할 수 있다. 원본 게임에서 채굴한 수치가 아닌 설계 도구의 독립 동작 예제다.
+
+
 ```sh
 python -m balance design balance/sluice.json --goal first_collection=6 --goal collection_unlocked=30 --parameter /currencies/flow/rate --low 0.5 --high 3 --samples 11 --verify-half-step --output /tmp/design-candidates.json
 python -m unittest discover -s tests -p 'test_balance_designer.py' -v
