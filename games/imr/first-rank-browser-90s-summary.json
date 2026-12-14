@@ -1,0 +1,60 @@
+{
+  "game_id": "imr",
+  "version_id": "be018c7d0864c3a9710724ee287075b9a479a822",
+  "source_file_count": 46,
+  "scope": "official fresh Chromium, captured original 20Hz loop, idle and one native Rank reset action, 90 synthetic seconds",
+  "original_html_browser": true,
+  "model_level": "M2",
+  "normal_human_play_verified": false,
+  "automatic_balance_ready": false,
+  "policies": [
+    {
+      "policy": "idle",
+      "firstRankAffordable": 5.1,
+      "rankBoughtAt": null,
+      "checkpoint_count": 90,
+      "final": {
+        "seconds": 90,
+        "mass": "179.99999999999406",
+        "rate": "2",
+        "rank": "0",
+        "muscler": "0",
+        "rankAffordable": true,
+        "rankRequirement": "10"
+      }
+    },
+    {
+      "policy": "first-rank",
+      "firstRankAffordable": 5.1,
+      "rankBoughtAt": 5.1,
+      "checkpoint_count": 90,
+      "final": {
+        "seconds": 90,
+        "mass": "84.89999999999732",
+        "rate": "1",
+        "rank": "1",
+        "muscler": "0",
+        "rankAffordable": false,
+        "rankRequirement": "100"
+      }
+    }
+  ],
+  "comparison_to_existing_partial_vm": [
+    {
+      "policy": "idle",
+      "source_rank_at": null,
+      "partial_vm_first_rank": null,
+      "max_mass_relative_error": 0,
+      "max_rate_relative_error": 0,
+      "rank_checkpoint_mismatches": 0
+    },
+    {
+      "policy": "first-rank",
+      "source_rank_at": 5.1,
+      "partial_vm_first_rank": 5.05,
+      "max_mass_relative_error": 0.050000000000000044,
+      "max_rate_relative_error": 0,
+      "rank_checkpoint_mismatches": 0
+    }
+  ]
+}
