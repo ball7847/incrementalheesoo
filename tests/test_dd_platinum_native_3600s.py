@@ -19,8 +19,8 @@ class DDPlatinum3600sTest(unittest.TestCase):
         self.assertEqual(x["source_matching_deployed_sha256"],20)
         self.assertEqual(x["source_deployed_sha_conflicts"],2)
         self.assertEqual(x["horizon_seconds"],3600)
-        self.assertEqual(x["source_native_checkpoint_count"],7200)
-        self.assertEqual(x["stored_120s_checkpoint_count"],60)
+        self.assertEqual(x["source_native_checkpoint_count"],10800)
+        self.assertEqual(x["stored_120s_checkpoint_count"],90)
         self.assertEqual(x["model_level"],"M2")
         self.assertFalse(x["normal_human_play_verified"])
         self.assertFalse(x["automatic_balance_ready"])
@@ -38,13 +38,18 @@ class DDPlatinum3600sTest(unittest.TestCase):
 
     def test_first_platinum_upgrade_precedes_first_manual_conversion(self):
         rows={p["policy"]:p for p in self.data["policies"]}
-        self.assertEqual(set(rows),{"no-platinum-convert","convert-platinum-every30"})
-        a,b=rows["no-platinum-convert"],rows["convert-platinum-every30"]
+        self.assertEqual(set(rows),{"no-platinum-convert","passive-platinum-upgrade","convert-platinum-every30"})
+        a,p,b=rows["no-platinum-convert"],rows["passive-platinum-upgrade"],rows["convert-platinum-every30"]
         self.assertIsNone(a["firstPlatinumConversionAt"])
         self.assertIsNone(a["firstPlatinumUpgrade1At"])
         self.assertEqual(a["calls"]["platinumConversions"],0)
         self.assertEqual(a["calls"]["platinumUpgrade1"],0)
         self.assertEqual(a["final"]["platinum"],"3524")
+        self.assertIsNone(p["firstPlatinumConversionAt"])
+        self.assertEqual(p["calls"]["platinumConversions"],0)
+        self.assertIsNotNone(p["firstPlatinumUpgrade1At"])
+        self.assertGreater(p["calls"]["platinumUpgrade1"],0)
+        self.assertGreater(float(p["final"]["goldPerSecond"]),float(a["final"]["goldPerSecond"]))
         self.assertEqual(b["firstPlatinumUpgrade1At"],2769)
         self.assertEqual(b["firstPlatinumConversionAt"],2820)
         self.assertLess(b["firstPlatinumUpgrade1At"],b["firstPlatinumConversionAt"])
