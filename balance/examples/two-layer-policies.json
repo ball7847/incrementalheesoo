@@ -1,0 +1,42 @@
+{
+  "policies": [
+    {
+      "name": "upper-tier-priority",
+      "mode": "priority",
+      "priority": [
+        "transcend",
+        "resonator",
+        "refinery",
+        "smelt",
+        "drill"
+      ]
+    },
+    {
+      "name": "reinvest-first",
+      "mode": "priority",
+      "priority": [
+        "resonator",
+        "refinery",
+        "transcend",
+        "smelt",
+        "drill"
+      ]
+    },
+    {
+      "name": "no-actions",
+      "mode": "idle",
+      "priority": []
+    }
+  ],
+  "goals": {
+    "prestige:smelt#1": "12",
+    "purchase:refinery#1": "20",
+    "prestige:transcend#1": "36",
+    "prestige:transcend#2": "65"
+  },
+  "recovery": {
+    "prestige": "smelt",
+    "currency": "ore",
+    "occurrence": 1
+  }
+}
