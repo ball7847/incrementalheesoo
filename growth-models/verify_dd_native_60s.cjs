@@ -45,7 +45,7 @@ for(let i=0;i<10;i++){
     reinvest_above_bulk:Number(reinvest.gold)>Number(bulk.gold)});
 }
 const flipped=comparisons.filter(x=>x.reinvest_above_miner_one).map(x=>x.seconds);
-assert.deepEqual(flipped,[240,360,420,480,540,600],
+assert.deepEqual(flipped,[120,240,360,420,480,540,600],
  'observed short-term liquidity crossover changed');
 assert.ok(comparisons[4].reinvest_above_miner_one===false,
  '300s investment spending temporarily reduced balance, not captured');
