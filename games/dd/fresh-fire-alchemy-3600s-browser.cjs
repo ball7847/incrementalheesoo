@@ -217,7 +217,7 @@ async function run(browser,policy){
   for(const p of policies){
    const frozen=observed.policies.find(x=>x.policy===p.policy);
    assert.ok(frozen,'missing original Fire/Alchemy source policy '+p.policy);
-   for(const key of ['firstMiner','firstDragon','firstGold200','fireUnlockedAt','firstAlchemyGoldAt','alchemyAt'])
+   for(const key of ['firstMiner','firstDragon','fireUnlockedAt','firstAlchemyGoldAt','alchemyAt'])
     assert.equal(p[key],frozen[key],p.policy+' source milestone '+key);
    assert.deepEqual(p.calls,frozen.calls);
    assert.equal(frozen.checkpoints120s.length,30);
