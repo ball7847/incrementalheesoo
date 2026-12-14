@@ -181,6 +181,35 @@ async function execute(browser,policy){
      assert.equal(at[key],original.final[key],key+' no-p1 native source prefix drift');
    }
   }
+  // A 3600s right-censored Shard-saving policy is now observed through
+  // its actual second Prestige. Never turn a prior null into infinity.
+  const observed=JSON.parse(fs.readFileSync(path.join(__dirname,'second-prestige-7200s-summary.json'),'utf8'));
+  assert.equal(observed.version_id,sha);
+  assert.equal(observed.source_files_sha256_checked,56);
+  assert.equal(observed.after_first_prestige_observation_limit_seconds,7200);
+  assert.equal(observed.policies.length,2);
+  for(const p of policies){
+   const row=observed.policies.find(x=>x.policy===p.policy);
+   assert.ok(row,'missing Shark original source policy '+p.policy);
+   for(const k of ['firstReady','firstReset','p1BoughtAt','secondReadySinceFirstReset','secondReset'])
+    assert.equal(p[k],row[k],'second Prestige source milestone drift '+p.policy+' '+k);
+   assert.deepEqual(p.actions,row.actions);
+   assert.equal(p.checkpoints.length,row.checkpointCount);
+   for(const k of ['fish','totalFish','fishRate','shards','lifetimeShards'])
+    assert.ok(rel(p.final[k],row.final[k])<=1e-8,'second Prestige terminal source drift '+p.policy+' '+k);
+   for(const k of ['sharkLevel','s1','s2','s3','p1','times','feature','canPrestige'])
+    assert.equal(p.final[k],row.final[k],'source second Prestige UI state drift '+p.policy+' '+k);
+   if(row.reset){
+    assert.ok(p.secondUI,'source second Prestige original reset disappeared');
+    for(const key of ['shards','lifetimeShards','p1','times'])assert.equal(p.secondUI.after[key],row.reset.after[key]);
+   }
+   if(row.at3600){
+    const at=p.checkpoints.find(x=>x.sinceFirstReset===3600);
+    assert.ok(at,'original 3600s source snapshot gone');
+    for(const k of ['fish','totalFish','fishRate'])assert.ok(rel(at[k],row.at3600[k])<=1e-8,'3600s Shark source drift '+k);
+    for(const k of ['sharkLevel','s1','s2','s3','p1','times'])assert.equal(at[k],row.at3600[k]);
+   }
+  }
   fs.writeFileSync('shark-save-shard-7200s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('SHARK_SAVE_SHARD_7200S='+JSON.stringify(policies.map(x=>({policy:x.policy,firstReady:x.firstReady,firstReset:x.firstReset,p1BoughtAt:x.p1BoughtAt,secondReadySinceFirstReset:x.secondReadySinceFirstReset,secondReset:x.secondReset,actions:x.actions,final:x.final,reset:x.secondUI,checkpointCount:x.checkpoints.length,at3600:x.checkpoints.find(y=>y.sinceFirstReset===3600)??null}))));
  }finally{await browser.close()}
