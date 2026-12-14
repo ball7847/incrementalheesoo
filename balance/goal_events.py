@@ -5,7 +5,7 @@ evidence, wall clock timings, or promises of global optimum.
 """
 import re
 
-_EVENT_GOAL = re.compile(r"^(purchase|prestige):([^#]+)#([1-9][0-9]*)$")
+_EVENT_GOAL = re.compile(r"^(purchase|prestige|cycle):([^#]+)#([1-9][0-9]*)$")
 
 
 def validate_goal(config, label):
@@ -26,19 +26,22 @@ def validate_goal(config, label):
 
 
 def goal_times(result, validated):
-    """Lookup first milestone or Nth purchase/prestige for each requested label."""
+    """Lookup milestone, Nth event or consecutive Prestige interval in game seconds."""
     indexed = {}
     for event in result["events"]:
         if event.get("type") not in ("purchase", "prestige"):
             continue
         key = (event["type"], event["id"])
         indexed.setdefault(key, []).append(event["time"])
-    return {
-        label: (
-            result["milestones"].get(identifier)
-            if kind == "milestone"
-            else (indexed.get((kind, identifier), [])[ordinal - 1]
-                  if len(indexed.get((kind, identifier), [])) >= ordinal else None)
-        )
-        for label, (kind, identifier, ordinal) in validated.items()
-    }
+    output = {}
+    for label, (kind, identifier, ordinal) in validated.items():
+        if kind == "milestone":
+            output[label] = result["milestones"].get(identifier)
+        elif kind == "cycle":
+            # cycle:ascend#1 means 1st-to-2nd reset, not start-to-1st.
+            times = indexed.get(("prestige", identifier), [])
+            output[label] = times[ordinal] - times[ordinal - 1] if len(times) > ordinal else None
+        else:
+            times = indexed.get((kind, identifier), [])
+            output[label] = times[ordinal - 1] if len(times) >= ordinal else None
+    return output
