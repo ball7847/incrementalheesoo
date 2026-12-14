@@ -160,6 +160,7 @@ async function execute(browser,policy){
    assert.equal(result.version_id,frozen.version_id);
    for(let i=0;i<2;i++){
     const a=result.policies[i],b=frozen.policies[i];
+    const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
     for(const k of ['policy','firstReady','firstReset','p1BoughtAt','secondReadySinceFirstReset','secondReset','secondPrestigeMissingReason'])assert.equal(a[k],b[k],k);
     assert.deepEqual(a.actions,b.actions);
     assert.equal(a.checkpoints.length,b.checkpoint_count,'original 120s checkpoint count changed');
@@ -172,7 +173,7 @@ async function execute(browser,policy){
      for(const k of ['p1','shards','lifetimeShards','sharkLevel','s1','s2','s3','times'])assert.equal(a.secondUI.before[k],b.beforeSecondReset[k],'before second reset '+k);
      for(const k of ['fish','totalFish'])assert.ok(rel(a.secondUI.before[k],b.beforeSecondReset[k])<=1e-8,'before second reset '+k);
     }else assert.equal(a.secondUI,null,'unobserved second Prestige unexpectedly appeared');
-    const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
+
     for(const k of ['fish','totalFish','fishRate','shards','lifetimeShards'])assert.ok(rel(a.final[k],b.final[k])<=1e-8,a.policy+' '+k+' drift');
     for(const k of ['sharkLevel','s1','s2','s3','p1','times'])assert.equal(a.final[k],b.final[k],a.policy+' '+k);
    }
