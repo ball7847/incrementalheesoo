@@ -1,5 +1,12 @@
 # 마이닝 진행표
 
+## 2026-12-14 IMR 원본 독립 브라우저와 새 진행
+
+- **[PR #87](https://github.com/ball7847/incrementalheesoo/pull/87) IMR 공식 46파일 SHA 원본 Chromium 20Hz 첫 Rank + 방치**: 신선한 Mass0/Rank0에서 실제 원본 `loop()->updateTemp/updateHTML/calc`를 20Hz 가상 게임 시간90초 구동, 두 정책에서 각 90개 1초 체크포인트. 첫 Rank 가능/원본 함수 `RANKS.reset('rank')` 실행은 **5.10게임초**로 기존 부분 VM **5.05초보다 원본 1틱(50ms) 늦음**. 방치 최종 Mass179.99999999999406, Rank 정책84.89999999999732. 기존 부분 VM 대비 방치 전체 Mass/수익률 체크포인트 정확 일치, Rank 정책 최대 Mass 상대오차5%, Rank 초단위 상태 일치. 최초 Chromium CI #49185017189 성공, [실제 요약](https://github.com/ball7847/incrementalheesoo/blob/mine/imr-fresh-browser-rank-90s/games/imr/first-rank-browser-90s-summary.json) 고정·최신 회귀/공통 CI 및 병합 대기. **Rank 버튼은 직접 UI 클릭이 아니라 공식 원본 함수 호출**이며 M2/자동밸런스 false.
+- **PR #84** 첫 Shard 저축/첫 p1 투자의 두 번째 Prestige 전체 original Chromium 최초 결과는 정확(2105.7/2105.8초 vs 3600초 내 미도달). 최신 엄격 회귀에서 대조 헬퍼 `rel`의 선언 순서 오류가 있었고, 이를 [헤드 커밋 `4fc754f`](https://github.com/ball7847/incrementalheesoo/pull/84/commits/4fc754f6b9e6bf7587dee82333cdd86b01b0f2ae)로 수정해 원본 재실행 중. 최초 원본 관측값은 수정하지 않았다. 전체 HEAD CI 8/8 전까지 main 병합 불가.
+- **main 확정**: [TPT 저장/새로고침 #86](https://github.com/ball7847/incrementalheesoo/pull/86), [인증 E4/M3 구간 관리 #85](https://github.com/ball7847/incrementalheesoo/pull/85), [TPT 두 번째 P 원본 E4/M3 #83](https://github.com/ball7847/incrementalheesoo/pull/83) 병합 완료. 현재 두 구간만 공식 인증, 자동 밸런스 적격0.
+- **다음**: #84 최신 전용+공통 CI 확인→실패 수정·재실행→병합. #87 IMR 원본 전용/공통 CI 확인→고정 비교수치 재검증→병합. 이후 IMR 실제 Rank DOM 버튼과 Muscler 투자까지 범위를 확장하고 추가 E4/M3 자격을 별도 심사. 기존 부분 14구간/72정책/34쌍에 IMR 실험 중복 합산 금지.
+
 ## 2026-12-14 최신 확정 상태 — 본선 인증과 진행 중 2회차 Prestige
 
 - **[TPT #83](https://github.com/ball7847/incrementalheesoo/pull/83) 확정 병합** `6cafbafaed0e26b2d433c295a73741f04069afca`: 고정 원본 Chromium 실제 Vue P 노드/첫 Prestige/Begin p11/두 번째 Prestige UI, 원본 함수 참조와 **47개 체크포인트**, 10.05/12.05초 및 25초 미관측 기준선. TPT 배포 index.html과 고정 GitHub 원본 14개 파일 중 1개 SHA 불일치 공개.
