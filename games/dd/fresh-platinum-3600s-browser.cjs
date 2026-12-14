@@ -249,6 +249,31 @@ async function run(browser,policy){
   assert.equal(noConvert.final.unlocks,origin.final.unlocks);
   assert.equal(noConvert.calls.platinumConversions,0);
   assert.equal(noConvert.calls.platinumUpgrade1,0);
+  // Pin independent original source observations after real Alchemy:
+  // Platinum's passive gain from unlocks>=3 is separate from conversions.
+  const extended=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-platinum-3600s-summary.json'),'utf8'));
+  assert.equal(extended.source_commit,sha);
+  assert.equal(extended.horizon_seconds,3600);
+  assert.equal(extended.source_native_checkpoint_count,7200);
+  assert.equal(extended.stored_120s_checkpoint_count,60);
+  assert.equal(extended.policies.length,2);
+  for(const p of policies){
+   const frozen=extended.policies.find(x=>x.policy===p.policy);
+   assert.ok(frozen,'missing source Platinum cohort '+p.policy);
+   for(const k of ['firstDragon','fireUnlockedAt','alchemyAt','firstPlatinumConversionAt','firstPlatinumUpgrade1At'])
+    assert.equal(p[k],frozen[k],'native Platinum event drift '+p.policy+' '+k);
+   assert.deepEqual(p.calls,frozen.calls);
+   assert.equal(frozen.checkpoints120s.length,30);
+   for(let i=0;i<30;i++){
+    const at=p.checkpoints[(i+1)*120-1],ref=frozen.checkpoints120s[i];
+    assert.equal(at.seconds,ref.seconds);
+    for(const k of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire','platinum','platinumToGet'])
+     assert.ok(close(at[k],ref[k]),'original Platinum trace drift '+p.policy+' '+at.seconds+' '+k);
+    for(const k of ['unlocks','dragonStage','platinumUpgrade1Bought','platinumConvertCooldown'])
+     assert.equal(at[k],ref[k]);
+    assert.deepEqual(at.fireUpgradesBought,ref.fireUpgradesBought);
+   }
+  }
   fs.writeFileSync('dd-first-platinum-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_PLATINUM='+JSON.stringify(policies.map(p=>({policy:p.policy,firstDragon:p.firstDragon,fireUnlockedAt:p.fireUnlockedAt,alchemyAt:p.alchemyAt,firstPlatinumConversionAt:p.firstPlatinumConversionAt,firstPlatinumUpgrade1At:p.firstPlatinumUpgrade1At,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
