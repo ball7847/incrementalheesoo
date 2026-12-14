@@ -1,0 +1,130 @@
+{
+  "name": "두 계층 환생 성장 검증용 독립 경제",
+  "precision": 48,
+  "currencies": {
+    "ore": {
+      "rate": "1"
+    },
+    "crystals": {},
+    "cores": {},
+    "insight": {}
+  },
+  "actions": {
+    "drill": {
+      "cost": {
+        "ore": "2"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "production": {
+        "ore": "2"
+      }
+    },
+    "refinery": {
+      "cost": {
+        "ore": "1"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "requires": [
+        "core_unlocked"
+      ],
+      "production": {
+        "crystals": "1"
+      }
+    },
+    "resonator": {
+      "cost": {
+        "crystals": "2"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "requires": [
+        "core_unlocked"
+      ],
+      "production": {
+        "crystals": "1"
+      }
+    }
+  },
+  "milestones": {
+    "first_ore": {
+      "currency": "ore",
+      "threshold": "2"
+    },
+    "core_unlocked": {
+      "currency": "cores",
+      "threshold": "1",
+      "requires": [
+        "first_ore"
+      ]
+    },
+    "crystal_access": {
+      "currency": "crystals",
+      "threshold": "1",
+      "requires": [
+        "core_unlocked"
+      ]
+    },
+    "insight_unlocked": {
+      "currency": "insight",
+      "threshold": "1",
+      "requires": [
+        "crystal_access"
+      ]
+    }
+  },
+  "prestiges": {
+    "smelt": {
+      "currency": "ore",
+      "threshold": "6",
+      "reward": "cores",
+      "exponent": "1",
+      "reset_currencies": [
+        "ore"
+      ],
+      "reset_actions": [
+        "drill"
+      ]
+    },
+    "transcend": {
+      "currency": "crystals",
+      "threshold": "5",
+      "reward": "insight",
+      "exponent": "1",
+      "reset_currencies": [
+        "crystals"
+      ],
+      "reset_actions": [
+        "refinery",
+        "resonator"
+      ],
+      "requires": [
+        "crystal_access"
+      ]
+    }
+  },
+  "boost_by_balance": {
+    "cores": {
+      "ore": "0.25"
+    },
+    "insight": {
+      "crystals": "0.25"
+    }
+  },
+  "simulation": {
+    "duration": "90",
+    "step": "1",
+    "policy": {
+      "mode": "priority",
+      "priority": [
+        "transcend",
+        "resonator",
+        "refinery",
+        "smelt",
+        "drill"
+      ],
+      "max_per_step": 12
+    }
+  }
+}
