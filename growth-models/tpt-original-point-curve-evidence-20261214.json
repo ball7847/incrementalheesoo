@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "game_id": "tpt",
+  "version_id": "1.3.1",
+  "source_commit": "cec9198c8ce9a5c6d107179871cbe84fab92ae0d",
+  "original_browser_ci_run_id": 49229889906,
+  "source_trace_artifact_id": 16723949395,
+  "source_trace_sha256": "3940826da70f8a1994152ae4d122c800c8a1c257616c2be274a543810cb7ac89",
+  "comparison_output_sha256": "a15523aee7453a7adbcb09155b6ab75b9fdd7d966eeae87626225f928bd728b4",
+  "time_basis": "source-pinned synthetic 50ms original Vue game loop, not wall-clock",
+  "model": "balance/examples/tpt-p11-source-cache-{policy}.json",
+  "points_tolerance_absolute": "1e-10",
+  "rate_tolerance_absolute": "1e-10",
+  "total_checkpoints": 87,
+  "policies": [
+    {
+      "id": "buy-now",
+      "original_second_ui_prestige_seconds": "10.05",
+      "checkpoints": 22,
+      "max_absolute_points_error": "2e-14",
+      "max_absolute_rate_error": "0",
+      "source_points_at_10": "10.000000000000007"
+    },
+    {
+      "id": "buy-at2",
+      "original_second_ui_prestige_seconds": "12.05",
+      "checkpoints": 29,
+      "max_absolute_points_error": "2e-14",
+      "max_absolute_rate_error": "0",
+      "source_points_at_12": "10.000000000000007"
+    },
+    {
+      "id": "no-p11",
+      "original_second_ui_prestige_seconds": null,
+      "observed_until_seconds": "25",
+      "checkpoints": 36,
+      "max_absolute_points_error": "0",
+      "max_absolute_rate_error": "0"
+    }
+  ],
+  "source_reexecuted": true,
+  "full_game_verified": false,
+  "new_independent_m3_certification": false,
+  "automatic_balance_ready": false
+}
