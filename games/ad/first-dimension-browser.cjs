@@ -22,8 +22,22 @@ async function run(browser,policy){
  page.on('pageerror',e=>errors.push(String(e)));
  try{
   await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
-  await page.waitForFunction(()=>typeof window.player!=='undefined'&&window.player.dimensions?.antimatter?.length===8&&
-   !!document.querySelector('button.o-primary-btn--buy-single-ad'),{timeout:30000});
+  try{
+   await page.waitForFunction(()=>typeof window.player!=='undefined'&&window.player.dimensions?.antimatter?.length===8&&
+    !!document.querySelector('button.o-primary-btn--buy-single-ad'),{timeout:22000});
+  }catch(err){
+   const diagnostic=await page.evaluate(()=>({
+    title:document.title,readyState:document.readyState,
+    playerReady:typeof player!=='undefined',
+    gameUIReady:typeof GameUI!=='undefined',
+    uiHTML:document.querySelector('#ui')?.innerHTML.slice(0,1800),
+    bodyText:document.body.innerText.slice(0,1200),
+    buttonCount:document.querySelectorAll('button').length,
+    sampleButtons:[...document.querySelectorAll('button')].slice(0,25).map(b=>({className:b.className,text:(b.textContent||'').slice(0,90)}))
+   }));
+   console.log('AD_FRESH_BROWSER_DIAGNOSTIC='+JSON.stringify({diagnostic,errors}));
+   throw err;
+  }
   const initial=await page.evaluate(()=>({
    antimatter:player.antimatter.toString(),
    bought:player.dimensions.antimatter[0].bought,
