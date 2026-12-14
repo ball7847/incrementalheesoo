@@ -137,6 +137,21 @@ async function run(browser,policy,elapsed){
    scope:'original source Vue native P/p11, actual localStorage save+page reload; multiple browser-only Date.now absences 1800..3600001 seconds',
    time_basis:'clock-only virtual absence followed by original 50ms gameLoop, not human elapsed time',
    model_level:'M2',automatic_balance_ready:false,normal_human_play_verified:false,policies};
+  // Pin all six independent source-native localStorage save/reload controls.
+  const frozen=JSON.parse(fs.readFileSync(path.join(__dirname,'tpt-offline-limit-boundaries-summary.json'),'utf8'));
+  assert.equal(frozen.original_commit,sha);
+  assert.equal(frozen.original_offline_limit_hours,1);
+  assert.equal(frozen.observed_source_cap_seconds,3600000);
+  assert.equal(frozen.policy_count,6);
+  assert.equal(frozen.policies.length,6);
+  for(const p of policies){
+   const previous=frozen.policies.find(x=>x.policy===p.policy);
+   assert.ok(previous,'missing original TPT boundary policy '+p.policy);
+   assert.equal(p.synthetic_offline_wall_seconds,previous.synthetic_offline_wall_seconds);
+   assert.deepEqual(p.initial_saved,previous.initial_saved);
+   assert.deepEqual(p.restored,previous.restored);
+   assert.deepEqual(p.afterOneLoop,previous.afterOneLoop);
+  }
   fs.writeFileSync('tpt-native-offline-boundaries-result.json',JSON.stringify(output,null,2)+'\n');
   console.log('TPT_NATIVE_OFFLINE_BOUNDARIES='+JSON.stringify(policies));
  }finally{await browser.close()}
