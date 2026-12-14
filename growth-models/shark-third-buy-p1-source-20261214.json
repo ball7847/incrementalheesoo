@@ -1,0 +1,40 @@
+{
+  "game_id": "shark",
+  "version_id": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "scope": "one of two source policies: buy-p1 original Chromium 10Hz scripted actions 30fps source loop",
+  "source_original_run_id": 49233745050,
+  "source_original_artifact_id": 16726556635,
+  "source_original_file_sha256": "c44c6e4f6b93b410b1c73b99d8c1a60d0418103edd3cb31fb84aa52f88badb1f",
+  "source_files_sha256_checked": 56,
+  "policy": "buy-p1",
+  "first_prestige_UI_seconds": "6387.1",
+  "second_prestige_UI_seconds": "8492.9",
+  "third_prestige_ready_since_second_seconds": "2105.7",
+  "third_prestige_UI_seconds": "10598.7",
+  "third_cycle_elapsed_seconds": "2105.8",
+  "third_regular_purchase_counts": {
+    "shark-button": 19,
+    "su-s1-cost": 797,
+    "su-s2-cost": 15,
+    "su-s3-cost": 4
+  },
+  "third_after_UI": {
+    "fish": "1",
+    "totalFish": "0",
+    "fishRate": "6.924892499732278e33",
+    "sharkLevel": "0",
+    "s1": "0",
+    "s2": "0",
+    "s3": "0",
+    "p1": "1",
+    "shards": "2",
+    "lifetimeShards": "3",
+    "times": 3
+  },
+  "observed": true,
+  "original_source_reexecuted": true,
+  "synthetic_game_seconds_not_human_time": true,
+  "new_M3_certification": false,
+  "full_game_verified": false,
+  "automatic_balance_ready": false
+}
