@@ -1,0 +1,46 @@
+name: Antimatter Dimensions first native Chromium Dimension
+on:
+  pull_request:
+    paths:
+      - 'games/ad/first-dimension-browser.cjs'
+      - 'games/ad/first-dimension-browser-summary.json'
+      - '.github/workflows/ad-first-dimension-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-ad-spa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Clone pinned official Antimatter Dimensions SPA
+        run: |
+          git init "$RUNNER_TEMP/ad"
+          git -C "$RUNNER_TEMP/ad" remote add origin https://github.com/IvarK/AntimatterDimensions.git
+          git -C "$RUNNER_TEMP/ad" fetch --depth=1 origin 6872931adbbfd33118a96a12d4d6d25ecd730013
+          git -C "$RUNNER_TEMP/ad" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ad" rev-parse HEAD)" = 6872931adbbfd33118a96a12d4d6d25ecd730013
+      - name: Install Chromium for native Vue app
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Compare actual original Dimension purchase and fresh idle player
+        run: |
+          python -m http.server 8769 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ad" > "$RUNNER_TEMP/ad-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8769/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/ad/first-dimension-browser.cjs "$RUNNER_TEMP/ad" http://127.0.0.1:8769/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ad-first-dimension-native-browser
+          path: ad-first-dimension-browser-result.json
+          if-no-files-found: warn
