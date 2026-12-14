@@ -154,13 +154,24 @@ async function execute(browser,policy){
    source_start:'official fresh Fish 1 with no player injection',
    model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,policies};
   const summaryFile=path.join(__dirname,'second-prestige-browser-summary.json');
-  if(fs.existsSync(summaryFile)){
+  assert.ok(fs.existsSync(summaryFile),'mandatory source-frozen second Prestige reference missing');
+  {
    const frozen=JSON.parse(fs.readFileSync(summaryFile,'utf8'));
    assert.equal(result.version_id,frozen.version_id);
    for(let i=0;i<2;i++){
     const a=result.policies[i],b=frozen.policies[i];
     for(const k of ['policy','firstReady','firstReset','p1BoughtAt','secondReadySinceFirstReset','secondReset','secondPrestigeMissingReason'])assert.equal(a[k],b[k],k);
     assert.deepEqual(a.actions,b.actions);
+    assert.equal(a.checkpoints.length,b.checkpoint_count,'original 120s checkpoint count changed');
+    const at120=a.checkpoints.find(x=>x.sinceFirstReset===120);
+    assert.ok(at120,'first 120s original checkpoint missing');
+    for(const k of ['sharkLevel','s1'])assert.equal(at120[k],b.at_120[k]);
+    for(const k of ['totalFish','fishRate'])assert.ok(rel(at120[k],b.at_120[k])<=1e-8,a.policy+' 120s '+k+' drift');
+    if(b.beforeSecondReset){
+     assert.ok(a.secondUI,'second Prestige source reset vanished');
+     for(const k of ['p1','shards','lifetimeShards','sharkLevel','s1','s2','s3','times'])assert.equal(a.secondUI.before[k],b.beforeSecondReset[k],'before second reset '+k);
+     for(const k of ['fish','totalFish'])assert.ok(rel(a.secondUI.before[k],b.beforeSecondReset[k])<=1e-8,'before second reset '+k);
+    }else assert.equal(a.secondUI,null,'unobserved second Prestige unexpectedly appeared');
     const rel=(x,y)=>Math.abs(Number(x)-Number(y))/Math.max(1,Math.abs(Number(y)));
     for(const k of ['fish','totalFish','fishRate','shards','lifetimeShards'])assert.ok(rel(a.final[k],b.final[k])<=1e-8,a.policy+' '+k+' drift');
     for(const k of ['sharkLevel','s1','s2','s3','p1','times'])assert.equal(a.final[k],b.final[k],a.policy+' '+k);
