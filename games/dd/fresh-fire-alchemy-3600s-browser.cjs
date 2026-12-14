@@ -204,6 +204,31 @@ async function run(browser,policy){
   assert.equal(saving.final.unlocks,benchmark.final.unlocks);
   assert.equal(saving.fireUnlockedAt,null);
   assert.equal(saving.alchemyAt,null);
+  // Require every frozen original 120-second source milestone to replay.
+  const observed=JSON.parse(fs.readFileSync(path.join(__dirname,'fresh-fire-alchemy-3600s-summary.json'),'utf8'));
+  assert.equal(observed.source_commit,sha);
+  assert.equal(observed.horizon_seconds,3600);
+  assert.equal(observed.full_checkpoint_count,7200);
+  assert.equal(observed.stored_120s_checkpoint_count,60);
+  assert.equal(observed.policies.length,2);
+  const close=(a,b)=>Math.abs(Number(a)-Number(b))/Math.max(1,Math.abs(Number(b)))<=1e-8;
+  for(const p of policies){
+   const frozen=observed.policies.find(x=>x.policy===p.policy);
+   assert.ok(frozen,'missing original Fire/Alchemy source policy '+p.policy);
+   for(const key of ['firstMiner','firstDragon','firstGold200','fireUnlockedAt','firstAlchemyGoldAt','alchemyAt'])
+    assert.equal(p[key],frozen[key],p.policy+' source milestone '+key);
+   assert.deepEqual(p.calls,frozen.calls);
+   assert.equal(frozen.checkpoints120s.length,30);
+   for(let i=0;i<30;i++){
+    const actual=p.checkpoints[(i+1)*120-1],wanted=frozen.checkpoints120s[i];
+    assert.equal(actual.seconds,wanted.seconds);
+    for(const key of ['gold','goldPerSecond','goldPerClick','miners','minerCost','fire'])
+     assert.ok(close(actual[key],wanted[key]),p.policy+' source drift '+actual.seconds+' '+key);
+    for(const key of ['unlocks','dragonStage'])
+     assert.equal(actual[key],wanted[key]);
+    assert.deepEqual(actual.fireUpgradesBought,wanted.fireUpgradesBought);
+   }
+  }
   fs.writeFileSync('dd-fresh-fire-alchemy-3600s-result.json',JSON.stringify(result,null,2)+'\n');
   console.log('DD_FRESH_3600_FIRE_ALCHEMY='+JSON.stringify(policies.map(p=>({policy:p.policy,firstMiner:p.firstMiner,firstDragon:p.firstDragon,fireUnlockedAt:p.fireUnlockedAt,firstAlchemyGoldAt:p.firstAlchemyGoldAt,alchemyAt:p.alchemyAt,calls:p.calls,final:p.final}))));
   console.log('DD_NATIVE_GROWTH_120S='+JSON.stringify(policies.map(p=>({policy:p.policy,snapshots:p.checkpoints.filter(x=>x.seconds%120===0)}))));
