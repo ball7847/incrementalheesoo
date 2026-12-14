@@ -5,6 +5,7 @@ on:
       - 'games/imr/rank2-reinvest-600s-browser.cjs'
       - 'games/imr/rank-muscler-dom-100s-summary.json'
       - 'games/imr/second-rank-180s-summary.json'
+      - 'games/imr/rank2-reinvest-600s-summary.json'
       - '.github/workflows/imr-rank2-reinvest-600s.yml'
   workflow_dispatch:
 permissions:
