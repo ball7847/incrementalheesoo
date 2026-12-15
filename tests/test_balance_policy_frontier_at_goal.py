@@ -53,6 +53,7 @@ class PolicyGoalEventFrontierTests(unittest.TestCase):
         config=deepcopy(self.config)
         config["simulation"]["duration"]="3"
         definitions=deepcopy(self.variants)
+        definitions["policies"][2]["activate_at"]="2"  # distinct late purchase still arrives by 3s
         definitions["goals"]["reach_five"]="3"
         result=policy_frontier(config,definitions,"reach_five","shards")
         self.assertEqual(result["right_censored_count"],1)
