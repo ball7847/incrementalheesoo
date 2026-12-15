@@ -50,7 +50,7 @@ def source_pinned_economy(config, manifest, *, source_root):
     text = content.decode("utf-8")
     declarations = {}
     for match in _DECLARATION.finditer(text):
-        declarations.setdefault(match.group(1), []).append(match.group(2))
+        declarations.setdefault(match.group(1), []).append((\n            match.group(2), text.count("\\n", 0, match.start()) + 1))
     mapping = manifest["constants"]
     if not isinstance(mapping, dict) or not 1 <= len(mapping) <= 16:
         raise ValueError("Map between one and sixteen source numeric constants")
@@ -65,7 +65,7 @@ def source_pinned_economy(config, manifest, *, source_root):
         found = declarations.get(symbol, [])
         if len(found) != 1:
             raise ValueError(f"Source constant is missing, computed or ambiguous: {symbol}")
-        source_value = amount(found[0])
+        literal, line = found[0]\n        source_value = amount(literal)
         # Require the source to match the existing model field, so an author
         # cannot silently substitute a guessed formula or stale baseline.
         try:
@@ -89,7 +89,7 @@ def source_pinned_economy(config, manifest, *, source_root):
         if original != source_value:
             raise ValueError(f"Model baseline disagrees with source literal: {pointer}")
         audited.append({"pointer": pointer, "source_symbol": symbol,
-                        "source_value": source_value})
+                        "source_value": source_value, "line": line,\n                        "source_literal": literal})
     build_model(config)
     return {
         "source_file": rel, "source_sha256": sha,
