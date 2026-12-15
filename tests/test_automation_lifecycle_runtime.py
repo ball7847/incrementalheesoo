@@ -40,7 +40,9 @@ class AutomationRuntimeTests(unittest.TestCase):
         self.assertEqual(result["state"]["action_levels"]["miner"], 2)
         self.assertEqual(result["executed_actions"]["auto"], 2)
         self.assertEqual(result["trigger_attempts"]["auto"], 4)
-        self.assertEqual(result["automation_manual_actions_replaced"], 2)
+        self.assertEqual(result["automatic_actions_executed_total"], 2)
+        self.assertIsNone(result["automation_manual_actions_replaced"])
+        self.assertFalse(result["manual_replacement_proven"])
 
     def test_unaffordable_or_disabled_auto_purchase(self):
         result = run_automation_lifecycle(
