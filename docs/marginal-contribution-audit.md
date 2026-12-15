@@ -1,6 +1,6 @@
 # 신규 콘텐츠 한 항목 제거 비교 — 한정 합성 기여도
 
-`python -m balance.marginal_contribution_audit balance/examples/structural-design-portfolio.json`
+`python -m balance.marginal_contribution_audit balance/examples/marginal-contribution-audit.json`
 
 `python -m balance.structural_web_app --port 8766`에서 '콘텐츠 한 항목 제거 비교' 선택.
 
