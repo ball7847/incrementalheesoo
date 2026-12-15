@@ -117,10 +117,21 @@ def policy_portfolio(config, policies, goals, recovery=None):
             ]
             for key, times in prestige_events.items()
         }
+        sampled_at = {sample["time"]: sample for sample in result["samples"]}
+        goal_event_balances = {
+            label: (sampled_at[at]["balances"].copy() if at is not None else None)
+            for label, at in observed.items()
+        }
+        goal_event_rates = {
+            label: (sampled_at[at]["rates"].copy() if at is not None else None)
+            for label, at in observed.items()
+        }
         terminal = result["samples"][-1]
         entry = {
             "name": name, "effective_policy": case["simulation"]["policy"],
             "goal_times": observed,
+            "goal_event_balances": goal_event_balances,
+            "goal_event_rates": goal_event_rates,
             "missing_goals": [key for key, value in observed.items() if value is None],
             "meets_all_deadlines": all(
                 observed[key] is not None and observed[key] <= amount(target)
