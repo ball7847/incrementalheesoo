@@ -1,0 +1,109 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        },
+        "actions": {
+          "miner": {
+            "cost": {
+              "ore": "2"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "1"
+            }
+          }
+        }
+      },
+      "structure": {},
+      "duration": "6",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "manual",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "crystal_miner"
+          }
+        ],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "manual",
+        "type": "manual_action_purchase",
+        "id": "crystal_miner",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "candidates": [
+      {
+        "id": "circulating",
+        "changes": [
+          {
+            "group": "currencies",
+            "id": "crystal",
+            "definition": {
+              "initial": "0",
+              "rate": "2"
+            }
+          },
+          {
+            "group": "actions",
+            "id": "crystal_miner",
+            "definition": {
+              "cost": {
+                "crystal": "2"
+              },
+              "max_level": 1,
+              "production": {
+                "ore": "1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "idle_currency",
+        "changes": [
+          {
+            "group": "currencies",
+            "id": "crystal",
+            "definition": {
+              "initial": "0",
+              "rate": "2"
+            }
+          },
+          {
+            "group": "actions",
+            "id": "crystal_miner",
+            "definition": {
+              "cost": {
+                "ore": "2"
+              },
+              "max_level": 1,
+              "production": {
+                "ore": "1"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "ablate": false,
+    "accelerated": true
+  }
+}
