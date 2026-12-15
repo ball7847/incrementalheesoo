@@ -1,0 +1,100 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        },
+        "actions": {
+          "miner": {
+            "cost": {
+              "ore": "2"
+            },
+            "max_level": 1
+          }
+        }
+      },
+      "structure": {},
+      "duration": "6",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "manual",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "new_miner"
+          }
+        ],
+        "reset_schedule": []
+      },
+      {
+        "id": "auto",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "manual",
+        "type": "manual_action_purchase",
+        "id": "new_miner",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
+      },
+      {
+        "policy": "auto",
+        "type": "automatic_action",
+        "id": "new_auto",
+        "occurrence": 1,
+        "target": "3",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "ablate": false,
+    "accelerated": true,
+    "candidates": [
+      {
+        "id": "new_economy",
+        "changes": [
+          {
+            "group": "actions",
+            "id": "new_miner",
+            "definition": {
+              "cost": {
+                "ore": "2"
+              },
+              "max_level": 2,
+              "production": {
+                "ore": "1"
+              }
+            }
+          },
+          {
+            "group": "automations",
+            "id": "new_auto",
+            "definition": {
+              "requires": [],
+              "cost": {
+                "ore": "1"
+              },
+              "operation": "purchase_action",
+              "target": "new_miner",
+              "interval": "1"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
