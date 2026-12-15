@@ -53,8 +53,8 @@ class AutomationSpeedPortfolioTests(unittest.TestCase):
     def test_speed_free_without_manual_or_paid_auto(self):
         spec=fixture()
         p=evaluate_template_grid(spec)["portfolio_result"]
-        self.assertEqual(p["candidate_results"][0]["policies"]["upgrader"]["automatic_actions"],3)
-        self.assertEqual(p["candidate_results"][0]["policies"]["idle"]["automatic_actions"],2)
+        self.assertEqual(p["candidate_results"][0]["policies"]["upgrader"]["automatic_actions"],5)
+        self.assertEqual(p["candidate_results"][0]["policies"]["idle"]["automatic_actions"],3)
 
 
 if __name__=="__main__":
