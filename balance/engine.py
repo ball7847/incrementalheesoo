@@ -25,9 +25,21 @@ def cost(action, level):
 
 def production(model, balances, levels):
     rates = {key: currency.rate for key, currency in model.currencies.items()}
+    # One traversal across targeted boosts: O(actions + configured boost links),
+    # rather than checking every possible upgrade/producer pair on each tick.
+    targeted = {}
     for key, action in model.actions.items():
+        if not levels[key]:
+            continue
+        for producer, factor in action.boost_actions.items():
+            targeted[producer] = targeted.get(producer, ONE) * factor ** levels[key]
+    for key, action in model.actions.items():
+        level = levels[key]
+        if not level:
+            continue
+        boosted = targeted.get(key, ONE)
         for currency, per_level in action.production.items():
-            rates[currency] += per_level * levels[key]
+            rates[currency] += per_level * level * boosted
     for key, action in model.actions.items():
         for currency, multiplier in action.multiplier.items():
             rates[currency] *= multiplier ** levels[key]
