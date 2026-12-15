@@ -202,6 +202,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "automation_speed_levels": None, "automation_speed_attempts": None,
             "automation_speed_purchases": None,
             "tick_evaluations": None,
+            "manual_purchases_by_action": None,
+            "automatic_purchased_levels_by_automation": None,
             "observed_structural_events": None,
         }
     return {
@@ -220,6 +222,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "automation_speed_purchases": result["automation_speed_purchases"],
         "scheduled_reset_count": result["scheduled_reset_count"],
         "tick_evaluations": result["tick_evaluations"],
+        "manual_purchases_by_action": result["manual_purchases"].copy(),
+        "automatic_purchased_levels_by_automation": result["automatic_purchased_levels"].copy(),
         "observed_structural_events": {
             kind: sorted({event["id"] for event in result["events"]
                           if event["type"] == kind})
