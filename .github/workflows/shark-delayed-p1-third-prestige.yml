@@ -23,6 +23,8 @@ jobs:
           git -C "$RUNNER_TEMP/shark" fetch --depth=1 origin 7c4003568bc62e070cb35e612674efce9ee2ef90
           git -C "$RUNNER_TEMP/shark" checkout --detach FETCH_HEAD
           test "$(git -C "$RUNNER_TEMP/shark" rev-parse HEAD)" = 7c4003568bc62e070cb35e612674efce9ee2ef90
+      - name: Check source runner syntax before long original Chromium job
+        run: node --check games/shark/delayed-p1-third-prestige-browser.cjs
       - name: Install browser
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
