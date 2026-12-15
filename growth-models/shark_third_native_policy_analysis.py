@@ -21,7 +21,7 @@ def number(value):
     return out
 
 
-def analyze(paths, *, root=ROOT):
+def analyze(paths, *, root=ROOT, verify_original_bytes=False):
     if len(paths)!=2:
         raise ValueError("Both independent source policy artifacts must be provided")
     frozen=json.loads((Path(root)/"games/shark/second-prestige-7200s-summary.json").read_text(encoding="utf-8"))
@@ -29,6 +29,9 @@ def analyze(paths, *, root=ROOT):
         raise ValueError("Frozen first and second source pin is inconsistent")
     source={item["policy"]:item for item in frozen["policies"]}
     outputs={}
+    declared={item['policy']:item for item in json.loads((Path(root)/'growth-models/shark-third-native-two-policy-results-20261214.json').read_text(encoding='utf-8'))['policies']}
+    if set(declared)!=set(POLICIES):
+        raise ValueError('Original frozen artifact registry is incomplete')
     for file in paths:
         payload=Path(file).read_bytes()
         data=json.loads(payload,parse_float=Decimal)
@@ -44,6 +47,8 @@ def analyze(paths, *, root=ROOT):
             raise ValueError("Expected one original source policy per independently run artifact")
         item=data["policies"][0]
         key=item["policy"]
+        if verify_original_bytes and sha256(payload).hexdigest()!=declared[key]['original_source_result_sha256']:
+            raise ValueError('Original third Prestige artifact SHA-256 does not match frozen source bytes')
         if key in outputs:
             raise ValueError("Duplicate source policy")
         second=number(item["secondReset"])
@@ -100,6 +105,7 @@ def analyze(paths, *, root=ROOT):
         "buy_p1_cycle_advantage_seconds":delta,
         "buy_p1_cycle_advantage_pct_of_save":advantage_pct,
         "new_original_browser_policies_executed":2,
+        "source_original_json_bytes_verified": bool(verify_original_bytes),
         "full_game_verified":False,
         "new_independent_M3_certification":False,
         "automatic_balance_ready":False,
@@ -113,8 +119,9 @@ if __name__=="__main__":
     parser.add_argument("--save-shard",required=True,type=Path)
     parser.add_argument("--output",type=Path)
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--verify-original-bytes",action="store_true",help="verify both original Chromium JSON files match frozen artifact SHA-256")
     args=parser.parse_args()
-    result=analyze([args.buy_p1,args.save_shard])
+    result=analyze([args.buy_p1,args.save_shard],verify_original_bytes=args.verify_original_bytes)
     if args.check:
         assert result["policy_count"]==2
         assert result["full_game_verified"] is False
