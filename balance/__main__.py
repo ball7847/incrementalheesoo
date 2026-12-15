@@ -14,6 +14,7 @@ from .target_windows import target_window_design
 from .cycle_pacing import cycle_pacing_audit
 from .integrated_design import integrated_design_report
 from .source_proposal import source_backed_proposal
+from .calibrated_proposal import calibrated_source_proposal
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -118,6 +119,17 @@ def main(argv=None):
     sourced.add_argument("--max-candidates", type=int, default=36)
     sourced.add_argument("--max-total-ticks", type=int, default=240000)
     sourced.add_argument("--best-config", type=Path, help="export a qualified candidate economy only")
+    calibrated = commands.add_parser("propose-calibrated", help="gate source balance proposals on observed baseline currency and rate curves")
+    calibrated.add_argument("config", type=Path)
+    calibrated.add_argument("specification", type=Path)
+    calibrated.add_argument("manifest", type=Path)
+    calibrated.add_argument("observations", type=Path, help="numeric runtime checkpoints and declared scenario")
+    calibrated.add_argument("--source-root", type=Path, default=Path("."))
+    calibrated.add_argument("--evidence-root", type=Path, help="required to byte-verify externally declared observations")
+    calibrated.add_argument("--verify-half-step", action="store_true")
+    calibrated.add_argument("--max-candidates", type=int, default=36)
+    calibrated.add_argument("--max-total-ticks", type=int, default=240000)
+    calibrated.add_argument("--best-config", type=Path, help="export only after matching baseline and qualified goals")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -283,6 +295,21 @@ def main(argv=None):
                 proposed = payload["selected_economy_config"]
                 if proposed is None:
                     raise ValueError("No source-pinned candidate meets all stated goal windows")
+                args.best_config.write_text(json.dumps(proposed, default=encode,
+                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "propose-calibrated":
+            specification = load_config(args.specification)
+            manifest = load_config(args.manifest)
+            observations = load_config(args.observations)
+            payload = calibrated_source_proposal(
+                config, specification, manifest, observations,
+                source_root=args.source_root, evidence_root=args.evidence_root,
+                verify_half_step=args.verify_half_step,
+                max_candidates=args.max_candidates, max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                proposed = payload["selected_economy_config"]
+                if proposed is None:
+                    raise ValueError("Baseline curve mismatch or no qualified source candidate; refusing export")
                 args.best_config.write_text(json.dumps(proposed, default=encode,
                                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
