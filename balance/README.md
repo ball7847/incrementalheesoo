@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 특정 생산기 전용 배율 지원 (2026-12-15)
+
+경제 `actions.<upgrade>.boost_actions: {"producer_id":"3"}`를 사용하면 재화 전체가 아니라 **해당 생산기의 생산량에만 ×3**을 적용한다. 여러 강화의 대상별 배율은 곱하고 전역 `multiplier`는 이후에 적용한다. 기존 원본 TPT P/p11/P 부분 모델에서 가상 p11 강화의 영향도 검증한다. [계산식·원본 범위·테스트](../docs/targeted-producer-upgrade-effects.md). 실게임에서 효과 대상·가격·해금까지 자동 추천하는 기능과는 구분한다.
+
+
 ## 100개+ 경제의 다변수 자동 후보 탐색 (2026-12-15)
 
 `python -m balance.large_fixture --config /tmp/mass.json --specification /tmp/impact.json --optimizer-specification /tmp/optimize.json` 생성 후, `python -m balance optimize-large /tmp/mass.json /tmp/optimize.json --output /tmp/tuned.json`.
