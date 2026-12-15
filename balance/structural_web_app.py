@@ -19,6 +19,7 @@ from .reset_reward_curve_prototypes import propose_reset_reward_curves
 from .structural_design_package import export_structural_design
 from .structural_dependency_audit import audit_structural_dependencies
 from .sparse_checkpoint_windows import infer_sparse_event_windows
+from .sparse_checkpoint_model_comparison import compare_sparse_model_windows
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=ROOT/"web/structural-workbench"
@@ -36,6 +37,7 @@ EXAMPLES={
  "export_package":"structural-design-package.json",
  "dependencies":"structural-dependency-audit.json",
  "checkpoint_windows":"sparse-checkpoint-windows.json",
+ "compare_sparse_windows":"sparse-checkpoint-model-comparison.json",
 }
 MAX_REQUEST=262144
 MAX_RESPONSE=2097152
@@ -61,7 +63,8 @@ def evaluate_request(payload):
          "prestige_curves":propose_reset_reward_curves,
          "export_package":export_structural_design,
          "dependencies":audit_structural_dependencies,
-         "checkpoint_windows":infer_sparse_event_windows}
+         "checkpoint_windows":infer_sparse_event_windows,
+         "compare_sparse_windows":compare_sparse_model_windows}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]
     if not isinstance(spec,dict):
