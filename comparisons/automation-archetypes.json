@@ -88,21 +88,22 @@
     },
     {
       "game_id": "dd",
-      "system": "Miner auto-buy and gated platinum max all",
+      "system": "miner bulk auto-purchase in updateLarge source scheduler",
       "source": "scripts/gold.js",
       "sha256": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
-      "clock": "source_loop_not_established_in_this_record",
-      "acquisition": "source_toggle",
-      "trigger": "miner_auto_buy_max",
-      "retention": "magic_reset_direct_callback_only",
+      "clock": "interval_callback_nominal_500ms_wall_delta",
+      "acquisition": "achievement_gate_and_saved_toggle",
+      "trigger": "updateLarge conditional unlockedAchievements[0] > 8 && minerAutoBuyMax, then buyMaxMiners()",
+      "retention": "toggle defaults true in initial game state; reset persistence not fully audited",
       "synthetic_design_knobs": [
         "batch_limit",
         "spending"
       ],
       "blocking_gaps": [
-        "native max-all gating differs from direct purchase",
-        "full automatic scheduler not established",
-        "some deployed files conflict"
+        "scripts/script.js pinned source updateLarge scheduled by setInterval(...,500); nominal 500 ms is not guaranteed real elapsed and not one game-second",
+        "actual gold production uses Date.now() wall-delta-derived timeDivider while miner batch purchase is one call per updateLarge callback",
+        "scripts/script.js deployed capture is CONFLICT versus pinned repository; trigger schedule is pinned-repository evidence only, not verified deployed site",
+        "miner bulk buyMax employs geometric-series affordability and conditional cost debit; full native scheduler and reset persistence not parity verified"
       ],
       "original_parity_supported": false
     },

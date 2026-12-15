@@ -8,7 +8,8 @@ KNOBS = {"acquisition", "clock", "phase_ticks", "interval", "speed_upgrade",
          "batch_limit", "spending"}
 CLOCKS = {"tick_index_phase", "accumulated_calc_dt_one_trigger",
           "once_per_source_calc_dispatch", "recorded_real_time_played_ms",
-          "source_loop_not_established_in_this_record", "unreviewed"}
+          "source_loop_not_established_in_this_record",
+          "interval_callback_nominal_500ms_wall_delta", "unreviewed"}
 
 
 def load_automation_archetypes(root=ROOT):
