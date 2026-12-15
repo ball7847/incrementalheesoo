@@ -93,6 +93,38 @@ class UpgradeUnlockRecommendationTests(TestCase):
         with self.assertRaisesRegex(ValueError, "exactly one state"):
             build_model(config)
 
+    def test_explicit_policy_unlock_and_purchase_time_target_windows(self):
+        # Constrain candidate selection by the actually measured timing
+        # of one known-qualified candidate, not by a made-up unlock timestamp.
+        qualified = self.original["selected_upgrade"]
+        spec = deepcopy(self.spec)
+        spec["unlock_target_seconds"] = {
+            name: str(row["unlock_seconds"])
+            for name, row in qualified["policies"].items()}
+        spec["purchase_target_seconds"] = {
+            name: str(row["purchase_seconds"])
+            for name, row in qualified["policies"].items()}
+        constrained = recommend_unlock_upgrade(self.config, spec)
+        self.assertGreater(constrained["qualified_candidate_count"], 0)
+        for policy in constrained["selected_upgrade"]["policies"].values():
+            self.assertTrue(policy["timing_constraint_results"]["unlock_target_seconds"]["within_window"])
+            self.assertTrue(policy["timing_constraint_results"]["purchase_target_seconds"]["within_window"])
+        spec["unlock_target_seconds"] = {"buy-now": "25", "buy-at2": "25"}
+        spec["relative_tolerance"] = "0"
+        blocked = recommend_unlock_upgrade(self.config, spec)
+        self.assertEqual(blocked["status"], "no_qualified_new_upgrade")
+        self.assertIsNone(blocked["selected_upgrade"])
+
+    def test_existing_game_purchase_displacement_is_reported_per_action(self):
+        selected = self.original["selected_upgrade"]
+        for policy in selected["policies"].values():
+            impacts = policy["existing_action_purchase_impact"]
+            self.assertEqual(set(impacts), set(self.config["actions"]))
+            for action, item in impacts.items():
+                self.assertEqual(item["count_delta"],
+                                 item["after_count"] - item["before_count"])
+            self.assertTrue(set(policy["displaced_existing_action_ids"]) <= set(impacts))
+
     def test_no_qualified_upgrade_exports_none(self):
         spec = deepcopy(self.spec)
         spec["target_seconds"] = {"buy-now": "0.05", "buy-at2": "0.05"}
