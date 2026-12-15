@@ -1,5 +1,10 @@
 # 증분형 게임 설계 지식베이스
 
+## 최신 (2026-12-15): 실제 원본 → 신규 게임 성장구조 설계 도구
+
+[원본 6게임 실측·설계도구 교차검증 최신 요약](docs/growth-design-source-calibration-status-20261215.md). **TPT 초기 P/p11/P 원본 87시점×3수치 261건 오차 검증**, **Shark 첫·둘째·셋째 Prestige 실제 UI 3투자 정책 비교**, **Calculator Evolution CPU/Base 실제 UI 구매 5정책**을 근거로, 범용 경제 시뮬레이터에 이벤트 시점 재화·생산율 대조·원본 바이트 SHA 검증·비지배 정책 비교가 실제 구현됐다. [신규 설계 도구 사용 설명](balance/README.md). 이는 전체 게임 자동 밸런싱이나 원본 6게임의 완전한 등가성 인증을 뜻하지 않으며, **범위 제한 E4/M3 2구간/전체게임0/엄격 자동밸런싱 적격0**은 유지한다.
+
+
 ## 2026-12-14 새 원본 경로·병합 현황 (이 항목이 아래 역사적 진행 기록보다 최신)
 
 - **DD 원본 상위 성장 경로 병합**: [#108 Fire/Alchemy](https://github.com/ball7847/incrementalheesoo/pull/108) · [#109 Platinum 3정책](https://github.com/ball7847/incrementalheesoo/pull/109) · [#110 Adult Dragon2](https://github.com/ball7847/incrementalheesoo/pull/110) · [#112 Adult Dragon2×Platinum](https://github.com/ball7847/incrementalheesoo/pull/112). 고정 원본 SHA 22파일·배포 SHA 충돌2건 유지. Dragon2 1,955게임초, Alchemy 2,250게임초, 이후 자동 Platinum만으로 Upgrade1 20회 가능한 정책을 원본 Chromium에서 확인. [정식 동결](games/dd/fresh-adult-platinum-3600s-summary.json).

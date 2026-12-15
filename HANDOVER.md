@@ -1,5 +1,18 @@
 # 작업 재개
 
+## 최신 재개 지점 — 2026-12-15 원본 세 게임 실측 및 범용 설계 엔진
+
+**먼저 [통합 최신 인수인계](docs/growth-design-source-calibration-status-20261215.md)를 읽고 GitHub PR/CI 최신 상태를 확인한다.** 그 아래 2026-12-14 이하 문서의 '열린 PR' 등 상태 서술은 이전 시점 기록이므로 현재 진행 판단에 사용하지 않는다.
+
+- [#136/#139](https://github.com/ball7847/incrementalheesoo/pull/139) TPT 공식 원본 Chromium Vue 3정책 87시점 261수치, 최대 Points 절대오차2e-14 및 이전 한 틱 캐시 원인 확인. main 병합 완료.
+- [#137/#141/#142/#143/#144/#146](https://github.com/ball7847/incrementalheesoo/pull/146) Shark 원본 UI 3회 환생의 3정책: 조기 p1 셋째 10598.7, 둘째 후 p1 14880.1, Shard 저축 19161.5 가상 게임초. 조기/지연은 잔여 Shard2로 같고 시간 차이4281.4초; 저축은 잔여 Shard3. 원본 파일 3개 SHA-256 검증, main 병합 완료.
+- [#145](https://github.com/ball7847/incrementalheesoo/pull/145) 범용 `policy-frontier`: 새 게임 사용자 입력 경제의 **목표 사건 시점 시간 최소·미사용 재화 최대** Pareto. main 병합 완료.
+- [#147](https://github.com/ball7847/incrementalheesoo/pull/147) CE 원본 공식 13파일 SHA 고정 브라우저 실제 CPU/Base shop DOM 5정책, 원본 프로그램 클릭과 구매 시각/239.976초 Money가 부분 VM과 일치; main 병합 완료.
+- [#148](https://github.com/ball7847/incrementalheesoo/pull/148) CE 원본 브라우저 5개 파일을 재다운로드하여 SHA-256과 기존 VM 수치를 독립 확인하는 분석 PR. **작성 당시 전용 아티팩트 검증 CI 통과, 나머지 최신 HEAD CI 및 main 병합 결과는 재조회 필요.**
+- 다음: CE 상점 실제 구매 직전/후의 자금 회복 경계, AD 복수차원, Shark p1 레벨 추가 투자, 신규 사용자 경제의 목적함수·틱 민감도 일반화.
+- 항상 제한 E4/M3 2구간/전체게임 인증0/엄격 자동밸런스 적격0. 합성 모델 통과를 원본 인증으로 승격 금지.
+
+
 ## 2026-12-14 원본 성장 곡선 수치 대조 및 세 번째 Shark Prestige
 
 - **main 병합 완료:** [#136 TPT 원본 UI Points·생산율 87 체크포인트](https://github.com/ball7847/incrementalheesoo/pull/136) HEAD 8/8 CI 통과. 공식 GitHub TPT 1.3.1 SHA `cec9198...` 고정 새 Chromium에서 즉시 p11 22개·2초 지연29개·미구매36개를 측정. 최대 Points 절대 오차 2×10^-14(정책별), 생산율 오차0, 소스 측정 아티팩트 SHA 고정. [실측 보고서](reports/tpt-original-point-curve-20261214.md).

@@ -1,5 +1,16 @@
 # 실행 목록
 
+## 최신 작업 우선순위 — 2026-12-15
+
+- [x] 공식 TPT 3정책 87 체크포인트·261숫자 원본↔범용 경제 모델 대조. #136/#139 main 병합.
+- [x] Shark 첫·둘째·셋째 원본 Prestige UI 3 투자시점 정책 및 SHA-256 아티팩트 확인. #137/#141/#142/#143/#144/#146 main 병합.
+- [x] 사용자 게임 범용 정책 Pareto: 목표 이벤트 시간과 재화 잔액의 두 목적 분석, 오른쪽 검열 유지. #145 main 병합.
+- [x] CE 원본 5정책 CPU/Base 실제 DOM 구매 및 부분 VM과 240초 수치 대조. #147 main 병합.
+- [ ] [#148](https://github.com/ball7847/incrementalheesoo/pull/148) CE 원본 5파일 SHA-256·부분 VM 일치 분석 **전용 CI는 통과**, 전체 CI/병합까지 최신 head 검증 필요.
+- [ ] CE CPU/Base 구매가 수익성/손익분기·장기 목표에 미치는 효과, Shark p1 Lv2·재투자 추가 원본 실험, AD 복수차원 및 다른 원본 게임 검증 범위 확대.
+- [통합 설계도구·원본 인수인계](docs/growth-design-source-calibration-status-20261215.md). 엄격 E4/M3 2구간/완전 게임0/자동 밸런싱 적격0 변동 없음.
+
+
 ## 원본 장기 성장과 공통 수치 곡선 검증 — 2026-12-14
 
 - [x] [#136](https://github.com/ball7847/incrementalheesoo/pull/136) TPT 공식 Vue 50ms 원본 3정책 87 체크포인트 실제 재생·잔액/생산율 1e-10 절대 오차 제한 통과 및 main 병합.
