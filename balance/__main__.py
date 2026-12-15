@@ -11,6 +11,7 @@ from .policy_frontier import policy_frontier
 from .investment_recovery import investment_recovery
 from .robust import policy_robust_grid
 from .target_windows import target_window_design
+from .cycle_pacing import cycle_pacing_audit
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -91,6 +92,14 @@ def main(argv=None):
     windows.add_argument("--max-candidates", type=int, default=36)
     windows.add_argument("--max-total-ticks", type=int, default=240000)
     windows.add_argument("--best-config", type=Path, help="export only a candidate passing every target window")
+    cycle = commands.add_parser("cycle-pacing", help="measure 3-5 consecutive reset intervals and acceleration diagnostics")
+    cycle.add_argument("config", type=Path)
+    cycle.add_argument("variants", type=Path, help="JSON with 2-4 policies")
+    cycle.add_argument("--prestige", required=True)
+    cycle.add_argument("--currency", required=True)
+    cycle.add_argument("--count", type=int, choices=[3, 4, 5], default=5)
+    cycle.add_argument("--fast-ratio", default="0.67")
+    cycle.add_argument("--slow-ratio", default="1.5")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -228,6 +237,11 @@ def main(argv=None):
                 exported = apply_candidate(config, selected["values"])
                 args.best_config.write_text(json.dumps(exported, default=encode,
                                   ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "cycle-pacing":
+            definitions = load_config(args.variants)
+            payload = cycle_pacing_audit(config, definitions, prestige=args.prestige,
+                                         currency=args.currency, count=args.count,
+                                         fast_ratio=args.fast_ratio, slow_ratio=args.slow_ratio)
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
