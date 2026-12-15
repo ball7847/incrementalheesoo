@@ -1,0 +1,185 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        },
+        "actions": {
+          "miner": {
+            "cost": {
+              "ore": "2"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "1"
+            }
+          }
+        }
+      },
+      "structure": {},
+      "duration": "6",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "manual",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "miner"
+          }
+        ],
+        "reset_schedule": []
+      },
+      {
+        "id": "auto",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "manual",
+        "type": "manual_action_purchase",
+        "id": "miner",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
+      },
+      {
+        "policy": "auto",
+        "type": "automatic_action",
+        "id": "auto_miner",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "candidates": [
+      {
+        "id": "edit_rate",
+        "changes": [
+          {
+            "group": "currencies",
+            "id": "ore",
+            "definition": {
+              "initial": "0",
+              "rate": "2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "add_auto",
+        "changes": [
+          {
+            "group": "automations",
+            "id": "auto_miner",
+            "definition": {
+              "requires": [],
+              "cost": {
+                "ore": "1"
+              },
+              "operation": "purchase_action",
+              "target": "miner",
+              "interval": "1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "mixed",
+        "changes": [
+          {
+            "group": "currencies",
+            "id": "ore",
+            "definition": {
+              "initial": "0",
+              "rate": "2"
+            }
+          },
+          {
+            "group": "automations",
+            "id": "auto_miner",
+            "definition": {
+              "requires": [],
+              "cost": {
+                "ore": "1"
+              },
+              "operation": "purchase_action",
+              "target": "miner",
+              "interval": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "ablate": true,
+    "accelerated": true
+  },
+  "reference": {
+    "time_axis": "game_seconds",
+    "checkpoints": [
+      {
+        "time": "0",
+        "flags": {
+          "manual": false,
+          "auto": false
+        },
+        "counts": {}
+      },
+      {
+        "time": "1",
+        "flags": {
+          "manual": false,
+          "auto": false
+        },
+        "counts": {}
+      },
+      {
+        "time": "3",
+        "flags": {
+          "manual": true,
+          "auto": true
+        },
+        "counts": {}
+      }
+    ],
+    "targets": {
+      "flags": [
+        "manual",
+        "auto"
+      ],
+      "counts": {}
+    }
+  },
+  "bindings": [
+    {
+      "label": "manual",
+      "policy": "manual",
+      "type": "manual_action_purchase",
+      "id": "miner",
+      "occurrence": 1
+    },
+    {
+      "label": "auto",
+      "policy": "auto",
+      "type": "automatic_action",
+      "id": "auto_miner",
+      "occurrence": 1
+    }
+  ],
+  "contract": {
+    "time_axis": "game_seconds",
+    "evidence_scope": "synthetic_fixture_only"
+  }
+}
