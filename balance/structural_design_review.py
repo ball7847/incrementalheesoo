@@ -1,0 +1,73 @@
+"""Read-only gate combining content coverage, static prerequisites, and replay.
+
+All inputs and outputs are synthetic; approval and source parity remain false.
+"""
+import argparse
+from decimal import Decimal
+import json
+from pathlib import Path
+
+from .content_covered_design_export import export_content_covered_design
+from .structural_dependency_audit import audit_structural_dependencies
+from .structural_design_package_audit import audit_exported_structure
+from .structural_scenario_cli import _json_safe
+
+
+def review_structural_design(spec):
+    if not isinstance(spec, dict) or set(spec) != {"portfolio"}:
+        raise ValueError("Expected exactly one synthetic design portfolio")
+    exported = export_content_covered_design(spec)
+    package = exported["package"]
+    if package is None:
+        return {
+            "status": "no_candidate_passes_content_and_timing_gates",
+            "selected_id": None,
+            "package": None,
+            "coverage_audit": exported["coverage_audit"],
+            "dependency_audit": None, "replay_audit": None,
+            "ready_for_user_review": False,
+            "user_approved": False, "applied": False,
+            "original_game_parity_verified": False,
+        }
+    dependency = audit_structural_dependencies({"scenario":package["scenario"]})
+    replay = audit_exported_structure({
+        "status":"qualified_synthetic_design_export",
+        "package":package,
+        "user_approved":False, "applied":False})
+    cycles = dependency["cycles"]
+    pass_gate = not cycles and replay["matched"]
+    return {
+        "status": "synthetic_design_reviewable" if pass_gate
+                  else "synthetic_design_blocked_by_dependency_or_replay",
+        "selected_id": exported["selected_id"],
+        "package": package if pass_gate else None,
+        "coverage_audit": exported["coverage_audit"],
+        "dependency_audit": dependency,
+        "replay_audit": replay,
+        "ready_for_user_review": pass_gate,
+        "user_approved": False, "applied": False,
+        "original_game_parity_verified": False,
+        "caveat":(
+            "Passing means a bounded synthetic candidate met timing goals, "
+            "every newly added structural object was observed executing in "
+            "at least one declared policy, no static prerequisite cycles were "
+            "reported, and export replay matched. It does NOT prove usefulness "
+            "of existing actions/currencies, original-game parity, optimality, "
+            "human real-time completion, or user approval."
+        ),
+    }
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("specification",type=Path)
+    p.add_argument("--output",type=Path)
+    args=p.parse_args(argv)
+    src=json.loads(args.specification.read_text(encoding="utf-8"),parse_float=Decimal)
+    payload=json.dumps(review_structural_design(src),default=_json_safe,
+                       ensure_ascii=False,indent=2)+"\n"
+    if args.output:args.output.write_text(payload,encoding="utf-8")
+    else:print(payload,end="")
+
+if __name__ == "__main__":
+    main()

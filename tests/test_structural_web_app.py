@@ -76,6 +76,18 @@ class StructuralWebAppTests(unittest.TestCase):
         self.assertFalse(result["result"]["source_game_parity_verified"])
         self.assertFalse(result["user_game_changes_applied"])
 
+    def test_integrated_design_review_and_sparse_portfolio_are_unapproved(self):
+        for mode in ("review_design","sparse_portfolio"):
+            spec=json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))
+            out=evaluate_request({"mode":mode,"specification":spec})
+            self.assertFalse(out["automatic_balance_ready"])
+            self.assertFalse(out["original_game_parity_verified"])
+            if mode=="review_design":
+                self.assertTrue(out["result"]["replay_audit"]["matched"])
+                self.assertFalse(out["result"]["user_approved"])
+            else:
+                self.assertFalse(out["result"]["event_midpoints_invented"])
+
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")
         script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")

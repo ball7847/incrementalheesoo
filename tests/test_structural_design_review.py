@@ -1,0 +1,41 @@
+import copy
+import json
+from pathlib import Path
+import unittest
+from balance.structural_design_review import review_structural_design
+
+PATH=Path(__file__).resolve().parents[1]/"balance/examples/structural-content-coverage.json"
+def fixture():return json.loads(PATH.read_text(encoding="utf-8"))
+
+class StructuralDesignReviewTests(unittest.TestCase):
+    def test_qualified_used_design_passes_all_synthetic_gates(self):
+        raw=fixture();old=copy.deepcopy(raw)
+        result=review_structural_design(raw)
+        self.assertEqual(raw,old)
+        self.assertEqual(result["status"],"synthetic_design_reviewable")
+        self.assertTrue(result["ready_for_user_review"])
+        self.assertEqual(result["selected_id"],"mixed")
+        self.assertTrue(result["replay_audit"]["matched"])
+        self.assertEqual(result["dependency_audit"]["cycles"],[])
+        self.assertEqual(result["package"]["schema"],"synthetic_growth_structure_design_v1")
+        self.assertFalse(result["original_game_parity_verified"])
+        self.assertFalse(result["applied"])
+
+    def test_unused_automation_blocks_review(self):
+        data=fixture()
+        candidate=next(x for x in data["portfolio"]["candidates"] if x["id"]=="mixed")
+        candidate["changes"].append({
+            "group":"automations","id":"unused",
+            "definition":{"requires":[{"type":"currency_at_least","id":"ore","value":"1000"}],
+                          "operation":"purchase_action","target":"miner",
+                          "acquisition":"free_unlock","interval":"1"}
+        })
+        result=review_structural_design(data)
+        self.assertFalse(result["ready_for_user_review"])
+        self.assertIsNone(result["package"])
+        self.assertIsNone(result["replay_audit"])
+
+    def test_contract_rejected(self):
+        for raw in ({},[],{"portfolio":{},"claim_verified":True}):
+            with self.assertRaises(ValueError):
+                review_structural_design(raw)
