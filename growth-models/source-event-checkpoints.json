@@ -173,6 +173,162 @@
       "value_unit": "count_not_timestamp",
       "time_origin": null,
       "description": "fresh first Dimension DOM purchase; exact purchase timestamp unobserved"
+    },
+    {
+      "game": "shark",
+      "id": "shark-p1-purchased",
+      "path": [
+        "policies",
+        1,
+        "p1BoughtAt"
+      ],
+      "expected_value": "6387.2",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Buy-p1 first shard purchase after first Prestige"
+    },
+    {
+      "game": "shark",
+      "id": "shark-second-reset-p1",
+      "path": [
+        "policies",
+        1,
+        "secondReset"
+      ],
+      "expected_value": "8492.9",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Buy-p1 policy second Prestige reset (cumulative native time)"
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-buy-now-ready",
+      "path": [
+        "policies",
+        0,
+        "readyAt"
+      ],
+      "expected_value": "10.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Native UI ready for second Prestige after immediate p11 buy"
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-buy-at2-p11",
+      "path": [
+        "policies",
+        1,
+        "boughtAt"
+      ],
+      "expected_value": "2",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Delayed p11 acquisition at declared 2-second policy"
+    },
+    {
+      "game": "dd",
+      "id": "dd-first-dragon",
+      "path": [
+        "policies",
+        0,
+        "firstDragon"
+      ],
+      "expected_value": "165",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Adult-hold-platinum initial Dragon stage"
+    },
+    {
+      "game": "dd",
+      "id": "dd-fire-unlocked",
+      "path": [
+        "policies",
+        0,
+        "fireUnlockedAt"
+      ],
+      "expected_value": "601",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Adult-hold-platinum Fire unlock"
+    },
+    {
+      "game": "imr",
+      "id": "imr-first-rank",
+      "path": [
+        "policies",
+        1,
+        "firstRankAt"
+      ],
+      "expected_value": "5.1",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Rank3-buy first Rank"
+    },
+    {
+      "game": "imr",
+      "id": "imr-rank2-available",
+      "path": [
+        "policies",
+        1,
+        "secondRankCanAt"
+      ],
+      "expected_value": "100.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Rank3-buy second Rank eligibility"
+    },
+    {
+      "game": "imr",
+      "id": "imr-post-rank2-muscler",
+      "path": [
+        "policies",
+        1,
+        "postRank2FirstMusclerAt"
+      ],
+      "expected_value": "180.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Rank3-buy Muscler after Rank2 reset"
+    },
+    {
+      "game": "ce",
+      "id": "ce-first-money-rotate",
+      "path": [
+        "policies",
+        1,
+        "firstMoneyPositive"
+      ],
+      "expected_value": "2.013",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "Rotating Increment/Memory/Mine schedule first Money"
+    },
+    {
+      "game": "ad",
+      "id": "ad-idle-first-dimension-bought",
+      "path": [
+        "policies",
+        0,
+        "first_dimension_bought"
+      ],
+      "expected_value": "0",
+      "value_unit": "count_not_timestamp",
+      "time_origin": null,
+      "description": "Idle policy Dimension purchases observed (zero, timestamp unknown)"
+    },
+    {
+      "game": "ad",
+      "id": "ad-purchase-first-dimension-amount",
+      "path": [
+        "policies",
+        1,
+        "first_dimension_amount"
+      ],
+      "expected_value": "1",
+      "value_unit": "count_not_timestamp",
+      "time_origin": null,
+      "description": "Native DOM purchase policy first Dimension amount (not timestamp)"
     }
   ],
   "original_full_game_parity_verified": false,

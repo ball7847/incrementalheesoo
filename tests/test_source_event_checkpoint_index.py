@@ -24,12 +24,21 @@ class CheckpointCatalogTests(unittest.TestCase):
         result = module.validate_checkpoint_catalog(raw)
         self.assertEqual(raw, snapshot)
         self.assertEqual(result["source_game_count"], 6)
-        self.assertEqual(result["observation_count"], 10)
+        self.assertEqual(result["observation_count"], 22)
         self.assertFalse(result["source_clock_conversion_performed"])
         self.assertFalse(result["automatic_balance_ready"])
         ad = next(x for x in result["observations"] if x["game"] == "ad")
         self.assertEqual(ad["value_unit"], "count_not_timestamp")
         self.assertFalse(ad["exact_event_timestamp_known"])
+
+    def test_reset_origin_and_zero_count_stay_distinct(self):
+        observations = module.validate_checkpoint_catalog(fixture())["observations"]
+        shark = next(x for x in observations if x["id"] == "shark-second-ready-p1")
+        self.assertEqual(shark["time_origin"], "since_first_reset")
+        idle = next(x for x in observations
+                    if x["id"] == "ad-idle-first-dimension-bought")
+        self.assertEqual(idle["observed_value"], "0")
+        self.assertFalse(idle["exact_event_timestamp_known"])
 
     def test_tampered_numeric_and_clock_rejected(self):
         raw = fixture()
