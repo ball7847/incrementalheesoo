@@ -108,16 +108,23 @@
     },
     {
       "game_id": "tpt",
-      "system": null,
+      "system": "per-tick layer autoPrestige and layer automate",
       "source": "js/game.js",
       "sha256": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
-      "clock": "unreviewed",
-      "acquisition": "unreviewed",
-      "trigger": "unreviewed",
-      "retention": "unreviewed",
-      "synthetic_design_knobs": [],
+      "clock": "once_per_source_calc_dispatch",
+      "acquisition": "per-layer milestone and player toggle",
+      "trigger": "autoPrestige && canReset then doReset; layer automate()",
+      "retention": "per-layer doReset keep lists with milestone predicates",
+      "synthetic_design_knobs": [
+        "acquisition",
+        "clock",
+        "batch_limit"
+      ],
       "blocking_gaps": [
-        "automation system and trigger need separate source audit"
+        "update(diff) dispatch per-tick after generation, higher tree rows first",
+        "autoPrestige can reset with no fixed elapsed interval; milestone and toggles differ per layer",
+        "buyable buyMax and layer automate are separate from autoPrestige",
+        "full native UI/long-range reset parity not verified"
       ],
       "original_parity_supported": false
     }
