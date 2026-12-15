@@ -1,0 +1,120 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "rate": "2"
+          },
+          "core": {
+            "rate": "0"
+          }
+        }
+      },
+      "structure": {
+        "resets": {
+          "rebirth": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "10"
+              }
+            ],
+            "reset_currencies": [
+              "ore"
+            ],
+            "reward_currency": "core",
+            "reward_amount": "1"
+          }
+        },
+        "layers": {
+          "core_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "core",
+                "value": "4"
+              }
+            ]
+          }
+        },
+        "milestones": {
+          "core_eight": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "core",
+                "value": "8"
+              }
+            ],
+            "effect": "flag_only"
+          }
+        }
+      },
+      "duration": "12",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "autoreset",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "automatic_reset_policy": [
+          {
+            "id": "rebirth",
+            "earliest_time": "0",
+            "min_interval": "1",
+            "max_executions": 2
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "autoreset",
+        "type": "layer_unlock",
+        "id": "core_layer",
+        "occurrence": 1,
+        "target": "5",
+        "tolerance": "0"
+      },
+      {
+        "policy": "autoreset",
+        "type": "milestone",
+        "id": "core_eight",
+        "occurrence": 1,
+        "target": "10",
+        "tolerance": "0"
+      },
+      {
+        "policy": "autoreset",
+        "type": "automatic_reset",
+        "id": "rebirth",
+        "occurrence": 2,
+        "target": "10",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "core",
+    "ablate": true,
+    "accelerated": true
+  },
+  "design": {
+    "reset_id": "rebirth",
+    "source_currency": "ore",
+    "divisor_options": [
+      "5",
+      "10"
+    ],
+    "power_options": [
+      1,
+      2
+    ],
+    "minimum_options": [
+      "1"
+    ]
+  }
+}
