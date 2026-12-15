@@ -1,0 +1,44 @@
+{
+  "goals": {
+    "prestige:ascend#1": "10",
+    "prestige:ascend#2": "18",
+    "prestige:ascend#3": "24"
+  },
+  "policies": [
+    {
+      "name": "auto-reset",
+      "mode": "priority",
+      "priority": [
+        "ascend"
+      ]
+    },
+    {
+      "name": "manual-every-2s",
+      "mode": "manual",
+      "priority": [
+        "ascend"
+      ],
+      "manual_interval": "2"
+    }
+  ],
+  "variations": {
+    "/currencies/coins/rate": [
+      "1",
+      "1.5",
+      2
+    ],
+    "/prestiges/ascend/threshold": [
+      "10",
+      "12",
+      2
+    ]
+  },
+  "relative_tolerance": "0.4",
+  "cycle_audit": {
+    "prestige": "ascend",
+    "currency": "coins",
+    "count": 5,
+    "fast_ratio": "0.67",
+    "slow_ratio": "1.5"
+  }
+}
