@@ -66,7 +66,8 @@ def source_pinned_economy(config, manifest, *, source_root):
         found = declarations.get(symbol, [])
         if len(found) != 1:
             raise ValueError(f"Source constant is missing, computed or ambiguous: {symbol}")
-        literal, line = found[0]\n        source_value = amount(literal)
+        literal, line = found[0]
+        source_value = amount(literal)
         # Require the source to match the existing model field, so an author
         # cannot silently substitute a guessed formula or stale baseline.
         try:
