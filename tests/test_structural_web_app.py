@@ -29,6 +29,14 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertIn("candidate_explanations",row["result"])
                 self.assertFalse(row["result"]["original_game_parity_verified"])
 
+    def test_new_content_proposal_modes_never_modify_user_game(self):
+        for mode in ("automation_concepts","layer_concepts"):
+            spec=json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))
+            result=evaluate_request({"mode":mode,"specification":spec})
+            self.assertFalse(result["user_game_changes_applied"])
+            self.assertFalse(result["original_game_parity_verified"])
+            self.assertIsNotNone(result["result"]["portfolio_result"]["recommended_id"])
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
