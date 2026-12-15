@@ -27,7 +27,7 @@ def run(manual, resets, accelerated):
 
 class ProductionRateRecoveryTests(unittest.TestCase):
     def test_first_recovery_after_manual_repurchase(self):
-        result=run([1,5],[3,8],True)
+        result=run([2,5],[3,8],True)
         self.assertEqual(len(result["post_reset_production_rate_recovery"]),2)
         first=result["post_reset_production_rate_recovery"][0]
         ore=first["currencies"]["ore"]
@@ -43,7 +43,7 @@ class ProductionRateRecoveryTests(unittest.TestCase):
         self.assertTrue(result["currency_conservation"]["all_balanced"])
 
     def test_censoring_at_next_reset_and_horizon(self):
-        result=run([1],[3,8],True)
+        result=run([2],[3,8],True)
         first,second=result["post_reset_production_rate_recovery"]
         self.assertEqual(first["currencies"]["ore"]["status"],"censored_by_next_reset")
         self.assertEqual(first["observation_end_game_seconds"],Decimal(8))
@@ -52,8 +52,8 @@ class ProductionRateRecoveryTests(unittest.TestCase):
         self.assertEqual(second["currencies"]["ore"]["recovery_duration_game_seconds"],Decimal(0))
 
     def test_fixed_tick_and_hybrid_recoveries_are_identical(self):
-        a=run([1,5],[3,8],True)
-        b=run([1,5],[3,8],False)
+        a=run([2,5],[3,8],True)
+        b=run([2,5],[3,8],False)
         self.assertEqual(a["post_reset_production_rate_recovery"],
                          b["post_reset_production_rate_recovery"])
         self.assertEqual(a["events"],b["events"])
