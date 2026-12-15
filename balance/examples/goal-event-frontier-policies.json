@@ -1,0 +1,27 @@
+{
+  "policies": [
+    {
+      "name": "invest-at-zero",
+      "mode": "priority",
+      "priority": [
+        "booster"
+      ]
+    },
+    {
+      "name": "save-currency",
+      "mode": "idle",
+      "priority": []
+    },
+    {
+      "name": "invest-at-three",
+      "mode": "priority",
+      "priority": [
+        "booster"
+      ],
+      "activate_at": "3"
+    }
+  ],
+  "goals": {
+    "reach_five": "6"
+  }
+}
