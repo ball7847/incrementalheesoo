@@ -25,6 +25,9 @@ EVENT_GROUP = {
     "automation_purchase": "automations", "automation_activation": "automations",
     "automatic_action": "automations", "manual_action_purchase": "actions",
     "scheduled_reset": "resets", "reset_cycle": "resets",
+    "automatic_reset": "resets", "automatic_reset_cycle": "resets",
+    "any_reset": "resets", "any_reset_cycle": "resets",
+    "softcap": "currencies",
     "hardcap": "currencies",
 }
 ECONOMY_FIELDS = {
@@ -82,14 +85,18 @@ def _goals_for(events, goals, raw):
     event_times = {}
     for event in events:
         event_times.setdefault((event["type"], event["id"]), []).append(event["time"])
+        if event["type"] in {"scheduled_reset", "automatic_reset"}:
+            event_times.setdefault(("any_reset", event["id"]), []).append(event["time"])
     results = []
     for goal in goals:
         typ, ident, n = goal["type"], goal["id"], goal["occurrence"]
         present = ident in _mapping(raw, EVENT_GROUP[typ])
-        times = event_times.get(("scheduled_reset" if typ == "reset_cycle" else typ, ident), [])
+        event_type = {"reset_cycle": "scheduled_reset", "automatic_reset_cycle": "automatic_reset",
+                      "any_reset_cycle": "any_reset"}.get(typ, typ)
+        times = event_times.get((event_type, ident), [])
         observed = None
         if len(times) >= n:
-            observed = times[n - 1] - times[n - 2] if typ == "reset_cycle" else times[n - 1]
+            observed = times[n - 1] - times[n - 2] if typ.endswith("_cycle") else times[n - 1]
         error = abs(observed - goal["target"]) if observed is not None else None
         results.append({
             **goal, "observed": observed, "absolute_error": error,
@@ -118,6 +125,25 @@ def _normalize_schedule(rows, known, duration, step, *, resets):
     return result
 
 
+def _normalize_automatic_resets(rows, known, step):
+    if not isinstance(rows, list) or len(rows) > 32:
+        raise ValueError("At most 32 explicit automatic reset rules")
+    result, seen = [], set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"id", "earliest_time", "min_interval", "max_executions"}:
+            raise ValueError("Invalid automatic reset rule")
+        ident = _identifier(row["id"])
+        earliest, interval = amount(row["earliest_time"]), amount(row["min_interval"])
+        maximum = integer(row["max_executions"], 1)
+        if (ident not in known or ident in seen or not interval
+                or earliest % step or interval % step or maximum > 10000):
+            raise ValueError("Unknown, duplicate, off-tick or unbounded automatic reset")
+        seen.add(ident)
+        result.append({"id": ident, "earliest_time": earliest,
+                       "min_interval": interval, "max_executions": maximum})
+    return result
+
+
 def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
                 accelerated, evaluation_limit):
     model, structure = prepared
@@ -127,7 +153,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         row["id"] for row in policy["manual_action_schedule"]
         if row["id"] not in model.actions
     } | {
-        row["id"] for row in policy["reset_schedule"]
+        row["id"] for row in policy["reset_schedule"] + policy.get("automatic_reset_policy", [])
         if row["id"] not in structure["resets"]
     })
     status = "executed"
@@ -139,6 +165,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
                 model, structure, duration, step,
                 manual_action_schedule=policy["manual_action_schedule"],
                 reset_schedule=policy["reset_schedule"],
+                automatic_reset_policy=policy.get("automatic_reset_policy"),
                 auto_purchase=policy["auto_purchase"],
                 auto_activate=policy["auto_activate"],
                 accelerated=accelerated, max_ticks=max(1, ticks),
@@ -164,6 +191,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "terminal_balance": None, "terminal_action_levels": None,
             "manual_attempts": None, "manual_purchases": None,
             "automatic_actions": None, "reset_counts": None,
+            "automatic_reset_counts": None, "scheduled_reset_count": None,
             "tick_evaluations": None,
         }
     return {
@@ -175,6 +203,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "manual_purchases": sum(result["manual_purchases"].values()),
         "automatic_actions": sum(result["executed_actions"].values()),
         "reset_counts": result["reset_counts"],
+        "automatic_reset_counts": result["automatic_reset_counts"],
+        "scheduled_reset_count": result["scheduled_reset_count"],
         "tick_evaluations": result["tick_evaluations"],
     }
 
@@ -296,8 +326,10 @@ def evaluate_design_portfolio(spec):
     normalized_policies, policy_ids = [], set()
     for policy in policies:
         if (not isinstance(policy, dict)
-                or set(policy) != {"id", "auto_purchase", "auto_activate",
-                                   "manual_action_schedule", "reset_schedule"}):
+                or not {"id", "auto_purchase", "auto_activate",
+                        "manual_action_schedule", "reset_schedule"} <= set(policy)
+                or set(policy) - {"id", "auto_purchase", "auto_activate",
+                                  "manual_action_schedule", "reset_schedule", "automatic_reset_policy"}):
             raise ValueError("Policy requires explicit switches and schedules")
         ident = _identifier(policy["id"])
         if (ident in policy_ids or not isinstance(policy["auto_purchase"], bool)
@@ -310,6 +342,8 @@ def evaluate_design_portfolio(spec):
                 policy["manual_action_schedule"], known["actions"], duration, step, resets=False),
             "reset_schedule": _normalize_schedule(
                 policy["reset_schedule"], known["resets"], duration, step, resets=True),
+            "automatic_reset_policy": _normalize_automatic_resets(
+                policy.get("automatic_reset_policy", []), known["resets"], step),
         })
     raw_goals = spec["goals"]
     if not isinstance(raw_goals, list) or not 1 <= len(raw_goals) <= 24:
@@ -321,7 +355,7 @@ def evaluate_design_portfolio(spec):
                 or goal["policy"] not in policy_ids or goal["type"] not in EVENT_GROUP):
             raise ValueError("Invalid timing goal")
         ident = _identifier(goal["id"])
-        n = integer(goal["occurrence"], 2 if goal["type"] == "reset_cycle" else 1)
+        n = integer(goal["occurrence"], 2 if goal["type"].endswith("_cycle") else 1)
         key = (goal["policy"], goal["type"], ident, n)
         if ident not in known[EVENT_GROUP[goal["type"]]] or key in goal_keys:
             raise ValueError("Unknown or duplicate goal target")
@@ -394,7 +428,8 @@ def evaluate_design_portfolio(spec):
         "automatic_balance_ready": False,
         "caveat": (
             "Finite user-declared edits and additions only; A edits existing definitions, "
-            "B adds definitions, C mixes them. Reset schedules are exogenous, not optimized. "
+            "B adds definitions, C mixes them. Explicit automatic reset policies are evaluated; "
+            "policy parameters and scheduled resets are not optimized. "
             "Single-change counterfactuals can be structurally invalid. Pareto ordering "
             "minimizes goal timing error and maximizes worst declared policy terminal balance; "
             "no global optimum or source-game parity is claimed."
