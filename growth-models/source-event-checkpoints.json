@@ -1,0 +1,181 @@
+{
+  "schema": "source_pinned_representative_progression_v1",
+  "scope": "curated source-native representative events; no cross-game time conversion",
+  "source_games": {
+    "shark": {
+      "file": "games/shark/second-prestige-7200s-summary.json",
+      "sha": "07f2429e2f5bd3770074dcdc8aad40a4c1651a73",
+      "clock_key": "clock",
+      "clock_value": "original source 30fps loop, scripted 10Hz foreground native HTML UI clicks",
+      "axis": "synthetic_game_seconds_source_clock"
+    },
+    "tpt": {
+      "file": "games/tpt/tpt-native-ui-two-prestige-summary.json",
+      "sha": "457c8a8e54953aa26fdf237aa58bd61bbeb6a21e",
+      "clock_key": "source_native_50ms",
+      "clock_value": true,
+      "axis": "synthetic_game_seconds_50ms"
+    },
+    "dd": {
+      "file": "games/dd/fresh-adult-platinum-3600s-summary.json",
+      "sha": "158ecbc9f2d58d23557db6f6fab98c714cb34769",
+      "clock_key": "time_basis",
+      "clock_value": "synthetic_game_seconds",
+      "axis": "synthetic_game_seconds_500ms_callback"
+    },
+    "imr": {
+      "file": "games/imr/rank2-reinvest-600s-summary.json",
+      "sha": "ee059e00ae9e3cba0e8d3ba0dbebe1c8ff44e0f1",
+      "clock_key": "time_basis",
+      "clock_value": "synthetic_game_seconds_50ms",
+      "axis": "synthetic_game_seconds_50ms"
+    },
+    "ce": {
+      "file": "games/ce/original-program-900s-summary.json",
+      "sha": "b95ed86807cbcb9eeb2d259e26322babae4207c6",
+      "clock_key": "scope",
+      "clock_value": "two native source Program schedules Increment/Mine vs Increment/Memory/Mine, 33ms original clock, 909*30 ticks",
+      "axis": "synthetic_game_seconds_33ms"
+    },
+    "ad": {
+      "file": "games/ad/first-dimension-browser-summary.json",
+      "sha": "013fc590ee109147ccfb257cd36c8ab6a416832f",
+      "clock_key": "time_basis",
+      "clock_value": "approximate_wall_seconds",
+      "axis": "approximate_wall_seconds"
+    }
+  },
+  "events": [
+    {
+      "game": "shark",
+      "id": "shark-first-prestige",
+      "path": [
+        "first_prestige_original_seconds"
+      ],
+      "expected_value": "6387.1",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "first Prestige reset from native source clock"
+    },
+    {
+      "game": "shark",
+      "id": "shark-second-ready-p1",
+      "path": [
+        "policies",
+        1,
+        "secondReadySinceFirstReset"
+      ],
+      "expected_value": "2105.7",
+      "value_unit": "game_seconds",
+      "time_origin": "since_first_reset",
+      "description": "p1 bought at first reset, second Prestige ready"
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-p11-second-prestige",
+      "path": [
+        "policies",
+        0,
+        "secondClickedAt"
+      ],
+      "expected_value": "10.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "buy-now policy second Prestige click"
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-delayed-p11-second-prestige",
+      "path": [
+        "policies",
+        1,
+        "secondClickedAt"
+      ],
+      "expected_value": "12.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "buy-at2 policy second Prestige click"
+    },
+    {
+      "game": "dd",
+      "id": "dd-adult-dragon2",
+      "path": [
+        "policies",
+        0,
+        "dragon2At"
+      ],
+      "expected_value": "1955",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "adult-hold-platinum Dragon stage 2"
+    },
+    {
+      "game": "dd",
+      "id": "dd-alchemy",
+      "path": [
+        "policies",
+        0,
+        "alchemyAt"
+      ],
+      "expected_value": "2250",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "adult-hold-platinum Alchemy unlock"
+    },
+    {
+      "game": "imr",
+      "id": "imr-rank2",
+      "path": [
+        "policies",
+        1,
+        "secondRankAt"
+      ],
+      "expected_value": "100.05",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "rank3-buy policy Rank 2"
+    },
+    {
+      "game": "ce",
+      "id": "ce-first-money-alternate",
+      "path": [
+        "policies",
+        0,
+        "firstMoneyPositive"
+      ],
+      "expected_value": "1.023",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "alternate-inc-mine policy first positive Money"
+    },
+    {
+      "game": "ce",
+      "id": "ce-first-digit-two",
+      "path": [
+        "policies",
+        1,
+        "firstDigitTwo"
+      ],
+      "expected_value": "3.993",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "rotate-inc-memory-mine policy first 2 digits"
+    },
+    {
+      "game": "ad",
+      "id": "ad-first-dimension-purchased",
+      "path": [
+        "policies",
+        1,
+        "first_dimension_bought"
+      ],
+      "expected_value": "1",
+      "value_unit": "count_not_timestamp",
+      "time_origin": null,
+      "description": "fresh first Dimension DOM purchase; exact purchase timestamp unobserved"
+    }
+  ],
+  "original_full_game_parity_verified": false,
+  "automatic_balance_ready": false,
+  "human_28day_shark_runtime_inferred": false
+}
