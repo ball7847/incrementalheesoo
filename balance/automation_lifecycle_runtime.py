@@ -9,6 +9,7 @@ from decimal import Decimal, Inexact, ROUND_CEILING, localcontext
 from .engine import cost, production
 from .currency_ledger_conservation import reconcile_currency_ledger
 from .reset_transition_audit import audit_reset_state_transition
+from .automation_stage_observations import collect_automation_stages
 from .model import amount, integer
 from .structural_event_jump import next_safe_structural_jump
 from .structural_lifecycle import (
@@ -489,6 +490,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 accelerated_jumps += 1
                 fixed_ticks_avoided += distance - 1
 
+        stages = collect_automation_stages(structure, events, duration)
         conservation = reconcile_currency_ledger(
             {key: currency.initial for key, currency in economy.currencies.items()},
             state["balances"], currency_ledger)
@@ -507,6 +509,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "currency_ledger": currency_ledger,
             "currency_conservation": conservation,
             "reset_transition_audits": reset_transition_audits,
+            "automation_lifecycle_stages": stages,
             # Automatic actions are observed within this synthetic policy.
             # They are not evidence that a person would have clicked each
             # purchase. Do not infer manual-input savings from this count.

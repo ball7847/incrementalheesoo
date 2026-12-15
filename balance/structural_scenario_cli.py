@@ -76,6 +76,7 @@ def evaluate_structural_scenario(spec):
         "currency_ledger": results["currency_ledger"],
         "currency_conservation": results["currency_conservation"],
         "reset_transition_audits": results["reset_transition_audits"],
+        "automation_lifecycle_stages": results["automation_lifecycle_stages"],
         "source_game_parity_verified": False,
         "real_time_or_manual_input_time_observed": False,
         "automatic_balance_ready": False,

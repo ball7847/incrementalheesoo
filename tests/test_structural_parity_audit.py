@@ -27,7 +27,7 @@ class StructuralPrefixParityTests(unittest.TestCase):
         report=audit_prefix_parity(spec)
         self.assertTrue(report["all_prefixes_match"])
         self.assertTrue(set(("currency_ledger","currency_conservation",
-                             "reset_transition_audits","checkpoint_snapshots")).issubset(
+                             "reset_transition_audits","checkpoint_snapshots","automation_lifecycle_stages")).issubset(
                              __import__("balance.structural_parity_audit",
                                         fromlist=["COMPARE_FIELDS"]).COMPARE_FIELDS))
 

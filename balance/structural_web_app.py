@@ -27,6 +27,7 @@ from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog
 from .source_automation_clock_catalog import evaluate_source_automation_contracts
 from .original_reset_boundary_workbench import evaluate_original_reset_boundaries
 from .reset_design_audit import audit_reset_design
+from .automation_stage_portfolio_audit import audit_automation_stage_portfolio
 from .sparse_window_design_portfolio import evaluate_sparse_design_portfolio
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -53,6 +54,7 @@ EXAMPLES={
  "source_automation":"source-automation-clock-contracts.json",
  "original_resets":"original-reset-boundaries.json",
  "reset_design":"reset-design-audit.json",
+ "automation_stages":"automation-stage-policy-audit.json",
  "sparse_portfolio":"sparse-window-design-portfolio.json",
 }
 MAX_REQUEST=262144
@@ -88,6 +90,7 @@ def evaluate_request(payload):
          "source_automation":evaluate_source_automation_contracts,
          "original_resets":evaluate_original_reset_boundaries,
          "reset_design":audit_reset_design,
+         "automation_stages":audit_automation_stage_portfolio,
          "sparse_portfolio":evaluate_sparse_design_portfolio}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]
