@@ -47,10 +47,10 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     if not isinstance(reset_schedule, list) or len(reset_schedule) > 1000:
         raise ValueError("Reset schedule must be a list of at most 1000 events")
     if economy.boost_by_balance or any(
-        c.cap is not None or (c.softcap_start is not None and c.softcap_power != 1)
+        c.softcap_start is not None and c.softcap_power != 1
         for c in economy.currencies.values()
     ):
-        raise ValueError("Caps/softcaps/balance-dependent rates are unsupported")
+        raise ValueError("Softcaps/balance-dependent rates are unsupported")
     if any(action.requires for action in economy.actions.values()):
         raise ValueError("Legacy milestone-gated actions are not yet integrated")
     if set(structure["automations"]) & (set(economy.currencies) | set(economy.actions)):
@@ -120,6 +120,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         executed = {}
         manual_attempts = {}
         manual_purchases = {}
+        hardcaps = {key: currency.cap for key, currency in economy.currencies.items()
+                    if currency.cap is not None}
+        previously_capped = set()
 
         def emit(time, kind, ident, **details):
             if len(events) >= max_events:
@@ -231,6 +234,11 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 executed[ident] = executed.get(ident, 0) + 1
                 emit(time, "automatic_action", ident, target=action_id,
                      level=state["action_levels"][action_id])
+            capped_now = {key for key, limit in hardcaps.items()
+                          if state["balances"][key] >= limit}
+            for key in sorted(capped_now - previously_capped):
+                emit(time, "hardcap", key)
+            previously_capped = capped_now
             if time in checkpoint_set:
                 checkpoint_snapshots.append({
                     "time": time, "state": deepcopy(state),
@@ -256,10 +264,13 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 reset_times=scheduled, next_due=next_due,
                 checkpoint_times=checkpoint_moments,
                 manual_times=manual_by_time,
+                caps=hardcaps,
                 auto_purchase=auto_purchase,
             ) if accelerated else 1)
             for key in economy.currencies:
-                state["balances"][key] += rates[key] * step * distance
+                produced = state["balances"][key] + rates[key] * step * distance
+                state["balances"][key] = (min(produced, hardcaps[key])
+                                          if key in hardcaps else produced)
             tick += distance
             if distance > 1:
                 accelerated_jumps += 1
