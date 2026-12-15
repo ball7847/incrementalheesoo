@@ -24,6 +24,7 @@ EVENT_GROUP = {
     "layer_purchase": "layers", "automation_unlock": "automations",
     "automation_purchase": "automations", "automation_activation": "automations",
     "automatic_action": "automations", "automation_granted": "automations",
+    "automation_speed_upgrade": "automations", "automation_speed_blocked": "automations",
     "manual_action_purchase": "actions",
     "scheduled_reset": "resets", "reset_cycle": "resets",
     "automatic_reset": "resets", "automatic_reset_cycle": "resets",
@@ -156,6 +157,10 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
     } | {
         row["id"] for row in policy["reset_schedule"] + policy.get("automatic_reset_policy", [])
         if row["id"] not in structure["resets"]
+    } | {
+        row["id"] for row in policy.get("speed_upgrade_schedule", [])
+        if row["id"] not in structure["automations"] or
+        "speed_upgrade" not in structure["automations"][row["id"]]
     })
     status = "executed"
     if missing:
@@ -167,6 +172,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
                 manual_action_schedule=policy["manual_action_schedule"],
                 reset_schedule=policy["reset_schedule"],
                 automatic_reset_policy=policy.get("automatic_reset_policy"),
+                speed_upgrade_schedule=policy.get("speed_upgrade_schedule", []),
                 auto_purchase=policy["auto_purchase"],
                 auto_activate=policy["auto_activate"],
                 accelerated=accelerated, max_ticks=max(1, ticks),
@@ -193,6 +199,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "manual_attempts": None, "manual_purchases": None,
             "automatic_actions": None, "automatic_purchased_levels": None, "reset_counts": None,
             "automatic_reset_counts": None, "scheduled_reset_count": None,
+            "automation_speed_levels": None, "automation_speed_attempts": None,
+            "automation_speed_purchases": None,
             "tick_evaluations": None,
         }
     return {
@@ -206,6 +214,9 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "automatic_purchased_levels": sum(result["automatic_purchased_levels"].values()),
         "reset_counts": result["reset_counts"],
         "automatic_reset_counts": result["automatic_reset_counts"],
+        "automation_speed_levels": result["automation_speed_levels"],
+        "automation_speed_attempts": result["automation_speed_attempts"],
+        "automation_speed_purchases": result["automation_speed_purchases"],
         "scheduled_reset_count": result["scheduled_reset_count"],
         "tick_evaluations": result["tick_evaluations"],
     }
@@ -331,7 +342,8 @@ def evaluate_design_portfolio(spec):
                 or not {"id", "auto_purchase", "auto_activate",
                         "manual_action_schedule", "reset_schedule"} <= set(policy)
                 or set(policy) - {"id", "auto_purchase", "auto_activate",
-                                  "manual_action_schedule", "reset_schedule", "automatic_reset_policy"}):
+                                  "manual_action_schedule", "reset_schedule",
+                                  "automatic_reset_policy", "speed_upgrade_schedule"}):
             raise ValueError("Policy requires explicit switches and schedules")
         ident = _identifier(policy["id"])
         if (ident in policy_ids or not isinstance(policy["auto_purchase"], bool)
@@ -346,6 +358,9 @@ def evaluate_design_portfolio(spec):
                 policy["reset_schedule"], known["resets"], duration, step, resets=True),
             "automatic_reset_policy": _normalize_automatic_resets(
                 policy.get("automatic_reset_policy", []), known["resets"], step),
+            "speed_upgrade_schedule": _normalize_schedule(
+                policy.get("speed_upgrade_schedule", []), known["automations"],
+                duration, step, resets=False),
         })
     raw_goals = spec["goals"]
     if not isinstance(raw_goals, list) or not 1 <= len(raw_goals) <= 24:
@@ -431,7 +446,7 @@ def evaluate_design_portfolio(spec):
         "caveat": (
             "Finite user-declared edits and additions only; A edits existing definitions, "
             "B adds definitions, C mixes them. Explicit automatic reset policies are evaluated; "
-            "policy parameters and scheduled resets are not optimized. "
+            "speed purchase schedules and policy parameters are exogenous, not optimized. "
             "Single-change counterfactuals can be structurally invalid. Pareto ordering "
             "minimizes goal timing error and maximizes worst declared policy terminal balance; "
             "no global optimum or source-game parity is claimed."
