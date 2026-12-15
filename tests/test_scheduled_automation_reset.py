@@ -80,7 +80,8 @@ class ScheduledAutomationResetTests(unittest.TestCase):
                     self.economy, self.structure, "9", "1", reset_schedule=schedule)
 
     def test_unscheduled_declarations_have_no_effect(self):
-        result = run_automation_lifecycle(self.economy, self.structure, "6", "1")
+        result = run_automation_lifecycle(
+            self.economy, self.structure, "6", "1", reset_schedule=[])
         self.assertEqual(result["scheduled_reset_count"], 0)
         self.assertEqual(result["state"]["balances"]["core"], Decimal(0))
         self.assertFalse(any(e["type"] == "scheduled_reset" for e in result["events"]))
