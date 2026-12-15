@@ -31,8 +31,8 @@ def verify_original_reset_boundaries(index,root=ROOT):
             "normal_play_initial_states_verified","full_original_reset_parity_verified",
             "real_time_unlock_or_reset_timestamps_verified","automatic_balance_ready")):
         raise ValueError("Unsupported whole-game claim in original reset index")
-    if set(index["sources"])!={"tpt","ce","ad"}:
-        raise ValueError("This comparison is limited to TPT, CE and AD")
+    if set(index["sources"])!={"tpt","ce","ad","shark"}:
+        raise ValueError("This comparison is limited to TPT, CE, AD and Shark")
     docs={}
     for game,entry in index["sources"].items():
         if set(entry)!={"path","blob_sha","version","scope"}:
@@ -66,10 +66,22 @@ def verify_original_reset_boundaries(index,root=ROOT):
             if not isinstance(selector,dict) or set(selector)!={"policy_id"}:
                 raise ValueError("Invalid CE reset selector")
             found=[x for x in docs[game]["results"] if x["policy"]["id"]==selector["policy_id"]]
-        else:
+        elif game=="ad":
             if not isinstance(selector,dict) or set(selector)!={"case_id"}:
                 raise ValueError("Invalid AD reset selector")
             found=[x for x in docs[game]["cases"] if x["id"]==selector["case_id"]]
+        else:
+            if selector != {"case_id":"first-prestige-native-dom"}:
+                raise ValueError("Unknown Shark native DOM prestige selector")
+            original=docs[game]
+            if (original.get("normal_human_play_verified") is not False
+                    or original.get("automatic_balance_ready") is not False
+                    or original.get("model_level")!="M3-candidate"
+                    or original.get("time_basis")!="synthetic_game_seconds"
+                    or original["beforeReset"]["seconds"]!=original["afterReset"]["seconds"]
+                    or original["resetAt"]!=original["afterReset"]["seconds"]):
+                raise ValueError("Shark DOM prestige observation lost source scope")
+            found=[{"before":original["beforeReset"],"after":original["afterReset"]}]
         if len(found)!=1:
             raise ValueError("Source reset case selector must uniquely identify a case")
         row=found[0]
@@ -105,7 +117,7 @@ def verify_original_reset_boundaries(index,root=ROOT):
         "automatic_balance_ready":False,
         "caveat":(
             "These before/after values were previously recorded using pinned source "
-            "execution with injected state and mocks. TPT rowReset omitted parts "
+            "execution with injected state and mocks. Shark first Prestige used actual Chromium DOM navigation but is a single isolated policy. TPT rowReset omitted parts "
             "of full registration/UI, CE quantum reset omits browser/progression, "
             "AD reset mocks external effects. None proves normal-play reachability, "
             "first-unlock timing, or whole-game original parity."

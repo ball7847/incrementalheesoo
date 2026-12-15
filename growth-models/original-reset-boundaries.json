@@ -18,6 +18,12 @@
       "blob_sha": "40191ae4c1c0f3d29e61ebccc2e80b54690ed977",
       "version": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
       "scope": "original pinned requestDimensionBoost/requestGalaxyReset -> softReset/galaxyReset at injected dimension amounts, neutral external implementations mocked; not full engine / human time"
+    },
+    "shark": {
+      "path": "games/shark/first-prestige-7200-dom-reset-summary.json",
+      "blob_sha": "3bafa4c2155730a4b2cf780b260d29959c9c907e",
+      "version": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+      "scope": "fresh original Chromium game -> native Prestige eligibility -> DOM button and confirmation popup -> original reset"
     }
   },
   "cases": [
@@ -312,6 +318,92 @@
         {
           "path": [
             "galaxies"
+          ],
+          "expected_before": 0,
+          "expected_after": 1
+        }
+      ]
+    },
+    {
+      "game": "shark",
+      "id": "shark-first-native-dom-prestige",
+      "case_selector": {
+        "case_id": "first-prestige-native-dom"
+      },
+      "fields": [
+        {
+          "path": [
+            "seconds"
+          ],
+          "expected_before": 6387.1,
+          "expected_after": 6387.1
+        },
+        {
+          "path": [
+            "fish"
+          ],
+          "expected_before": "2.1078399799244014e34",
+          "expected_after": "1"
+        },
+        {
+          "path": [
+            "totalFish"
+          ],
+          "expected_before": "1.000407956019787e36",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "sharkLevel"
+          ],
+          "expected_before": "19",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "s1"
+          ],
+          "expected_before": "797",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "s2"
+          ],
+          "expected_before": "15",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "s3"
+          ],
+          "expected_before": "4",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "prestigeShards"
+          ],
+          "expected_before": "0",
+          "expected_after": "1"
+        },
+        {
+          "path": [
+            "prestigeTotal"
+          ],
+          "expected_before": "0",
+          "expected_after": "1"
+        },
+        {
+          "path": [
+            "prestigeTimes"
+          ],
+          "expected_before": 0,
+          "expected_after": 1
+        },
+        {
+          "path": [
+            "feature"
           ],
           "expected_before": 0,
           "expected_after": 1
