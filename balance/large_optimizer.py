@@ -235,12 +235,9 @@ def coordinate_economy_search(config, specification, *, max_actions=250,
             "scenarios": [{"name": "selected-coordinate-candidate",
                            "changes": {pointer: row["proposed"] for pointer, row in tuned.items()}}],
         }
-        # A selected move may modify more than 12 axes, so audit only if the
-        # full selected change set fits the explicit downstream report contract.
-        if len(tuned) <= 12:
-            impact = large_economy_impact(config, report_spec,
-                                          max_actions=max_actions,
-                                          max_total_ticks=max_total_ticks)
+        impact = large_economy_impact(config, report_spec,
+                                      max_actions=max_actions,
+                                      max_total_ticks=max_total_ticks)
     return {
         "status": "qualified_sampled_candidate" if qualified else "no_qualified_sampled_candidate",
         "algorithm": "bounded deterministic coordinate descent, no exhaustive or global guarantee",
