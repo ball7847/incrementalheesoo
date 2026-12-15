@@ -34,3 +34,7 @@ node --check web/structural-workbench/app.js
 - **전체 게임**: 해금, 신규 레이어, 반복 환생, 보존, 마일스톤 및 원본 자동화 실제 발생의 중요 체크포인트만 수집하고 모든 구매시각의 전수 기록은 하지 않는다. 원본 첫 엔딩/후반 전 구간 적격 자동밸런스 판정은 보류.
 
 **계속 유지할 제한:** 원본 6게임 전체 동등성 인증 0, 엄격 자동밸런스 적격 0, 사용자 승인 전 게임 규칙 자동 변경 0. 합성 모델 정합성과 원본 게임 시간/행동 동등성은 별개.
+
+## 후속 PR #287 — Shark 자동화 원본 주입 상태 4단계 검증
+
+[PR #287](https://github.com/ball7847/incrementalheesoo/pull/287)에서 실제 DOM 첫 Prestige(feature1/Shard1)와 원본 Shark 자동화 `unl`/구매/토글/자동 실행 함수의 주입 상태 경계를 SHA 고정 VM에서 대조한다. `node games/shark/original-first-automation-stage-gates.cjs`를 Shark CI에 추가. feature2 및 1000 Shard는 **별도 주입**이므로 정상 플레이 첫 해금·활성·실행 시각을 산출하지 않는다. 반드시 #283→#284→#285→#286→#287 순서 CI 성공 후 병합.
