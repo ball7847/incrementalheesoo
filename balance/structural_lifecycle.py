@@ -64,7 +64,7 @@ def build_structure(raw, *, currencies, actions):
             if not isinstance(item, dict):
                 raise ValueError("Structure entries must be objects")
             allowed = {
-                "automations": {"requires", "cost", "operation", "target", "interval"},
+                "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks"},
                 "layers": {"requires", "cost"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
                            "reward_currency", "reward_amount", "preserve_if",
@@ -86,13 +86,26 @@ def build_structure(raw, *, currencies, actions):
                 if interval <= 0:
                     raise ValueError("Automation interval must be positive")
                 cost = item.get("cost", {})
-                if not isinstance(cost, dict) or not cost or set(cost) - refs["currencies"]:
+                acquisition = item.get("acquisition", "paid")
+                clock = item.get("clock", "activation_interval")
+                phase = item.get("phase_ticks", 0)
+                if acquisition not in {"paid", "free_unlock"} or clock not in {"activation_interval", "tick_phase"}:
+                    raise ValueError("Unsupported automation acquisition or clock")
+                if type(phase) is not int or phase < 0 or (clock == "activation_interval" and phase):
+                    raise ValueError("Invalid automation phase")
+                if not isinstance(cost, dict) or set(cost) - refs["currencies"] or (acquisition == "paid" and not cost):
                     raise ValueError("Automation needs known currency costs")
                 entry.update(operation="purchase_action", target=item["target"],
                              interval=str(interval),
                              cost={k: str(amount(v)) for k, v in cost.items()})
-                if not any(Decimal(x) > 0 for x in entry["cost"].values()):
+                if acquisition == "paid" and not any(Decimal(x) > 0 for x in entry["cost"].values()):
                     raise ValueError("Automation needs positive purchase cost")
+                if acquisition == "free_unlock" and cost:
+                    raise ValueError("Free automation must not declare a cost")
+                if acquisition != "paid":
+                    entry["acquisition"] = acquisition
+                if clock != "activation_interval":
+                    entry.update(clock=clock, phase_ticks=phase)
             elif group == "layers":
                 costs = item.get("cost", {})
                 if not isinstance(costs, dict) or set(costs) - refs["currencies"]:
