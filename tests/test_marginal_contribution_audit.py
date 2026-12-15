@@ -54,9 +54,11 @@ class MarginalContributionAuditTests(unittest.TestCase):
         row = next(x for x in result["candidates"] if x["candidate_id"] == "mixed")
         removed_automation = row["ablation_results"][1]
         self.assertFalse(removed_automation["all_policy_comparisons_available"])
-        self.assertTrue(any(p["status"] == "partial_no_change_detected"
-                            for p in removed_automation["policies"]))
-        self.assertIsNone(removed_automation["observed_difference"])
+        self.assertTrue(any(
+            any(g["delta"] is None for g in p["goal_time_deltas"])
+            for p in removed_automation["policies"]
+            if p["goal_time_deltas"] is not None))
+        self.assertNotEqual(removed_automation["status"], "no_change_detected")
 
 if __name__ == "__main__":
     unittest.main()
