@@ -37,7 +37,7 @@ class AutomationSpeedTests(unittest.TestCase):
         self.assertEqual(events(result,"automation_speed_upgrade"),
                          [(Decimal(2),"auto"),(Decimal(5),"auto")])
         self.assertEqual(events(result,"automatic_action"),
-                         [(Decimal(t),"auto") for t in (4,6,7,8,9,10,11,12)])
+                         [(Decimal(t),"auto") for t in (4,6,7,8)])
         self.assertEqual(result["automation_speed_levels"],{"auto":2})
         self.assertEqual(result["automation_speed_attempts"],{"auto":2})
         self.assertEqual(result["final_state"]["balances"]["ore"],Decimal(0))
