@@ -205,6 +205,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "manual_purchases_by_action": None,
             "automatic_purchased_levels_by_automation": None,
             "currency_ledger": None,
+            "currency_conservation": None,
+            "terminal_balances": None,
             "observed_structural_events": None,
         }
     return {
@@ -226,6 +228,8 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "manual_purchases_by_action": result["manual_purchases"].copy(),
         "automatic_purchased_levels_by_automation": result["automatic_purchased_levels"].copy(),
         "currency_ledger": result["currency_ledger"],
+        "currency_conservation": result["currency_conservation"],
+        "terminal_balances": result["state"]["balances"].copy(),
         "observed_structural_events": {
             kind: sorted({event["id"] for event in result["events"]
                           if event["type"] == kind})
