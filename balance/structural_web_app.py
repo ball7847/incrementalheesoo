@@ -1,0 +1,110 @@
+"""Local-only multi-layer growth structure interface. Run python -m balance.structural_web_app."""
+from decimal import Decimal
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import BoundedSemaphore
+import argparse
+import json
+
+from .structural_candidate_grid import evaluate_template_grid
+from .structural_design_portfolio import evaluate_design_portfolio
+from .structural_scenario_cli import evaluate_structural_scenario
+from .structural_parity_audit import audit_prefix_parity
+from .automation_speed_policy_search import compare_speed_purchase_times
+
+ROOT=Path(__file__).resolve().parents[1]
+FILES=ROOT/"web/structural-workbench"
+EXAMPLES={
+ "grid":"structural-candidate-grid.json",
+ "portfolio":"structural-design-portfolio.json",
+ "scenario":"automatic-reset-policy.json",
+ "speed_policy":"automation-speed-policy-search.json",
+ "parity":"structural-prefix-parity.json",
+}
+MAX_REQUEST=262144
+MAX_RESPONSE=2097152
+GATE=BoundedSemaphore(2)
+
+
+def encode(value):
+    if isinstance(value,Decimal):return str(value)
+    if isinstance(value,set):return sorted(value)
+    raise TypeError("Unsupported output value")
+
+
+def evaluate_request(payload):
+    if not isinstance(payload,dict) or set(payload)!={"mode","specification"}:
+        raise ValueError("Expected exact mode and specification")
+    mode=payload["mode"]
+    fns={"grid":evaluate_template_grid,"portfolio":evaluate_design_portfolio,
+         "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
+         "parity":audit_prefix_parity}
+    if mode not in fns:raise ValueError("Unknown structural mode")
+    result=fns[mode](payload["specification"])
+    out={"mode":mode,"result":result,"automatic_balance_ready":False,
+         "original_game_parity_verified":False,"user_game_changes_applied":False}
+    if len(json.dumps(out,default=encode,ensure_ascii=False).encode("utf-8"))>MAX_RESPONSE:
+        raise ValueError("Report exceeds local UI limit; use CLI")
+    return out
+
+
+class Handler(BaseHTTPRequestHandler):
+    def reply(self,code,payload,media="application/json; charset=utf-8"):
+        raw=payload.encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type",media)
+        self.send_header("Content-Length",str(len(raw)))
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Content-Security-Policy","default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+        self.end_headers()
+        self.wfile.write(raw)
+
+    def json(self,code,object):
+        self.reply(code,json.dumps(object,default=encode,ensure_ascii=False))
+
+    def do_GET(self):
+        if self.path=="/":
+            self.reply(200,(FILES/"index.html").read_text(encoding="utf-8"),"text/html; charset=utf-8")
+        elif self.path=="/app.js":
+            self.reply(200,(FILES/"app.js").read_text(encoding="utf-8"),"text/javascript; charset=utf-8")
+        elif self.path=="/style.css":
+            self.reply(200,(FILES/"style.css").read_text(encoding="utf-8"),"text/css; charset=utf-8")
+        elif self.path.startswith("/example/"):
+            mode=self.path[len("/example/"):]
+            if mode not in EXAMPLES:self.json(404,{"error":"Unknown example"})
+            else:self.json(200,{"mode":mode,"specification":json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))})
+        else:self.json(404,{"error":"Not found"})
+
+    def do_POST(self):
+        if self.path!="/evaluate":self.json(404,{"error":"Not found"});return
+        origin=self.headers.get("Origin")
+        if origin is not None and origin not in {"http://127.0.0.1:"+str(self.server.server_port),"http://localhost:"+str(self.server.server_port)}:
+            self.json(403,{"error":"Origin rejected"});return
+        if self.headers.get("Content-Type","").split(";")[0].strip().lower()!="application/json":
+            self.json(415,{"error":"Expected application/json"});return
+        length=self.headers.get("Content-Length","")
+        if not length.isdigit() or not 0<int(length)<=MAX_REQUEST:
+            self.json(413,{"error":"Invalid request length"});return
+        if not GATE.acquire(blocking=False):
+            self.json(429,{"error":"Two concurrent calculations maximum"});return
+        try:
+            request=json.loads(self.rfile.read(int(length)).decode("utf-8"),parse_float=Decimal)
+            self.json(200,evaluate_request(request))
+        except (UnicodeDecodeError,ValueError,KeyError,TypeError,ArithmeticError,RecursionError) as error:
+            self.json(400,{"error":str(error)})
+        finally:GATE.release()
+
+    def log_message(self,format,*args):pass
+
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--port",type=int,default=8766)
+    args=p.parse_args(argv)
+    if not 0<=args.port<=65535:p.error("Port outside range")
+    with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as srv:
+        print("Local structural workbench: http://127.0.0.1:"+str(srv.server_port),flush=True)
+        srv.serve_forever()
+
+if __name__=="__main__":main()
