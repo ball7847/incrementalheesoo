@@ -45,7 +45,7 @@ class ResetRewardCurveSearchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 propose_reset_reward_curves(raw)
         raw=fixture()
-        raw["design"]["divisor_options"]=["1","2","3","4"]
+        raw["design"]["divisor_options"]=["1","2","3","4","5","6","7"]
         with self.assertRaisesRegex(ValueError,"12"):
             propose_reset_reward_curves(raw)
 
