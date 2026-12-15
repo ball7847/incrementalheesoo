@@ -227,7 +227,7 @@ def main(argv=None):
                     raise ValueError("No candidate meets every policy target window")
                 exported = apply_candidate(config, selected["values"])
                 args.best_config.write_text(json.dumps(exported, default=encode,
-                                  ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                                  ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
