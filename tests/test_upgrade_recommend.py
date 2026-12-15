@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from balance.experiments import configured_run
 from balance.model import build_model, load_config
+from balance.reporting import dependency_graph
 from balance.tpt_upgrade_recommend import tpt_original_upgrade_recommend
 from balance.upgrade_recommend import recommend_unlock_upgrade, materialize_selected_new_upgrade
 
@@ -67,6 +68,9 @@ class UpgradeUnlockRecommendationTests(TestCase):
                         and e["id"] == "extra")
         self.assertEqual(unlock, Decimal(0))
         self.assertGreaterEqual(purchase, unlock)
+        graph = dependency_graph(config)
+        self.assertIn("level >= 1", graph)
+        self.assertNotIn("null", graph)
 
     def test_currency_gate_is_persistent_after_purchase(self):
         config = deepcopy(self.config)
