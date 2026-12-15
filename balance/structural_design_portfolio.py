@@ -207,6 +207,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "currency_ledger": None,
             "currency_conservation": None,
             "terminal_balances": None,
+            "reset_transition_audits": None,
             "observed_structural_events": None,
         }
     return {
@@ -230,6 +231,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "currency_ledger": result["currency_ledger"],
         "currency_conservation": result["currency_conservation"],
         "terminal_balances": result["state"]["balances"].copy(),
+        "reset_transition_audits": result["reset_transition_audits"],
         "observed_structural_events": {
             kind: sorted({event["id"] for event in result["events"]
                           if event["type"] == kind})
