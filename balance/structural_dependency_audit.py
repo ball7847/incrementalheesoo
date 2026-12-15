@@ -74,6 +74,11 @@ def audit_structural_dependencies(spec):
             conditions[node] = item["requires"]
             for condition in item["requires"]:
                 referenced = EDGE_KINDS.get(condition["type"])
+                # Zero reset cycles are satisfied even in the initial state.
+                # They must not induce a graph edge (especially self cycles).
+                if (condition["type"] == "reset_count_at_least" and
+                        amount(condition["value"]) == 0):
+                    continue
                 if referenced:
                     dependency = keys[referenced][condition["id"]]
                     graph[node].add(dependency)

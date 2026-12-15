@@ -51,6 +51,19 @@ class StructuralDependencyAuditTests(unittest.TestCase):
         self.assertNotIn("milestones/gate",
                          result["potential_prerequisite_deadlock_nodes"])
 
+    def test_zero_reset_count_is_not_cycle_dependency(self):
+        raw = fixture()
+        raw["scenario"]["structure"]["resets"]["rebirth"]["requires"] = [
+            {"type": "reset_count_at_least", "id": "rebirth", "value": 0}]
+        report = audit_structural_dependencies(raw)
+        node = next(x for x in report["nodes"] if x["node"]=="resets/rebirth")
+        self.assertEqual(node["structural_dependencies"], [])
+        self.assertFalse(node["direct_cycle_member"])
+        self.assertNotIn("resets/rebirth", report["potential_prerequisite_deadlock_nodes"])
+        raw["scenario"]["structure"]["resets"]["rebirth"]["requires"][0]["value"] = 1
+        report = audit_structural_dependencies(raw)
+        self.assertIn(["resets/rebirth"], report["cycles"])
+
     def test_duplicate_or_unknown_fields_not_accepted(self):
         for item in ({}, [], {"scenario": {}, "source_parity": True}):
             with self.assertRaises(ValueError):
