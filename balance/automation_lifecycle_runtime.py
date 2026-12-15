@@ -14,12 +14,14 @@ from .structural_lifecycle import (
 
 def run_automation_lifecycle(economy, structure, duration, step, *,
                              auto_purchase=True, auto_activate=True,
+                             reset_schedule=None,
                              max_ticks=100000, max_events=100000):
     """Return complete synthetic fixed-step automation events and final state.
 
-    A tick's order is milestone/layer closure, unlock, automation purchase,
-    activation, due automatic action, then resource production. First action
-    occurs after one full interval, never immediately upon activation.
+    Tick order: milestone/layer closure, explicitly scheduled resets,
+    milestone/layer re-evaluation, automation unlock, purchase, activation,
+    due automatic action, then production. No reset is inferred.
+    First automatic action occurs after one full interval from activation.
     """
     duration, step = amount(duration), amount(step)
     integer(max_ticks, 1)
@@ -28,8 +30,12 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         raise ValueError("Automation switches must be booleans")
     if step == 0:
         raise ValueError("Step must be positive")
-    if structure["resets"]:
-        raise ValueError("Reset scheduling is not implemented in automation runtime")
+    if reset_schedule is None:
+        if structure["resets"]:
+            raise ValueError("Reset definitions require an explicit reset schedule")
+        reset_schedule = []
+    if not isinstance(reset_schedule, list) or len(reset_schedule) > 1000:
+        raise ValueError("Reset schedule must be a list of at most 1000 events")
     if economy.boost_by_balance or any(
         c.cap is not None or (c.softcap_start is not None and c.softcap_power != 1)
         for c in economy.currencies.values()
@@ -51,6 +57,22 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             interval = amount(item["interval"])
             if interval % step != 0:
                 raise ValueError("Automation intervals must align to fixed tick")
+        scheduled = {}
+        previous_time = None
+        for row in reset_schedule:
+            if not isinstance(row, dict) or set(row) != {"time", "id"}:
+                raise ValueError("Reset events require exact time and id fields")
+            moment = amount(row["time"])
+            ident = row["id"]
+            if ident not in structure["resets"] or moment > duration or moment % step != 0:
+                raise ValueError("Reset must be known, inside horizon and on a tick")
+            if previous_time is not None and moment < previous_time:
+                raise ValueError("Reset schedule must be in chronological order")
+            previous_time = moment
+            same_tick = scheduled.setdefault(moment, [])
+            if ident in same_tick:
+                raise ValueError("Duplicate same-tick reset")
+            same_tick.append(ident)
         state = new_structure_state(
             balances={key: currency.initial for key, currency in economy.currencies.items()},
             action_levels={key: 0 for key in economy.actions})
@@ -65,9 +87,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 raise ValueError("Event resource budget exceeded")
             events.append({"time": time, "type": kind, "id": ident, **details})
 
-        for tick in range(ticks + 1):
-            time = step * tick
-            # Only flag-only milestone and layer unlocks; chain to fixed point.
+        def settle_flags(time, state):
+            # Only flag-only milestones/layers; dependencies settle in
+            # declaration order until no newly reachable flag remains.
             changed = True
             while changed:
                 changed = False
@@ -79,8 +101,28 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                             state = apply_structure_event(structure, state, kind, ident)
                             emit(time, event_kind, ident)
                             changed = True
+            return state
+
+        for tick in range(ticks + 1):
+            time = step * tick
+            state = settle_flags(time, state)
+            for ident in scheduled.get(time, []):
+                state = apply_structure_event(structure, state, "resets", ident)
+                emit(time, "scheduled_reset", ident, count=state["reset_counts"][ident])
+                # Explicit reset of a purchased automation also clears any
+                # queued automatic trigger for its previous activation.
+                for autom_id in list(next_due):
+                    if autom_id not in state["active_automations"]:
+                        next_due.pop(autom_id)
+                # Reset may revoke a gate that was previously true.
+                unlocked = {autom_id for autom_id in unlocked
+                            if eligible(state, structure["automations"][autom_id]["requires"])}
+            if time in scheduled:
+                state = settle_flags(time, state)
             for ident, item in structure["automations"].items():
-                if ident not in unlocked and eligible(state, item["requires"]):
+                if not eligible(state, item["requires"]):
+                    unlocked.discard(ident)
+                elif ident not in unlocked:
                     unlocked.add(ident)
                     emit(time, "automation_unlock", ident)
             if auto_purchase:
@@ -132,6 +174,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "executed_actions": executed,
             "automation_manual_actions_replaced": sum(executed.values()),
             "tick_evaluations": ticks + 1,
+            "scheduled_reset_count": sum(len(rows) for rows in scheduled.values()),
+            "reset_counts": state["reset_counts"].copy(),
             "evaluation_mode": "fixed_tick_synthetic",
             "source_game_parity_verified": False,
             "automatic_balance_ready": False,
