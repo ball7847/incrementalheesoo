@@ -31,6 +31,7 @@ def dependency_graph(config):
         edges.extend((currency, action.id, "cost") for currency in action.cost)
         edges.extend((action.id, currency, "produces") for currency in action.production)
         edges.extend((action.id, currency, "multiplies rate") for currency in action.multiplier)
+        edges.extend((action.id, target, "boosts producer") for target in action.boost_actions)
     for milestone in model.milestones.values():
         if milestone.action is not None:
             edges.append((milestone.action, milestone.id, f"level >= {milestone.action_level}"))
