@@ -21,6 +21,7 @@ from .structural_dependency_audit import audit_structural_dependencies
 from .sparse_checkpoint_windows import infer_sparse_event_windows
 from .sparse_checkpoint_model_comparison import compare_sparse_model_windows
 from .structural_design_review import review_structural_design
+from .marginal_contribution_audit import audit_marginal_contributions
 from .sparse_window_design_portfolio import evaluate_sparse_design_portfolio
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -41,6 +42,7 @@ EXAMPLES={
  "checkpoint_windows":"sparse-checkpoint-windows.json",
  "compare_sparse_windows":"sparse-checkpoint-model-comparison.json",
  "review_design":"structural-content-coverage.json",
+ "marginal_audit":"marginal-contribution-audit.json",
  "sparse_portfolio":"sparse-window-design-portfolio.json",
 }
 MAX_REQUEST=262144
@@ -70,6 +72,7 @@ def evaluate_request(payload):
          "checkpoint_windows":infer_sparse_event_windows,
          "compare_sparse_windows":compare_sparse_model_windows,
          "review_design":review_structural_design,
+         "marginal_audit":audit_marginal_contributions,
          "sparse_portfolio":evaluate_sparse_design_portfolio}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]
