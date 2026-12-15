@@ -1,0 +1,125 @@
+{
+  "game_id": "shark",
+  "status": "original_vm_injected_automation_unlock_purchase_activation_dispatch_boundary",
+  "original_commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_automation_sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+  "source_scheduler_sha256": "21366147ac1f8345d17457b417189506eb104f6e3b35125c5ccb88f817ae3850",
+  "cross_checked_native_prestige_dom_snapshot": true,
+  "native_prestige_feature_after_reset": 1,
+  "native_prestige_shards_after_reset": "1",
+  "injected_source_gate_case_count": 5,
+  "cases": [
+    {
+      "name": "after_real_first_prestige_snapshot_injected",
+      "initial": {
+        "feature": 1,
+        "shards": "1",
+        "source_unlock": false,
+        "speed_level": 0,
+        "enabled": false,
+        "declared_first_cost": "1000"
+      },
+      "after": {
+        "shards": "1",
+        "speed_level": 0,
+        "enabled": false,
+        "source_unlock": false
+      }
+    },
+    {
+      "name": "feature_one_with_1000_shards_injected",
+      "initial": {
+        "feature": 1,
+        "shards": "1000",
+        "source_unlock": false,
+        "speed_level": 0,
+        "enabled": false,
+        "declared_first_cost": "1000"
+      },
+      "after": {
+        "shards": "1000",
+        "speed_level": 0,
+        "enabled": false,
+        "source_unlock": false
+      }
+    },
+    {
+      "name": "feature_two_with_999_shards_injected",
+      "initial": {
+        "feature": 2,
+        "shards": "999",
+        "source_unlock": true,
+        "speed_level": 0,
+        "enabled": false,
+        "declared_first_cost": "1000"
+      },
+      "after": {
+        "shards": "999",
+        "speed_level": 0,
+        "enabled": false,
+        "source_unlock": true
+      }
+    },
+    {
+      "name": "feature_two_with_exact_1000_shards_injected",
+      "initial": {
+        "feature": 2,
+        "shards": "1000",
+        "source_unlock": true,
+        "speed_level": 0,
+        "enabled": false,
+        "declared_first_cost": "1000"
+      },
+      "after": {
+        "shards": "0",
+        "speed_level": 1,
+        "enabled": false,
+        "source_unlock": true
+      }
+    },
+    {
+      "name": "feature_two_exact_purchase_then_toggle_injected",
+      "initial": {
+        "feature": 2,
+        "shards": "1000",
+        "source_unlock": true,
+        "speed_level": 0,
+        "enabled": false,
+        "declared_first_cost": "1000"
+      },
+      "after": {
+        "shards": "0",
+        "speed_level": 1,
+        "enabled": true,
+        "source_unlock": true
+      }
+    }
+  ],
+  "source_clock_segment": {
+    "injected_start_seconds": 0,
+    "delta_seconds": 1,
+    "real_original_trigger_body_executed": true,
+    "original_full_calc_executed": false,
+    "before": {
+      "shark_level": "0",
+      "fish": "1000000000",
+      "unlocked": true,
+      "active": true,
+      "level": 1
+    },
+    "after": {
+      "shark_level": "9",
+      "fish": "900000000",
+      "clock_remainder_seconds": 0.09999999999999998,
+      "trigger_calls": 1
+    }
+  },
+  "first_source_gameplay_unlock_time_verified": false,
+  "first_source_gameplay_purchase_time_verified": false,
+  "first_source_gameplay_activation_time_verified": false,
+  "first_source_gameplay_execution_time_verified": false,
+  "normal_play_reachability_of_feature_two_and_1000_shards_verified": false,
+  "manual_click_savings_verified": false,
+  "original_full_game_parity_verified": false,
+  "automatic_balance_ready": false
+}

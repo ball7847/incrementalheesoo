@@ -149,4 +149,11 @@ const output={
   original_full_game_parity_verified:false,
   automatic_balance_ready:false,
 };
-console.log(JSON.stringify(output));
+if(process.argv.includes('--check')){
+  const frozen=require('./original-first-automation-stage-gates-samples.json');
+  assert.deepEqual(output,frozen,
+    'Pinned original Shark automation injected stage evidence changed');
+  console.log(JSON.stringify({status:output.status,
+    verified_source_cases:output.injected_source_gate_case_count,
+    original_first_execution_time_verified:output.first_source_gameplay_execution_time_verified}));
+}else console.log(JSON.stringify(output));
