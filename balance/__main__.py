@@ -20,6 +20,7 @@ from .large_impact import large_economy_impact
 from .large_optimizer import coordinate_economy_search
 from .upgrade_recommend import recommend_unlock_upgrade, materialize_selected_new_upgrade
 from .tpt_upgrade_recommend import tpt_original_upgrade_recommend
+from .two_upgrade_portfolio import original_tpt_two_upgrade_portfolio
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -163,6 +164,12 @@ def main(argv=None):
     tpt_upgrade.add_argument("--max-candidates", type=int, default=80)
     tpt_upgrade.add_argument("--max-total-ticks", type=int, default=240000)
     tpt_upgrade.add_argument("--best-config", type=Path, help="qualified TPT-like model only, not original game source")
+    pair = commands.add_parser("recommend-native-tpt-two-upgrades", help="source-gated original TPT baseline then jointly evaluate two hypothetical upgrades")
+    pair.add_argument("specification", type=Path)
+    pair.add_argument("--evidence-root", type=Path, default=Path("."))
+    pair.add_argument("--max-single-candidates", type=int, default=8)
+    pair.add_argument("--max-pair-candidates", type=int, default=28)
+    pair.add_argument("--max-total-ticks", type=int, default=240000)
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -179,7 +186,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        config = load_config(args.config) if args.command not in {"design-native-tpt", "recommend-native-tpt-upgrade"} else None
+        config = load_config(args.config) if args.command not in {"design-native-tpt", "recommend-native-tpt-upgrade", "recommend-native-tpt-two-upgrades"} else None
         if args.command == "simulate":
             result = configured_run(config, args.mode, record_samples=not args.summary or bool(args.plot))
             if args.plot:
@@ -389,6 +396,12 @@ def main(argv=None):
                 economy = materialize_selected_new_upgrade(source_model, selected)
                 args.best_config.write_text(json.dumps(economy, default=encode,
                     ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "recommend-native-tpt-two-upgrades":
+            payload = original_tpt_two_upgrade_portfolio(
+                load_config(args.specification), evidence_root=args.evidence_root,
+                max_single_candidates=args.max_single_candidates,
+                max_pair_candidates=args.max_pair_candidates,
+                max_total_ticks=args.max_total_ticks)
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
