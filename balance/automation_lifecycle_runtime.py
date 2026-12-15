@@ -7,6 +7,7 @@ from decimal import Decimal, Inexact, localcontext
 
 from .engine import cost, production
 from .model import amount, integer
+from .structural_event_jump import next_safe_structural_jump
 from .structural_lifecycle import (
     apply_structure_event, eligible, new_structure_state, set_automation_active,
 )
@@ -15,7 +16,8 @@ from .structural_lifecycle import (
 def run_automation_lifecycle(economy, structure, duration, step, *,
                              auto_purchase=True, auto_activate=True,
                              reset_schedule=None,
-                             max_ticks=100000, max_events=100000):
+                             max_ticks=100000, max_events=100000,
+                             accelerated=False, max_evaluations=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
@@ -26,6 +28,11 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     duration, step = amount(duration), amount(step)
     integer(max_ticks, 1)
     integer(max_events, 1)
+    if max_evaluations is None:
+        max_evaluations = max_ticks + 1
+    integer(max_evaluations, 1)
+    if not isinstance(accelerated, bool):
+        raise ValueError("accelerated must be a boolean")
     if not isinstance(auto_purchase, bool) or not isinstance(auto_activate, bool):
         raise ValueError("Automation switches must be booleans")
     if step == 0:
@@ -110,7 +117,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                             changed = True
             return state
 
-        for tick in range(ticks + 1):
+        tick = 0
+        actual_evaluations = 0
+        accelerated_jumps = 0
+        fixed_ticks_avoided = 0
+        while tick <= ticks:
+            actual_evaluations += 1
+            if actual_evaluations > max_evaluations:
+                raise ValueError("Evaluation resource budget exceeded")
             time = step * tick
             state = settle_flags(time, state)
             for ident in scheduled.get(time, []):
@@ -177,8 +191,18 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 effect = milestone["effect"]
                 if ident in state["milestones"] and isinstance(effect, dict):
                     rates[effect["currency"]] *= Decimal(effect["factor"])
+            distance = (next_safe_structural_jump(
+                state=state, structure=structure, rates=rates, step=step,
+                current_time=time, remaining_ticks=ticks - tick,
+                reset_times=scheduled, next_due=next_due,
+                auto_purchase=auto_purchase,
+            ) if accelerated else 1)
             for key in economy.currencies:
-                state["balances"][key] += rates[key] * step
+                state["balances"][key] += rates[key] * step * distance
+            tick += distance
+            if distance > 1:
+                accelerated_jumps += 1
+                fixed_ticks_avoided += distance - 1
 
         return {
             "duration": duration, "step": step,
@@ -187,10 +211,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "trigger_attempts": trigger_attempts,
             "executed_actions": executed,
             "automation_manual_actions_replaced": sum(executed.values()),
-            "tick_evaluations": ticks + 1,
+            "tick_evaluations": actual_evaluations,
+            "theoretical_fixed_tick_evaluations": ticks + 1,
+            "accelerated_jumps": accelerated_jumps,
+            "fixed_ticks_avoided": fixed_ticks_avoided,
             "scheduled_reset_count": sum(len(rows) for rows in scheduled.values()),
             "reset_counts": state["reset_counts"].copy(),
-            "evaluation_mode": "fixed_tick_synthetic",
+            "evaluation_mode": ("conservative_event_jump_synthetic" if accelerated
+                                else "fixed_tick_synthetic"),
             "source_game_parity_verified": False,
             "automatic_balance_ready": False,
         }
