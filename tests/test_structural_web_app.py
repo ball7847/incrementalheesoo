@@ -17,6 +17,18 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(result["user_game_changes_applied"])
                 self.assertIsInstance(json.dumps(result,default=encode),str)
 
+    def test_progression_and_goal_explain_render_contract(self):
+        for mode in ("progression","explain"):
+            spec=json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))
+            row=evaluate_request({"mode":mode,"specification":spec})
+            self.assertFalse(row["automatic_balance_ready"])
+            if mode=="progression":
+                self.assertIn("automations",row["result"])
+                self.assertIn("resets",row["result"])
+            else:
+                self.assertIn("candidate_explanations",row["result"])
+                self.assertFalse(row["result"]["original_game_parity_verified"])
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
