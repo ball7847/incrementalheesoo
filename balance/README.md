@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 원본 관측 성장곡선과 기준 모델 비교 후 밸런스 제안 (2026-12-15)
+
+`python -m balance propose-calibrated balance/examples/source-backed-calibrated-economy.json balance/examples/integrated-five-cycle-design.json balance/examples/source-backed-toy-manifest.json balance/examples/source-backed-calibration-checkpoints.json --source-root . --verify-half-step --output /tmp/proposal.json`
+
+소스에 고정된 수치와 경제 모델을 먼저 맞춘 뒤 **선언된 원본/합성 재화 잔액·생산율 체크포인트**에서 기준 성장곡선이 모두 일치할 때만 수치 제안 탐색으로 진행한다. 오차가 있으면 최적화 대신 오류시점과 항목을 보고하고 추천 JSON을 내보내지 않는다. [재현 및 원본 관측 한계](../docs/calibrated-source-proposal-gate.md). 합성 예제는 원본 실행 인증이 아니다.
+
+
 ## 실제 소스 숫자 출처 고정 → 최소 변경 밸런스 제안 (2026-12-15)
 
 `python -m balance propose-from-source balance/examples/five-cycle-economy.json balance/examples/integrated-five-cycle-design.json balance/examples/source-backed-toy-manifest.json --source-root . --verify-half-step --output /tmp/proposal.json --best-config /tmp/proposed.json`
