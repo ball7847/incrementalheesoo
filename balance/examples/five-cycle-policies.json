@@ -1,0 +1,24 @@
+{
+  "policies": [
+    {
+      "name": "auto-reset",
+      "mode": "priority",
+      "priority": [
+        "ascend"
+      ]
+    },
+    {
+      "name": "manual-every-2s",
+      "mode": "manual",
+      "priority": [
+        "ascend"
+      ],
+      "manual_interval": "2"
+    },
+    {
+      "name": "never-reset",
+      "mode": "idle",
+      "priority": []
+    }
+  ]
+}
