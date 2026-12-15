@@ -14,7 +14,7 @@ for (let i=0;i<lines.length-1;i++){
   if (!unlock) continue;
   declared.push({id:match[1],line:i+2,source_expression:unlock[1].trim()});
 }
-const ids = Object.keys(JSON.parse(evaluate('JSON.stringify(Object.keys(AUTOMATION))')));
+const ids = JSON.parse(evaluate('JSON.stringify(Object.keys(AUTOMATION))'));
 const snapshot = require('./automation-interval-samples.json');
 assert.equal(snapshot.source_commit,'7c4003568bc62e070cb35e612674efce9ee2ef90');
 assert.equal(declared.length,23,'Unexpected original automation unlock declaration count');
