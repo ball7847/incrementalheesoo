@@ -1,5 +1,10 @@
 # Shark Incremental
 
+## 원본 첫 Prestige 이후 Shark 자동화 네 단계 경계 (2026-12-16)
+
+[원본 주입 상태 실제 함수 검증](../../docs/shark-original-first-automation-gates.md) · `node games/shark/original-first-automation-stage-gates.cjs`. 첫 Prestige DOM 동결 상태 feature1/Shards1은 첫 Shark 자동화가 잠겨 있다. feature2+1000 shards를 별도 **주입**하면 원본 구매→활성화→1초 스케줄러 조각→실제 Shark 레벨 구매 경계를 검사한다. 인간 실제 첫 자동화 실행 시간은 미확인. CI 성공과 PR 병합 전까지 완료로 판정하지 않는다.
+
+
 ## 2026-12-11 PR #51 원본 검증·첫 Prestige 회복
 
 - [실제 실행 결과 및 재개 명령](../../reports/shark-prestige-native-recovery-20261211.md). 기존 CI 실패를 재현하고 s1→s3 캐시 지연, 긴 dt의 Decimal 구매 경계 불일치를 수정했다. 모든 calc(0.1)을 유지하고 고정 캐시만 생략한다.
