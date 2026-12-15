@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 신규: 정책 대비 투자 회수시간 분석 (2026-12-15)
+
+`python -m balance investment-recovery balance/examples/investment-recovery-economy.json balance/examples/investment-recovery-policies.json --action machine --currency coins`
+
+구매한 정책과 미구매 등 기준 정책의 **동일 시각 유동성 잔액**을 비교하고, 첫 실제 구매 시각·구매 비용·초당 생산량 차이·잔액 역전 시각을 계산한다. 미도달은 null로 보존하며 환생으로 비교가 뒤섞인 경로는 명시적으로 차단한다. 이는 **사용자가 정의한 신경제**의 정책별 현금 회수 분석으로, CE의 원본 투자 수익률을 이미 인증했다는 뜻이 아니다. [산식·제한·합성 예제](../docs/investment-recovery-audit.md).
+
+
 ## 목표 시점 정책 Pareto 설계
 
 `python -m balance policy-frontier balance/examples/goal-event-frontier-economy.json balance/examples/goal-event-frontier-policies.json --goal reach_five --currency shards`
