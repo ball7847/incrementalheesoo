@@ -14,6 +14,7 @@ from .grid import apply_candidate
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "web/growth-designer/index.html"
+JS = ROOT / "web/growth-designer/app.js"
 EXAMPLE_CONFIG = ROOT / "balance/examples/five-cycle-economy.json"
 EXAMPLE_SPEC = ROOT / "balance/examples/integrated-five-cycle-design.json"
 MAX_BYTES = 256 * 1024
@@ -67,6 +68,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self._send(200, HTML.read_text(encoding="utf-8"), "text/html; charset=utf-8")
+        elif self.path == "/app.js":
+            self._send(200, JS.read_text(encoding="utf-8"), "text/javascript; charset=utf-8")
         elif self.path == "/api/example":
             self._json(200, {
                 "economy": json.loads(EXAMPLE_CONFIG.read_text(encoding="utf-8")),
