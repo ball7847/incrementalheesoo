@@ -39,11 +39,12 @@ class ResetDesignAuditTests(unittest.TestCase):
 
     def test_ineligible_policy_has_null_not_zero(self):
         spec=fixture()
-        spec["portfolio"]["candidates"]=[{"id":"missing_reset",
+        spec["portfolio"]["candidates"].append({"id":"missing_reset",
             "changes":[{"group":"currencies","id":"other",
-                        "definition":{"initial":"0","rate":"0"}}]}]
+                        "definition":{"initial":"0","rate":"0"}}]})
         report=audit_reset_design(spec)
-        row=report["candidate_results"][0]["policies"][0]
+        row=next(x["policies"][0] for x in report["candidate_results"]
+                 if x["candidate_id"]=="missing_reset")
         self.assertNotEqual(row["status"],"executed")
         self.assertIsNone(row["transition_count"])
         self.assertIsNone(row["transitions"])
