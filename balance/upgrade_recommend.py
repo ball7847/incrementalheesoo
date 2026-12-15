@@ -63,11 +63,13 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
     Observed unlock and purchase times are *policy-specific*. The model
     milestone is persistent once unlocked, even if the currency is later spent.
     """
-    if not isinstance(spec, dict) or set(spec) != {
+    required = {
         "goal", "target_seconds", "relative_tolerance", "currency",
         "unlock_candidates", "prices", "multipliers", "policies",
         "purchase_insertion",
-    }:
+    }
+    if not isinstance(spec, dict) or not required <= set(spec) or set(spec) - required - {
+            "unlock_target_seconds", "purchase_target_seconds"}:
         raise ValueError("Requires goal, target_seconds, relative_tolerance, currency, unlock_candidates, prices, multipliers, policies, purchase_insertion")
     model = build_model(config)
     goal = spec["goal"]
@@ -102,6 +104,17 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
     tolerance = amount(spec["relative_tolerance"])
     if tolerance > 1:
         raise ValueError("Relative tolerance at most 1")
+    timing_constraints = {}
+    for field in ("unlock_target_seconds", "purchase_target_seconds"):
+        if field not in spec:
+            continue
+        times = spec[field]
+        if not isinstance(times, dict) or set(times) != names:
+            raise ValueError(f"{field} must specify every named policy")
+        parsed = {k: amount(v) for k, v in times.items()}
+        if any(v > duration for v in parsed.values()):
+            raise ValueError(f"{field} exceeds the simulation horizon")
+        timing_constraints[field] = parsed
     currency = spec["currency"]
     if not isinstance(currency, str) or currency not in model.currencies:
         raise ValueError("Unknown upgrade price and multiplier currency")
@@ -179,6 +192,24 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
             complete = elapsed is not None and unlocked is not None and purchased is not None
             observed_all = observed_all and complete
             within = complete and relative <= tolerance
+            timing = {}
+            for field, value in (("unlock_target_seconds", unlocked),
+                                 ("purchase_target_seconds", purchased)):
+                if field not in timing_constraints:
+                    continue
+                target_time = timing_constraints[field][name]
+                absolute_error = abs(value - target_time) if value is not None else None
+                # Time zero must be checked exactly; relative error is undefined there.
+                timing_error = (absolute_error / target_time if target_time
+                                else absolute_error) if absolute_error is not None else None
+                timing_pass = timing_error is not None and timing_error <= tolerance
+                timing[field] = {"target_seconds": target_time,
+                                 "absolute_error_seconds": absolute_error,
+                                 "relative_error": timing_error,
+                                 "within_window": timing_pass}
+                within = within and timing_pass
+                if timing_error is not None:
+                    worst_relative = max(worst_relative, timing_error)
             qualified = qualified and within
             results[name] = {
                 "baseline_goal_seconds": baseline[name],
@@ -188,6 +219,7 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
                 "goal_absolute_error_seconds": abs(elapsed-requested[name]) if elapsed is not None else None,
                 "goal_relative_error": relative,
                 "within_window": within,
+                "timing_constraint_results": timing,
                 "unlock_seconds": unlocked,
                 "purchase_seconds": purchased,
                 "unlock_to_purchase_seconds": purchased-unlocked if purchased is not None and unlocked is not None else None,
@@ -219,6 +251,7 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         "baseline_goal_seconds_by_policy": baseline,
         "requested_target_seconds_by_policy": requested,
         "relative_tolerance": tolerance,
+        "requested_unlock_purchase_targets": timing_constraints,
         "candidate_count": len(rows),
         "qualified_candidate_count": len(winners),
         "selected_upgrade": winners[0] if winners else None,
