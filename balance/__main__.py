@@ -12,6 +12,7 @@ from .investment_recovery import investment_recovery
 from .robust import policy_robust_grid
 from .target_windows import target_window_design
 from .cycle_pacing import cycle_pacing_audit
+from .integrated_design import integrated_design_report
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -100,6 +101,13 @@ def main(argv=None):
     cycle.add_argument("--count", type=int, choices=[3, 4, 5], default=5)
     cycle.add_argument("--fast-ratio", default="0.67")
     cycle.add_argument("--slow-ratio", default="1.5")
+    integrated = commands.add_parser("design-report", help="search target-time candidates and audit 3-5 prestige cycles")
+    integrated.add_argument("config", type=Path)
+    integrated.add_argument("specification", type=Path, help="JSON with goals, policies, variations, tolerance and cycle_audit")
+    integrated.add_argument("--verify-half-step", action="store_true")
+    integrated.add_argument("--max-candidates", type=int, default=36)
+    integrated.add_argument("--max-total-ticks", type=int, default=240000)
+    integrated.add_argument("--best-config", type=Path, help="write only a qualified economy")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -242,6 +250,18 @@ def main(argv=None):
             payload = cycle_pacing_audit(config, definitions, prestige=args.prestige,
                                          currency=args.currency, count=args.count,
                                          fast_ratio=args.fast_ratio, slow_ratio=args.slow_ratio)
+        elif args.command == "design-report":
+            spec = load_config(args.specification)
+            payload = integrated_design_report(
+                config, spec, verify_half_step=args.verify_half_step,
+                max_candidates=args.max_candidates, max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                selected = payload["selected_economy_parameters"]
+                if selected is None:
+                    raise ValueError("No qualified design: economy not exported")
+                case = apply_candidate(config, selected)
+                args.best_config.write_text(json.dumps(case, default=encode,
+                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
