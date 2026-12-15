@@ -92,7 +92,7 @@ class SourceBackedProposalsTests(unittest.TestCase):
     def test_local_nested_literal_is_not_treated_as_top_level_source(self):
         with tempfile.TemporaryDirectory() as directory:
             folder = Path(directory)
-            data = b"function wrapped() {\n  const BASE_RATE = 1;\n}\\n"
+            data = b"function wrapped() {\n  const BASE_RATE = 1;\n}\n"
             (folder / "nested.js").write_bytes(data)
             manifest = {"source_file": "nested.js", "sha256": hashlib.sha256(data).hexdigest(),
                         "constants": {"/currencies/coins/rate": "BASE_RATE"},
