@@ -45,6 +45,7 @@ class Action:
     max_level: int | None = None
     production: dict = field(default_factory=dict)
     multiplier: dict = field(default_factory=dict)
+    boost_actions: dict = field(default_factory=dict)
     requires: tuple = ()
     scaling_start: int | None = None
     scaling_ratio: Decimal = ONE
@@ -113,6 +114,7 @@ def build_model(raw):
             max_level=integer(data["max_level"], 1) if "max_level" in data else None,
             production=amounts(data.get("production", {})),
             multiplier=amounts(data.get("multiplier", {})),
+            boost_actions=amounts(data.get("boost_actions", {})),
             requires=tuple(data.get("requires", ())),
             scaling_start=integer(data["scaling_start"], 0) if "scaling_start" in data else None,
             scaling_ratio=amount(data.get("scaling_ratio", 1)),
@@ -121,6 +123,8 @@ def build_model(raw):
             raise ValueError(f"Expected a positive cost and ratios >= 1: {key}")
         if any(value < ONE for value in action.multiplier.values()):
             raise ValueError(f"Upgrade multipliers must be >= 1: {key}")
+        if any(value < ONE for value in action.boost_actions.values()):
+            raise ValueError(f"Targeted producer multipliers must be >= 1: {key}")
         actions[key] = action
     milestones = {}
     for key, data in raw.get("milestones", {}).items():
@@ -176,6 +180,11 @@ def validate_references(model):
     for action in model.actions.values():
         if (set(action.cost) | set(action.production) | set(action.multiplier)) - currency_ids:
             raise ValueError(f"Unknown action currency: {action.id}")
+        for producer in action.boost_actions:
+            if producer not in action_ids:
+                raise ValueError(f"Targeted producer action does not exist: {action.id} -> {producer}")
+            if not model.actions[producer].production:
+                raise ValueError(f"Targeted action has no additive production: {action.id} -> {producer}")
     for milestone in model.milestones.values():
         if milestone.action is not None:
             if milestone.action not in action_ids:

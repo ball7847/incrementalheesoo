@@ -53,7 +53,7 @@ def _policy(config, policy, new_id=None, placement="last"):
     return result
 
 
-def _build_variant(config, unlock, price, multiplier, target_currency):
+def _build_variant(config, unlock, price, multiplier, target_currency, producer_target=None):
     proposed = deepcopy(config)
     if _NEW in proposed.get("actions", {}) or _UNLOCK in proposed.get("milestones", {}):
         raise ValueError("Reserved proposed ID collision")
@@ -61,7 +61,8 @@ def _build_variant(config, unlock, price, multiplier, target_currency):
     proposed.setdefault("actions", {})[_NEW] = {
         "cost": {target_currency: price},
         "max_level": 1,
-        "multiplier": {target_currency: multiplier},
+        **({"multiplier": {target_currency: multiplier}} if producer_target is None
+           else {"boost_actions": {producer_target: multiplier}}),
         "requires": [_UNLOCK],
     }
     build_model(proposed)
@@ -82,7 +83,8 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         "purchase_insertion",
     }
     if not isinstance(spec, dict) or not required <= set(spec) or set(spec) - required - {
-            "unlock_target_seconds", "purchase_target_seconds"}:
+            "unlock_target_seconds", "purchase_target_seconds",
+            "producer_targets", "effect_mode"}:
         raise ValueError("Requires goal, target_seconds, relative_tolerance, currency, unlock_candidates, prices, multipliers, policies, purchase_insertion")
     model = build_model(config)
     goal = spec["goal"]
@@ -160,6 +162,21 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
             if producer.max_level is not None and gate["action_level"] > producer.max_level:
                 raise ValueError("Unlock level exceeds producer maximum")
         gates_checked.append(gate)
+    effect_mode = spec.get("effect_mode", "global_only")
+    if effect_mode not in {"global_only", "targeted_only", "global_and_targeted"}:
+        raise ValueError("Unknown upgrade effect mode")
+    producer_targets = spec.get("producer_targets", [])
+    if (not isinstance(producer_targets, list) or len(producer_targets) > 20
+            or len(set(producer_targets)) != len(producer_targets)):
+        raise ValueError("Producer target IDs must be a unique bounded list")
+    for producer_id in producer_targets:
+        if (not isinstance(producer_id, str) or producer_id not in model.actions
+                or currency not in model.actions[producer_id].production):
+            raise ValueError(f"Unknown or incompatible producer target: {producer_id}")
+    if effect_mode == "targeted_only" and not producer_targets:
+        raise ValueError("Targeted-only design needs producer targets")
+    effect_targets = ([None] if effect_mode != "targeted_only" else []) + (
+        producer_targets if effect_mode != "global_only" else [])
     costs = [amount(value) for value in prices]
     effects = [amount(value) for value in multipliers]
     if any(value <= 0 for value in costs) or any(value <= 1 for value in effects):
@@ -170,7 +187,7 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
     integer(max_total_ticks, 1)
     if max_candidates > 120 or max_total_ticks > 240000:
         raise ValueError("Candidate or tick budget too large")
-    combinations = len(gates_checked)*len(costs)*len(effects)
+    combinations = len(effect_targets)*len(gates_checked)*len(costs)*len(effects)
     if combinations > max_candidates:
         raise ValueError("Upgrade candidate grid exceeds budget")
     ticks_per_run = int((duration / step).to_integral_value(rounding=ROUND_CEILING)) + 1
@@ -188,8 +205,8 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         baseline_purchase_usage[name] = _purchase_effects(result["events"], model.actions)
 
     rows = []
-    for gate, price, effect in product(gates_checked, costs, effects):
-        variant = _build_variant(config, gate, price, effect, currency)
+    for producer_target, gate, price, effect in product(effect_targets, gates_checked, costs, effects):
+        variant = _build_variant(config, gate, price, effect, currency, producer_target)
         results = {}
         qualified = True
         observed_all = True
@@ -271,7 +288,8 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         rows.append({
             "unlock_condition": gate,
             "purchase_cost": {currency: price},
-            "effect": {"multiplier": {currency: effect}},
+            "effect": {"multiplier": {currency: effect},
+                       "target_producer": producer_target},
             "priority_placement": spec["purchase_insertion"],
             "policies": results,
             "all_policies_observed_unlock_purchase_and_goal": observed_all,
@@ -283,6 +301,7 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         row["worst_goal_relative_error"] if row["worst_goal_relative_error"] is not None else Decimal("Infinity"),
         row["purchase_cost"][currency],
         row["effect"]["multiplier"][currency],
+        row["effect"]["target_producer"] or "",
         str(row["unlock_condition"]),
     ))
     winners = [r for r in ranked if r["qualified"]]
@@ -295,6 +314,9 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         "relative_tolerance": tolerance,
         "requested_unlock_purchase_targets": timing_constraints,
         "candidate_count": len(rows),
+        "effect_modes_evaluated": (
+            ["global_currency" if target is None else "producer:" + target
+             for target in effect_targets]),
         "qualified_candidate_count": len(winners),
         "selected_upgrade": winners[0] if winners else None,
         "candidate_rankings": ranked,
@@ -323,7 +345,7 @@ def materialize_selected_new_upgrade(config, proposal):
     currency = next(iter(price))
     variant = _build_variant(
         config, proposal["unlock_condition"], price[currency],
-        multiplier[currency], currency)
+        multiplier[currency], currency, proposal["effect"].get("target_producer"))
     priority = list(variant["simulation"].setdefault("policy", {}).get("priority", ()))
     if _NEW in priority:
         raise ValueError("Proposed upgrade priority already exists")
