@@ -1,0 +1,125 @@
+{
+  "schema": "automation-archetype-evidence-v1",
+  "scope": "source-matched examples, not comprehensive or original-game parity",
+  "patterns": [
+    {
+      "game_id": "ce",
+      "system": "Quantum q53-55 research automation",
+      "source": "scripts/progress/quantum.js",
+      "sha256": "321643efdc826c6af10710ab55cd7e06e3c246182e0eba47271526b7642701b6",
+      "clock": "tick_index_phase",
+      "acquisition": "quantum_capacity_allocation",
+      "trigger": "gated_dispatch_sequence",
+      "retention": "depends_on_quantum_and_reboot",
+      "synthetic_design_knobs": [
+        "clock",
+        "phase_ticks",
+        "interval"
+      ],
+      "blocking_gaps": [
+        "tickDone is not game seconds",
+        "downstream reset changes following gates",
+        "Qubit is capacity not debit"
+      ],
+      "original_parity_supported": false
+    },
+    {
+      "game_id": "shark",
+      "system": "pinned automation timers and speed levels",
+      "source": "js/features/automation.js",
+      "sha256": "b50cb7bc3628b409c95c92536f0c12aff324aa1b54baade4d7b08b9093486a7b",
+      "clock": "accumulated_calc_dt_one_trigger",
+      "acquisition": "source_unlock_and_separate_toggle",
+      "trigger": "one_per_calc_due",
+      "retention": "requires_reset_audit",
+      "synthetic_design_knobs": [
+        "interval",
+        "speed_upgrade",
+        "clock"
+      ],
+      "blocking_gaps": [
+        "one trigger per calc instead of elapsed-duration catchup",
+        "off toggle clears elapsed clock",
+        "reset inheritance not fully mapped"
+      ],
+      "original_parity_supported": false
+    },
+    {
+      "game_id": "imr",
+      "system": "Mass buildings auto-buy max",
+      "source": "js/buildings.js",
+      "sha256": "780549019c5916ca79363c4ad677d2e38728586001454a18c3322f128decbcfa",
+      "clock": "once_per_source_calc_dispatch",
+      "acquisition": "separate_unlock_and_toggle",
+      "trigger": "bulk_buy_if_three_gates",
+      "retention": "rank_dependent_with_exception",
+      "synthetic_design_knobs": [
+        "acquisition",
+        "batch_limit",
+        "spending"
+      ],
+      "blocking_gaps": [
+        "native bulk inverse and strict greater-than spend",
+        "source calc phase",
+        "challenge-specific reset exceptions"
+      ],
+      "original_parity_supported": false
+    },
+    {
+      "game_id": "ad",
+      "system": "Dimension Boost / Galaxy autobuyers",
+      "source": "src/core/autobuyers/autobuyer.js",
+      "sha256": "31dfe63ea26b01b67399f0c149303494d249fff1244ee12e4567b6993f4aaebd",
+      "clock": "recorded_real_time_played_ms",
+      "acquisition": "challenge_unlock_and_global_toggle",
+      "trigger": "intervaled_request_with_reset_tick",
+      "retention": "eternity_milestone_or_pelle_exception",
+      "synthetic_design_knobs": [
+        "interval",
+        "speed_upgrade",
+        "clock"
+      ],
+      "blocking_gaps": [
+        "realTimePlayed differs from synthetic game seconds",
+        "galaxy versus infinity resetTickOn",
+        "upgrades can alter bulk/threshold logic"
+      ],
+      "original_parity_supported": false
+    },
+    {
+      "game_id": "dd",
+      "system": "Miner auto-buy and gated platinum max all",
+      "source": "scripts/gold.js",
+      "sha256": "5ae7938e58a2b0732f449d702126facd335730c871caf2ae0c3fd9a7c1f243cc",
+      "clock": "source_loop_not_established_in_this_record",
+      "acquisition": "source_toggle",
+      "trigger": "miner_auto_buy_max",
+      "retention": "magic_reset_direct_callback_only",
+      "synthetic_design_knobs": [
+        "batch_limit",
+        "spending"
+      ],
+      "blocking_gaps": [
+        "native max-all gating differs from direct purchase",
+        "full automatic scheduler not established",
+        "some deployed files conflict"
+      ],
+      "original_parity_supported": false
+    },
+    {
+      "game_id": "tpt",
+      "system": null,
+      "source": "js/game.js",
+      "sha256": "5e445fdfa6c711fd477799d32bd792fe051005b7b66573e2b22949103eddc2f3",
+      "clock": "unreviewed",
+      "acquisition": "unreviewed",
+      "trigger": "unreviewed",
+      "retention": "unreviewed",
+      "synthetic_design_knobs": [],
+      "blocking_gaps": [
+        "automation system and trigger need separate source audit"
+      ],
+      "original_parity_supported": false
+    }
+  ]
+}
