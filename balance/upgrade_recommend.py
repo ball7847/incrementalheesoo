@@ -301,3 +301,32 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         "automatic_balance_ready": False,
         "global_optimality_proven": False,
     }
+
+
+def materialize_selected_new_upgrade(config, proposal):
+    """Export a hypothetical economy only for a fully qualified proposal.
+
+    Uses the original baseline's default buying policy. Other policies are
+    evaluation scenarios and are not embedded in this single exported config.
+    """
+    if not isinstance(proposal, dict) or proposal.get("qualified") is not True:
+        raise ValueError("Only a qualified new upgrade may be materialized")
+    price = proposal["purchase_cost"]
+    multiplier = proposal["effect"]["multiplier"]
+    if set(price) != set(multiplier) or len(price) != 1:
+        raise ValueError("Unsupported upgrade materialization currency")
+    currency = next(iter(price))
+    variant = _build_variant(
+        config, proposal["unlock_condition"], price[currency],
+        multiplier[currency], currency)
+    priority = list(variant["simulation"].setdefault("policy", {}).get("priority", ()))
+    if _NEW in priority:
+        raise ValueError("Proposed upgrade priority already exists")
+    if proposal["priority_placement"] == "first":
+        priority.insert(0, _NEW)
+    elif proposal["priority_placement"] == "last":
+        priority.append(_NEW)
+    else:
+        raise ValueError("Unknown proposed upgrade priority placement")
+    variant["simulation"]["policy"]["priority"] = priority
+    return variant
