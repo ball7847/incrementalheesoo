@@ -40,3 +40,4 @@ jobs:
           node games/ad/verify.cjs ../work/ad-pin
           node games/ad/model.cjs | cmp - games/ad/growth-sample.json
           node games/ad/model.cjs --sensitivity | cmp - games/ad/sensitivity.json
+          node games/ad/autobuyer-clock-probe.cjs ../work/ad-pin
