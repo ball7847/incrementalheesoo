@@ -1,0 +1,42 @@
+name: Calculator Evolution five official shop policy artifact parity
+on:
+  pull_request:
+    paths:
+      - 'growth-models/ce-original-five-shop-policy-evidence-20261215.json'
+      - 'growth-models/ce_original_shop_policy_analysis.py'
+      - 'tests/test_ce_original_shop_policy_analysis.py'
+      - '.github/workflows/ce-five-shop-artifact-parity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify-five-native-ce-ui-policies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download five immutable official original CPU/Base DOM browser outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/original"
+          for policy in cpu-first base-first cpu-only base-only no-buy; do
+            gh run download 49429074752 --repo ball7847/incrementalheesoo \
+              --name "ce-original-cpu-base-$policy" --dir "$RUNNER_TEMP/original"
+            test -s "$RUNNER_TEMP/original/ce-original-cpu-base-$policy.json"
+          done
+      - name: Verify source file SHA-256 and all five purchase-time and Money paths
+        run: |
+          python growth-models/ce_original_shop_policy_analysis.py \
+            --source-dir "$RUNNER_TEMP/original" --check \
+            --output ce-original-five-shop-verified-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-original-five-shop-verified-comparison
+          path: ce-original-five-shop-verified-comparison.json
+          if-no-files-found: warn
