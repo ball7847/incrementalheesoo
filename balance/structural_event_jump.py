@@ -62,15 +62,17 @@ def next_safe_structural_jump(*, state, structure, rates, step,
                 continue
             if group == "layers" and ident in state["layers"]:
                 continue
-            if group == "automations" and ident in state["purchased_automations"]:
-                continue
+            # Ownership does not permanently satisfy the unlock predicate.
+            # A paid automation may lose and regain its balance gate while
+            # purchased; its later unlock event is still observable.
             for cond in obj["requires"]:
                 if cond["type"] == "currency_at_least":
                     thresholds.append((cond["id"], Decimal(str(cond["value"]))))
             if group == "layers":
                 for key, value in obj["cost"].items():
                     thresholds.append((key, Decimal(value)))
-            if group == "automations" and auto_purchase:
+            if (group == "automations" and auto_purchase
+                    and ident not in state["purchased_automations"]):
                 for key, value in obj["cost"].items():
                     thresholds.append((key, Decimal(value)))
     # Cap transitions are observable events and can block later purchases or

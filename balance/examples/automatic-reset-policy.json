@@ -1,0 +1,41 @@
+{
+  "economy": {
+    "currencies": {
+      "ore": {
+        "rate": "1"
+      },
+      "core": {
+        "rate": "0"
+      }
+    }
+  },
+  "structure": {
+    "resets": {
+      "rebirth": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "ore",
+            "value": "10"
+          }
+        ],
+        "reset_currencies": [
+          "ore"
+        ],
+        "reward_currency": "core",
+        "reward_amount": "1"
+      }
+    }
+  },
+  "duration": "35",
+  "step": "1",
+  "automatic_reset_policy": [
+    {
+      "id": "rebirth",
+      "earliest_time": "0",
+      "min_interval": "1",
+      "max_executions": 3
+    }
+  ],
+  "accelerated": true
+}
