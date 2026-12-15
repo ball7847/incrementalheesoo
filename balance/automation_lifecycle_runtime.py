@@ -20,12 +20,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                              max_ticks=100000, max_events=100000,
                              accelerated=False, max_evaluations=None,
                              checkpoint_times=None,
-                             manual_action_schedule=None):
+                             manual_action_schedule=None,
+                             automatic_reset_policy=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
-    milestone/layer re-evaluation, automation unlock, purchase, activation,
-    due automatic action, then production. No reset is inferred.
+    milestone/layer re-evaluation, declared condition-driven resets in policy
+    order, manual inputs, automation unlock/purchase/activation, due automatic
+    action, then production. No reset is inferred without a declared policy.
     First automatic action occurs after one full interval from activation.
     """
     duration, step = amount(duration), amount(step)
@@ -41,8 +43,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     if step == 0:
         raise ValueError("Step must be positive")
     if reset_schedule is None:
-        if structure["resets"]:
-            raise ValueError("Reset definitions require an explicit reset schedule")
+        if structure["resets"] and automatic_reset_policy is None:
+            raise ValueError("Reset definitions require an explicit reset schedule or automatic policy")
         reset_schedule = []
     if not isinstance(reset_schedule, list) or len(reset_schedule) > 1000:
         raise ValueError("Reset schedule must be a list of at most 1000 events")
@@ -64,6 +66,26 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         ticks = int(duration // step)
         if ticks > max_ticks:
             raise ValueError("Fixed-tick resource budget exceeded")
+        if automatic_reset_policy is None:
+            automatic_reset_policy = []
+        if not isinstance(automatic_reset_policy, list) or len(automatic_reset_policy) > 32:
+            raise ValueError("At most 32 explicit automatic reset rules")
+        auto_reset_rules = []
+        auto_reset_ids = set()
+        for rule in automatic_reset_policy:
+            if (not isinstance(rule, dict)
+                    or set(rule) != {"id", "earliest_time", "min_interval", "max_executions"}):
+                raise ValueError("Automatic reset requires exact id/earliest_time/min_interval/max_executions")
+            ident = rule["id"]
+            if (not isinstance(ident, str) or ident not in structure["resets"]
+                    or ident in auto_reset_ids):
+                raise ValueError("Unknown or duplicate automatic reset")
+            earliest, interval = amount(rule["earliest_time"]), amount(rule["min_interval"])
+            maximum = integer(rule["max_executions"], 1)
+            if not interval or earliest % step or interval % step or maximum > 10000:
+                raise ValueError("Automatic reset interval must be positive, aligned and bounded")
+            auto_reset_ids.add(ident)
+            auto_reset_rules.append((ident, earliest, interval, maximum))
         for item in structure["automations"].values():
             interval = amount(item["interval"])
             if interval % step != 0:
@@ -121,6 +143,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         executed = {}
         manual_attempts = {}
         manual_purchases = {}
+        auto_reset_counts = {}
+        last_reset_time = {}
+        late_state_recheck_ticks = 0
         hardcaps = {key: currency.cap for key, currency in economy.currencies.items()
                     if currency.cap is not None}
         previously_capped = set()
@@ -155,6 +180,23 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                             changed = True
             return state
 
+        def perform_reset(time, state, ident, kind, unlocked):
+            state = apply_structure_event(structure, state, "resets", ident)
+            emit(time, kind, ident, count=state["reset_counts"][ident])
+            last_reset_time[ident] = time
+            # Preserve due clocks only for automations whose active state
+            # survives the explicit pre-state-dependent reset.
+            for autom_id in list(next_due):
+                if autom_id not in state["active_automations"]:
+                    next_due.pop(autom_id)
+            unlocked = {autom_id for autom_id in unlocked
+                        if eligible(state, structure["automations"][autom_id]["requires"])}
+            return state, unlocked
+
+        def reset_due(ident, earliest, interval):
+            return max(earliest, last_reset_time[ident] + interval
+                       if ident in last_reset_time else earliest)
+
         tick = 0
         actual_evaluations = 0
         accelerated_jumps = 0
@@ -164,19 +206,22 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             if actual_evaluations > max_evaluations:
                 raise ValueError("Evaluation resource budget exceeded")
             time = step * tick
+            late_mutation = False
             state = settle_flags(time, state)
             for ident in scheduled.get(time, []):
-                state = apply_structure_event(structure, state, "resets", ident)
-                emit(time, "scheduled_reset", ident, count=state["reset_counts"][ident])
-                # Explicit reset of a purchased automation also clears any
-                # queued automatic trigger for its previous activation.
-                for autom_id in list(next_due):
-                    if autom_id not in state["active_automations"]:
-                        next_due.pop(autom_id)
-                # Reset may revoke a gate that was previously true.
-                unlocked = {autom_id for autom_id in unlocked
-                            if eligible(state, structure["automations"][autom_id]["requires"])}
+                state, unlocked = perform_reset(time, state, ident, "scheduled_reset", unlocked)
             if time in scheduled:
+                state = settle_flags(time, state)
+            # Declared rules are examined once, in list order, with the
+            # updated state after each preceding reset. A positive cooldown
+            # and per-rule execution cap prevent zero-time reset loops.
+            for ident, earliest, interval, maximum in auto_reset_rules:
+                if (auto_reset_counts.get(ident, 0) >= maximum
+                        or time < reset_due(ident, earliest, interval)
+                        or not eligible(state, structure["resets"][ident]["requires"])):
+                    continue
+                state, unlocked = perform_reset(time, state, ident, "automatic_reset", unlocked)
+                auto_reset_counts[ident] = auto_reset_counts.get(ident, 0) + 1
                 state = settle_flags(time, state)
             # Declared human inputs occur after explicit resets, before
             # automation. Multiple clicks on the same tick retain order.
@@ -212,6 +257,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                            for key, value in item["cost"].items()):
                         state = apply_structure_event(structure, state, "automations", ident)
                         emit(time, "automation_purchase", ident)
+                        late_mutation = True
             if auto_activate:
                 for ident in structure["automations"]:
                     if ident in state["purchased_automations"] and ident not in state["active_automations"]:
@@ -237,6 +283,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 executed[ident] = executed.get(ident, 0) + 1
                 emit(time, "automatic_action", ident, target=action_id,
                      level=state["action_levels"][action_id])
+                late_mutation = True
             capped_now = {key for key, limit in hardcaps.items()
                           if state["balances"][key] >= limit}
             for key in sorted(capped_now - previously_capped):
@@ -269,15 +316,32 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 effect = milestone["effect"]
                 if ident in state["milestones"] and isinstance(effect, dict):
                     rates[effect["currency"]] *= Decimal(effect["factor"])
+            # Cooldown expiration is an explicit boundary. If a rule
+            # becomes eligible only after its evaluation phase (a preceding
+            # automatic reset, manual purchase or other late action), revisit
+            # the next tick rather than leap over the first opportunity.
+            reset_boundaries = set(scheduled)
+            for ident, earliest, interval, maximum in auto_reset_rules:
+                if auto_reset_counts.get(ident, 0) >= maximum:
+                    continue
+                due = reset_due(ident, earliest, interval)
+                if due > time:
+                    reset_boundaries.add(due)
+                elif eligible(state, structure["resets"][ident]["requires"]):
+                    reset_boundaries.add(time + step)
             distance = (next_safe_structural_jump(
                 state=state, structure=structure, rates=rates, step=step,
                 current_time=time, remaining_ticks=ticks - tick,
-                reset_times=scheduled, next_due=next_due,
+                reset_times=reset_boundaries, next_due=next_due,
                 checkpoint_times=checkpoint_moments,
                 manual_times=manual_by_time,
                 caps=hardcaps,
                 auto_purchase=auto_purchase,
-            ) if accelerated and not nonlinear_rates else 1)
+            ) if accelerated and not nonlinear_rates and not late_mutation else 1)
+            # Late purchases can satisfy next-tick flag/reset predicates or
+            # revoke an automation gate. Preserve the fixed-tick phase order.
+            if accelerated and late_mutation:
+                late_state_recheck_ticks += 1
             if accelerated and nonlinear_rates:
                 nonlinear_fixed_tick_fallbacks += 1
             for key in economy.currencies:
@@ -309,6 +373,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "fixed_ticks_avoided": fixed_ticks_avoided,
             "nonlinear_fixed_tick_fallbacks": nonlinear_fixed_tick_fallbacks,
             "scheduled_reset_count": sum(len(rows) for rows in scheduled.values()),
+            "automatic_reset_counts": auto_reset_counts.copy(),
+            "automatic_reset_count": sum(auto_reset_counts.values()),
+            "late_state_recheck_ticks": late_state_recheck_ticks,
             "reset_counts": state["reset_counts"].copy(),
             "checkpoint_snapshots": checkpoint_snapshots,
             "evaluation_mode": ("hybrid_with_nonlinear_fixed_tick_fallback"

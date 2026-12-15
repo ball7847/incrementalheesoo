@@ -15,7 +15,7 @@ from .structural_lifecycle import build_structure
 _ALLOWED = {"economy", "structure", "duration", "step",
             "reset_schedule", "auto_purchase", "auto_activate",
             "accelerated", "max_ticks", "max_evaluations", "checkpoint_times",
-            "manual_action_schedule"}
+            "manual_action_schedule", "automatic_reset_policy"}
 
 
 def evaluate_structural_scenario(spec):
@@ -37,7 +37,8 @@ def evaluate_structural_scenario(spec):
         max_evaluations=spec.get(
             "max_evaluations", 100000 if spec.get("accelerated") else None),
         checkpoint_times=spec.get("checkpoint_times"),
-        manual_action_schedule=spec.get("manual_action_schedule"))
+        manual_action_schedule=spec.get("manual_action_schedule"),
+        automatic_reset_policy=spec.get("automatic_reset_policy"))
     first = {}
     for event in results["events"]:
         first.setdefault(event["type"], {})
@@ -57,6 +58,9 @@ def evaluate_structural_scenario(spec):
         "accelerated_jumps": results["accelerated_jumps"],
         "event_timeline": results["events"],
         "scheduled_reset_count": results["scheduled_reset_count"],
+        "automatic_reset_count": results["automatic_reset_count"],
+        "automatic_reset_counts": results["automatic_reset_counts"],
+        "late_state_recheck_ticks": results["late_state_recheck_ticks"],
         "reset_counts": results["reset_counts"],
         "final_state": final,
         "automation_trigger_attempts": results["trigger_attempts"],
