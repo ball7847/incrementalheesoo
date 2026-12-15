@@ -38,14 +38,15 @@ class SparseCheckpointWindowsTests(unittest.TestCase):
         self.assertIsNone(window["first_confirmed_present_time"])
 
     def test_never_allow_first_ever_reversion_or_decreasing_count(self):
-        for field, value in (("flags",{"first_ending":False}),
-                             ("counts",{"rebirth":1})):
-            raw=fixture()
-            raw["checkpoints"][-1][field].update(value)
-            if field=="counts":
-                raw["checkpoints"][-1][field]["rebirth"]=1
-            with self.assertRaises(ValueError):
-                infer_sparse_event_windows(raw)
+        raw=fixture()
+        raw["checkpoints"][2]["flags"]["first_ending"]=True
+        raw["checkpoints"][-1]["flags"]["first_ending"]=False
+        with self.assertRaises(ValueError):
+            infer_sparse_event_windows(raw)
+        raw=fixture()
+        raw["checkpoints"][-1]["counts"]["rebirth"]=1
+        with self.assertRaises(ValueError):
+            infer_sparse_event_windows(raw)
 
     def test_different_clock_units_cannot_be_implicitly_converted(self):
         raw=fixture()
@@ -58,8 +59,10 @@ class SparseCheckpointWindowsTests(unittest.TestCase):
             infer_sparse_event_windows(raw)
         raw["time_axis"]="source_calc_ticks"
         raw["checkpoints"][1]["time"]="12"
-        with self.assertRaises(ValueError):
-            infer_sparse_event_windows(raw)
+        report=infer_sparse_event_windows(raw)
+        self.assertEqual(report["time_axis"],"source_calc_ticks")
+        self.assertFalse(report["clock_conversion_performed"])
+        self.assertEqual(next(x for x in report["event_windows"] if x["id"]=="layer_2")["last_confirmed_absent_time"],Decimal(12))
 
     def test_unknown_name_or_duplicate_or_time_order_fails(self):
         raw=fixture()
