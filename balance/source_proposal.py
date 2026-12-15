@@ -79,6 +79,7 @@ def source_backed_proposal(config, specification, manifest, *, source_root,
     )
     baseline_portfolio = policy_portfolio(config, policies, specification["goals"])
     origins = {pointer: _read_pointer(config, pointer) for pointer in variations}
+    source_rows = {row["pointer"]: row for row in provenance["mapping"]}
     scored = []
     for row in search["candidates"]:
         changes = []
@@ -92,7 +93,10 @@ def source_backed_proposal(config, specification, manifest, *, source_root,
             score = abs(difference) / old if old else abs(difference)
             total += score
             changes.append({
-                "pointer": pointer, "old": old, "proposed": new,
+                "pointer": pointer, "source_symbol": source_rows[pointer]["source_symbol"],
+                "source_line": source_rows[pointer]["line"],
+                "source_original_literal": source_rows[pointer]["source_literal"],
+                "old": old, "proposed": new,
                 "absolute_delta": difference,
                 "relative_delta": difference / old if old else None,
                 "zero_baseline": old == 0,
