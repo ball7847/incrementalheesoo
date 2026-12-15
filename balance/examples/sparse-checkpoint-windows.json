@@ -1,0 +1,64 @@
+{
+  "time_axis": "wall_elapsed_seconds",
+  "checkpoints": [
+    {
+      "time": "0",
+      "flags": {
+        "layer_2": false,
+        "auto_miner": false,
+        "first_ending": false
+      },
+      "counts": {
+        "rebirth": 0
+      }
+    },
+    {
+      "time": "86400",
+      "flags": {
+        "layer_2": false,
+        "auto_miner": false
+      },
+      "counts": {
+        "rebirth": 1
+      }
+    },
+    {
+      "time": "259200",
+      "flags": {
+        "auto_miner": true
+      },
+      "counts": {
+        "rebirth": 2
+      }
+    },
+    {
+      "time": "604800",
+      "flags": {
+        "layer_2": true,
+        "first_ending": false
+      },
+      "counts": {
+        "rebirth": 4
+      }
+    },
+    {
+      "time": "2419200",
+      "flags": {
+        "first_ending": true
+      },
+      "counts": {
+        "rebirth": 9
+      }
+    }
+  ],
+  "targets": {
+    "flags": [
+      "layer_2",
+      "auto_miner",
+      "first_ending"
+    ],
+    "counts": {
+      "rebirth": 3
+    }
+  }
+}
