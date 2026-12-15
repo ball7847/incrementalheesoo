@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "name": "save",
+    "mode": "idle",
+    "priority": []
+  },
+  "investor": {
+    "name": "buy-machine",
+    "mode": "priority",
+    "priority": [
+      "machine"
+    ]
+  }
+}
