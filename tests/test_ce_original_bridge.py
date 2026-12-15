@@ -52,6 +52,24 @@ class CalculatorOriginalBridgeTests(unittest.TestCase):
         self.assertEqual(policies["no-buy"]["final_money_rate_per_second"],
                          Decimal("0.0021"))
 
+    def test_original_shop_prices_and_cpu_effect_are_source_verified(self):
+        report = self.report
+        self.assertEqual(report["first_tier_source_shop_cost_money"],
+                         {"cpu": Decimal("0.02"), "base": Decimal("0.03")})
+        self.assertEqual(report["verified_source_shop_purchase_debit_count"], 6)
+        self.assertEqual(report["first_cpu_effect_rate_ratio_from_original_policies"],
+                         Decimal(2))
+
+    def test_shop_debit_mismatch_rejected_without_price_guessing(self):
+        observations = json.loads(
+            (ROOT / "games/ce/cpu-base-purchase-order-samples.json").read_text())
+        observations["scenarios"][0]["events"][0]["money_after"] = "0.0000278"
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "tampered-ce.json"
+            path.write_text(json.dumps(observations))
+            with self.assertRaisesRegex(ValueError, "purchase debit diverges"):
+                ce_original_economy_bridge(observations_path=path)
+
     def test_generic_engine_matches_original_constant_money_intervals(self):
         report = self.report
         self.assertEqual(report["status"], "scoped_original_money_intervals_exact")
