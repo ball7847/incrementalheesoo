@@ -177,6 +177,40 @@ class UpgradeUnlockRecommendationTests(TestCase):
         with self.assertRaisesRegex(ValueError, "strictly greater"):
             recommend_unlock_upgrade(self.config, spec)
 
+    def test_automatically_choose_specific_producer_effect_target(self):
+        spec = deepcopy(self.spec)
+        spec["effect_mode"] = "targeted_only"
+        spec["producer_targets"] = ["p11"]
+        outcome = tpt_original_upgrade_recommend(spec)
+        self.assertEqual(outcome["candidate_count"], 12)
+        self.assertEqual(outcome["status"], "qualified_new_upgrade")
+        chosen = outcome["selected_upgrade"]
+        self.assertEqual(chosen["effect"]["target_producer"], "p11")
+        self.assertEqual(outcome["effect_modes_evaluated"], ["producer:p11"])
+        for name, times in chosen["policies"].items():
+            self.assertIsNotNone(times["unlock_seconds"])
+            self.assertIsNotNone(times["purchase_seconds"])
+            self.assertTrue(times["within_window"])
+        materialized = materialize_selected_new_upgrade(self.config, chosen)
+        boost = materialized["actions"]["__proposed_upgrade"]
+        self.assertIn("boost_actions", boost)
+        self.assertEqual(set(boost["boost_actions"]), {"p11"})
+        self.assertNotIn("multiplier", boost)
+        configured_run(materialized, record_samples=False)
+
+    def test_targeted_producer_requires_compatible_existing_producer(self):
+        spec = deepcopy(self.spec)
+        spec["effect_mode"] = "targeted_only"
+        spec["producer_targets"] = ["absent"]
+        with self.assertRaisesRegex(ValueError, "incompatible producer"):
+            recommend_unlock_upgrade(self.config, spec)
+        spec["producer_targets"] = []
+        with self.assertRaisesRegex(ValueError, "needs producer targets"):
+            recommend_unlock_upgrade(self.config, spec)
+        spec["effect_mode"] = "bogus"
+        with self.assertRaisesRegex(ValueError, "Unknown upgrade effect mode"):
+            recommend_unlock_upgrade(self.config, spec)
+
     def test_original_gate_fail_closed(self):
         from balance import tpt_upgrade_recommend as module
         real = module.compare_observations
