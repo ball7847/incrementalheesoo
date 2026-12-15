@@ -126,10 +126,12 @@ class UpgradeUnlockRecommendationTests(TestCase):
         self.assertEqual(zero_only["status"], "no_qualified_new_upgrade")
         self.assertTrue(all(not candidate["qualified"]
                             for candidate in zero_only["candidate_rankings"]))
-        self.assertEqual(self.original["selected_upgrade"]["policies"]["buy-now"][
-                         "unlock_seconds"], Decimal(0)) if (
-                             self.original["selected_upgrade"]["unlock_condition"] ==
-                             {"currency": "points", "threshold": Decimal(2)}) else None
+        # A threshold below the initial 10 Points is immediately unlocked.
+        for candidate in zero_only["candidate_rankings"]:
+            if candidate["unlock_condition"] == {
+                    "currency": "points", "threshold": Decimal(2)}:
+                self.assertEqual(candidate["policies"]["buy-now"]["unlock_seconds"],
+                                 Decimal(0))
 
     def test_existing_game_purchase_displacement_is_reported_per_action(self):
         selected = self.original["selected_upgrade"]
