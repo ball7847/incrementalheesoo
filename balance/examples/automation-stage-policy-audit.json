@@ -53,6 +53,14 @@
         "occurrence": 1,
         "target": "2",
         "tolerance": "2"
+      },
+      {
+        "policy": "manual_only",
+        "type": "manual_action_purchase",
+        "id": "drill",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
       }
     ],
     "terminal_currency": "ore",
