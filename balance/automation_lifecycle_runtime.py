@@ -46,11 +46,12 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         reset_schedule = []
     if not isinstance(reset_schedule, list) or len(reset_schedule) > 1000:
         raise ValueError("Reset schedule must be a list of at most 1000 events")
-    if economy.boost_by_balance or any(
+    # State-dependent production cannot safely cross ticks with a linear
+    # event-jump projection. Allow it in fixed ticks; hybrid falls back.
+    nonlinear_rates = bool(economy.boost_by_balance) or any(
         c.softcap_start is not None and c.softcap_power != 1
         for c in economy.currencies.values()
-    ):
-        raise ValueError("Softcaps/balance-dependent rates are unsupported")
+    )
     if any(action.requires for action in economy.actions.values()):
         raise ValueError("Legacy milestone-gated actions are not yet integrated")
     if set(structure["automations"]) & (set(economy.currencies) | set(economy.actions)):
@@ -123,6 +124,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         hardcaps = {key: currency.cap for key, currency in economy.currencies.items()
                     if currency.cap is not None}
         previously_capped = set()
+        previously_softcapped = set()
+        nonlinear_fixed_tick_fallbacks = 0
 
         def emit(time, kind, ident, **details):
             if len(events) >= max_events:
@@ -246,11 +249,19 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     "trigger_attempts": trigger_attempts.copy(),
                     "executed_actions": executed.copy(),
                 })
+            # Decimal fractional powers used by softcaps can signal Inexact
+            # even for mathematically exact roots. Follow the existing engine
+            # rate rounding at model.precision; accounting remains strictly
+            # inexact-trapping outside this deliberately scoped calculation.
+            with localcontext() as rate_ctx:
+                rate_ctx.traps[Inexact] = False
+                rates, softcapped = production(
+                    economy, state["balances"], state["action_levels"])
+            for key in sorted(softcapped - previously_softcapped):
+                emit(time, "softcap", key)
+            previously_softcapped = softcapped
             if tick == ticks:
                 break
-            rates, softcapped = production(economy, state["balances"], state["action_levels"])
-            if softcapped:
-                raise ValueError("Dynamic softcap prevents this runtime")
             # A supported *hypothetical* milestone multiplier applies after
             # the ordinary economy rate calculation and before production.
             # Cleared milestones stop contributing immediately on reset.
@@ -266,7 +277,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 manual_times=manual_by_time,
                 caps=hardcaps,
                 auto_purchase=auto_purchase,
-            ) if accelerated else 1)
+            ) if accelerated and not nonlinear_rates else 1)
+            if accelerated and nonlinear_rates:
+                nonlinear_fixed_tick_fallbacks += 1
             for key in economy.currencies:
                 produced = state["balances"][key] + rates[key] * step * distance
                 state["balances"][key] = (min(produced, hardcaps[key])
@@ -289,10 +302,13 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "theoretical_fixed_tick_evaluations": ticks + 1,
             "accelerated_jumps": accelerated_jumps,
             "fixed_ticks_avoided": fixed_ticks_avoided,
+            "nonlinear_fixed_tick_fallbacks": nonlinear_fixed_tick_fallbacks,
             "scheduled_reset_count": sum(len(rows) for rows in scheduled.values()),
             "reset_counts": state["reset_counts"].copy(),
             "checkpoint_snapshots": checkpoint_snapshots,
-            "evaluation_mode": ("conservative_event_jump_synthetic" if accelerated
+            "evaluation_mode": ("hybrid_with_nonlinear_fixed_tick_fallback"
+                                if accelerated and nonlinear_rates else
+                                "conservative_event_jump_synthetic" if accelerated
                                 else "fixed_tick_synthetic"),
             "source_game_parity_verified": False,
             "automatic_balance_ready": False,
