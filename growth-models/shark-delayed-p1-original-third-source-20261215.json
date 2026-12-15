@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "game_id": "shark",
+  "source_commit": "7c4003568bc62e070cb35e612674efce9ee2ef90",
+  "source_files_sha256_checked": 56,
+  "policy": "buy-after-second",
+  "source_original_workflow_run_id": 49425165677,
+  "source_artifact_id": 16826598158,
+  "source_original_result_sha256": "fad60e0eb393edc2be4a3232802dd9298793c5c2bf6817d536ae439e9f743c7e",
+  "source_result_bytes": 40082,
+  "first_UI_prestige_game_seconds": "6387.1",
+  "second_UI_prestige_game_seconds": "12774.3",
+  "delayed_p1_UI_buy_game_seconds": "12774.4",
+  "third_UI_prestige_game_seconds": "14880.1",
+  "third_UI_ready_since_second_game_seconds": "2105.7",
+  "third_cycle_game_seconds": "2105.8",
+  "third_regular_purchases": {
+    "su-p1-cost": 1,
+    "shark-button": 19,
+    "su-s1-cost": 797,
+    "su-s2-cost": 15,
+    "su-s3-cost": 4
+  },
+  "after_third_UI": {
+    "fish": "1",
+    "totalFish": "0",
+    "fishRate": "6.924892499732278e33",
+    "p1": "1",
+    "shards": "2",
+    "lifetimeShards": "3",
+    "times": 3
+  },
+  "source_native_browser_verified": true,
+  "source_time_basis": "original 30fps source loop + 10Hz scripted actions (synthetic game seconds)",
+  "human_play_verified": false,
+  "full_game_verified": false,
+  "new_E4_M3_certifications": 0,
+  "automatic_balance_ready": false
+}

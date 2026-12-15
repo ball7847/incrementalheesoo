@@ -1,0 +1,47 @@
+name: Shark verified original 3-policy Prestige timing frontier
+on:
+  pull_request:
+    paths:
+      - 'growth-models/shark_third_three_policy_frontier.py'
+      - 'growth-models/shark-delayed-p1-original-third-source-20261215.json'
+      - 'growth-models/shark-third-native-two-policy-results-20261214.json'
+      - 'tests/test_shark_third_three_policy_frontier.py'
+      - '.github/workflows/shark-third-three-policy-frontier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  three-original-policy-frontier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download both original third source policies from official 2026-12-14 run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/source"
+          gh run download 49233745050 --repo ball7847/incrementalheesoo --name shark-original-third-prestige-buy-p1 --dir "$RUNNER_TEMP/source"
+          gh run download 49233745050 --repo ball7847/incrementalheesoo --name shark-original-third-prestige-save-shard --dir "$RUNNER_TEMP/source"
+      - name: Download original delayed p1 source policy from 2026-12-15 run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 49425165677 --repo ball7847/incrementalheesoo --name shark-delayed-p1-after-second-native --dir "$RUNNER_TEMP/source"
+      - name: Verify all three SHA-256 source bytes, original prestige UI events and Pareto results
+        run: |
+          python growth-models/shark_third_three_policy_frontier.py \
+            --buy-p1 "$RUNNER_TEMP/source/shark-third-prestige-buy-p1-result.json" \
+            --save-shard "$RUNNER_TEMP/source/shark-third-prestige-save-shard-result.json" \
+            --buy-after-second "$RUNNER_TEMP/source/shark-delayed-p1-third-prestige-result.json" \
+            --check --output shark-third-three-policy-source-verified-frontier.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shark-source-verified-three-policy-frontier
+          path: shark-third-three-policy-source-verified-frontier.json
+          if-no-files-found: warn
