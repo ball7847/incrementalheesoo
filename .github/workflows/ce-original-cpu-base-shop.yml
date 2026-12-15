@@ -1,0 +1,51 @@
+name: Calculator Evolution source-pinned original CPU/Base shop UI policy
+on:
+  pull_request:
+    paths:
+      - 'games/ce/original-cpu-base-shop-browser.cjs'
+      - '.github/workflows/ce-original-cpu-base-shop.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  original-shop-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        policy: [cpu-first, base-first, cpu-only, base-only, no-buy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check original browser test syntax
+        run: node --check games/ce/original-cpu-base-shop-browser.cjs
+      - name: Fetch pinned official Calculator Evolution 13-file original
+        run: |
+          git init "$RUNNER_TEMP/ce"
+          git -C "$RUNNER_TEMP/ce" remote add origin https://github.com/Spotky1004/Calculator-Evolution.git
+          git -C "$RUNNER_TEMP/ce" fetch --depth=1 origin 5915cc2917923b8c7c5e646c5304a7ae9db3379f
+          git -C "$RUNNER_TEMP/ce" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ce" rev-parse HEAD)" = 5915cc2917923b8c7c5e646c5304a7ae9db3379f
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install chromium
+      - name: Execute original DOM program and shop clicks
+        run: |
+          python -m http.server 8770 --bind 127.0.0.1 --directory "$RUNNER_TEMP/ce" > "$RUNNER_TEMP/ce-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8770/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node games/ce/original-cpu-base-shop-browser.cjs "$RUNNER_TEMP/ce" http://127.0.0.1:8770/ ${{ matrix.policy }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ce-original-cpu-base-${{ matrix.policy }}
+          path: ce-original-cpu-base-${{ matrix.policy }}.json
+          if-no-files-found: warn
