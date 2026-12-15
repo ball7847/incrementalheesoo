@@ -67,8 +67,13 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
                     # Action levels are fixed at zero in idle mode.
                     continue
                 candidates[ident] = {milestone.currency: milestone.threshold}
-            outcome = jump_to_next_event(
-                state.balances, initial_rates, candidates, step, max_ticks=remaining)
+            # Threshold division may be inexact (e.g. 2 / 0.75);
+            # event_jump verifies the rounded candidate against both sides
+            # of the boundary. Keep exact traps for actual balance updates.
+            with localcontext() as boundary_ctx:
+                boundary_ctx.traps[Inexact] = False
+                outcome = jump_to_next_event(
+                    state.balances, initial_rates, candidates, step, max_ticks=remaining)
             distance = outcome["ticks"]
             if distance is None or distance <= 0:
                 raise ValueError("Nonprogressing event jump")
