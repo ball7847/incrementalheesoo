@@ -43,6 +43,9 @@ def benchmark_fixed_vs_event_jump(*, baseline_ticks=10000,
         raise ValueError("Benchmarks disagree on the same bounded segment")
 
     long_seconds = Decimal(game_days) * Decimal("86400")
+    if long_seconds % dt != 0:
+        raise ValueError("Long horizon must be exactly tick-aligned")
+    theoretical_ticks = int(long_seconds // dt)
     t3 = perf_counter()
     long_run = run_fast_idle(model, policy, long_seconds, dt)
     t4 = perf_counter()
@@ -56,7 +59,7 @@ def benchmark_fixed_vs_event_jump(*, baseline_ticks=10000,
         "baseline_event_trace_identical": True,
         "long_horizon_game_days": game_days,
         "long_horizon_game_seconds": str(long_seconds),
-        "theoretical_fixed_ticks_for_long_horizon": str(long_seconds / dt),
+        "theoretical_fixed_ticks_for_long_horizon": str(theoretical_ticks),
         "long_horizon_event_jump_wall_seconds": t4 - t3,
         "long_horizon_event_jump_count": long_run["jump_count"],
         "long_horizon_final_balances": {
