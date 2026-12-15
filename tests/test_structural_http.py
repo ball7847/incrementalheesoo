@@ -49,7 +49,7 @@ class WorkbenchHTTPTests(unittest.TestCase):
 
     def test_http_scenario_and_parity_work(self):
         with running_server() as port:
-            for mode in ("scenario","parity","speed_policy","progression","explain","automation_concepts","layer_concepts","prestige_curves","export_package","dependencies","checkpoint_windows","compare_sparse_windows","review_design","sparse_portfolio","marginal_audit","currency_flow","source_checkpoints","source_automation"):
+            for mode in ("scenario","parity","speed_policy","progression","explain","automation_concepts","layer_concepts","prestige_curves","export_package","dependencies","checkpoint_windows","compare_sparse_windows","review_design","sparse_portfolio","marginal_audit","currency_flow","source_checkpoints","source_automation","original_resets"):
                 with self.subTest(mode=mode):
                     specification=json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))
                     body=json.dumps({"mode":mode,"specification":specification}).encode("utf-8")

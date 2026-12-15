@@ -1,0 +1,326 @@
+{
+  "schema": "pinned_injected_original_reset_boundaries_v1",
+  "sources": {
+    "tpt": {
+      "path": "games/tpt/early-integrated-rowreset-samples.json",
+      "blob_sha": "4923ee0e9300588d418a8e87207695fa2dbfbaec",
+      "version": "1.3.1",
+      "scope": "original rowReset + eight source doReset + original layerDataReset/resetBuyables/layOver/initializers, injected states and source-derived early buyable registry"
+    },
+    "ce": {
+      "path": "games/ce/quantum-native-reset-samples.json",
+      "blob_sha": "9cb53b7388cadf03833a4311a25a0300969f174c",
+      "version": "1.1.37-web",
+      "scope": "injected Money/RP/q36; compare raw quantumReset with original quantum() action and underfunded no-action; browser UI and normal progression omitted"
+    },
+    "ad": {
+      "path": "games/ad/boost-galaxy-native-reset-samples.json",
+      "blob_sha": "40191ae4c1c0f3d29e61ebccc2e80b54690ed977",
+      "version": "0b70035ab849f3d79c3a873e94171c62b3d08cf5",
+      "scope": "original pinned requestDimensionBoost/requestGalaxyReset -> softReset/galaxyReset at injected dimension amounts, neutral external implementations mocked; not full engine / human time"
+    }
+  },
+  "cases": [
+    {
+      "game": "tpt",
+      "id": "tpt-p-upgrades-cleared",
+      "case_selector": {
+        "resetter": "t",
+        "condition": "none"
+      },
+      "fields": [
+        {
+          "path": [
+            "p",
+            "upgrades"
+          ],
+          "expected_before": [
+            11,
+            12
+          ],
+          "expected_after": []
+        },
+        {
+          "path": [
+            "p",
+            "points"
+          ],
+          "expected_before": "99",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "p",
+            "milestones"
+          ],
+          "expected_before": [
+            0,
+            1
+          ],
+          "expected_after": []
+        }
+      ]
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-p-upgrades-preserved",
+      "case_selector": {
+        "resetter": "t",
+        "condition": "a41_a64"
+      },
+      "fields": [
+        {
+          "path": [
+            "p",
+            "upgrades"
+          ],
+          "expected_before": [
+            11,
+            12
+          ],
+          "expected_after": [
+            11,
+            12
+          ]
+        },
+        {
+          "path": [
+            "p",
+            "points"
+          ],
+          "expected_before": "99",
+          "expected_after": "0"
+        }
+      ]
+    },
+    {
+      "game": "tpt",
+      "id": "tpt-p-upgrades-preserved-all",
+      "case_selector": {
+        "resetter": "t",
+        "condition": "all"
+      },
+      "fields": [
+        {
+          "path": [
+            "p",
+            "upgrades"
+          ],
+          "expected_before": [
+            11,
+            12
+          ],
+          "expected_after": [
+            11,
+            12
+          ]
+        },
+        {
+          "path": [
+            "p",
+            "points"
+          ],
+          "expected_before": "99",
+          "expected_after": "0"
+        }
+      ]
+    },
+    {
+      "game": "ce",
+      "id": "ce-quantum-underfunded",
+      "case_selector": {
+        "policy_id": "underfunded-rp"
+      },
+      "fields": [
+        {
+          "path": [
+            "money"
+          ],
+          "expected_before": "1e+100",
+          "expected_after": "1e+100"
+        },
+        {
+          "path": [
+            "researchPoint"
+          ],
+          "expected_before": "90000000000",
+          "expected_after": "90000000000"
+        }
+      ]
+    },
+    {
+      "game": "ce",
+      "id": "ce-quantum-reset-only",
+      "case_selector": {
+        "policy_id": "reset-only"
+      },
+      "fields": [
+        {
+          "path": [
+            "money"
+          ],
+          "expected_before": "1e+100",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "researchPoint"
+          ],
+          "expected_before": "100000000000",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "quantumLab"
+          ],
+          "expected_before": "0",
+          "expected_after": "0"
+        }
+      ]
+    },
+    {
+      "game": "ce",
+      "id": "ce-quantum-action",
+      "case_selector": {
+        "policy_id": "first-quantum-action"
+      },
+      "fields": [
+        {
+          "path": [
+            "money"
+          ],
+          "expected_before": "1e+100",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "researchPoint"
+          ],
+          "expected_before": "100000000000",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "quantumLab"
+          ],
+          "expected_before": "0",
+          "expected_after": "1"
+        }
+      ]
+    },
+    {
+      "game": "ce",
+      "id": "ce-quantum36-preserves-upgrade",
+      "case_selector": {
+        "policy_id": "quantum36-action"
+      },
+      "fields": [
+        {
+          "path": [
+            "money"
+          ],
+          "expected_before": "1e+120",
+          "expected_after": "0"
+        },
+        {
+          "path": [
+            "quantumLab"
+          ],
+          "expected_before": "0",
+          "expected_after": "3"
+        },
+        {
+          "path": [
+            "quantumUpgrades"
+          ],
+          "expected_before": [
+            "36"
+          ],
+          "expected_after": [
+            "36"
+          ]
+        }
+      ]
+    },
+    {
+      "game": "ad",
+      "id": "ad-boost-below-requirement",
+      "case_selector": {
+        "case_id": "boost-below-requirement"
+      },
+      "fields": [
+        {
+          "path": [
+            "antimatter"
+          ],
+          "expected_before": "1000000000000",
+          "expected_after": "1000000000000"
+        },
+        {
+          "path": [
+            "boosts"
+          ],
+          "expected_before": 0,
+          "expected_after": 0
+        }
+      ]
+    },
+    {
+      "game": "ad",
+      "id": "ad-boost-at-requirement",
+      "case_selector": {
+        "case_id": "boost-exact-requirement"
+      },
+      "fields": [
+        {
+          "path": [
+            "antimatter"
+          ],
+          "expected_before": "1000000000000",
+          "expected_after": "10"
+        },
+        {
+          "path": [
+            "boosts"
+          ],
+          "expected_before": 0,
+          "expected_after": 1
+        }
+      ]
+    },
+    {
+      "game": "ad",
+      "id": "ad-galaxy-wipes-boost",
+      "case_selector": {
+        "case_id": "galaxy-resets-existing-boosts"
+      },
+      "fields": [
+        {
+          "path": [
+            "antimatter"
+          ],
+          "expected_before": "1000000000000",
+          "expected_after": "10"
+        },
+        {
+          "path": [
+            "boosts"
+          ],
+          "expected_before": 4,
+          "expected_after": 0
+        },
+        {
+          "path": [
+            "galaxies"
+          ],
+          "expected_before": 0,
+          "expected_after": 1
+        }
+      ]
+    }
+  ],
+  "normal_play_initial_states_verified": false,
+  "full_original_reset_parity_verified": false,
+  "real_time_unlock_or_reset_timestamps_verified": false,
+  "automatic_balance_ready": false
+}
