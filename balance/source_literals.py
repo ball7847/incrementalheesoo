@@ -91,7 +91,8 @@ def source_pinned_economy(config, manifest, *, source_root):
         if original != source_value:
             raise ValueError(f"Model baseline disagrees with source literal: {pointer}")
         audited.append({"pointer": pointer, "source_symbol": symbol,
-                        "source_value": source_value, "line": line,\n                        "source_literal": literal})
+                        "source_value": source_value, "line": line,
+                        "source_literal": literal})
     build_model(config)
     return {
         "source_file": rel, "source_sha256": sha,
