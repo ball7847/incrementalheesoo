@@ -1,0 +1,98 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          },
+          "core": {
+            "initial": "0",
+            "rate": "0"
+          }
+        }
+      },
+      "structure": {},
+      "duration": "8",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "two_resets",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [],
+        "reset_schedule": [
+          {
+            "time": "3",
+            "id": "prestige"
+          },
+          {
+            "time": "7",
+            "id": "prestige"
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "two_resets",
+        "type": "reset_cycle",
+        "id": "prestige",
+        "occurrence": 2,
+        "target": "7",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "core",
+    "candidates": [
+      {
+        "id": "ore_wipe",
+        "changes": [
+          {
+            "group": "resets",
+            "id": "prestige",
+            "definition": {
+              "requires": [
+                {
+                  "type": "currency_at_least",
+                  "id": "ore",
+                  "value": "2"
+                }
+              ],
+              "reset_currencies": [
+                "ore"
+              ],
+              "reward_currency": "core",
+              "reward_amount": "1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "no_wipe",
+        "changes": [
+          {
+            "group": "resets",
+            "id": "prestige",
+            "definition": {
+              "requires": [
+                {
+                  "type": "currency_at_least",
+                  "id": "ore",
+                  "value": "2"
+                }
+              ],
+              "reset_currencies": [],
+              "reward_currency": "core",
+              "reward_amount": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "ablate": false,
+    "accelerated": true
+  }
+}
