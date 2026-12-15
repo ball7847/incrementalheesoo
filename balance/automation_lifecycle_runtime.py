@@ -31,6 +31,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     if step == 0:
         raise ValueError("Step must be positive")
     if reset_schedule is None:
+        if structure["resets"]:
+            raise ValueError("Reset definitions require an explicit reset schedule")
         reset_schedule = []
     if not isinstance(reset_schedule, list) or len(reset_schedule) > 1000:
         raise ValueError("Reset schedule must be a list of at most 1000 events")
