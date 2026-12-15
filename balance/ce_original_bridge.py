@@ -100,6 +100,14 @@ def ce_original_economy_bridge(*, records_path=RECORDS,
     evidence, observations_sha = _file(observations_path)
     source_records = _validate(records, evidence)
     kinds = Counter(row["kind"] for row in records)
+    # First-tier CPU cost is C(n=0)=(3+0/9)^0 / 50 = 0.02
+    # from ce/formula/calcShopCost. Base tier 1 is the source-record
+    # literal, not an invented price from the generic simulator.
+    cpu_first_cost = Decimal("1") / Decimal("50")
+    base_first_cost = amount(source_records["ce/shop/0/1"]["data"]["base_cost_money"])
+    if source_records["ce/formula/calcShopCost"]["data"]["original_symbol"] != "calcShopCost":
+        raise ValueError("Original Calculator Evolution shop formula identity changed")
+    canonical_cost = {"cpu": cpu_first_cost, "base": base_first_cost}
     first_purchase = {}
     result_policies = []
     segments = []
@@ -114,6 +122,16 @@ def ce_original_economy_bridge(*, records_path=RECORDS,
             if len(times) > 1:
                 raise ValueError("Unexpected repeated early source shop purchase")
             first_purchase[(name, kind)] = times[0] if times else None
+        # Actual original shopBuy event Money debits must agree with
+        # the source-verified first CPU and Base price independently.
+        for event in events:
+            if event.get("name") != "shopBuy" or event.get("item") not in canonical_cost:
+                raise ValueError("Unrecognized original early-shop event")
+            item = event["item"]
+            paid = amount(event["money_before"]) - amount(event["money_after"])
+            if (event["from_level"] != 0 or event["to_level"] != 1
+                    or paid != canonical_cost[item]):
+                raise ValueError(f"Original {item} purchase debit diverges from mined cost")
         bought = policy["buys"]
         if (int(bought["cpu"]) != int(first_purchase[(name, "cpu")] is not None)
                 or int(bought["base"]) != int(first_purchase[(name, "base")] is not None)):
@@ -165,6 +183,7 @@ def ce_original_economy_bridge(*, records_path=RECORDS,
             "first_base_purchase_ms": first_purchase[(name, "base")],
             "final_money": amount(policy["final"]["money"]),
             "final_money_rate_per_second": amount(policy["final"]["money_per_second"]),
+            "source_cost_debits_verified": len(events),
             "observed_stable_intervals": original_count,
             "exact_matched_intervals": validated_count,
             "all_eligible_intervals_matched": validated_count == original_count and original_count > 0,
@@ -194,6 +213,14 @@ def ce_original_economy_bridge(*, records_path=RECORDS,
         "source_version": "1.1.37-web",
         "source_commit": MINED_SOURCE_PIN,
         "source_record_count": len(records),
+        "first_tier_source_shop_cost_money": canonical_cost,
+        "verified_source_shop_purchase_debit_count": sum(
+            x["source_cost_debits_verified"] for x in result_policies),
+        "first_cpu_effect_rate_ratio_from_original_policies": (
+            next(row["final_money_rate_per_second"] for row in result_policies
+                 if row["policy"] == "cpu-only")
+            / next(row["final_money_rate_per_second"] for row in result_policies
+                   if row["policy"] == "no-buy")),
         "source_record_counts_by_kind": dict(sorted(kinds.items())),
         "source_inventory_sha256": records_sha,
         "source_policy_observations_sha256": observations_sha,
