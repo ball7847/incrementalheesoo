@@ -1,5 +1,10 @@
 # 실행 목록
 
+## 2026-12-15 원본 Shark 자동화 시계·비선형 폴백·하드캡 최종 실물
+
+[원본 SHA 고정 Clock/Buy 비용·범용 엔진 적용 경계·PR #202~#208 및 다음 개발 순서](docs/shark-clock-composite-handover-20261215.md)를 기존 진행 문서보다 먼저 확인한다. Shark 원본 자동화 speed-level 구매/토글/트리거는 범용 유료 purchase_action 자동화와 **서로 다른 메커니즘**이다. 전체 CI 10/10과 main 병합 결과를 매번 재확인한다.\n
+---
+
 ## 최우선 재개 — 하이브리드 실행·원본 증거·UI
 
 이전 작업의 역사적 PR 메모보다 최신 [하이브리드 엔진·원본 해금·체크포인트·UI 인수인계](docs/hybrid-structure-engine-handover-20261215.md)를 먼저 확인한다. PR #198·#199는 반드시 최신 HEAD/전체 CI를 확인하고 검증 완료분만 병합한다.
