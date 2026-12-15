@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>증분형 게임 성장구조 타임라인</title>
+  <style>
+    :root { color-scheme:dark; font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;
+      background:#101823; color:#e5edf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    main { max-width:1200px; margin:0 auto; padding:30px 20px 70px; }
+    h1 { margin:0 0 8px; font-size:clamp(22px,3vw,32px); }
+    h2 { font-size:19px; margin:0 0 15px; }
+    p { line-height:1.6; color:#b6c3d4; }
+    header { margin-bottom:20px; }
+    .muted { color:#93a4b9; font-size:13px; }
+    .panel { background:#192332; border:1px solid #344459; border-radius:14px;
+      padding:20px; margin:18px 0; }
+    .file { display:block; padding:24px; border:1px dashed #6486a6;
+      border-radius:12px; background:#131e2b; cursor:pointer; }
+    input[type=file] { display:block; margin-top:14px; max-width:100%; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+    .stat { padding:12px 15px; background:#101924; border-radius:9px; }
+    .stat b { font-size:21px; display:block; margin-top:5px; overflow-wrap:anywhere; }
+    .stat label { font-size:12px; color:#a3b4c8; }
+    table { border-collapse:collapse; width:100%; font-size:13px; }
+    th { position:sticky; top:0; background:#26354a; text-align:left; }
+    td,th { border-bottom:1px solid #354254; padding:10px; vertical-align:top; }
+    td { overflow-wrap:anywhere; }
+    .scroll { max-height:550px; overflow:auto; border-radius:8px; }
+    .time { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    select { background:#102131; color:inherit; border:1px solid #6584a0;
+      border-radius:8px; padding:9px; font:inherit; }
+    pre { font-size:12px; max-height:300px; overflow:auto; white-space:pre-wrap;
+      word-break:break-word; background:#101924; padding:12px; border-radius:8px; }
+    details { border-top:1px solid #354254; padding:13px 0; }
+    summary { cursor:pointer; }
+    .warning { border-left:3px solid #e1b465; padding:10px 14px; background:#322d23;
+      color:#f1d8a9; }
+    .error { color:#ffaaaa; }
+    .hidden { display:none; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>증분형 게임 성장구조 타임라인</h1>
+      <p>가상 경제 시뮬레이션의 마일스톤·레이어·자동화·환생 사건을 확인하는 오프라인 JSON 뷰어입니다.
+        파일은 브라우저에서만 읽으며 외부 서버로 전송하지 않습니다.</p>
+    </header>
+    <section class="panel">
+      <label class="file" for="report-file">시뮬레이션 결과 JSON 파일 선택
+        <input id="report-file" type="file" accept=".json,application/json">
+      </label>
+      <p class="muted">생성 명령: <code>python -m balance.structural_scenario_cli [설정.json] --output [결과.json]</code></p>
+      <p id="load-error" class="error" role="alert"></p>
+    </section>
+    <div id="output" class="hidden">
+      <section class="panel">
+        <h2>진행 요약</h2>
+        <p id="evidence" class="warning"></p>
+        <div id="stats" class="stats"></div>
+      </section>
+      <section class="panel">
+        <h2>최종 상태</h2>
+        <div id="final-state"></div>
+      </section>
+      <section class="panel">
+        <h2>사용자 지정 체크포인트</h2>
+        <div id="checkpoints"></div>
+      </section>
+      <section class="panel">
+        <h2>사건 타임라인</h2>
+        <label for="filter-type">유형 선택 </label>
+        <select id="filter-type"><option value="all">전체</option></select>
+        <p class="muted" id="table-count"></p>
+        <div class="scroll"><table aria-label="성장구조 사건 기록">
+          <thead><tr><th>게임 초</th><th>유형</th><th>ID</th><th>세부사항</th></tr></thead>
+          <tbody id="timeline-rows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+  <script src="structural-timeline-viewer-core.js"></script>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const textNode = (tag, value, className) => {
+      const element = document.createElement(tag);
+      element.textContent = String(value);
+      if (className) element.className = className;
+      return element;
+    };
+    const textStats = (label, value) => {
+      const container = document.createElement('div');
+      container.className = 'stat';
+      container.append(textNode('label',label), textNode('b',value));
+      return container;
+    };
+    const MAX_RENDERED = 5000;
+    let currentModel = null;
+
+    function renderEvents(type) {
+      const filtered = StructuralTimelineViewerCore.selectEvents(currentModel,type);
+      byId('table-count').textContent = filtered.length + '개 사건 중 '
+        + Math.min(MAX_RENDERED, filtered.length) + '개 표시'
+        + (filtered.length > MAX_RENDERED ? ' (표시 상한 5,000건)' : '');
+      const fragment = document.createDocumentFragment();
+      for (const event of filtered.slice(0,MAX_RENDERED)) {
+        const row = document.createElement('tr');
+        row.append(
+          textNode('td', event.time, 'time'),
+          textNode('td', event.type),
+          textNode('td', event.id),
+          textNode('td', JSON.stringify(event.details))
+        );
+        fragment.appendChild(row);
+      }
+      byId('timeline-rows').replaceChildren(fragment);
+    }
+
+    function render(model) {
+      currentModel = model;
+      byId('output').classList.remove('hidden');
+      byId('evidence').textContent = model.originalParityVerified
+        ? '이 파일의 메타데이터는 원본 게임 검증 성공을 표시합니다. 검증 근거는 별도 확인해야 합니다.'
+        : '가상 경제의 실행 결과이며 실제 원본 게임 전체 동등성은 검증되지 않았습니다.';
+      byId('stats').replaceChildren(
+        textStats('가상 게임 시간 (초)',model.duration),
+        textStats('게임 틱 크기 (초)',model.step),
+        textStats('전체 사건',model.events.length.toLocaleString('ko-KR')),
+        textStats('실제 계산한 틱',model.evaluations ?? '기록 없음'),
+        textStats('건너뛴 틱',model.ticksAvoided ?? '기록 없음'),
+        textStats('계산 방식',model.mode),
+      );
+      const final = byId('final-state');
+      final.replaceChildren(
+        textNode('h3','재화 잔액'),
+        textNode('pre',JSON.stringify(model.finalBalances,null,2)),
+        textNode('h3','구매/행동 레벨'),
+        textNode('pre',JSON.stringify(model.finalLevels,null,2)),
+        textNode('h3','레이어·마일스톤·환생 횟수'),
+        textNode('pre',JSON.stringify({
+          layers:model.finalLayers,
+          milestones:model.finalMilestones,
+          reset_counts:model.resetCounts,
+        },null,2)),
+      );
+      const checkpointList = byId('checkpoints');
+      if (!model.checkpoints.length) {
+        checkpointList.replaceChildren(textNode('p','설정된 체크포인트가 없습니다.'));
+      } else {
+        const fragment = document.createDocumentFragment();
+        for (const checkpoint of model.checkpoints) {
+          const item = document.createElement('details');
+          const title = textNode('summary','게임 '+checkpoint.time+'초 · 사건 '+checkpoint.eventCount+'건');
+          const content = textNode('pre',JSON.stringify(checkpoint,null,2));
+          item.append(title,content);
+          fragment.append(item);
+        }
+        checkpointList.replaceChildren(fragment);
+      }
+      const select = byId('filter-type');
+      select.replaceChildren(new Option('전체','all'),
+        ...model.types.map(type=>new Option(type,type)));
+      select.value = 'all';
+      renderEvents('all');
+    }
+    byId('filter-type').addEventListener('change',event=>renderEvents(event.target.value));
+    byId('report-file').addEventListener('change',async event=>{
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        if (file.size > 12*1024*1024) throw new Error('JSON 파일은 12MB 이하만 지원합니다.');
+        const data = JSON.parse(await file.text());
+        const model = StructuralTimelineViewerCore.projectReport(data);
+        render(model);
+        byId('load-error').textContent = '';
+      } catch (error) {
+        byId('output').classList.add('hidden');
+        byId('load-error').textContent = '파일을 읽을 수 없습니다: '+String(error.message || error);
+      }
+    });
+  </script>
+</body>
+</html>
