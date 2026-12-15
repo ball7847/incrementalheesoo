@@ -3,7 +3,7 @@ const el=id=>document.getElementById(id);let latest=null;
 function status(t){el("status").textContent=t;}
 function table(headers,rows){const t=document.createElement("table"),h=document.createElement("tr");headers.forEach(v=>{const th=document.createElement("th");th.textContent=v;h.appendChild(th)});t.appendChild(h);rows.forEach(values=>{const tr=document.createElement("tr");values.forEach(v=>{const td=document.createElement("td");td.textContent=v==null?"미관측":String(v);tr.appendChild(td)});t.appendChild(tr)});return t;}
 function download(name,value){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-async function load(){el("load").disabled=true;try{const r=await fetch("/example/"+el("mode").value,{cache:"no-store"}),j=await r.json();if(!r.ok)throw Error(j.error||"예제 없음");el("source").value=JSON.stringify(j.specification,null,2);latest=null;el("table").replaceChildren();el("result").textContent="";el("summary").textContent="";el("save-result").disabled=true;status("합성 예제 로드 완료");}catch(e){status("오류: "+e.message)}finally{el("load").disabled=false}}
+async function load(){el("load").disabled=true;try{const r=await fetch("/example/"+el("mode").value,{cache:"no-store"}),j=await r.json();if(!r.ok)throw Error(j.error||"예제 없음");el("source").value=JSON.stringify(j.specification,null,2);latest=null;el("table").replaceChildren();el("result").textContent="";el("summary").textContent="";el("timeline").replaceChildren();el("save-result").disabled=true;status("합성 예제 로드 완료");}catch(e){status("오류: "+e.message)}finally{el("load").disabled=false}}
 function render(mode,data){let head,rows,desc;const result=data;
 if(["portfolio","grid","automation_concepts","layer_concepts","prestige_curves"].includes(mode)){const p=mode==="portfolio"?result:result.portfolio_result;desc="추천 "+(p.recommended_id??"없음")+" · 적격 "+p.candidate_results.filter(x=>x.qualified).length+"/"+p.candidate_results.length;head=["후보","유형","적격","목표시간 오차","최악 재화"];rows=p.candidate_results.map(x=>[x.id,x.class,x.qualified?"예":"아니오",x.total_absolute_timing_error,x.worst_policy_terminal_balance]);}
 else if(mode==="export_package"){desc="패키지 상태 "+result.status+" · 선정 "+(result.selected_id??"없음")+" · 승인되지 않은 합성 설계안";head=["정책","목표","관측시각","허용오차","통과"];rows=result.package?result.package.goal_observations.map(x=>[x.policy_id,x.type+"/"+x.id,x.observed,x.tolerance,x.qualified?"예":"아니오"]):[];}
@@ -12,7 +12,32 @@ else if(mode==="parity"){desc="대표 구간 전부 일치 "+(result.all_prefixe
 else if(mode==="progression"){desc="게임초 "+result.duration_game_seconds+" · 레이어 "+result.layers.length+"개 · 마일스톤 "+result.milestones.length+"개";head=["유형","ID","첫 관측 게임초","상태"];rows=[...result.layers.map(x=>["레이어",x.id,x.first_time,x.status]),...result.milestones.map(x=>["마일스톤",x.id,x.first_time,x.status]),...result.automations.map(x=>["자동화",x.id,x.first_event_times.automatic_action,x.non_execution_status]),...result.resets.map(x=>["환생",x.id,x.start_to_first_seconds,x.observed_count+"회 관측"])];}
 else if(mode==="explain"){desc="적격 후보 "+(result.has_qualified_candidate?"있음":"없음")+" · 추천 "+(result.recommended_id??"없음");head=["후보","정책","목표 이벤트","관측 게임초","분류"];rows=result.candidate_explanations.flatMap(c=>Object.entries(c.policies).flatMap(([policy,p])=>p.goals.map(g=>[c.candidate_id,policy,g.event_type+"/"+g.id,g.observed,g.classification])));}
 else{desc="적격 시점 "+(result.has_qualified_choice?"존재":"없음")+" · 추천 "+(result.recommended_purchase_time??"없음");head=["구매시점","실제 구매","목표 관측","오차","최종 재화"];rows=result.candidate_results.map(x=>[x.purchase_time??"미구매",x.purchase_executed?"예":"아니오",x.goal_observed,x.goal_error,x.terminal_balance]);}
-el("summary").textContent=desc;el("table").replaceChildren(table(head,rows));el("result").textContent=JSON.stringify(result,null,2);}
+el("summary").textContent=desc;el("table").replaceChildren(table(head,rows));el("result").textContent=JSON.stringify(result,null,2);renderTimeline(mode,result);}
+function renderTimeline(mode,result){
+ const root=el("timeline");root.replaceChildren();
+ let horizon, events=[];
+ if(mode==="scenario"){
+  horizon=Number(result.duration_game_seconds);
+  events=result.event_timeline.filter(x=>["layer_unlock","milestone","automation_activation","automation_granted","automation_speed_upgrade","automatic_reset","scheduled_reset"].includes(x.type)).map(x=>({id:x.id,type:x.type,time:x.time}));
+ }else if(mode==="progression"){
+  horizon=Number(result.duration_game_seconds);
+  events=[...result.layers.filter(x=>x.first_time!=null).map(x=>({type:"layer_unlock",id:x.id,time:x.first_time})),...result.milestones.filter(x=>x.first_time!=null).map(x=>({type:"milestone",id:x.id,time:x.first_time})),...result.automations.filter(x=>x.first_event_times.automation_activation!=null).map(x=>({type:"automation_activation",id:x.id,time:x.first_event_times.automation_activation})),...result.resets.flatMap(x=>x.event_times.map(time=>({type:"reset",id:x.id,time})))];
+ }
+ if(!Number.isFinite(horizon)||horizon<0)return;
+ events=events.filter(x=>Number.isFinite(Number(x.time))&&Number(x.time)>=0&&Number(x.time)<=horizon).sort((a,b)=>Number(a.time)-Number(b.time));
+ const text=document.createElement("p");text.textContent=events.length?"대표 사건 "+events.length+"건 (최대 50건 표시)":"관측된 사건이 없습니다.";root.appendChild(text);
+ for(const event of events.slice(0,50)){
+  const row=document.createElement("div");row.className="event-row";
+  const label=document.createElement("span");label.className="event-label";label.textContent=event.type+"/"+event.id;
+  const track=document.createElement("span");track.className="event-track";
+  const dot=document.createElement("span");dot.className="event-marker";
+  dot.style.left=Math.min(99,Math.max(0,horizon===0?0:Number(event.time)/horizon*99))+"%";
+  track.appendChild(dot);
+  const time=document.createElement("span");time.className="event-time";time.textContent=String(event.time)+" s";
+  row.append(label,track,time);root.appendChild(row);
+ }
+}
+
 async function run(){el("run").disabled=true;status("분석 중");try{const mode=el("mode").value,body={mode,specification:JSON.parse(el("source").value)},r=await fetch("/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw Error(j.error||"실행 실패");latest=j;render(mode,j.result);el("save-result").disabled=false;status("완료 · 사용자 게임 자동 반영 없음");}catch(e){latest=null;el("save-result").disabled=true;status("오류: "+e.message)}finally{el("run").disabled=false}}
 el("load").addEventListener("click",load);el("mode").addEventListener("change",load);el("run").addEventListener("click",run);
 el("save-input").addEventListener("click",()=>{try{download("structure-input.json",{mode:el("mode").value,specification:JSON.parse(el("source").value)})}catch(e){status(e.message)}});

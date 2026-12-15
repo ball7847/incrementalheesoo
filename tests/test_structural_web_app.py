@@ -55,6 +55,14 @@ class StructuralWebAppTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate_request(value)
 
+    def test_timeline_is_static_and_uses_text_content(self):
+        page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")
+        script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")
+        self.assertIn('id="timeline"',page)
+        self.assertIn('function renderTimeline(mode,result)',script)
+        self.assertIn('textContent=event.type',script)
+        self.assertNotIn("innerHTML",script)
+
     def test_static_assets_are_locally_served(self):
         for f in ("index.html","style.css","app.js"):
             self.assertTrue((ROOT/"web/structural-workbench"/f).is_file())
