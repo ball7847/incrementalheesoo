@@ -1,0 +1,38 @@
+{
+  "name": "Synthetic goal-time versus unspent currency tradeoff, not any original source game",
+  "precision": 48,
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    },
+    "shards": {
+      "initial": "1"
+    }
+  },
+  "actions": {
+    "booster": {
+      "cost": {
+        "shards": "1"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "production": {
+        "coins": "3"
+      }
+    }
+  },
+  "milestones": {
+    "reach_five": {
+      "currency": "coins",
+      "threshold": "5"
+    }
+  },
+  "simulation": {
+    "duration": "6",
+    "step": "1",
+    "policy": {
+      "mode": "idle",
+      "priority": []
+    }
+  }
+}

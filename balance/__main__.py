@@ -7,6 +7,7 @@ from pathlib import Path
 from .designer import design_sweep
 from .grid import design_grid, apply_candidate
 from .policy_portfolio import policy_portfolio
+from .policy_frontier import policy_frontier
 from .robust import policy_robust_grid
 from .observations import compare_observations
 from .curve_observations import compare_curve
@@ -62,6 +63,11 @@ def main(argv=None):
     portfolio = commands.add_parser("policy-portfolio", help="compare policy variants and post-reset production recovery")
     portfolio.add_argument("config", type=Path)
     portfolio.add_argument("variants", type=Path, help="JSON with policies, goals and optional recovery scope")
+    frontier = commands.add_parser("policy-frontier", help="compare policy goal event time against currency held exactly at goal")
+    frontier.add_argument("config", type=Path)
+    frontier.add_argument("variants", type=Path)
+    frontier.add_argument("--goal", required=True)
+    frontier.add_argument("--currency", required=True)
     robust = commands.add_parser("design-robust", help="score finite economic designs across multiple policy variants")
     robust.add_argument("config", type=Path)
     robust.add_argument("variants", type=Path, help="JSON containing goals and 2 to 4 policies")
@@ -153,6 +159,9 @@ def main(argv=None):
                 raise ValueError("Portfolio file must define policies, goals and optional recovery")
             payload = policy_portfolio(config, definitions["policies"], definitions["goals"],
                                        definitions.get("recovery"))
+        elif args.command == "policy-frontier":
+            variants = load_config(args.variants)
+            payload = policy_frontier(config, variants, args.goal, args.currency)
         elif args.command == "design-robust":
             definitions = load_config(args.variants)
             if not isinstance(definitions, dict) or not set(definitions) >= {"policies", "goals"}:
