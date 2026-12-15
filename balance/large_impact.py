@@ -129,8 +129,8 @@ def large_economy_impact(config, spec, *, max_actions=250,
         if not isinstance(name, str) or not name.strip() or name in seen or name == "baseline":
             raise ValueError("Change scenarios must have distinct names")
         seen.add(name)
-        if not isinstance(changes, dict) or not 1 <= len(changes) <= 12:
-            raise ValueError("Use between one and twelve declared numeric changes")
+        if not isinstance(changes, dict) or not 1 <= len(changes) <= 30:
+            raise ValueError("Use between one and thirty declared numeric changes")
         if any(not isinstance(path, str) or not path.startswith(_ALLOWED_POINTERS)
                for path in changes):
             raise ValueError("Only economy JSON Pointer fields may be changed")
