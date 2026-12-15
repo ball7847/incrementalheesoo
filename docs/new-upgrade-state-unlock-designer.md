@@ -35,7 +35,7 @@ python -m unittest discover -s tests -p 'test_upgrade_recommend.py' -v
 
 게이트를 통과하면 **가상 변경 모델**에서 다음 후보를 3×2×2=12개 평가한다.
 
-- 해금: Points 보유량2, Points 보유량4, 또는 p11 레벨1 보유.
+- 해금: Points 보유량2, Points 보유량4, 또는 p11 레벨1 보유. **원본 TPT 초기 Points가 10이므로 Points2·Points4 문턱은 첫 P 이전 0초에 이미 해금됨**. 이 예제의 해금 후보는 동작 검증용이며, 의도적으로 첫 환생 후에 열리는 조건으로 확정한 설계안이 아니다.
 - 구매 비용: Points1 또는2.
 - 글로벌 Points 생산 증가: ×2 또는 ×3.
 - 정책: p11 즉시/2초 후, 각 정책의 기존 P/p11 우선순위를 유지하면서 신규 업그레이드를 후순위로 추가.
