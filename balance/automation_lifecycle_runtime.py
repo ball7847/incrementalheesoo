@@ -249,7 +249,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     "trigger_attempts": trigger_attempts.copy(),
                     "executed_actions": executed.copy(),
                 })
-            rates, softcapped = production(economy, state["balances"], state["action_levels"])
+            # Decimal fractional powers used by softcaps can signal Inexact
+            # even for mathematically exact roots. Follow the existing engine
+            # rate rounding at model.precision; accounting remains strictly
+            # inexact-trapping outside this deliberately scoped calculation.
+            with localcontext() as rate_ctx:
+                rate_ctx.traps[Inexact] = False
+                rates, softcapped = production(
+                    economy, state["balances"], state["action_levels"])
             for key in sorted(softcapped - previously_softcapped):
                 emit(time, "softcap", key)
             previously_softcapped = softcapped
