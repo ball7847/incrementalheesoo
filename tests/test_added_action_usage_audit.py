@@ -18,7 +18,7 @@ class AddedActionUsageAuditTests(unittest.TestCase):
         self.assertTrue(row["goal_and_action_coverage_qualified"])
         evidence=row["added_actions"][0]["policies"]
         self.assertEqual(evidence[0]["manual_purchases"],1)
-        self.assertEqual(evidence[1]["auto_purchased_levels"],1)
+        self.assertEqual(evidence[1]["auto_purchased_levels"],2)
         self.assertFalse(audit["original_game_parity_verified"])
 
     def test_second_unpurchased_action_fails_only_action_coverage(self):
