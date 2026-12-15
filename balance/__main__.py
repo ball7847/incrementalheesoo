@@ -17,6 +17,7 @@ from .source_proposal import source_backed_proposal
 from .calibrated_proposal import calibrated_source_proposal
 from .native_tpt_design import tpt_original_scoped_design
 from .large_impact import large_economy_impact
+from .large_optimizer import coordinate_economy_search
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -143,6 +144,11 @@ def main(argv=None):
     impact.add_argument("specification", type=Path)
     impact.add_argument("--max-actions", type=int, default=250)
     impact.add_argument("--max-total-ticks", type=int, default=240000)
+    large_opt = commands.add_parser("optimize-large", help="bounded coordinate search over 2-30 economic variables in the full model")
+    large_opt.add_argument("config", type=Path)
+    large_opt.add_argument("specification", type=Path)
+    large_opt.add_argument("--max-actions", type=int, default=250)
+    large_opt.add_argument("--max-total-ticks", type=int, default=240000)
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -334,6 +340,11 @@ def main(argv=None):
         elif args.command == "impact-audit":
             specification = load_config(args.specification)
             payload = large_economy_impact(
+                config, specification, max_actions=args.max_actions,
+                max_total_ticks=args.max_total_ticks)
+        elif args.command == "optimize-large":
+            specification = load_config(args.specification)
+            payload = coordinate_economy_search(
                 config, specification, max_actions=args.max_actions,
                 max_total_ticks=args.max_total_ticks)
         elif args.command == "compare-observations":
