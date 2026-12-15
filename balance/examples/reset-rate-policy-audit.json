@@ -121,6 +121,19 @@
             }
           }
         ]
+      },
+      {
+        "id": "without_reset",
+        "changes": [
+          {
+            "group": "currencies",
+            "id": "spare",
+            "definition": {
+              "initial": "0",
+              "rate": "0"
+            }
+          }
+        ]
       }
     ],
     "ablate": false,

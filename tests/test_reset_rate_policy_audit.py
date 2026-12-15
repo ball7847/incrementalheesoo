@@ -17,7 +17,7 @@ class RateRecoveryPolicyTests(unittest.TestCase):
         unchanged=copy.deepcopy(original)
         report=audit_rate_recovery_portfolio(original)
         self.assertEqual(original,unchanged)
-        rows=report["candidate_results"][1]["rows"]
+        rows=next(c["rows"] for c in report["candidate_results"] if c["candidate_id"]=="sample_reset")
         recovered=next(row for row in rows if row["policy_id"]=="repurchase"
                        and row["reset_number"]==1 and row["currency"]=="ore")
         censored=next(row for row in rows if row["policy_id"]=="no_repurchase"
@@ -32,15 +32,15 @@ class RateRecoveryPolicyTests(unittest.TestCase):
 
     def test_zero_rate_is_not_a_fake_recovery(self):
         report=audit_rate_recovery_portfolio(fixture())
-        core=[x for x in report["candidate_results"][1]["rows"] if x["currency"]=="core"]
+        core=[x for x in next(c["rows"] for c in report["candidate_results"] if c["candidate_id"]=="sample_reset") if x["currency"]=="core"]
         self.assertTrue(core)
         self.assertTrue(all(r["outcome"]=="no_positive_pre_reset_rate_baseline"
                             for r in core))
         self.assertTrue(all(r["recovered_at_game_seconds"] is None for r in core))
 
-    def test_ineligible_baseline_is_explicit(self):
+    def test_missing_reset_candidate_is_explicit(self):
         report=audit_rate_recovery_portfolio(fixture())
-        baseline=report["candidate_results"][0]["rows"]
+        baseline=next(c["rows"] for c in report["candidate_results"] if c["candidate_id"]=="without_reset")
         self.assertTrue(all(x["outcome"]=="policy_unavailable" for x in baseline))
         self.assertTrue(all(x["recovery_game_seconds"] is None for x in baseline))
 
