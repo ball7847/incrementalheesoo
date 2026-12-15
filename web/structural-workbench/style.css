@@ -10,4 +10,4 @@ button:disabled{opacity:.45;cursor:default}#summary{padding:10px;background:#edf
 #table{overflow:auto;max-height:620px}table{border-collapse:collapse;width:100%;font-size:.82rem}
 td,th{border-bottom:1px solid #dce5ef;padding:7px;text-align:left}
 pre{font:11px ui-monospace,Consolas,monospace;max-height:440px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
-#status{font-weight:bold;min-height:24px}@media(max-width:850px){main{grid-template-columns:1fr}}
+#status{font-weight:bold;min-height:24px}@media(max-width:850px){main{grid-template-columns:1fr}}\n#timeline{display:grid;gap:6px;max-height:400px;overflow:auto;padding:7px 0}.event-row{display:grid;grid-template-columns:minmax(100px,145px) minmax(120px,1fr) 105px;align-items:center;gap:7px;font-size:12px}.event-row .event-track{background:#eef3f7;border-radius:7px;height:14px;position:relative;overflow:hidden}.event-row .event-marker{position:absolute;top:0;height:100%;width:5px;background:#2563a7;border-radius:2px}.event-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.event-time{text-align:right;font-variant-numeric:tabular-nums}\n
