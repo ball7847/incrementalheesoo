@@ -22,6 +22,15 @@ class StructuralPrefixParityTests(unittest.TestCase):
                          [Decimal(10),Decimal(30),Decimal(60),Decimal(120)])
         self.assertFalse(result["original_game_parity_verified"])
 
+    def test_accounting_and_reset_transition_channels_are_checked(self):
+        spec=fixture()
+        report=audit_prefix_parity(spec)
+        self.assertTrue(report["all_prefixes_match"])
+        self.assertTrue(set(("currency_ledger","currency_conservation",
+                             "reset_transition_audits","checkpoint_snapshots")).issubset(
+                             __import__("balance.structural_parity_audit",
+                                        fromlist=["COMPARE_FIELDS"]).COMPARE_FIELDS))
+
     def test_prefix_subset_not_full_horizon(self):
         spec=fixture()
         spec["prefix_times"]=["10","30"]
