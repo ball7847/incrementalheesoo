@@ -31,6 +31,7 @@ def dependency_graph(config):
         edges.extend((currency, action.id, "cost") for currency in action.cost)
         edges.extend((action.id, currency, "produces") for currency in action.production)
         edges.extend((action.id, currency, "multiplies rate") for currency in action.multiplier)
+        edges.extend((action.id, target, "boosts producer") for target in action.boost_actions)
     for milestone in model.milestones.values():
         edges.append((milestone.currency, milestone.id, "threshold"))
     for prestige in model.prestiges.values():
