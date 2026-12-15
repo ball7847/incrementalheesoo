@@ -42,7 +42,7 @@ EXAMPLES={
  "checkpoint_windows":"sparse-checkpoint-windows.json",
  "compare_sparse_windows":"sparse-checkpoint-model-comparison.json",
  "review_design":"structural-content-coverage.json",
- "marginal_audit":"structural-design-portfolio.json",
+ "marginal_audit":"marginal-contribution-audit.json",
  "sparse_portfolio":"sparse-window-design-portfolio.json",
 }
 MAX_REQUEST=262144
