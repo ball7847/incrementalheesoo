@@ -82,6 +82,37 @@ def default_impact_spec(config):
     }
 
 
+
+
+def default_optimizer_spec(config, *, axes_count=13):
+    """A deterministic 100-action schema smoke test with two idle policies.
+
+    Idle policies intentionally isolate baseline-rate arithmetic. A separate
+    active-policy test verifies full purchase-path evaluations.
+    """
+    from decimal import Decimal
+
+    producers = [key for key in config["actions"] if key.startswith("producer_")]
+    if not 2 <= axes_count <= min(30, 1 + len(producers)):
+        raise ValueError("Requires 2-30 axes, including available producers")
+    variations = {"/currencies/coins/rate": ["1", "2", "3"]}
+    for key in producers[:axes_count - 1]:
+        previous = Decimal(config["actions"][key]["production"]["coins"])
+        variations[f"/actions/{key}/production/coins"] = [
+            str(previous), str(previous + 1)]
+    return {
+        "policies": [{"name": "idle-1", "mode": "idle", "priority": []},
+                     {"name": "idle-2", "mode": "idle", "priority": []}],
+        "goals": {"m40": "10", "m80": "24"},
+        "variations": variations,
+        "relative_tolerance": "0",
+        "max_rounds": 2,
+        "max_evaluations": 45,
+        "comparison_currency": "coins",
+        "checkpoints_seconds": ["0", "10", "24", "100"],
+    }
+
+
 def main(argv=None):
     """Generate reproducible local JSON fixtures (never scraped originals)."""
     import argparse
@@ -94,13 +125,17 @@ def main(argv=None):
     parser.add_argument("--producers", type=int, default=30)
     parser.add_argument("--upgrades", type=int, default=50)
     parser.add_argument("--specials", type=int, default=20)
+    parser.add_argument("--optimizer-specification", type=Path)
     args = parser.parse_args(argv)
     economy = synthetic_economy(producers=args.producers,
                                 upgrades=args.upgrades, specials=args.specials)
     if "producer_00" not in economy["actions"]:
         parser.error("Synthetic fixture requires at least one producer")
-    for target, data in ((args.config, economy),
-                         (args.specification, default_impact_spec(economy))):
+    outputs = [(args.config, economy),
+               (args.specification, default_impact_spec(economy))]
+    if args.optimizer_specification:
+        outputs.append((args.optimizer_specification, default_optimizer_spec(economy)))
+    for target, data in outputs:
         target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                           encoding="utf-8")
 

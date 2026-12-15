@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 100개+ 경제의 다변수 자동 후보 탐색 (2026-12-15)
+
+`python -m balance.large_fixture --config /tmp/mass.json --specification /tmp/impact.json --optimizer-specification /tmp/optimize.json` 생성 후, `python -m balance optimize-large /tmp/mass.json /tmp/optimize.json --output /tmp/tuned.json`.
+
+범용 모델에 100개 요소를 유지한 상태에서 **2~30개 경제 변수를 유한 후보값으로 순차 탐색**하고, 복수 정책의 목표시간을 양방향 허용 오차로 검증한다. 적격 수치 조합만 제안하며 전체 요소의 변경 영향 분석을 덧붙인다. [계산 방식·테스트·한계](../docs/large-economy-coordinate-optimization.md). 지역 탐색이며 전역 최적·원본 게임 자동 재현의 증거가 아니다.
+
+
 ## 100+ 경제 요소 전체 변경 영향 분석 (2026-12-15)
 
 `python -m balance.large_fixture --config /tmp/mass-economy.json --specification /tmp/mass-spec.json` 다음 `python -m balance impact-audit /tmp/mass-economy.json /tmp/mass-spec.json --output /tmp/mass-impact.json`.
