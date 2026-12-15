@@ -64,7 +64,7 @@ def build_structure(raw, *, currencies, actions):
             if not isinstance(item, dict):
                 raise ValueError("Structure entries must be objects")
             allowed = {
-                "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks", "batch_limit", "spending"},
+                "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks", "batch_limit", "spending", "speed_upgrade"},
                 "layers": {"requires", "cost"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
                            "reward_currency", "reward_amount", "preserve_if",
@@ -116,6 +116,26 @@ def build_structure(raw, *, currencies, actions):
                     entry["batch_limit"] = batch
                 if spending != "sum":
                     entry["spending"] = spending
+                speed = item.get("speed_upgrade")
+                if speed is not None:
+                    if (not isinstance(speed, dict) or
+                            set(speed) != {"cost", "ratio", "factor", "min_interval", "max_level"}):
+                        raise ValueError("Speed upgrade requires cost/ratio/factor/min_interval/max_level")
+                    prices = speed["cost"]
+                    if (not isinstance(prices, dict) or not prices or
+                            set(prices) - refs["currencies"]):
+                        raise ValueError("Speed upgrade needs a declared currency cost")
+                    costs = {key: str(amount(value)) for key, value in prices.items()}
+                    factor, ratio = amount(speed["factor"]), amount(speed["ratio"])
+                    minimum = amount(speed["min_interval"])
+                    maximum = speed["max_level"]
+                    if (not any(Decimal(value) > 0 for value in costs.values())
+                            or ratio < 1 or not 0 < factor < 1 or not 0 < minimum <= interval
+                            or type(maximum) is not int or not 1 <= maximum <= 64):
+                        raise ValueError("Invalid speed upgrade curve or level limit")
+                    entry["speed_upgrade"] = {
+                        "cost": costs, "ratio": str(ratio), "factor": str(factor),
+                        "min_interval": str(minimum), "max_level": maximum}
             elif group == "layers":
                 costs = item.get("cost", {})
                 if not isinstance(costs, dict) or set(costs) - refs["currencies"]:

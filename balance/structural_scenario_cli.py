@@ -15,7 +15,8 @@ from .structural_lifecycle import build_structure
 _ALLOWED = {"economy", "structure", "duration", "step",
             "reset_schedule", "auto_purchase", "auto_activate",
             "accelerated", "max_ticks", "max_evaluations", "checkpoint_times",
-            "manual_action_schedule", "automatic_reset_policy"}
+            "manual_action_schedule", "automatic_reset_policy",
+            "speed_upgrade_schedule"}
 
 
 def evaluate_structural_scenario(spec):
@@ -38,7 +39,8 @@ def evaluate_structural_scenario(spec):
             "max_evaluations", 100000 if spec.get("accelerated") else None),
         checkpoint_times=spec.get("checkpoint_times"),
         manual_action_schedule=spec.get("manual_action_schedule"),
-        automatic_reset_policy=spec.get("automatic_reset_policy"))
+        automatic_reset_policy=spec.get("automatic_reset_policy"),
+        speed_upgrade_schedule=spec.get("speed_upgrade_schedule"))
     first = {}
     for event in results["events"]:
         first.setdefault(event["type"], {})
@@ -65,6 +67,10 @@ def evaluate_structural_scenario(spec):
         "final_state": final,
         "automation_trigger_attempts": results["trigger_attempts"],
         "automatic_actions_executed": results["executed_actions"],
+        "automatic_purchased_levels": results["automatic_purchased_levels"],
+        "automation_speed_levels": results["automation_speed_levels"],
+        "automation_speed_attempts": results["automation_speed_attempts"],
+        "automation_speed_purchases": results["automation_speed_purchases"],
         "manual_action_attempts": results["manual_attempts"],
         "manual_action_purchases": results["manual_purchases"],
         "source_game_parity_verified": False,
