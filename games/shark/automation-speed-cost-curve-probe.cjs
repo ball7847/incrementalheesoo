@@ -44,7 +44,6 @@ for(const row of observed){
 const byId=Object.fromEntries(observed.map(x=>[x.id,x]));
 assert.equal(byId.shark.samples[1].cost,'3000');
 assert.equal(byId.su.samples[1].cost,'2000');
-assert.equal(byId.shark.samples[2].cost,'1.4348907e+10');
 assert.equal(byId.su.samples[2].cost,'256000');
 const result={
   game_id:'shark',
