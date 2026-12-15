@@ -1,0 +1,202 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "rate": "1"
+          },
+          "core": {
+            "rate": "0"
+          },
+          "essence": {
+            "rate": "0"
+          }
+        }
+      },
+      "structure": {
+        "layers": {
+          "second": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "core",
+                "value": "1"
+              }
+            ]
+          },
+          "third": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "essence",
+                "value": "1"
+              }
+            ]
+          }
+        },
+        "resets": {
+          "rebirth": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "10"
+              }
+            ],
+            "reset_currencies": [
+              "ore"
+            ],
+            "reward_currency": "core",
+            "reward_amount": "1"
+          },
+          "ascend": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "core",
+                "value": "2"
+              }
+            ],
+            "reset_currencies": [
+              "core"
+            ],
+            "reward_currency": "essence",
+            "reward_amount": "1"
+          }
+        }
+      },
+      "duration": "50",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "fast",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "automatic_reset_policy": [
+          {
+            "id": "rebirth",
+            "earliest_time": "0",
+            "min_interval": "1",
+            "max_executions": 20
+          },
+          {
+            "id": "ascend",
+            "earliest_time": "0",
+            "min_interval": "1",
+            "max_executions": 10
+          }
+        ]
+      },
+      {
+        "id": "slow",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "automatic_reset_policy": [
+          {
+            "id": "rebirth",
+            "earliest_time": "0",
+            "min_interval": "12",
+            "max_executions": 20
+          },
+          {
+            "id": "ascend",
+            "earliest_time": "0",
+            "min_interval": "1",
+            "max_executions": 10
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "fast",
+        "type": "automatic_reset",
+        "id": "rebirth",
+        "occurrence": 1,
+        "target": "5",
+        "tolerance": "0"
+      },
+      {
+        "policy": "fast",
+        "type": "automatic_reset_cycle",
+        "id": "rebirth",
+        "occurrence": 2,
+        "target": "5",
+        "tolerance": "0"
+      },
+      {
+        "policy": "fast",
+        "type": "layer_unlock",
+        "id": "third",
+        "occurrence": 1,
+        "target": "10",
+        "tolerance": "0"
+      },
+      {
+        "policy": "slow",
+        "type": "automatic_reset_cycle",
+        "id": "rebirth",
+        "occurrence": 2,
+        "target": "12",
+        "tolerance": "0"
+      },
+      {
+        "policy": "slow",
+        "type": "layer_unlock",
+        "id": "third",
+        "occurrence": 1,
+        "target": "17",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "essence",
+    "ablate": true,
+    "accelerated": true
+  },
+  "bundles": [
+    {
+      "id": "reset-threshold",
+      "changes": [
+        {
+          "group": "resets",
+          "id": "rebirth",
+          "definition": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "5"
+              }
+            ],
+            "reset_currencies": [
+              "ore"
+            ],
+            "reward_currency": "core",
+            "reward_amount": "1"
+          }
+        }
+      ],
+      "axes": [
+        {
+          "id": "threshold",
+          "change_index": 0,
+          "path": [
+            "requires",
+            0,
+            "value"
+          ],
+          "values": [
+            "5",
+            "8"
+          ]
+        }
+      ]
+    }
+  ]
+}
