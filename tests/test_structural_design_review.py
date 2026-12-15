@@ -39,3 +39,34 @@ class StructuralDesignReviewTests(unittest.TestCase):
         for raw in ({},[],{"portfolio":{},"claim_verified":True}):
             with self.assertRaises(ValueError):
                 review_structural_design(raw)
+
+    def test_new_unpurchased_action_blocks_review(self):
+        data = fixture()
+        for candidate in data["portfolio"]["candidates"]:
+            candidate["changes"].append({
+                "group": "actions", "id": "unused",
+                "definition": {"cost": {"ore": "1000"}, "max_level": 1},
+            })
+        result = review_structural_design(data)
+        self.assertFalse(result["ready_for_user_review"])
+        self.assertIsNone(result["package"])
+        self.assertEqual(result["action_usage_audit"]["actions_coverage_qualified_ids"], [])
+
+    def test_purchased_new_action_allows_review(self):
+        data = json.loads((PATH.parent / "added-action-usage-audit.json").read_text(encoding="utf-8"))
+        result = review_structural_design(data)
+        self.assertTrue(result["ready_for_user_review"])
+        self.assertEqual(result["selected_id"], "new_economy")
+        self.assertFalse(result["user_approved"])
+
+    def test_fallback_to_other_candidate_when_best_has_unused_action(self):
+        data = fixture()
+        mixed = next(x for x in data["portfolio"]["candidates"] if x["id"] == "mixed")
+        alternative = copy.deepcopy(mixed)
+        alternative["id"] = "z_fallback"
+        data["portfolio"]["candidates"].append(alternative)
+        mixed["changes"].append({"group": "actions", "id": "unused",
+                                 "definition": {"cost": {"ore": "1000"}, "max_level": 1}})
+        result = review_structural_design(data)
+        self.assertTrue(result["ready_for_user_review"])
+        self.assertEqual(result["selected_id"], "z_fallback")
