@@ -1,0 +1,294 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "initial": "0",
+          "rate": "1"
+        },
+        "core": {
+          "initial": "0",
+          "rate": "0"
+        },
+        "essence": {
+          "initial": "0",
+          "rate": "0"
+        },
+        "star": {
+          "initial": "0",
+          "rate": "0"
+        },
+        "dust": {
+          "initial": "100",
+          "rate": "0"
+        }
+      },
+      "actions": {
+        "decorator": {
+          "cost": {
+            "dust": "1"
+          },
+          "max_level": 100
+        }
+      }
+    },
+    "structure": {
+      "milestones": {
+        "persistent_loop": {
+          "requires": [
+            {
+              "type": "reset_count_at_least",
+              "id": "rebirth",
+              "value": "3"
+            }
+          ],
+          "effect": "flag_only"
+        }
+      },
+      "layers": {
+        "starter": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "1"
+            }
+          ]
+        },
+        "core_layer": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "core",
+              "value": "1"
+            }
+          ]
+        },
+        "essence_layer": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "essence",
+              "value": "1"
+            }
+          ]
+        },
+        "star_layer": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "star",
+              "value": "1"
+            }
+          ]
+        }
+      },
+      "automations": {
+        "decorator_auto": {
+          "acquisition": "free_unlock",
+          "requires": [
+            {
+              "type": "layer_unlocked",
+              "id": "core_layer"
+            }
+          ],
+          "operation": "purchase_action",
+          "target": "decorator",
+          "interval": "86400",
+          "speed_upgrade": {
+            "cost": {
+              "ore": "10"
+            },
+            "ratio": "2",
+            "factor": "0.75",
+            "min_interval": "1",
+            "max_level": 1
+          }
+        }
+      },
+      "resets": {
+        "rebirth": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "86400"
+            }
+          ],
+          "reset_currencies": [
+            "ore"
+          ],
+          "reward_currency": "core",
+          "reward_amount": "1"
+        },
+        "ascend": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "core",
+              "value": "7"
+            }
+          ],
+          "reset_currencies": [
+            "core"
+          ],
+          "reward_currency": "essence",
+          "reward_amount": "1"
+        },
+        "transcend": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "essence",
+              "value": "2"
+            }
+          ],
+          "reset_currencies": [
+            "essence"
+          ],
+          "reward_currency": "star",
+          "reward_amount": "1"
+        }
+      }
+    },
+    "duration": "2419210",
+    "step": "1"
+  },
+  "policies": [
+    {
+      "id": "upgrade_early",
+      "auto_purchase": false,
+      "auto_activate": true,
+      "manual_action_schedule": [],
+      "reset_schedule": [],
+      "automatic_reset_policy": [
+        {
+          "id": "rebirth",
+          "earliest_time": "0",
+          "min_interval": "1",
+          "max_executions": 28
+        },
+        {
+          "id": "ascend",
+          "earliest_time": "0",
+          "min_interval": "1",
+          "max_executions": 4
+        },
+        {
+          "id": "transcend",
+          "earliest_time": "0",
+          "min_interval": "1",
+          "max_executions": 2
+        }
+      ],
+      "speed_upgrade_schedule": [
+        {
+          "time": "86410",
+          "id": "decorator_auto"
+        }
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "policy": "upgrade_early",
+      "type": "layer_unlock",
+      "id": "core_layer",
+      "occurrence": 1,
+      "target": "86400",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "automation_speed_upgrade",
+      "id": "decorator_auto",
+      "occurrence": 1,
+      "target": "86410",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "automatic_action",
+      "id": "decorator_auto",
+      "occurrence": 1,
+      "target": "129610",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "milestone",
+      "id": "persistent_loop",
+      "occurrence": 1,
+      "target": "259210",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "layer_unlock",
+      "id": "essence_layer",
+      "occurrence": 1,
+      "target": "604810",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "layer_unlock",
+      "id": "star_layer",
+      "occurrence": 1,
+      "target": "1209610",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "automatic_reset",
+      "id": "rebirth",
+      "occurrence": 28,
+      "target": "2419210",
+      "tolerance": "0"
+    },
+    {
+      "policy": "upgrade_early",
+      "type": "automatic_reset",
+      "id": "transcend",
+      "occurrence": 2,
+      "target": "2419210",
+      "tolerance": "0"
+    }
+  ],
+  "terminal_currency": "star",
+  "candidates": [
+    {
+      "id": "speed_factor_half",
+      "changes": [
+        {
+          "group": "automations",
+          "id": "decorator_auto",
+          "definition": {
+            "acquisition": "free_unlock",
+            "requires": [
+              {
+                "type": "layer_unlocked",
+                "id": "core_layer"
+              }
+            ],
+            "operation": "purchase_action",
+            "target": "decorator",
+            "interval": "86400",
+            "speed_upgrade": {
+              "cost": {
+                "ore": "10"
+              },
+              "ratio": "2",
+              "factor": "0.5",
+              "min_interval": "1",
+              "max_level": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accelerated": true,
+  "ablate": false,
+  "max_evaluations_per_run": 1200
+}
