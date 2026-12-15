@@ -143,6 +143,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         next_due = {}
         trigger_attempts = {}
         executed = {}
+        purchased_levels = {}
         manual_attempts = {}
         manual_purchases = {}
         auto_reset_counts = {}
@@ -285,15 +286,37 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 level = state["action_levels"][action_id]
                 if action.max_level is not None and level >= action.max_level:
                     continue
-                prices = cost(action, level)
-                if any(state["balances"][key] < value for key, value in prices.items()):
+                # Bounded purchase batch, evaluated against the declared
+                # spending rule. No implicit source-game bulk inverse.
+                batch = item.get("batch_limit", 1)
+                spending = item.get("spending", "sum")
+                bought = 0
+                debit = {}
+                for offset in range(batch):
+                    candidate_level = level + offset
+                    if action.max_level is not None and candidate_level >= action.max_level:
+                        break
+                    prices = cost(action, candidate_level)
+                    if spending == "sum":
+                        proposed = {key: debit.get(key, Decimal(0)) + value
+                                    for key, value in prices.items()}
+                    else:
+                        proposed = prices
+                    if any(state["balances"][key] < value for key, value in proposed.items()):
+                        break
+                    bought += 1
+                    debit = proposed
+                if not bought:
                     continue
-                for key, value in prices.items():
-                    state["balances"][key] -= value
-                state["action_levels"][action_id] += 1
+                if spending != "none":
+                    for key, value in debit.items():
+                        state["balances"][key] -= value
+                state["action_levels"][action_id] += bought
                 executed[ident] = executed.get(ident, 0) + 1
+                purchased_levels[ident] = purchased_levels.get(ident, 0) + bought
+                details = {"levels_bought": bought, "spending": spending} if batch != 1 or spending != "sum" else {}
                 emit(time, "automatic_action", ident, target=action_id,
-                     level=state["action_levels"][action_id])
+                     level=state["action_levels"][action_id], **details)
                 late_mutation = True
             capped_now = {key for key, limit in hardcaps.items()
                           if state["balances"][key] >= limit}
@@ -370,6 +393,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "unlocked_automations": unlocked,
             "trigger_attempts": trigger_attempts,
             "executed_actions": executed,
+            "automatic_purchased_levels": purchased_levels,
             "manual_attempts": manual_attempts,
             "manual_purchases": manual_purchases,
             # Automatic actions are observed within this synthetic policy.

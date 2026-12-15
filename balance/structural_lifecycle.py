@@ -64,7 +64,7 @@ def build_structure(raw, *, currencies, actions):
             if not isinstance(item, dict):
                 raise ValueError("Structure entries must be objects")
             allowed = {
-                "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks"},
+                "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks", "batch_limit", "spending"},
                 "layers": {"requires", "cost"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
                            "reward_currency", "reward_amount", "preserve_if",
@@ -106,6 +106,16 @@ def build_structure(raw, *, currencies, actions):
                     entry["acquisition"] = acquisition
                 if clock != "activation_interval":
                     entry.update(clock=clock, phase_ticks=phase)
+                batch = item.get("batch_limit", 1)
+                spending = item.get("spending", "sum")
+                if type(batch) is not int or not 1 <= batch <= 1000:
+                    raise ValueError("Automation batch_limit must be an integer from 1 to 1000")
+                if spending not in {"sum", "last", "none"}:
+                    raise ValueError("Unsupported automation spending mode")
+                if batch != 1:
+                    entry["batch_limit"] = batch
+                if spending != "sum":
+                    entry["spending"] = spending
             elif group == "layers":
                 costs = item.get("cost", {})
                 if not isinstance(costs, dict) or set(costs) - refs["currencies"]:
