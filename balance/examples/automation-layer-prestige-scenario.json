@@ -1,0 +1,102 @@
+{
+  "economy": {
+    "currencies": {
+      "ore": {
+        "initial": "0",
+        "rate": "2"
+      },
+      "core": {
+        "initial": "0",
+        "rate": "0"
+      }
+    },
+    "actions": {
+      "miner": {
+        "cost": {
+          "ore": "4"
+        },
+        "max_level": 5,
+        "production": {
+          "ore": "1"
+        }
+      }
+    }
+  },
+  "structure": {
+    "milestones": {
+      "ready": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "ore",
+            "value": "4"
+          }
+        ],
+        "effect": "flag_only"
+      }
+    },
+    "layers": {
+      "upper": {
+        "requires": [
+          {
+            "type": "milestone_achieved",
+            "id": "ready"
+          }
+        ]
+      }
+    },
+    "automations": {
+      "auto": {
+        "requires": [
+          {
+            "type": "layer_unlocked",
+            "id": "upper"
+          }
+        ],
+        "cost": {
+          "ore": "3"
+        },
+        "operation": "purchase_action",
+        "target": "miner",
+        "interval": "1"
+      }
+    },
+    "resets": {
+      "rebirth": {
+        "requires": [
+          {
+            "type": "layer_unlocked",
+            "id": "upper"
+          }
+        ],
+        "reset_currencies": [
+          "ore"
+        ],
+        "reset_actions": [
+          "miner"
+        ],
+        "reset_milestones": [
+          "ready"
+        ],
+        "reset_layers": [
+          "upper"
+        ],
+        "reset_automations": [
+          "auto"
+        ],
+        "reward_currency": "core",
+        "reward_amount": "1"
+      }
+    }
+  },
+  "duration": "9",
+  "step": "1",
+  "reset_schedule": [
+    {
+      "time": "5",
+      "id": "rebirth"
+    }
+  ],
+  "auto_purchase": true,
+  "auto_activate": true
+}
