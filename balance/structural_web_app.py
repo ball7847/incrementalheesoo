@@ -11,6 +11,8 @@ from .structural_design_portfolio import evaluate_design_portfolio
 from .structural_scenario_cli import evaluate_structural_scenario
 from .structural_parity_audit import audit_prefix_parity
 from .automation_speed_policy_search import compare_speed_purchase_times
+from .structural_progression_diagnostics import diagnose_progression
+from .structural_design_explain import explain_design_portfolio
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=ROOT/"web/structural-workbench"
@@ -20,6 +22,8 @@ EXAMPLES={
  "scenario":"automatic-reset-policy.json",
  "speed_policy":"automation-speed-policy-search.json",
  "parity":"structural-prefix-parity.json",
+ "progression":"structural-progression-diagnostic.json",
+ "explain":"structural-design-explain.json",
 }
 MAX_REQUEST=262144
 MAX_RESPONSE=2097152
@@ -38,7 +42,8 @@ def evaluate_request(payload):
     mode=payload["mode"]
     fns={"grid":evaluate_template_grid,"portfolio":evaluate_design_portfolio,
          "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
-         "parity":audit_prefix_parity}
+         "parity":audit_prefix_parity,
+         "progression":diagnose_progression,"explain":explain_design_portfolio}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]
     if not isinstance(spec,dict):
