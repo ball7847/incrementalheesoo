@@ -48,7 +48,7 @@ class AutomationSpeedTests(unittest.TestCase):
         auto.update(clock="tick_phase",phase_ticks=0)
         raw["speed_upgrade_schedule"]=[{"time":"2","id":"auto"}]
         result=self.run_compare(raw)
-        self.assertEqual(events(result,"automatic_action")[0],(Decimal(2),"auto"))
+        self.assertEqual(events(result,"automatic_action")[:2],[(Decimal(0),"auto"),(Decimal(2),"auto")])
         self.assertEqual(result["automation_speed_levels"]["auto"],1)
 
     def test_blocked_and_max_levels(self):
