@@ -1,0 +1,18 @@
+{
+  "goals": {
+    "first": "4",
+    "second": "8"
+  },
+  "policies": [
+    {
+      "name": "idle",
+      "mode": "idle",
+      "priority": []
+    },
+    {
+      "name": "observe-no-purchases",
+      "mode": "priority",
+      "priority": []
+    }
+  ]
+}
