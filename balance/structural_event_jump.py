@@ -11,7 +11,7 @@ from .model import amount
 def next_safe_structural_jump(*, state, structure, rates, step,
                               current_time, remaining_ticks,
                               reset_times, next_due,
-                              auto_purchase=True):
+                              checkpoint_times=(), auto_purchase=True):
     """Return an integer number of steps, >=1, to the next *possible* event.
 
     Currency thresholds are tracked even if their associated AND predicate
@@ -43,6 +43,10 @@ def next_safe_structural_jump(*, state, structure, rates, step,
     for due in next_due.values():
         stop_at(due)
     for moment in reset_times:
+        if moment > current_time:
+            stop_at(moment)
+    # Inspection boundaries must be evaluated even without economic events.
+    for moment in checkpoint_times:
         if moment > current_time:
             stop_at(moment)
 

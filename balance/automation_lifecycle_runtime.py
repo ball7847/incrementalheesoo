@@ -3,6 +3,7 @@
 Lifecycle events are separate: unlock, purchase, activation, execution.
 Not a simulation of any specific original game's automatic purchasing semantics.
 """
+from copy import deepcopy
 from decimal import Decimal, Inexact, localcontext
 
 from .engine import cost, production
@@ -17,7 +18,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                              auto_purchase=True, auto_activate=True,
                              reset_schedule=None,
                              max_ticks=100000, max_events=100000,
-                             accelerated=False, max_evaluations=None):
+                             accelerated=False, max_evaluations=None,
+                             checkpoint_times=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
@@ -64,6 +66,17 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             interval = amount(item["interval"])
             if interval % step != 0:
                 raise ValueError("Automation intervals must align to fixed tick")
+        if checkpoint_times is None:
+            checkpoint_times = []
+        if not isinstance(checkpoint_times, list) or len(checkpoint_times) > 100:
+            raise ValueError("At most 100 explicit checkpoint times are supported")
+        checkpoint_moments = [amount(item) for item in checkpoint_times]
+        if (len(checkpoint_moments) != len(set(checkpoint_moments))
+                or any(t > duration or t % step != 0 for t in checkpoint_moments)
+                or checkpoint_moments != sorted(checkpoint_moments)):
+            raise ValueError("Checkpoint times must be sorted, unique, in horizon and on tick")
+        checkpoint_set = set(checkpoint_moments)
+        checkpoint_snapshots = []
         scheduled = {}
         previous_time = None
         for row in reset_schedule:
@@ -179,6 +192,13 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 executed[ident] = executed.get(ident, 0) + 1
                 emit(time, "automatic_action", ident, target=action_id,
                      level=state["action_levels"][action_id])
+            if time in checkpoint_set:
+                checkpoint_snapshots.append({
+                    "time": time, "state": deepcopy(state),
+                    "events_so_far": len(events),
+                    "trigger_attempts": trigger_attempts.copy(),
+                    "executed_actions": executed.copy(),
+                })
             if tick == ticks:
                 break
             rates, softcapped = production(economy, state["balances"], state["action_levels"])
@@ -195,6 +215,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 state=state, structure=structure, rates=rates, step=step,
                 current_time=time, remaining_ticks=ticks - tick,
                 reset_times=scheduled, next_due=next_due,
+                checkpoint_times=checkpoint_moments,
                 auto_purchase=auto_purchase,
             ) if accelerated else 1)
             for key in economy.currencies:
@@ -217,6 +238,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "fixed_ticks_avoided": fixed_ticks_avoided,
             "scheduled_reset_count": sum(len(rows) for rows in scheduled.values()),
             "reset_counts": state["reset_counts"].copy(),
+            "checkpoint_snapshots": checkpoint_snapshots,
             "evaluation_mode": ("conservative_event_jump_synthetic" if accelerated
                                 else "fixed_tick_synthetic"),
             "source_game_parity_verified": False,
