@@ -205,7 +205,8 @@ async function execute(browser,policy){
    source_sha256_files_checked:56,policy_clock_hz:10,after_first_prestige_horizon_seconds:7200,
    source_start:'official fresh Fish 1 with no player injection',
    model_level:'M2',normal_human_play_verified:false,automatic_balance_ready:false,
-   third_prestige_horizon_after_second_seconds:7200,original_first_second_reverified:true,\n   delayed_p1_only_after_second_prestige:true,policies};
+   third_prestige_horizon_after_second_seconds:7200,original_first_second_reverified:true,
+   delayed_p1_only_after_second_prestige:true,policies};
   // Original 3600s post-reset paths are immutable. Extended no-p1
   // run must match that source at exactly 3600s, even if a later
   // second Prestige occurs between 3600 and 7200.
