@@ -1,0 +1,152 @@
+{
+  "economy": {
+    "currencies": {
+      "ore": {
+        "rate": "2"
+      },
+      "core": {
+        "rate": "0"
+      },
+      "essence": {
+        "rate": "0"
+      },
+      "star": {
+        "rate": "0"
+      }
+    }
+  },
+  "structure": {
+    "resets": {
+      "rebirth": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "ore",
+            "value": "86400"
+          }
+        ],
+        "reset_currencies": [
+          "ore"
+        ],
+        "reward_currency": "core",
+        "reward_formula": {
+          "type": "floor_scaled_power",
+          "source_currency": "ore",
+          "divisor": "43200",
+          "power": 2,
+          "minimum": "1"
+        }
+      },
+      "ascend": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "core",
+            "value": "20"
+          }
+        ],
+        "reset_currencies": [
+          "core"
+        ],
+        "reward_currency": "essence",
+        "reward_amount": "1"
+      },
+      "transcend": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "essence",
+            "value": "4"
+          }
+        ],
+        "reset_currencies": [
+          "essence"
+        ],
+        "reward_currency": "star",
+        "reward_amount": "1"
+      }
+    },
+    "layers": {
+      "ore_layer": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "ore",
+            "value": "1"
+          }
+        ]
+      },
+      "core_layer": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "core",
+            "value": "1"
+          }
+        ]
+      },
+      "essence_layer": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "essence",
+            "value": "1"
+          }
+        ]
+      },
+      "star_layer": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "star",
+            "value": "1"
+          }
+        ]
+      }
+    },
+    "milestones": {
+      "rebirth_three": {
+        "requires": [
+          {
+            "type": "reset_count_at_least",
+            "id": "rebirth",
+            "value": "3"
+          }
+        ],
+        "effect": "flag_only"
+      }
+    }
+  },
+  "duration": "2419200",
+  "step": "1",
+  "automatic_reset_policy": [
+    {
+      "id": "rebirth",
+      "earliest_time": "0",
+      "min_interval": "1",
+      "max_executions": 56
+    },
+    {
+      "id": "ascend",
+      "earliest_time": "0",
+      "min_interval": "1",
+      "max_executions": 12
+    },
+    {
+      "id": "transcend",
+      "earliest_time": "0",
+      "min_interval": "1",
+      "max_executions": 3
+    }
+  ],
+  "accelerated": true,
+  "max_ticks": 2419200,
+  "max_evaluations": 1200,
+  "checkpoint_times": [
+    "43200",
+    "129600",
+    "216000",
+    "864000",
+    "2419200"
+  ]
+}
