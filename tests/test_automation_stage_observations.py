@@ -43,13 +43,13 @@ class AutomationStageObservationTests(unittest.TestCase):
         self.assertIsNone(stage["first_successful_purchase_game_seconds"])
         self.assertEqual(stage["right_censored_at_game_seconds"],12)
 
-    def test_ineligible_baseline_null(self):
+    def test_baseline_without_automation_has_empty_stage_rows(self):
         report=audit_automation_stage_portfolio(fixture())
         baseline=next(x for x in report["candidate_results"]
                       if x["candidate_id"]=="baseline")
         row=next(p for p in baseline["policies"] if p["policy_id"]=="buy_auto")
-        self.assertIsNone(row["stage_rows"])
-        self.assertNotEqual(row["status"],"executed")
+        self.assertEqual(row["status"],"executed")
+        self.assertEqual(row["stage_rows"],[])
 
     def test_invalid_event_lifecycle_rejected(self):
         structure={"automations":{"x":{"target":"drill"}}}
