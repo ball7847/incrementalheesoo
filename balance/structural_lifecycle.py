@@ -67,7 +67,10 @@ def build_structure(raw, *, currencies, actions):
                 "automations": {"requires", "cost", "operation", "target", "interval"},
                 "layers": {"requires"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
-                           "reward_currency", "reward_amount", "preserve_if"},
+                           "reward_currency", "reward_amount", "preserve_if",
+                           "preserve_actions_if", "reset_milestones", "reset_layers",
+                           "reset_automations", "preserve_milestones_if",
+                           "preserve_layers_if", "preserve_automations_if"},
                 "milestones": {"requires", "effect"},
             }[group]
             if set(item) - allowed:
@@ -105,12 +108,45 @@ def build_structure(raw, *, currencies, actions):
                         or set(preserve) - set(reset_currency)
                         or any(not isinstance(v, list) for v in preserve.values())):
                     raise ValueError("Conditional preserve must target reset currencies")
+                extra_targets = {
+                    "reset_milestones": "milestones",
+                    "reset_layers": "layers",
+                    "reset_automations": "automations",
+                }
+                extra_resets = {}
+                for field_name, group_name in extra_targets.items():
+                    targets = item.get(field_name, [])
+                    if (not isinstance(targets, list) or len(targets) != len(set(targets))
+                            or set(targets) - refs[group_name]):
+                        raise ValueError(f"Invalid {field_name} targets")
+                    extra_resets[field_name] = list(targets)
+                preserve_targets = {
+                    "preserve_actions_if": ("reset_actions", "actions"),
+                    "preserve_milestones_if": ("reset_milestones", "milestones"),
+                    "preserve_layers_if": ("reset_layers", "layers"),
+                    "preserve_automations_if": ("reset_automations", "automations"),
+                }
+                extra_preserve = {}
+                for field_name, (target_field, group_name) in preserve_targets.items():
+                    conditions = item.get(field_name, {})
+                    targets = (reset_actions if target_field == "reset_actions"
+                               else extra_resets[target_field])
+                    if (not isinstance(conditions, dict)
+                            or set(conditions) - set(targets)
+                            or any(not isinstance(values, list)
+                                   for values in conditions.values())):
+                        raise ValueError(f"Invalid {field_name} conditions")
+                    extra_preserve[field_name] = {
+                        key: [_condition(x, refs) for x in values]
+                        for key, values in conditions.items()
+                    }
                 entry.update(reset_currencies=list(reset_currency),
                              reset_actions=list(reset_actions),
                              reward_currency=reward,
                              reward_amount=str(amount(item.get("reward_amount", 0))),
                              preserve_if={k: [_condition(x, refs) for x in v]
-                                          for k, v in preserve.items()})
+                                          for k, v in preserve.items()},
+                             **extra_resets, **extra_preserve)
             elif group == "milestones":
                 if item.get("effect") != "flag_only":
                     raise ValueError("Only flag_only milestone effect is supported")
@@ -194,8 +230,28 @@ def apply_structure_event(model, state, kind, ident):
         for key in item["reset_currencies"]:
             if key not in preserved:
                 updated["balances"][key] = Decimal(0)
-        for key in item["reset_actions"]:
-            updated["action_levels"][key] = 0
+        # All keep rules inspect PRE-reset state. The event never
+        # silently cascades; each reset's scope must be explicit.
+        preserve_by_group = {
+            "reset_actions": ("preserve_actions_if", "action_levels"),
+            "reset_milestones": ("preserve_milestones_if", "milestones"),
+            "reset_layers": ("preserve_layers_if", "layers"),
+            "reset_automations": ("preserve_automations_if", "purchased_automations"),
+        }
+        for reset_field, (preserve_field, state_field) in preserve_by_group.items():
+            retained = {
+                key for key, conditions in item[preserve_field].items()
+                if eligible(state, conditions)
+            }
+            for key in item[reset_field]:
+                if key in retained:
+                    continue
+                if state_field == "action_levels":
+                    updated[state_field][key] = 0
+                else:
+                    updated[state_field].discard(key)
+                if state_field == "purchased_automations":
+                    updated["active_automations"].discard(key)
         reward = item["reward_currency"]
         updated["balances"][reward] += Decimal(item["reward_amount"])
         updated["reset_counts"][ident] = updated["reset_counts"].get(ident, 0) + 1
