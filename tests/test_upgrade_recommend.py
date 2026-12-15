@@ -118,13 +118,18 @@ class UpgradeUnlockRecommendationTests(TestCase):
         blocked = recommend_unlock_upgrade(self.config, spec)
         self.assertEqual(blocked["status"], "no_qualified_new_upgrade")
         self.assertIsNone(blocked["selected_upgrade"])
-        # A zero-second target is an exact clock match, not a 25%-of-zero window.
+        # TPT fresh Points=10, hence holding 2 Points unlocks at t=0.
+        # Purchase still takes positive time because first P resets Points.
         spec = deepcopy(self.spec)
-        spec["unlock_target_seconds"] = {"buy-now": "0", "buy-at2": "0"}
+        spec["purchase_target_seconds"] = {"buy-now": "0", "buy-at2": "0"}
         zero_only = recommend_unlock_upgrade(self.config, spec)
-        for candidate in zero_only["candidate_rankings"]:
-            if candidate["unlock_condition"] == {"currency": "points", "threshold": Decimal("2")}:
-                self.assertFalse(candidate["qualified"])
+        self.assertEqual(zero_only["status"], "no_qualified_new_upgrade")
+        self.assertTrue(all(not candidate["qualified"]
+                            for candidate in zero_only["candidate_rankings"]))
+        self.assertEqual(self.original["selected_upgrade"]["policies"]["buy-now"][
+                         "unlock_seconds"], Decimal(0)) if (
+                             self.original["selected_upgrade"]["unlock_condition"] ==
+                             {"currency": "points", "threshold": Decimal(2)}) else None
 
     def test_existing_game_purchase_displacement_is_reported_per_action(self):
         selected = self.original["selected_upgrade"]
