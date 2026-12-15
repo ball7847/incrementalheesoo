@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 특정 생산기 전용 배율 — 신규 해금 추천 기능과 통합 (2026-12-15)
+
+`actions.<upgrade>.boost_actions: {"producer_id":"3"}`는 전체 재화가 아니라 지정 생산기의 생산량만 ×3을 적용한다. 여러 대상 전용 배율은 생산기별로 중첩하고 기존 전역 `multiplier`는 그 이후에 적용한다. 원본 TPT 초기 P/p11/P 부분 모델과 결합해 특수 강화의 가상 영향을 시험한다. [수식·원본 검증 범위](../docs/targeted-producer-upgrade-effects.md). **자동 추천 후보의 대상 생산기 선택**은 아직 별도 개발이 필요하다.
+
+
 ## 실제 원본 TPT 관측에 연결한 신규 업그레이드 해금·가격·효과 추천 (2026-12-15)
 
 `python -m balance recommend-native-tpt-upgrade balance/examples/tpt-original-new-unlock-upgrade-targets.json --evidence-root . --output /tmp/recommended-upgrade.json`.
