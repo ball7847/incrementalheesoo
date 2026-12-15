@@ -37,6 +37,18 @@ class StructuralWebAppTests(unittest.TestCase):
             self.assertFalse(result["original_game_parity_verified"])
             self.assertIsNotNone(result["result"]["portfolio_result"]["recommended_id"])
 
+    def test_prestige_and_export_package_modes(self):
+        for mode in ("prestige_curves","export_package"):
+            spec=json.loads((ROOT/"balance/examples"/EXAMPLES[mode]).read_text(encoding="utf-8"))
+            out=evaluate_request({"mode":mode,"specification":spec})
+            self.assertFalse(out["user_game_changes_applied"])
+            self.assertFalse(out["original_game_parity_verified"])
+            if mode=="export_package":
+                self.assertEqual(out["result"]["status"],"qualified_synthetic_design_export")
+                self.assertFalse(out["result"]["package"]["new_content_user_approved"])
+            else:
+                self.assertIsNotNone(out["result"]["portfolio_result"]["recommended_id"])
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
