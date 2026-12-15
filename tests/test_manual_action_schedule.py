@@ -43,7 +43,7 @@ def scenario():
 
 
 class ManualScheduledPolicyTests(unittest.TestCase):
-    def run(self, *, accelerated=False, manual=None):
+    def execute_scenario(self, *, accelerated=False, manual=None):
         raw, structure_raw, default_manual, resets = scenario()
         economy = build_model(raw)
         structure = build_structure(
@@ -55,8 +55,8 @@ class ManualScheduledPolicyTests(unittest.TestCase):
             reset_schedule=resets, accelerated=accelerated)
 
     def test_explicit_manual_attempts_precede_automations_and_resets(self):
-        baseline = self.run()
-        fast = self.run(accelerated=True)
+        baseline = self.execute_scenario()
+        fast = self.execute_scenario(accelerated=True)
         for key in ("state", "events", "manual_attempts", "manual_purchases",
                     "executed_actions", "trigger_attempts", "reset_counts"):
             self.assertEqual(baseline[key], fast[key], key)
