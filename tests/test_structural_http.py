@@ -1,6 +1,6 @@
 """Real localhost HTTP integration tests for the structural workbench."""
 from contextlib import contextmanager
-import http.client
+from http.client import HTTPConnection
 import json
 from threading import Thread
 from http.server import ThreadingHTTPServer
@@ -21,7 +21,7 @@ def running_server():
 
 
 def http(port,method,path,body=None,headers=None):
-    conn=http.client.HTTPConnection("127.0.0.1",port,timeout=8)
+    conn=HTTPConnection("127.0.0.1",port,timeout=8)
     try:
         conn.request(method,path,body=body,headers=headers or {})
         r=conn.getresponse()
