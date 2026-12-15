@@ -9,7 +9,7 @@ from unittest.mock import patch
 from balance.experiments import configured_run
 from balance.model import build_model, load_config
 from balance.tpt_upgrade_recommend import tpt_original_upgrade_recommend
-from balance.upgrade_recommend import recommend_unlock_upgrade
+from balance.upgrade_recommend import recommend_unlock_upgrade, materialize_selected_new_upgrade
 
 ROOT = Path(__file__).resolve().parents[1]
 FILE = ROOT / "balance/examples/tpt-original-new-unlock-upgrade-targets.json"
@@ -124,6 +124,20 @@ class UpgradeUnlockRecommendationTests(TestCase):
                 self.assertEqual(item["count_delta"],
                                  item["after_count"] - item["before_count"])
             self.assertTrue(set(policy["displaced_existing_action_ids"]) <= set(impacts))
+
+    def test_materialize_only_qualified_and_run_modified_policy(self):
+        proposed = materialize_selected_new_upgrade(
+            self.config, self.original["selected_upgrade"])
+        self.assertIn("__proposed_upgrade", proposed["actions"])
+        self.assertIn("__proposed_unlock", proposed["milestones"])
+        self.assertEqual(proposed["simulation"]["policy"]["priority"][-1],
+                         "__proposed_upgrade")
+        self.assertNotIn("__proposed_upgrade", self.config["actions"])
+        events = configured_run(proposed, record_samples=False)["events"]
+        self.assertTrue(any(event["id"] == "__proposed_upgrade"
+                            and event["type"] == "purchase" for event in events))
+        with self.assertRaisesRegex(ValueError, "Only a qualified"):
+            materialize_selected_new_upgrade(self.config, {"qualified": False})
 
     def test_no_qualified_upgrade_exports_none(self):
         spec = deepcopy(self.spec)
