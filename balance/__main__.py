@@ -16,6 +16,7 @@ from .integrated_design import integrated_design_report
 from .source_proposal import source_backed_proposal
 from .calibrated_proposal import calibrated_source_proposal
 from .native_tpt_design import tpt_original_scoped_design
+from .large_impact import large_economy_impact
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -137,6 +138,11 @@ def main(argv=None):
     native_tpt.add_argument("--verify-half-step", action="store_true")
     native_tpt.add_argument("--max-candidates", type=int, default=36)
     native_tpt.add_argument("--max-total-ticks", type=int, default=240000)
+    impact = commands.add_parser("impact-audit", help="compare a large interconnected economy across 2-4 policies and multiple numeric changesets")
+    impact.add_argument("config", type=Path)
+    impact.add_argument("specification", type=Path)
+    impact.add_argument("--max-actions", type=int, default=250)
+    impact.add_argument("--max-total-ticks", type=int, default=240000)
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -325,6 +331,11 @@ def main(argv=None):
                 specification, evidence_root=args.evidence_root,
                 verify_half_step=args.verify_half_step,
                 max_candidates=args.max_candidates, max_total_ticks=args.max_total_ticks)
+        elif args.command == "impact-audit":
+            specification = load_config(args.specification)
+            payload = large_economy_impact(
+                config, specification, max_actions=args.max_actions,
+                max_total_ticks=args.max_total_ticks)
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)

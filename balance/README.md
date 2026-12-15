@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 100+ 경제 요소 전체 변경 영향 분석 (2026-12-15)
+
+`python -m balance.large_fixture --config /tmp/mass-economy.json --specification /tmp/mass-spec.json` 다음 `python -m balance impact-audit /tmp/mass-economy.json /tmp/mass-spec.json --output /tmp/mass-impact.json`.
+
+합성 게임의 30개 생산기·50개 강화·20개 특수 생산기, 3개 재화·4개 선행 해금·환생을 **단일 연결 경제로 시뮬레이션**하고, 변경 전/후 전체 행동의 구매 횟수·첫 구매 시점, 목표 도달시간·시점별 잔고·생산율을 정책별로 대조한다. [보고서 계약과 성능 범위](../docs/large-economy-impact-audit.md). 실제 게임 원본 동등성이나 다변수 자동 최적화는 아직 검증하지 않았다.
+
+
 ## 실제 TPT 원본 3정책 검증 후 목표시간별 수치 역산 (2026-12-15)
 
 `python -m balance design-native-tpt balance/examples/tpt-native-policy-specific-design.json --evidence-root . --verify-half-step --output /tmp/tpt-hypothetical-balance-report.json`
