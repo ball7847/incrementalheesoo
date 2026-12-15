@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## Calculator Evolution 원본 187개 경제 항목 기반 공통 모델 감사 (2026-12-15)
+
+`python -m balance audit-native-ce --output /tmp/ce-original-money-bridge.json`.
+
+실제 CE 1.1.37 원본 소스 마이닝 187개 항목과 초기 240초 CPU/Base 5정책 관측을 검사한다. 33ms Money 생산율이 일정한 구매 없는 구간만 공통 Decimal 경제 엔진으로 변환해 원본 Money 잔고·초당 생산량을 직접 비교한다. **프로그램 전환·CPU/Base 원본 구매 로직·전체 업그레이드 187개를 범용 모델로 재현했다는 뜻이 아니다.** [원본 자료·구간별 결과·미지원 목록](../docs/ce-native-economic-bridge.md).
+
+
 ## 원본 TPT 기반 신규 업그레이드 2개 동시 설계 (2026-12-15)
 
 `python -m balance recommend-native-tpt-two-upgrades balance/examples/tpt-original-new-unlock-upgrade-targets.json --evidence-root . --output /tmp/tpt-pair-report.json`.

@@ -21,6 +21,7 @@ from .large_optimizer import coordinate_economy_search
 from .upgrade_recommend import recommend_unlock_upgrade, materialize_selected_new_upgrade
 from .tpt_upgrade_recommend import tpt_original_upgrade_recommend
 from .two_upgrade_portfolio import original_tpt_two_upgrade_portfolio
+from .ce_original_bridge import ce_original_economy_bridge
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -170,6 +171,9 @@ def main(argv=None):
     pair.add_argument("--max-single-candidates", type=int, default=8)
     pair.add_argument("--max-pair-candidates", type=int, default=28)
     pair.add_argument("--max-total-ticks", type=int, default=240000)
+    ce_bridge = commands.add_parser("audit-native-ce", help="original CE 187-record source mapping and 5-policy money-interval generic replay, never whole-game parity")
+    ce_bridge.add_argument("--records", type=Path, help="pinned CE records.json override for validation")
+    ce_bridge.add_argument("--observations", type=Path, help="pinned CE 5-policy source-VM observations override")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -186,7 +190,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        config = load_config(args.config) if args.command not in {"design-native-tpt", "recommend-native-tpt-upgrade", "recommend-native-tpt-two-upgrades"} else None
+        config = load_config(args.config) if args.command not in {"design-native-tpt", "recommend-native-tpt-upgrade", "recommend-native-tpt-two-upgrades", "audit-native-ce"} else None
         if args.command == "simulate":
             result = configured_run(config, args.mode, record_samples=not args.summary or bool(args.plot))
             if args.plot:
@@ -402,6 +406,13 @@ def main(argv=None):
                 max_single_candidates=args.max_single_candidates,
                 max_pair_candidates=args.max_pair_candidates,
                 max_total_ticks=args.max_total_ticks)
+        elif args.command == "audit-native-ce":
+            overrides = {}
+            if args.records:
+                overrides["records_path"] = args.records
+            if args.observations:
+                overrides["observations_path"] = args.observations
+            payload = ce_original_economy_bridge(**overrides)
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
