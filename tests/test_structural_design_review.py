@@ -35,6 +35,23 @@ class StructuralDesignReviewTests(unittest.TestCase):
         self.assertIsNone(result["package"])
         self.assertIsNone(result["replay_audit"])
 
+    def test_new_currency_must_be_spent_after_inflow(self):
+        source = PATH.parent / "added-currency-flow-audit.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        result = review_structural_design(data)
+        self.assertTrue(result["ready_for_user_review"])
+        self.assertEqual(result["selected_id"], "circulating")
+        self.assertEqual(result["currency_flow_audit"]["currency_flow_qualified_ids"],
+                         ["circulating"])
+
+    def test_unused_new_currency_blocks_review(self):
+        source = PATH.parent / "added-currency-flow-audit.json"
+        data = json.loads(source.read_text(encoding="utf-8"))
+        data["portfolio"]["candidates"] = [data["portfolio"]["candidates"][1]]
+        result = review_structural_design(data)
+        self.assertFalse(result["ready_for_user_review"])
+        self.assertIsNone(result["package"])
+
     def test_contract_rejected(self):
         for raw in ({},[],{"portfolio":{},"claim_verified":True}):
             with self.assertRaises(ValueError):

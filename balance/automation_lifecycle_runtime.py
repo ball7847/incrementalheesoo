@@ -167,6 +167,15 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         speed_purchases = {}
         manual_attempts = {}
         manual_purchases = {}
+        # Independent, nonnegative gross flow accounting. Reset wipes are
+        # not purchases; capped-away production is not credited.
+        currency_ledger = {
+            key: {"produced": Decimal(0), "spent_manual": Decimal(0),
+                  "spent_automatic": Decimal(0), "spent_layer": Decimal(0),
+                  "spent_automation": Decimal(0), "spent_speed": Decimal(0),
+                  "reset_reward": Decimal(0), "reset_wiped": Decimal(0)}
+            for key in economy.currencies
+        }
         auto_reset_counts = {}
         last_reset_time = {}
         late_state_recheck_ticks = 0
@@ -198,6 +207,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                             ):
                                 continue
                             state = apply_structure_event(structure, state, kind, ident)
+                            if kind == "layers":
+                                for key, price in item["cost"].items():
+                                    currency_ledger[key]["spent_layer"] += Decimal(price)
                             if kind == "layers" and item["cost"]:
                                 emit(time, "layer_purchase", ident)
                             emit(time, event_kind, ident)
@@ -205,7 +217,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             return state
 
         def perform_reset(time, state, ident, kind, unlocked):
+            before = state["balances"].copy()
             state = apply_structure_event(structure, state, "resets", ident)
+            reward = structure["resets"][ident]["reward_currency"]
+            for key in economy.currencies:
+                if key == reward:
+                    currency_ledger[key]["reset_reward"] += state["balances"][key] - before[key]
+                elif before[key] > state["balances"][key]:
+                    currency_ledger[key]["reset_wiped"] += before[key] - state["balances"][key]
             emit(time, kind, ident, count=state["reset_counts"][ident])
             last_reset_time[ident] = time
             # Preserve due clocks only for automations whose active state
@@ -285,6 +304,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     continue
                 for key, value in prices.items():
                     state["balances"][key] -= value
+                    currency_ledger[key]["spent_manual"] += value
                 state["action_levels"][action_id] += 1
                 manual_purchases[action_id] = manual_purchases.get(action_id, 0) + 1
                 emit(time, "manual_action_purchase", action_id,
@@ -306,6 +326,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     if all(state["balances"][key] >= Decimal(value)
                            for key, value in item["cost"].items()):
                         state = apply_structure_event(structure, state, "automations", ident)
+                        for key, price in item["cost"].items():
+                            currency_ledger[key]["spent_automation"] += Decimal(price)
                         emit(time, "automation_granted" if free else "automation_purchase", ident)
                         late_mutation = True
             if auto_activate:
@@ -338,6 +360,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     continue
                 for key, price in prices.items():
                     state["balances"][key] -= price
+                    currency_ledger[key]["spent_speed"] += price
                 speed_levels[ident] += 1
                 speed_purchases[ident] = speed_purchases.get(ident, 0) + 1
                 effective = speed_interval(item, speed_levels[ident])
@@ -381,6 +404,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 if spending != "none":
                     for key, value in debit.items():
                         state["balances"][key] -= value
+                        currency_ledger[key]["spent_automatic"] += value
                 state["action_levels"][action_id] += bought
                 executed[ident] = executed.get(ident, 0) + 1
                 purchased_levels[ident] = purchased_levels.get(ident, 0) + bought
@@ -449,9 +473,11 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             if accelerated and nonlinear_rates:
                 nonlinear_fixed_tick_fallbacks += 1
             for key in economy.currencies:
-                produced = state["balances"][key] + rates[key] * step * distance
+                before_production = state["balances"][key]
+                produced = before_production + rates[key] * step * distance
                 state["balances"][key] = (min(produced, hardcaps[key])
                                           if key in hardcaps else produced)
+                currency_ledger[key]["produced"] += state["balances"][key] - before_production
             tick += distance
             if distance > 1:
                 accelerated_jumps += 1
@@ -469,6 +495,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "automation_speed_purchases": speed_purchases.copy(),
             "manual_attempts": manual_attempts,
             "manual_purchases": manual_purchases,
+            "currency_ledger": currency_ledger,
             # Automatic actions are observed within this synthetic policy.
             # They are not evidence that a person would have clicked each
             # purchase. Do not infer manual-input savings from this count.
