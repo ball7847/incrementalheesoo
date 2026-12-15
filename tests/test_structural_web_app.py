@@ -100,6 +100,11 @@ class StructuralWebAppTests(unittest.TestCase):
             else:
                 self.assertFalse(out["result"]["event_midpoints_invented"])
 
+    def test_reset_recovery_is_visible_in_local_ui(self):
+        script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")
+        self.assertIn("액션 레벨 복구/검열",script)
+        self.assertIn("recovery_duration_game_seconds",script)
+
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")
         script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")
