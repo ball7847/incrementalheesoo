@@ -42,16 +42,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     with localcontext() as ctx:
         ctx.prec = economy.precision
         ctx.traps[Inexact] = True
-        count = duration / step
-        if count != count.to_integral_value():
+        if duration % step != 0:
             raise ValueError("Duration must be an integer number of ticks")
-        ticks = int(count)
+        ticks = int(duration // step)
         if ticks > max_ticks:
             raise ValueError("Fixed-tick resource budget exceeded")
         for item in structure["automations"].values():
             interval = amount(item["interval"])
-            count_interval = interval / step
-            if count_interval != count_interval.to_integral_value():
+            if interval % step != 0:
                 raise ValueError("Automation intervals must align to fixed tick")
         state = new_structure_state(
             balances={key: currency.initial for key, currency in economy.currencies.items()},
