@@ -13,10 +13,11 @@ from .model import amount, integer
 from .structural_scenario_cli import evaluate_structural_scenario, _json_safe
 
 COMPARE_FIELDS = (
-    "event_timeline", "final_state", "first_event_times_by_type",
+    "event_timeline", "final_state", "checkpoint_snapshots", "first_event_times_by_type",
     "reset_counts", "scheduled_reset_count", "automatic_reset_counts",
     "automation_trigger_attempts", "automatic_actions_executed",
     "manual_action_attempts", "manual_action_purchases",
+    "currency_ledger", "currency_conservation", "reset_transition_audits",
 )
 MAX_PREFIXES = 8
 MAX_TOTAL_TICKS = 25000
