@@ -4,7 +4,7 @@ No automatic source-game conversion, no production tick, and no implicit game ru
 Only the explicitly supported state predicates and transitions may execute.
 """
 from copy import deepcopy
-from decimal import Decimal
+from decimal import Decimal, Inexact, ROUND_FLOOR, localcontext
 
 from .model import amount
 
@@ -67,7 +67,7 @@ def build_structure(raw, *, currencies, actions):
                 "automations": {"requires", "cost", "operation", "target", "interval", "acquisition", "clock", "phase_ticks", "batch_limit", "spending", "speed_upgrade"},
                 "layers": {"requires", "cost"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
-                           "reward_currency", "reward_amount", "preserve_if",
+                           "reward_currency", "reward_amount", "reward_formula", "preserve_if",
                            "preserve_actions_if", "reset_milestones", "reset_layers",
                            "reset_automations", "preserve_milestones_if",
                            "preserve_layers_if", "preserve_automations_if"},
@@ -191,6 +191,24 @@ def build_structure(raw, *, currencies, actions):
                         key: [_condition(x, refs) for x in values]
                         for key, values in conditions.items()
                     }
+                formula = item.get("reward_formula")
+                if formula is not None:
+                    if ("reward_amount" in item or not isinstance(formula, dict)
+                            or set(formula) != {"type", "source_currency", "divisor",
+                                               "power", "minimum"}
+                            or formula["type"] != "floor_scaled_power"):
+                        raise ValueError("Reward formula must be explicit and exclusive")
+                    source = formula["source_currency"]
+                    divisor, minimum = amount(formula["divisor"]), amount(formula["minimum"])
+                    power = formula["power"]
+                    if (source not in reset_currency or divisor <= 0 or
+                            minimum != minimum.to_integral_value() or
+                            type(power) is not int or not 1 <= power <= 4):
+                        raise ValueError("Invalid reward curve source or parameters")
+                    entry["reward_formula"] = {
+                        "type": "floor_scaled_power", "source_currency": source,
+                        "divisor": str(divisor), "power": power,
+                        "minimum": str(minimum)}
                 entry.update(reset_currencies=list(reset_currency),
                              reset_actions=list(reset_actions),
                              reward_currency=reward,
@@ -323,7 +341,19 @@ def apply_structure_event(model, state, kind, ident):
                 if state_field == "purchased_automations":
                     updated["active_automations"].discard(key)
         reward = item["reward_currency"]
-        updated["balances"][reward] += Decimal(item["reward_amount"])
+        reward_value = Decimal(item["reward_amount"])
+        if "reward_formula" in item:
+            formula = item["reward_formula"]
+            # Read the PRE-reset currency and avoid inexact division traps only
+            # while evaluating the explicitly requested floor curve.
+            with localcontext() as reward_ctx:
+                reward_ctx.traps[Inexact] = False
+                scaled = (state["balances"][formula["source_currency"]] /
+                          Decimal(formula["divisor"])) ** formula["power"]
+                reward_value = max(
+                    Decimal(formula["minimum"]),
+                    scaled.to_integral_value(rounding=ROUND_FLOOR))
+        updated["balances"][reward] += reward_value
         updated["reset_counts"][ident] = updated["reset_counts"].get(ident, 0) + 1
     return updated
 
