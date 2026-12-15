@@ -1,0 +1,10 @@
+{
+  "source_file": "balance/examples/source-backed-toy-game.js",
+  "sha256": "4720375a9c47fd8f52a12de60dc6d805713a24cd1496dc3642d85d060dcfbbf9",
+  "constants": {
+    "/currencies/coins/rate": "BASE_RATE",
+    "/prestiges/ascend/threshold": "PRESTIGE_THRESHOLD",
+    "/boost_by_balance/shards/coins": "SHARD_BOOST"
+  },
+  "coverage": "numeric_literals_only"
+}

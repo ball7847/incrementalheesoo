@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 실제 소스 숫자 출처 고정 → 최소 변경 밸런스 제안 (2026-12-15)
+
+`python -m balance propose-from-source balance/examples/five-cycle-economy.json balance/examples/integrated-five-cycle-design.json balance/examples/source-backed-toy-manifest.json --source-root . --verify-half-step --output /tmp/proposal.json --best-config /tmp/proposed.json`
+
+게임의 **JS/TS 최상위 숫자 상수**를 SHA-256·행 번호로 확인하고 경제 모델의 원래 값과 일치하는지 검증한 다음, 목표 성장시간에 맞는 제한된 수치 후보 중 **기존 값의 변경폭이 가장 작은 합격 표본**을 추천한다. 변경 전 정책별 목표시간, 변경 전후 상수값, 목표 오차 및 추천 후 3~5회 환생 결과를 함께 보고한다. [범위·실행 계약](../docs/source-backed-balance-proposals.md). **임의의 게임 코드를 통째로 해석하는 기능은 아직 아니며, 원본 계산식/런타임 동등성이 인증되지 않은 수치는 자동 승인하지 않는다.**
+
+
 ## 로컬 브라우저 성장구조 설계 실험실 (2026-12-15)
 
 `python -m balance.web_app` 실행 후 `http://127.0.0.1:8765/`에 접속하면 **목표시간·수치 범위 입력 → 적격 후보 탐색 → 3~5회 환생 정책 그래프**까지 동일한 경제 엔진을 기반으로 웹 화면에서 분석할 수 있다. 입력 모델과 정책 JSON은 고급 편집으로 수정하고, 결과와 적격 경제 파일을 다운로드한다. 별도 웹 배포/외부 서버가 아닌 로컬 Python 도구다. [실행·입력 계약·보안·한계](../docs/local-growth-designer-ui.md).
