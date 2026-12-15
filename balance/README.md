@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 신규: 3~5회 연속 환생 페이싱 검증 (2026-12-15)
+
+`python -m balance cycle-pacing balance/examples/five-cycle-economy.json balance/examples/five-cycle-policies.json --prestige ascend --currency coins --count 5`
+
+신규 합성 게임에서 여러 정책별 **실제 환생 이벤트 5회**, 회차별 구간 시간, 환생 직후 보유 재화·생산율, 이전 회차 대비 구간 단축/지연을 분석한다. 관측되지 않은 회차는 검열로 처리하며 초기 상태→첫 환생 시간과 환생→다음 환생 시간을 구분한다. [검증 범위 및 경고 기준](../docs/five-cycle-pacing-audit.md). 경고 임계값은 개발자 진단 기준일 뿐 플레이 경험의 객관적 품질 판정이 아니다.
+
+
 ## 목표시간 양방향 오차 + 복수 정책 역산 (2026-12-15)
 
 `python -m balance design-target-windows balance/examples/target-window-economy.json balance/examples/target-window-policies.json --vary /currencies/coins/rate=1:3:3 --vary /milestones/first/threshold=4:6:2 --relative-tolerance 0 --verify-half-step`
