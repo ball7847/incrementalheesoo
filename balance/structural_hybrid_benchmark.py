@@ -88,6 +88,8 @@ def structural_hybrid_benchmark(*, baseline_ticks=10000, game_days=28):
         "baseline_hybrid_wall_seconds": end-mid,
         "baseline_state_events_and_counters_identical": True,
         "baseline_hybrid_tick_evaluations": fast["tick_evaluations"],
+        "baseline_fixed_tick_evaluations": baseline["tick_evaluations"],
+        "baseline_fixed_ticks_avoided": fast["fixed_ticks_avoided"],
         "baseline_automatic_action_count": sum(baseline["executed_actions"].values()),
         "baseline_reset_count": baseline["scheduled_reset_count"],
         "long_horizon_game_days": game_days,
