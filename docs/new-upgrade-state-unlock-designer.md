@@ -26,7 +26,8 @@
 ```sh
 python -m balance recommend-native-tpt-upgrade \
   balance/examples/tpt-original-new-unlock-upgrade-targets.json \
-  --evidence-root . --output /tmp/tpt-proposed-upgrade.json
+  --evidence-root . --output /tmp/tpt-proposed-upgrade.json \\
+  --best-config /tmp/tpt-hypothetical-with-new-upgrade.json
 python -m unittest discover -s tests -p 'test_upgrade_recommend.py' -v
 ```
 
@@ -74,3 +75,5 @@ python -m balance recommend-new-upgrade YOUR-ECONOMY.json YOUR-UPGRADE-SEARCH-SP
 - 원본 전체 경제 인증0·엄격 자동 밸런싱 적격0을 유지하며 `original_runtime_verified_for_new_upgrade=false`가 반환된다.
 - 해금 시각은 정책별 예상치다. 사용자가 특정 해금 시각(예: 12분)을 반드시 만족해야 한다면 별도의 해금 시간 목표·제약을 추가해야 한다. 현재는 목표 환생시간 조건을 탐색하며 시각을 함께 보고한다.
 - 가격 때문에 기존 콘텐츠 구매가 지연되는 효과도 각 후보에서 **모든 기존 행동의 구매 횟수·첫 구매 시각 차이**로 보고한다. 다만 관측되지 않은 다른 구매 전략과 장기 효과까지 검증한 것은 아니다.
+
+`--best-config`는 **모든 정책에서 적격 판정을 받은 후보만** 새 마일스톤·업그레이드와 기본 정책의 구매 우선순위에 반영한 실행 가능한 *가상 경제 JSON*으로 출력한다. 원본 게임 JavaScript는 수정하지 않는다. 적격 후보가 없다면 오류를 반환하고 가상 경제 파일도 저장하지 않는다. 원본 TPT 전용 명령은 즉시 구매 정책을 단일 JSON의 기본 구매 정책으로 저장하며, 나머지 지연 구매 정책은 후보 검증 결과에서만 확인한다.
