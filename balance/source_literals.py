@@ -50,7 +50,8 @@ def source_pinned_economy(config, manifest, *, source_root):
     text = content.decode("utf-8")
     declarations = {}
     for match in _DECLARATION.finditer(text):
-        declarations.setdefault(match.group(1), []).append((\n            match.group(2), text.count("\\n", 0, match.start()) + 1))
+        declarations.setdefault(match.group(1), []).append((
+            match.group(2), text.count("\\n", 0, match.start()) + 1))
     mapping = manifest["constants"]
     if not isinstance(mapping, dict) or not 1 <= len(mapping) <= 16:
         raise ValueError("Map between one and sixteen source numeric constants")
