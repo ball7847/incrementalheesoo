@@ -12,7 +12,7 @@ from .experiments import replace_number
 from .model import amount, build_model
 
 _DECLARATION = re.compile(
-    r"^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*"
+    r"^(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*"
     r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?)\s*;?\s*(?://[^\r\n]*)?$",
     re.MULTILINE,
 )
