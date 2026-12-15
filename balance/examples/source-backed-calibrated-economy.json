@@ -1,0 +1,41 @@
+{
+  "name": "Synthetic five-reset game with declared comparison contract, not actual original",
+  "precision": 48,
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    },
+    "shards": {}
+  },
+  "prestiges": {
+    "ascend": {
+      "currency": "coins",
+      "threshold": "10",
+      "reward": "shards",
+      "exponent": "1",
+      "reset_currencies": [
+        "coins"
+      ]
+    }
+  },
+  "boost_by_balance": {
+    "shards": {
+      "coins": "0.5"
+    }
+  },
+  "comparison_contract": {
+    "initial_state_id": "source-backed-toy-fresh",
+    "policy_id": "priority-auto-ascend",
+    "time_unit": "game_seconds"
+  },
+  "simulation": {
+    "duration": "60",
+    "step": "1",
+    "policy": {
+      "mode": "priority",
+      "priority": [
+        "ascend"
+      ]
+    }
+  }
+}
