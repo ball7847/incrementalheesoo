@@ -17,7 +17,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                              auto_purchase=True, auto_activate=True,
                              reset_schedule=None,
                              max_ticks=100000, max_events=100000,
-                             accelerated=False, max_evaluations=100000):
+                             accelerated=False, max_evaluations=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
@@ -28,6 +28,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
     duration, step = amount(duration), amount(step)
     integer(max_ticks, 1)
     integer(max_events, 1)
+    if max_evaluations is None:
+        max_evaluations = max_ticks + 1
     integer(max_evaluations, 1)
     if not isinstance(accelerated, bool):
         raise ValueError("accelerated must be a boolean")
