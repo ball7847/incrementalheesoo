@@ -130,3 +130,23 @@ def audit_six_native_game_mining(*, root=ROOT):
             "and not original-game balance recommendations."
         ),
     }
+
+
+def main(argv=None):
+    """Inspect the source-mining inventory without pretending to simulate it."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    report = audit_six_native_game_mining(root=args.root)
+    payload = json.dumps(report, indent=2, ensure_ascii=False) + "\n"
+    if args.output:
+        args.output.write_text(payload, encoding="utf-8")
+    else:
+        print(payload, end="")
+
+
+if __name__ == "__main__":
+    main()
