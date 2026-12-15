@@ -1,0 +1,77 @@
+{
+  "scenario": {
+    "initial_state_id": "source-backed-toy-fresh",
+    "policy_id": "priority-auto-ascend",
+    "time_unit": "game_seconds"
+  },
+  "source": {
+    "kind": "synthetic_fixture",
+    "identifier": "synthetic-declared-5-points-not-independent-game-evidence"
+  },
+  "absolute_tolerances": {
+    "balances": {
+      "coins": "0",
+      "shards": "0"
+    },
+    "rates": {
+      "coins": "0"
+    }
+  },
+  "checkpoints": [
+    {
+      "seconds": "0",
+      "phase": "post_actions_pre_production",
+      "balances": {
+        "coins": "0",
+        "shards": "0"
+      },
+      "rates": {
+        "coins": "1"
+      }
+    },
+    {
+      "seconds": "10",
+      "phase": "post_actions_pre_production",
+      "balances": {
+        "coins": "0",
+        "shards": "1"
+      },
+      "rates": {
+        "coins": "1.5"
+      }
+    },
+    {
+      "seconds": "11",
+      "phase": "post_actions_pre_production",
+      "balances": {
+        "coins": "1.5",
+        "shards": "1"
+      },
+      "rates": {
+        "coins": "1.5"
+      }
+    },
+    {
+      "seconds": "17",
+      "phase": "post_actions_pre_production",
+      "balances": {
+        "coins": "0",
+        "shards": "2"
+      },
+      "rates": {
+        "coins": "2"
+      }
+    },
+    {
+      "seconds": "18",
+      "phase": "post_actions_pre_production",
+      "balances": {
+        "coins": "2",
+        "shards": "2"
+      },
+      "rates": {
+        "coins": "2"
+      }
+    }
+  ]
+}
