@@ -1,5 +1,10 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 로컬 브라우저 성장구조 설계 실험실 (2026-12-15)
+
+`python -m balance.web_app` 실행 후 `http://127.0.0.1:8765/`에 접속하면 **목표시간·수치 범위 입력 → 적격 후보 탐색 → 3~5회 환생 정책 그래프**까지 동일한 경제 엔진을 기반으로 웹 화면에서 분석할 수 있다. 입력 모델과 정책 JSON은 고급 편집으로 수정하고, 결과와 적격 경제 파일을 다운로드한다. 별도 웹 배포/외부 서버가 아닌 로컬 Python 도구다. [실행·입력 계약·보안·한계](../docs/local-growth-designer-ui.md).
+
+
 ## 통합 성장구조 설계 보고서 (2026-12-15)
 
 `python -m balance design-report balance/examples/five-cycle-economy.json balance/examples/integrated-five-cycle-design.json --verify-half-step --output /tmp/growth-design-report.json --best-config /tmp/qualified-five-cycle.json`

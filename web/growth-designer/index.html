@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>증분형 게임 성장구조 설계 실험실</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#203146;background:#f4f7fb;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}header{background:#14243d;color:white;padding:25px max(20px,calc((100% - 1100px)/2));}
+header h1{margin:0 0 6px;font-size:1.6rem}header p{margin:0;color:#c7d4e6}
+main{max-width:1100px;margin:24px auto;padding:0 18px 40px;display:grid;grid-template-columns:minmax(340px,1fr) minmax(420px,1.15fr);gap:18px;align-items:start}
+section{background:white;border:1px solid #dce3ee;border-radius:14px;padding:20px;box-shadow:0 3px 12px rgba(14,39,68,.04)}
+section h2{font-size:1.14rem;margin:0 0 10px}h3{font-size:1rem;margin:18px 0 6px}
+p,small{color:#53657a}.muted{font-size:.87rem;color:#66778a}.warning{font-size:.88rem;padding:12px;background:#fff5e8;border-left:3px solid #b66b18;border-radius:6px}
+label{font-size:.89rem;font-weight:650;display:block;margin-bottom:5px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:9px;border:1px solid #b9c6d7;border-radius:8px;background:white;color:#162a41}
+input:focus,textarea:focus{outline:2px solid #4e7dca;outline-offset:1px}
+textarea{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.77rem;resize:vertical;min-height:110px}
+button{border:1px solid #bac8da;border-radius:8px;padding:9px 13px;background:white;color:#203146;cursor:pointer;font-weight:600}
+button:hover:not(:disabled){background:#ecf3fc}button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:#205cb4;color:#fff;border-color:#205cb4}button.primary:hover:not(:disabled){background:#174b97}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid-table{width:100%;border-collapse:collapse;font-size:.85rem}.grid-table th{text-align:left;background:#f4f7fc;padding:7px}.grid-table td{border-bottom:1px solid #eef1f6;padding:5px}.grid-table input{padding:6px}.grid-table th:first-child{width:45%}
+.table-wrap{overflow-x:auto}.table-wrap table{border-collapse:collapse;width:100%;font-size:.84rem} .table-wrap th,.table-wrap td{border-bottom:1px solid #e7ecf4;text-align:left;padding:8px;white-space:nowrap}
+.table-wrap th{background:#f3f6fb}.table-wrap tbody tr:first-child{background:#edf8ef}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.kpi{background:#f3f7fc;border-radius:9px;padding:12px}.kpi strong{font-size:1.2rem;display:block}
+#message{min-height:24px;margin-top:12px;font-weight:600}.ok{color:#147644}.bad{color:#bd392a}
+.policy-chart{margin-top:12px}.bar-row{display:grid;grid-template-columns:130px 1fr 65px;gap:8px;align-items:center;font-size:.82rem;margin-bottom:8px}
+.track{height:16px;border-radius:6px;background:#edf1f7;overflow:hidden}.bar{height:100%;background:#326ba9;border-radius:6px}
+details{margin-top:14px;border:1px solid #e0e7f0;border-radius:8px;padding:12px}summary{cursor:pointer;font-weight:650}
+.break{overflow-wrap:anywhere}.notice{background:#ebf2fb;border-radius:8px;padding:12px;font-size:.86rem}#results[hidden],#empty[hidden]{display:none}
+@media(max-width:850px){main{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 56px}}
+</style>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><h1>성장구조 설계 실험실</h1><p>목표 성장시간 입력 → 수치 조합 탐색 → 정책 검증 → 5회 환생 분석</p></header>
+<main>
+<section>
+<h2>1. 설계 조건</h2>
+<p class="warning"><strong>로컬 실험 도구</strong> · 결과는 입력한 합성 경제의 게임초 기준이며 원본 6게임과 일치하거나 실제 플레이시간을 보장하지 않습니다. 자동 밸런싱 승인 기능이 아닙니다.</p>
+<div class="controls"><button type="button" id="example">합성 예제 초기화</button><button type="button" id="add-goal">목표 추가</button><button type="button" id="add-axis">변수 추가</button></div>
+<h3>목표 이벤트와 게임초</h3><div class="table-wrap"><table class="grid-table"><thead><tr><th>이벤트 ID</th><th>목표 게임초</th><th></th></tr></thead><tbody id="goals"></tbody></table></div>
+<h3>탐색할 경제 변수 (2~3개)</h3><div class="table-wrap"><table class="grid-table"><thead><tr><th>JSON Pointer</th><th>최소</th><th>최대</th><th>개수</th><th></th></tr></thead><tbody id="axes"></tbody></table></div>
+<div class="row">
+<div><label for="tolerance">목표 허용 오차 (비율)</label><input id="tolerance" inputmode="decimal" placeholder="예: 0.4"></div>
+<div><label for="cycle-count">분석할 환생 수</label><input id="cycle-count" type="number" min="3" max="5" step="1"></div>
+<div><label for="prestige-id">환생 ID</label><input id="prestige-id"></div>
+<div><label for="currency-id">관측 재화 ID</label><input id="currency-id"></div>
+</div>
+<label style="margin-top:12px"><input type="checkbox" id="half" style="width:auto;margin-right:6px" checked>절반 틱 교차 검증</label>
+<details><summary>고급 설정 · 경제/플레이 정책 JSON 편집</summary><p class="muted">경제 구조·구매 설정·행동 정책을 직접 변경할 수 있습니다. JSON 전체가 입력되며 브라우저에 저장되지 않습니다.</p><label for="economy">경제 모델 JSON</label><textarea id="economy" rows="13" spellcheck="false"></textarea><label for="policies" style="margin-top:12px">정책 배열 JSON</label><textarea id="policies" rows="8" spellcheck="false"></textarea></details>
+<div class="controls"><button type="button" class="primary" id="run">설계 실행</button><button type="button" id="download-input">입력 JSON 저장</button></div>
+<div id="message" role="status" aria-live="polite"></div>
+</section>
+<section>
+<h2>2. 설계 결과</h2>
+<div id="empty" class="notice">왼쪽에서 목표시간과 변수 범위를 확인한 뒤 <strong>설계 실행</strong>을 선택하세요. 원본 게임 관측 결과가 아닌 합성 예제가 먼저 로드됩니다.</div>
+<div id="results" hidden>
+<div id="status" class="notice"></div>
+<div class="kpis"><div class="kpi"><span class="muted">검사 후보</span><strong id="candidate-count">–</strong></div><div class="kpi"><span class="muted">조건 충족</span><strong id="qualified-count">–</strong></div><div class="kpi"><span class="muted">정책 수</span><strong id="policy-count">–</strong></div></div>
+<h3>상위 설계 후보</h3><p class="muted">평가는 지정한 유한 후보 집합에 한정됩니다. 전체 최적해를 증명하지 않습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>순위</th><th>탐색 변수</th><th>목표 합격</th><th>최악 시간오차</th></tr></thead><tbody id="candidates"></tbody></table></div>
+<h3>선택 후보의 정책별 목표 달성시간</h3><div class="table-wrap"><table><thead><tr><th>정책</th><th>목표</th><th>실제 게임초</th><th>오차</th></tr></thead><tbody id="goal-results"></tbody></table></div>
+<h3>연속 환생 구간</h3><div id="chart" class="policy-chart"></div>
+<div class="table-wrap"><table><thead><tr><th>정책</th><th>환생</th><th>도달시각</th><th>직전 구간</th><th>초당 생산율</th></tr></thead><tbody id="cycles"></tbody></table></div>
+<h3>환생 속도 경고</h3><div id="diagnostics" class="notice"></div>
+<div class="controls"><button type="button" id="download-report" disabled>전체 보고서 JSON</button><button type="button" id="download-config" disabled>적격 경제 JSON</button></div>
+<p class="muted">결과는 직접 다운로드할 때만 파일로 저장합니다. 외부 서버로 전송하지 않습니다.</p>
+</div>
+</section>
+</main>
+</body>
+</html>
