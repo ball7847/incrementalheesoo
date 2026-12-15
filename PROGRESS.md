@@ -1,5 +1,17 @@
 # 마이닝 진행표
 
+## 2026-12-15 현재 최종 개발 방향과 완료/미완료 분리
+
+[최종 목표·원본 마이닝/검증 규칙](docs/whole-game-growth-design-objectives.md) · [아키텍처](docs/whole-game-designer-architecture.md) · [개발 단계 및 완료 기준](ROADMAP.md).
+
+- **확정 목표:** 6개 실제 게임의 생산기·강화 공식·효과/해금뿐 아니라 자동화 해금·작동, 다음 레이어 진행, 환생/초기화·보존, 마일스톤·오프라인 규칙을 마이닝하고, 사용자 게임의 기존 수치/신규 콘텐츠 및 전체 엔딩 성장시간을 설계하는 범용 도구. 원본 모든 구매 시각 전수 재현은 제외, **핵심 전환점만 정밀 검증**.
+- **실제 사용자 관측:** Shark Incremental의 첫 엔딩 현실 28일(방치·게임 종료 포함, 비최적 플레이). 게임 내부 시간·최적 클리어 시간과 동일시하지 않음.
+- **완료된 기반:** TPT 초기 구간 한정 업그레이드 1~2개 추천, CE 원본 Money 일정 생산구간 95개 부분 대조, 6게임 원본 경제 기록 247개/내부 링크170개 감사. 기존 E4/M3 2구간이며 전체 원본게임 인증0/엄격 자동 밸런싱 적격0.
+- **미완료 핵심:** 범용 자동화/레이어/마일스톤 신규 설계, 다중 리셋 보존 행렬, 수일~수주 안전 고속 경제 엔진, 능동/방치/오프라인 현실 시각 예측, 다중 콘텐츠 기여도 검증. 등록 원본 레코드와 실제 시뮬레이션 지원 규칙을 혼동하지 않음.
+- **다음 실행:** [TASKS.md](TASKS.md) 최신 절 P1 실제 시스템 마이닝 → P2 범용 객체/상태전이 → P3 이벤트 기반 장기 시뮬레이터 → P4~P7 자동화/레이어/마일스톤 및 A/B/C 공동 설계. 아래 과거 보고서의 '다음 작업'은 당시 상태로만 보존.
+
+---
+
 ## 2026-12-14 원본 Chromium 후속 검증 집계 원칙
 
 [IMR Rank/Muscler 원본](games/imr/rank-muscler-dom-100s-summary.json), [DD 600초/1200초 원본](games/dd/fresh-miner-dragon-1200s-summary.json), [CE 프로그램 5정책 원본](games/ce/program-schedules-browser-summary.json), [AD 첫 차원 원본](games/ad/first-dimension-browser-summary.json)과 [4게임 16정책 원본 인덱스](growth-models/native-browser-policy-portfolio.json)를 추가 검증했다. [파레토 분석](growth-models/native-policy-frontiers.json), [DD 1200초 페이싱](growth-models/dd-native-1200s-pacing-ledger.json), [DD 600초 60초 단위 원본 시계열](games/dd/fresh-miner-dragon-60s-checkpoints.json)은 기존 원본의 2차 가공 또는 세부 표본이다. **중복된 정책과 동일 체크포인트를 총 마이닝 완료율로 더하지 않는다.**
