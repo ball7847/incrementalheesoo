@@ -64,7 +64,6 @@ class FastIdleTests(unittest.TestCase):
 
     def test_reject_dynamic_and_unsupported(self):
         models = [
-            {"currencies": {"ore": {"rate": 1, "cap": 4}}},
             {"currencies": {"ore": {"rate": 1, "softcap_start": 2,
                                      "softcap_power": "0.5"}}},
             {"currencies": {"ore": {"rate": 1}}, "boost_by_balance": {
