@@ -4,6 +4,7 @@ The comparison runs all existing actions under each declared buying policy.
 Source-game provenance is independent: original baseline evidence can be
 checked separately and a modified original is never claimed to have run.
 """
+from collections import Counter
 from copy import deepcopy
 from decimal import Decimal, ROUND_CEILING
 from itertools import product
@@ -23,6 +24,18 @@ _POLICY_FIELDS = frozenset({
 def _stamp(events, type_, identifier):
     return next((event["time"] for event in events
                  if event["type"] == type_ and event["id"] == identifier), None)
+
+
+def _purchase_effects(events, actions):
+    purchases = [event for event in events if event["type"] == "purchase"]
+    counts = Counter(event["id"] for event in purchases)
+    first = {}
+    for event in purchases:
+        first.setdefault(event["id"], event["time"])
+    return {
+        "purchase_counts": {key: counts[key] for key in actions},
+        "first_purchase_seconds": {key: first.get(key) for key in actions},
+    }
 
 
 def _policy(config, policy, new_id=None, placement="last"):
@@ -166,11 +179,13 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
         raise ValueError("Upgrade search workload limit exceeded")
 
     baseline = {}
+    baseline_purchase_usage = {}
     for policy in policies:
         name = policy["name"]
         case = _policy(config, policy)
         result = configured_run(case, record_samples=False)
         baseline[name] = goal_times(result, {goal: validated})[goal]
+        baseline_purchase_usage[name] = _purchase_effects(result["events"], model.actions)
 
     rows = []
     for gate, price, effect in product(gates_checked, costs, effects):
@@ -184,6 +199,24 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
             case = _policy(variant, policy, _NEW, spec["purchase_insertion"])
             outcome = configured_run(case, record_samples=False)
             elapsed = goal_times(outcome, {goal: validated})[goal]
+            current_usage = _purchase_effects(outcome["events"], model.actions)
+            previous_usage = baseline_purchase_usage[name]
+            purchase_impact = {}
+            for action_id in model.actions:
+                before_time = previous_usage["first_purchase_seconds"][action_id]
+                after_time = current_usage["first_purchase_seconds"][action_id]
+                original_count = previous_usage["purchase_counts"][action_id]
+                modified_count = current_usage["purchase_counts"][action_id]
+                purchase_impact[action_id] = {
+                    "before_count": original_count,
+                    "after_count": modified_count,
+                    "count_delta": modified_count - original_count,
+                    "first_before_seconds": before_time,
+                    "first_after_seconds": after_time,
+                    "first_delta_seconds": (
+                        after_time - before_time
+                        if before_time is not None and after_time is not None else None),
+                }
             unlocked = _stamp(outcome["events"], "milestone", _UNLOCK)
             purchased = _stamp(outcome["events"], "purchase", _NEW)
             relative = abs(elapsed-requested[name])/requested[name] if elapsed is not None else None
@@ -223,6 +256,10 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
                 "unlock_seconds": unlocked,
                 "purchase_seconds": purchased,
                 "unlock_to_purchase_seconds": purchased-unlocked if purchased is not None and unlocked is not None else None,
+                "existing_action_purchase_impact": purchase_impact,
+                "displaced_existing_action_ids": [
+                    key for key, effect_row in purchase_impact.items()
+                    if effect_row["count_delta"] or effect_row["first_delta_seconds"]],
                 "purchase_event_count": sum(event["type"] == "purchase" for event in outcome["events"]),
                 "prestige_event_count": sum(event["type"] == "prestige" for event in outcome["events"]),
             }
