@@ -98,7 +98,14 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     target = state["milestones"] if kind == "milestones" else state["layers"]
                     for ident, item in structure[kind].items():
                         if ident not in target and eligible(state, item["requires"]):
+                            if kind == "layers" and any(
+                                state["balances"][key] < Decimal(price)
+                                for key, price in item["cost"].items()
+                            ):
+                                continue
                             state = apply_structure_event(structure, state, kind, ident)
+                            if kind == "layers" and item["cost"]:
+                                emit(time, "layer_purchase", ident)
                             emit(time, event_kind, ident)
                             changed = True
             return state

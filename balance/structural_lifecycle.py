@@ -65,7 +65,7 @@ def build_structure(raw, *, currencies, actions):
                 raise ValueError("Structure entries must be objects")
             allowed = {
                 "automations": {"requires", "cost", "operation", "target", "interval"},
-                "layers": {"requires"},
+                "layers": {"requires", "cost"},
                 "resets": {"requires", "reset_currencies", "reset_actions",
                            "reward_currency", "reward_amount", "preserve_if",
                            "preserve_actions_if", "reset_milestones", "reset_layers",
@@ -93,6 +93,14 @@ def build_structure(raw, *, currencies, actions):
                              cost={k: str(amount(v)) for k, v in cost.items()})
                 if not any(Decimal(x) > 0 for x in entry["cost"].values()):
                     raise ValueError("Automation needs positive purchase cost")
+            elif group == "layers":
+                costs = item.get("cost", {})
+                if not isinstance(costs, dict) or set(costs) - refs["currencies"]:
+                    raise ValueError("Layer purchase cost references unknown currency")
+                parsed_cost = {key: str(amount(value)) for key, value in costs.items()}
+                if costs and not any(Decimal(v) > 0 for v in parsed_cost.values()):
+                    raise ValueError("Paid layer requires a positive cost")
+                entry["cost"] = parsed_cost
             elif group == "resets":
                 reset_currency = item.get("reset_currencies", [])
                 reset_actions = item.get("reset_actions", [])
@@ -210,6 +218,11 @@ def apply_structure_event(model, state, kind, ident):
     elif kind == "layers":
         if ident in updated["layers"]:
             raise ValueError("Layer already unlocked")
+        costs = {key: Decimal(value) for key, value in item["cost"].items()}
+        if any(updated["balances"][key] < price for key, price in costs.items()):
+            raise ValueError("Layer unlock cost cannot be afforded")
+        for key, price in costs.items():
+            updated["balances"][key] -= price
         updated["layers"].add(ident)
     elif kind == "automations":
         if ident in updated["purchased_automations"]:
