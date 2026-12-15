@@ -32,16 +32,16 @@ const run=s=>vm.runInContext(s,context,{timeout:5000});
 run('Math.clampMin=(a,b)=>Math.max(a,b);'+declarations.join('\n')+'\nvar boost=new DimBoostAutobuyerState(), galaxy=new GalaxyAutobuyerState();');
 const cases=[];
 for(const [time,expected] of [[999,false],[1000,true],[1001,true]]){
- run('player.records.realTimePlayed='+time);assert.equal(run('boost.canTick'),expected);cases.push({time,expected});
+ run('player.records.realTimePlayed='+time);assert.equal(run('Boolean(boost.canTick)'),expected);cases.push({time,expected});
 }
 run('player.records.realTimePlayed=1000;boost.limitDimBoosts=false;boost.tick()');
 assert.equal(run('boost.data.lastTick'),1000);assert.deepEqual(events,[['boost',false]]);
-assert.equal(run('boost.canTick'),false);
-state.challenge=false;run('player.records.realTimePlayed=3000');assert.equal(run('boost.canTick'),false);
-state.challenge=true;state.blocked=true;assert.equal(run('boost.canTick'),false);
-state.blocked=false;run('player.auto.autobuyersOn=false');assert.equal(run('boost.canTick'),false);
-run('player.auto.autobuyersOn=true;boost.isActive=false');assert.equal(run('boost.canTick'),false);
-run('boost.isActive=true');assert.equal(run('boost.canTick'),true);
+assert.equal(run('Boolean(boost.canTick)'),false);
+state.challenge=false;run('player.records.realTimePlayed=3000');assert.equal(run('Boolean(boost.canTick)'),false);
+state.challenge=true;state.blocked=true;assert.equal(run('Boolean(boost.canTick)'),false);
+state.blocked=false;run('player.auto.autobuyersOn=false');assert.equal(run('Boolean(boost.canTick)'),false);
+run('player.auto.autobuyersOn=true;boost.isActive=false');assert.equal(run('Boolean(boost.canTick)'),false);
+run('boost.isActive=true');assert.equal(run('Boolean(boost.canTick)'),true);
 const upgrade=[];
 for(let i=0;i<6;i++){
  run('boost.upgradeInterval(false)');upgrade.push({interval:run('boost.data.interval'),cost:run('boost.data.cost'),remaining:state.money});
