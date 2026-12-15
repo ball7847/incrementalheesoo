@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 목표시간 양방향 오차 + 복수 정책 역산 (2026-12-15)
+
+`python -m balance design-target-windows balance/examples/target-window-economy.json balance/examples/target-window-policies.json --vary /currencies/coins/rate=1:3:3 --vary /milestones/first/threshold=4:6:2 --relative-tolerance 0 --verify-half-step`
+
+기존 마감시간 이전 도달 판정만으로는 의도보다 **너무 빠른 성장**을 걸러내지 못한다. 새 명령은 목표시간±허용비율 범위에 모든 정책·모든 목표가 들어오는지 확인하고, 반 틱 재현까지 통과한 후보만 별도 JSON으로 내보낼 수 있다. [계산 기준·제약](../docs/target-window-growth-designer.md). 원본 게임 검증이나 자동 밸런싱 자격 승격은 아니다.
+
+
 ## 신규: 정책 대비 투자 회수시간 분석 (2026-12-15)
 
 `python -m balance investment-recovery balance/examples/investment-recovery-economy.json balance/examples/investment-recovery-policies.json --action machine --currency coins`
