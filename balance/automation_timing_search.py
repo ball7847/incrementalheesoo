@@ -5,8 +5,27 @@ Uses only explicit user candidate costs, never source-game guesses.
 from copy import deepcopy
 from decimal import Decimal
 
-from .model import amount
-from .structural_scenario_cli import evaluate_structural_scenario
+from .model import amount, build_model
+from .automation_lifecycle_runtime import run_automation_lifecycle
+from .structural_lifecycle import build_structure
+
+
+def _evaluate_scenario(scenario):
+    # The timing search only needs the canonical fixed-tick runtime and does
+    # not depend on the separate optional reporting CLI being installed.
+    economy = build_model(scenario["economy"])
+    structure = build_structure(
+        scenario["structure"],
+        currencies=list(economy.currencies), actions=list(economy.actions))
+    run = run_automation_lifecycle(
+        economy, structure, scenario["duration"], scenario["step"],
+        reset_schedule=scenario.get("reset_schedule"),
+        auto_purchase=scenario.get("auto_purchase", True),
+        auto_activate=scenario.get("auto_activate", True))
+    first = {}
+    for event in run["events"]:
+        first.setdefault(event["type"], {}).setdefault(event["id"], event["time"])
+    return {"first_event_times_by_type": first, "final_state": run["state"]}
 
 
 def recommend_automation_timing(spec):
@@ -34,12 +53,12 @@ def recommend_automation_timing(spec):
     effect_tolerance = amount(spec["effect_tolerance"])
     if activation_target > effect_target:
         raise ValueError("Activation target cannot follow first-effect target")
-    reference = evaluate_structural_scenario(base)
+    reference = _evaluate_scenario(base)
     goal_rows = []
     for cost_value in prices:
         variant = deepcopy(base)
         variant["structure"]["automations"][ident]["cost"][currency] = str(cost_value)
-        result = evaluate_structural_scenario(variant)
+        result = _evaluate_scenario(variant)
         events = result["first_event_times_by_type"]
         def first(kind):
             return events.get(kind, {}).get(ident)
