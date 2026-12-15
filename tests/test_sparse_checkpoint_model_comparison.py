@@ -32,7 +32,7 @@ class SparseCheckpointModelComparisonTests(unittest.TestCase):
         data["reference"]["checkpoints"][-1]["flags"]["core_layer"]=True
         data["reference"]["checkpoints"][1]["flags"]["core_layer"]=False
         r=compare_sparse_model_windows(data)
-        self.assertEqual(next(x for x in r["rows"] if x["label"]=="core_layer")["outcome"],"within_observed_interval")
+        self.assertEqual(next(x for x in r["rows"] if x["label"]=="core_layer")["outcome"],"model_too_early_or_censor_conflict")
 
     def test_censored_observation_not_promoted_to_match(self):
         data=fixture()
