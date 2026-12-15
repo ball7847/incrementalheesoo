@@ -33,7 +33,8 @@ def evaluate_structural_scenario(spec):
         auto_activate=spec.get("auto_activate", True),
         accelerated=spec.get("accelerated", False),
         max_ticks=spec.get("max_ticks", 100000),
-        max_evaluations=spec.get("max_evaluations", 100000),
+        max_evaluations=spec.get(
+            "max_evaluations", 100000 if spec.get("accelerated") else None),
         checkpoint_times=spec.get("checkpoint_times"))
     first = {}
     for event in results["events"]:
