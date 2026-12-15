@@ -80,3 +80,30 @@ def default_impact_spec(config):
              "changes": {"/actions/producer_00/production/coins": "2"}},
         ],
     }
+
+
+def main(argv=None):
+    """Generate reproducible local JSON fixtures (never scraped originals)."""
+    import argparse
+    import json
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--specification", type=Path, required=True)
+    parser.add_argument("--producers", type=int, default=30)
+    parser.add_argument("--upgrades", type=int, default=50)
+    parser.add_argument("--specials", type=int, default=20)
+    args = parser.parse_args(argv)
+    economy = synthetic_economy(producers=args.producers,
+                                upgrades=args.upgrades, specials=args.specials)
+    if "producer_00" not in economy["actions"]:
+        parser.error("Synthetic fixture requires at least one producer")
+    for target, data in ((args.config, economy),
+                         (args.specification, default_impact_spec(economy))):
+        target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                          encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
