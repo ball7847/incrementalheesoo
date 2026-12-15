@@ -1,0 +1,120 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "rate": "1"
+        },
+        "core": {
+          "rate": "0"
+        },
+        "dust": {
+          "initial": "5"
+        }
+      },
+      "actions": {
+        "miner": {
+          "cost": {
+            "dust": "2"
+          },
+          "max_level": 2
+        }
+      }
+    },
+    "structure": {
+      "automations": {
+        "auto": {
+          "acquisition": "free_unlock",
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "2"
+            }
+          ],
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "3"
+        },
+        "unreachable": {
+          "acquisition": "free_unlock",
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "1000"
+            }
+          ],
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "3"
+        }
+      },
+      "resets": {
+        "prestige": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "6"
+            }
+          ],
+          "reset_currencies": [
+            "ore"
+          ],
+          "reward_currency": "core",
+          "reward_amount": "1"
+        }
+      },
+      "layers": {
+        "core_layer": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "core",
+              "value": "1"
+            }
+          ]
+        },
+        "unreachable_layer": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "core",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "milestones": {
+        "rebirth_mark": {
+          "requires": [
+            {
+              "type": "reset_count_at_least",
+              "id": "prestige",
+              "value": "1"
+            }
+          ],
+          "effect": "flag_only"
+        }
+      }
+    },
+    "duration": "20",
+    "step": "1",
+    "auto_purchase": false,
+    "automatic_reset_policy": [
+      {
+        "id": "prestige",
+        "earliest_time": "0",
+        "min_interval": "1",
+        "max_executions": 2
+      }
+    ],
+    "checkpoint_times": [
+      "0",
+      "6",
+      "12",
+      "20"
+    ]
+  }
+}
