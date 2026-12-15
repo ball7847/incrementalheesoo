@@ -1,0 +1,117 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        },
+        "actions": {
+          "miner": {
+            "cost": {
+              "ore": "1"
+            },
+            "max_level": 20
+          }
+        }
+      },
+      "structure": {},
+      "duration": "12",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "upgrader",
+        "auto_purchase": false,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "speed_upgrade_schedule": [
+          {
+            "time": "2",
+            "id": "auto"
+          }
+        ]
+      },
+      {
+        "id": "idle",
+        "auto_purchase": false,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "speed_upgrade_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "upgrader",
+        "type": "automation_speed_upgrade",
+        "id": "auto",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "0"
+      },
+      {
+        "policy": "upgrader",
+        "type": "automatic_action",
+        "id": "auto",
+        "occurrence": 2,
+        "target": "6",
+        "tolerance": "0"
+      },
+      {
+        "policy": "idle",
+        "type": "automatic_action",
+        "id": "auto",
+        "occurrence": 2,
+        "target": "8",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "accelerated": true,
+    "ablate": true
+  },
+  "bundles": [
+    {
+      "id": "B-speed",
+      "changes": [
+        {
+          "group": "automations",
+          "id": "auto",
+          "definition": {
+            "acquisition": "free_unlock",
+            "operation": "purchase_action",
+            "target": "miner",
+            "interval": "4",
+            "speed_upgrade": {
+              "cost": {
+                "ore": "1"
+              },
+              "ratio": "2",
+              "factor": "0.5",
+              "min_interval": "1",
+              "max_level": 1
+            }
+          }
+        }
+      ],
+      "axes": [
+        {
+          "id": "factor",
+          "change_index": 0,
+          "path": [
+            "speed_upgrade",
+            "factor"
+          ],
+          "values": [
+            "0.5",
+            "0.75"
+          ]
+        }
+      ]
+    }
+  ]
+}
