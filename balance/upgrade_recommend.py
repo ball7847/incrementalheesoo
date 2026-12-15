@@ -222,7 +222,10 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
             relative = abs(elapsed-requested[name])/requested[name] if elapsed is not None else None
             if relative is not None:
                 worst_relative = max(worst_relative, relative)
-            complete = elapsed is not None and unlocked is not None and purchased is not None
+            # A purchase after the milestone would not cause the target
+            # pacing improvement and must not count as a usable proposal.
+            complete = (elapsed is not None and unlocked is not None
+                        and purchased is not None and unlocked <= purchased <= elapsed)
             observed_all = observed_all and complete
             within = complete and relative <= tolerance
             timing = {}
