@@ -40,7 +40,23 @@ def evaluate_request(payload):
          "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
          "parity":audit_prefix_parity}
     if mode not in fns:raise ValueError("Unknown structural mode")
-    result=fns[mode](payload["specification"])
+    spec=payload["specification"]
+    if not isinstance(spec,dict):
+        raise ValueError("Structural specification must be an object")
+    # The source CLI remains available for larger workloads. This HTTP route
+    # admits only fixed budgets even if a request supplies looser limits.
+    from .model import amount
+    if mode=="scenario":
+        if ("duration" not in spec or "step" not in spec or
+                amount(spec["step"]) == 0 or
+                amount(spec["duration"]) / amount(spec["step"]) > 100000):
+            raise ValueError("Local scenario exceeds 100000 ticks")
+        if (spec.get("max_ticks",100000)>100000 or
+                spec.get("max_evaluations",100000)>100000):
+            raise ValueError("Local scenario evaluation budget exceeded")
+        spec={**spec,"max_ticks":100000,
+              "max_evaluations":min(spec.get("max_evaluations",100000),100000)}
+    result=fns[mode](spec)
     out={"mode":mode,"result":result,"automatic_balance_ready":False,
          "original_game_parity_verified":False,"user_game_changes_applied":False}
     if len(json.dumps(out,default=encode,ensure_ascii=False).encode("utf-8"))>MAX_RESPONSE:
