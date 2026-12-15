@@ -4,7 +4,7 @@ Lifecycle events are separate: unlock, purchase, activation, execution.
 Not a simulation of any specific original game's automatic purchasing semantics.
 """
 from copy import deepcopy
-from decimal import Decimal, Inexact, localcontext
+from decimal import Decimal, Inexact, ROUND_CEILING, localcontext
 
 from .engine import cost, production
 from .model import amount, integer
@@ -21,7 +21,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                              accelerated=False, max_evaluations=None,
                              checkpoint_times=None,
                              manual_action_schedule=None,
-                             automatic_reset_policy=None):
+                             automatic_reset_policy=None,
+                             speed_upgrade_schedule=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
@@ -92,6 +93,23 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 raise ValueError("Automation intervals must align to fixed tick")
             if item.get("clock") == "tick_phase" and item.get("phase_ticks", 0) >= interval // step:
                 raise ValueError("Automation phase must be smaller than period ticks")
+        if speed_upgrade_schedule is None:
+            speed_upgrade_schedule = []
+        if not isinstance(speed_upgrade_schedule, list) or len(speed_upgrade_schedule) > 1000:
+            raise ValueError("At most 1000 declared speed purchases")
+        speed_by_time = {}
+        last_speed_time = None
+        for row in speed_upgrade_schedule:
+            if not isinstance(row, dict) or set(row) != {"time", "id"}:
+                raise ValueError("Speed purchase requires exact time and id")
+            time, ident = amount(row["time"]), row["id"]
+            if (ident not in structure["automations"] or
+                    "speed_upgrade" not in structure["automations"][ident] or
+                    time > duration or time % step or
+                    (last_speed_time is not None and time < last_speed_time)):
+                raise ValueError("Unknown, off-tick or unordered speed upgrade")
+            last_speed_time = time
+            speed_by_time.setdefault(time, []).append(ident)
         if checkpoint_times is None:
             checkpoint_times = []
         if not isinstance(checkpoint_times, list) or len(checkpoint_times) > 100:
@@ -144,6 +162,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         trigger_attempts = {}
         executed = {}
         purchased_levels = {}
+        speed_levels = {ident: 0 for ident in structure["automations"]}
+        speed_attempts = {}
+        speed_purchases = {}
         manual_attempts = {}
         manual_purchases = {}
         auto_reset_counts = {}
@@ -192,9 +213,32 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             for autom_id in list(next_due):
                 if autom_id not in state["active_automations"]:
                     next_due.pop(autom_id)
+            for autom_id in speed_levels:
+                if autom_id not in state["purchased_automations"]:
+                    speed_levels[autom_id] = 0
             unlocked = {autom_id for autom_id in unlocked
                         if eligible(state, structure["automations"][autom_id]["requires"])}
             return state, unlocked
+
+        def speed_interval(item, level):
+            upgrade = item.get("speed_upgrade")
+            if not upgrade or not level:
+                return Decimal(item["interval"])
+            # Avoid Decimal precision traps in power/rounding only; the
+            # actual currency debit remains precise and inexact-trapping.
+            with localcontext() as factor_ctx:
+                factor_ctx.traps[Inexact] = False
+                raw = max(Decimal(upgrade["min_interval"]),
+                          Decimal(item["interval"]) * Decimal(upgrade["factor"]) ** level)
+                tick_count = int((raw / step).to_integral_value(rounding=ROUND_CEILING))
+            return step * max(1, tick_count)
+
+        def due_after_activation(time, tick, item, level):
+            interval = speed_interval(item, level)
+            if item.get("clock") == "tick_phase":
+                period = int(interval // step)
+                return time + step * ((item["phase_ticks"] - tick) % period)
+            return time + interval
 
         def reset_due(ident, earliest, interval):
             return max(earliest, last_reset_time[ident] + interval
@@ -269,17 +313,43 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     if ident in state["purchased_automations"] and ident not in state["active_automations"]:
                         state = set_automation_active(structure, state, ident, True)
                         item = structure["automations"][ident]
-                        interval = Decimal(item["interval"])
-                        if item.get("clock") == "tick_phase":
-                            period = int(interval // step)
-                            next_due[ident] = time + step * ((item["phase_ticks"] - tick) % period)
-                        else:
-                            next_due[ident] = time + interval
+                        next_due[ident] = due_after_activation(
+                            time, tick, item, speed_levels[ident])
                         emit(time, "automation_activation", ident)
+            for ident in speed_by_time.get(time, []):
+                speed_attempts[ident] = speed_attempts.get(ident, 0) + 1
+                item = structure["automations"][ident]
+                upgrade = item["speed_upgrade"]
+                level = speed_levels[ident]
+                reason = None
+                if ident not in state["purchased_automations"]:
+                    reason = "not_owned"
+                elif level >= upgrade["max_level"]:
+                    reason = "max_level"
+                else:
+                    with localcontext() as cost_ctx:
+                        cost_ctx.traps[Inexact] = False
+                        prices = {key: Decimal(value) * Decimal(upgrade["ratio"]) ** level
+                                  for key, value in upgrade["cost"].items()}
+                    if any(state["balances"][key] < price for key, price in prices.items()):
+                        reason = "insufficient_currency"
+                if reason:
+                    emit(time, "automation_speed_blocked", ident, reason=reason)
+                    continue
+                for key, price in prices.items():
+                    state["balances"][key] -= price
+                speed_levels[ident] += 1
+                speed_purchases[ident] = speed_purchases.get(ident, 0) + 1
+                effective = speed_interval(item, speed_levels[ident])
+                if ident in state["active_automations"]:
+                    next_due[ident] = due_after_activation(time, tick, item, speed_levels[ident])
+                emit(time, "automation_speed_upgrade", ident,
+                     level=speed_levels[ident], interval=effective)
+                late_mutation = True
             for ident, item in structure["automations"].items():
                 if ident not in state["active_automations"] or time < next_due[ident]:
                     continue
-                next_due[ident] += Decimal(item["interval"])
+                next_due[ident] += speed_interval(item, speed_levels[ident])
                 trigger_attempts[ident] = trigger_attempts.get(ident, 0) + 1
                 action_id = item["target"]
                 action = economy.actions[action_id]
@@ -368,7 +438,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 current_time=time, remaining_ticks=ticks - tick,
                 reset_times=reset_boundaries, next_due=next_due,
                 checkpoint_times=checkpoint_moments,
-                manual_times=manual_by_time,
+                manual_times={**manual_by_time, **speed_by_time},
                 caps=hardcaps,
                 auto_purchase=auto_purchase,
             ) if accelerated and not nonlinear_rates and not late_mutation else 1)
@@ -394,6 +464,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "trigger_attempts": trigger_attempts,
             "executed_actions": executed,
             "automatic_purchased_levels": purchased_levels,
+            "automation_speed_levels": speed_levels.copy(),
+            "automation_speed_attempts": speed_attempts.copy(),
+            "automation_speed_purchases": speed_purchases.copy(),
             "manual_attempts": manual_attempts,
             "manual_purchases": manual_purchases,
             # Automatic actions are observed within this synthetic policy.
