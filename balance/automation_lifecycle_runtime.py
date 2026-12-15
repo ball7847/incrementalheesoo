@@ -8,6 +8,7 @@ from decimal import Decimal, Inexact, ROUND_CEILING, localcontext
 
 from .engine import cost, production
 from .currency_ledger_conservation import reconcile_currency_ledger
+from .reset_transition_audit import audit_reset_state_transition
 from .model import amount, integer
 from .structural_event_jump import next_safe_structural_jump
 from .structural_lifecycle import (
@@ -170,6 +171,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         manual_purchases = {}
         # Independent, nonnegative gross flow accounting. Reset wipes are
         # not purchases; capped-away production is not credited.
+        reset_transition_audits = []
         currency_ledger = {
             key: {"produced": Decimal(0), "spent_manual": Decimal(0),
                   "spent_automatic": Decimal(0), "spent_layer": Decimal(0),
@@ -218,8 +220,11 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             return state
 
         def perform_reset(time, state, ident, kind, unlocked):
+            before_state = state
             before = state["balances"].copy()
             state = apply_structure_event(structure, state, "resets", ident)
+            reset_transition_audits.append(audit_reset_state_transition(
+                structure, before_state, state, ident, time=time, kind=kind))
             reward = structure["resets"][ident]["reward_currency"]
             for key in economy.currencies:
                 if key == reward:
@@ -501,6 +506,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "manual_purchases": manual_purchases,
             "currency_ledger": currency_ledger,
             "currency_conservation": conservation,
+            "reset_transition_audits": reset_transition_audits,
             # Automatic actions are observed within this synthetic policy.
             # They are not evidence that a person would have clicked each
             # purchase. Do not infer manual-input savings from this count.
