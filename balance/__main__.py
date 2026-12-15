@@ -18,7 +18,7 @@ from .calibrated_proposal import calibrated_source_proposal
 from .native_tpt_design import tpt_original_scoped_design
 from .large_impact import large_economy_impact
 from .large_optimizer import coordinate_economy_search
-from .upgrade_recommend import recommend_unlock_upgrade
+from .upgrade_recommend import recommend_unlock_upgrade, materialize_selected_new_upgrade
 from .tpt_upgrade_recommend import tpt_original_upgrade_recommend
 from .observations import compare_observations
 from .curve_observations import compare_curve
@@ -156,11 +156,13 @@ def main(argv=None):
     new_upgrade.add_argument("specification", type=Path)
     new_upgrade.add_argument("--max-candidates", type=int, default=80)
     new_upgrade.add_argument("--max-total-ticks", type=int, default=240000)
+    new_upgrade.add_argument("--best-config", type=Path, help="export only a qualified hypothetical economy")
     tpt_upgrade = commands.add_parser("recommend-native-tpt-upgrade", help="original TPT 3-policy UI gate then hypothetical new upgrade design")
     tpt_upgrade.add_argument("specification", type=Path)
     tpt_upgrade.add_argument("--evidence-root", type=Path, default=Path("."))
     tpt_upgrade.add_argument("--max-candidates", type=int, default=80)
     tpt_upgrade.add_argument("--max-total-ticks", type=int, default=240000)
+    tpt_upgrade.add_argument("--best-config", type=Path, help="qualified TPT-like model only, not original game source")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -364,12 +366,29 @@ def main(argv=None):
             payload = recommend_unlock_upgrade(
                 config, specification, max_candidates=args.max_candidates,
                 max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                selected = payload["selected_upgrade"]
+                if selected is None:
+                    raise ValueError("No qualified newly unlocked upgrade to export")
+                economy = materialize_selected_new_upgrade(config, selected)
+                args.best_config.write_text(json.dumps(economy, default=encode,
+                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "recommend-native-tpt-upgrade":
             specification = load_config(args.specification)
             payload = tpt_original_upgrade_recommend(
                 specification, evidence_root=args.evidence_root,
                 max_candidates=args.max_candidates,
                 max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                selected = payload["selected_upgrade"]
+                if selected is None:
+                    raise ValueError("Original TPT gate or new-upgrade target failed: no model exported")
+                source_model = load_config(
+                    Path(__file__).resolve().parents[1] /
+                    "balance/examples/tpt-p11-source-cache-buy-now.json")
+                economy = materialize_selected_new_upgrade(source_model, selected)
+                args.best_config.write_text(json.dumps(economy, default=encode,
+                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
