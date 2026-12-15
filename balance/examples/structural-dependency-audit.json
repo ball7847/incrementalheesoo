@@ -1,0 +1,115 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "initial": "0",
+          "rate": "1"
+        },
+        "core": {
+          "initial": "0",
+          "rate": "0"
+        },
+        "unused": {
+          "initial": "0",
+          "rate": "0"
+        }
+      },
+      "actions": {
+        "miner": {
+          "cost": {
+            "ore": "2"
+          },
+          "production": {
+            "core": "1"
+          }
+        }
+      }
+    },
+    "structure": {
+      "milestones": {
+        "gate": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "5"
+            }
+          ],
+          "effect": "flag_only"
+        },
+        "cycle_m": {
+          "requires": [
+            {
+              "type": "layer_unlocked",
+              "id": "cycle_l"
+            }
+          ],
+          "effect": "flag_only"
+        }
+      },
+      "layers": {
+        "gate_layer": {
+          "requires": [
+            {
+              "type": "milestone_achieved",
+              "id": "gate"
+            }
+          ]
+        },
+        "cycle_l": {
+          "requires": [
+            {
+              "type": "milestone_achieved",
+              "id": "cycle_m"
+            }
+          ]
+        }
+      },
+      "automations": {
+        "auto": {
+          "requires": [
+            {
+              "type": "layer_unlocked",
+              "id": "gate_layer"
+            }
+          ],
+          "acquisition": "free_unlock",
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "2"
+        },
+        "blocked_auto": {
+          "requires": [
+            {
+              "type": "layer_unlocked",
+              "id": "cycle_l"
+            }
+          ],
+          "acquisition": "free_unlock",
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "2"
+        }
+      },
+      "resets": {
+        "rebirth": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "core",
+              "value": "10"
+            }
+          ],
+          "reset_currencies": [
+            "core"
+          ],
+          "reward_currency": "unused",
+          "reward_amount": "1"
+        }
+      }
+    },
+    "duration": "20",
+    "step": "1"
+  }
+}
