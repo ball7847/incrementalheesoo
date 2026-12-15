@@ -55,6 +55,13 @@ class StructuralWebAppTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate_request(value)
 
+    def test_static_dependency_mode_is_warning_only(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["dependencies"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"dependencies","specification":spec})
+        self.assertEqual(len(out["result"]["cycles"]),1)
+        self.assertFalse(out["result"]["automatic_balance_ready"])
+        self.assertFalse(out["result"]["actual_timing_observed"])
+
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")
         script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")
