@@ -284,7 +284,12 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "executed_actions": executed,
             "manual_attempts": manual_attempts,
             "manual_purchases": manual_purchases,
-            "automation_manual_actions_replaced": sum(executed.values()),
+            # Automatic actions are observed within this synthetic policy.
+            # They are not evidence that a person would have clicked each
+            # purchase. Do not infer manual-input savings from this count.
+            "automation_manual_actions_replaced": None,
+            "automatic_actions_executed_total": sum(executed.values()),
+            "manual_replacement_proven": False,
             "tick_evaluations": actual_evaluations,
             "theoretical_fixed_tick_evaluations": ticks + 1,
             "accelerated_jumps": accelerated_jumps,
