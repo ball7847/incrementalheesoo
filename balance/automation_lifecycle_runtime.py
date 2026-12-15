@@ -90,6 +90,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             interval = amount(item["interval"])
             if interval % step != 0:
                 raise ValueError("Automation intervals must align to fixed tick")
+            if item.get("clock") == "tick_phase" and item.get("phase_ticks", 0) >= interval // step:
+                raise ValueError("Automation phase must be smaller than period ticks")
         if checkpoint_times is None:
             checkpoint_times = []
         if not isinstance(checkpoint_times, list) or len(checkpoint_times) > 100:
@@ -249,20 +251,29 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 elif ident not in unlocked:
                     unlocked.add(ident)
                     emit(time, "automation_unlock", ident)
-            if auto_purchase:
+            if auto_purchase or any(x.get("acquisition") == "free_unlock" for x in structure["automations"].values()):
                 for ident, item in structure["automations"].items():
+                    free = item.get("acquisition") == "free_unlock"
+                    if not free and not auto_purchase:
+                        continue
                     if ident not in unlocked or ident in state["purchased_automations"]:
                         continue
                     if all(state["balances"][key] >= Decimal(value)
                            for key, value in item["cost"].items()):
                         state = apply_structure_event(structure, state, "automations", ident)
-                        emit(time, "automation_purchase", ident)
+                        emit(time, "automation_granted" if free else "automation_purchase", ident)
                         late_mutation = True
             if auto_activate:
                 for ident in structure["automations"]:
                     if ident in state["purchased_automations"] and ident not in state["active_automations"]:
                         state = set_automation_active(structure, state, ident, True)
-                        next_due[ident] = time + Decimal(structure["automations"][ident]["interval"])
+                        item = structure["automations"][ident]
+                        interval = Decimal(item["interval"])
+                        if item.get("clock") == "tick_phase":
+                            period = int(interval // step)
+                            next_due[ident] = time + step * ((item["phase_ticks"] - tick) % period)
+                        else:
+                            next_due[ident] = time + interval
                         emit(time, "automation_activation", ident)
             for ident, item in structure["automations"].items():
                 if ident not in state["active_automations"] or time < next_due[ident]:
