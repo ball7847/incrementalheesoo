@@ -1,0 +1,41 @@
+{
+  "game_id": "dd",
+  "commit": "0ed545495bc779077a41832b24b164e6d85eeaa1",
+  "scope": "pinned_repository_not_deployed_site",
+  "clock": "interval_callback_nominal_500ms_wall_delta",
+  "source": "scripts/script.js",
+  "source_status": "CONFLICT",
+  "gold_source": "scripts/gold.js",
+  "gold_source_status": "VERIFIED",
+  "schedule": {
+    "callback": "updateLarge",
+    "nominal_interval_ms": 500,
+    "elapsed_basis": "Date.now() wall delta",
+    "callback_buy_max_once": true
+  },
+  "automations": [
+    {
+      "id": "miner_auto_buy_max",
+      "unlock_gate": "unlockedAchievements[0] > 8",
+      "toggle": "minerAutoBuyMax",
+      "action": "buyMaxMiners()",
+      "order": "after currency production"
+    },
+    {
+      "id": "fire_auto_max_all",
+      "unlock_gate": "unlockedAchievements[6] > 2",
+      "toggle": "fireAutoMaxAll",
+      "action": "fireMaxAll()",
+      "order": "before miner auto buy max"
+    },
+    {
+      "id": "sigil_auto_resetter",
+      "unlock_gate": "sigilResetterActive",
+      "toggle": "sigilResetterActive",
+      "action": "sigilAutoResetter()",
+      "order": "after updateSmall/checkAchievements"
+    }
+  ],
+  "source_game_parity_verified": false,
+  "source_deployment_parity_verified": false
+}

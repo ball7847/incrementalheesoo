@@ -55,12 +55,23 @@ class StructuralWebAppTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate_request(value)
 
-    def test_sparse_same_clock_comparison_is_not_original_parity(self):
-        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["compare_sparse_windows"]).read_text(encoding="utf-8"))
-        report=evaluate_request({"mode":"compare_sparse_windows","specification":spec})
-        self.assertEqual(report["result"]["within_observed_interval_count"],3)
-        self.assertFalse(report["result"]["source_game_parity_verified"])
-        self.assertFalse(report["user_game_changes_applied"])
+    def test_static_dependency_mode_is_warning_only(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["dependencies"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"dependencies","specification":spec})
+        self.assertEqual(len(out["result"]["cycles"]),1)
+        self.assertFalse(out["result"]["automatic_balance_ready"])
+        self.assertFalse(out["result"]["actual_timing_observed"])
+
+    def test_checkpoint_window_and_comparison_modes(self):
+        raw=json.loads((ROOT/"balance/examples"/EXAMPLES["checkpoint_windows"]).read_text(encoding="utf-8"))
+        result=evaluate_request({"mode":"checkpoint_windows","specification":raw})
+        self.assertFalse(result["result"]["actual_purchase_timestamp_reconstructed"])
+        self.assertEqual(result["result"]["time_axis"],"wall_elapsed_seconds")
+        raw=json.loads((ROOT/"balance/examples"/EXAMPLES["compare_sparse_windows"]).read_text(encoding="utf-8"))
+        result=evaluate_request({"mode":"compare_sparse_windows","specification":raw})
+        self.assertEqual(result["result"]["within_observed_interval_count"],3)
+        self.assertFalse(result["result"]["source_game_parity_verified"])
+        self.assertFalse(result["user_game_changes_applied"])
 
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")

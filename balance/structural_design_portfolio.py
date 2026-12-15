@@ -202,6 +202,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "automation_speed_levels": None, "automation_speed_attempts": None,
             "automation_speed_purchases": None,
             "tick_evaluations": None,
+            "observed_structural_events": None,
         }
     return {
         "status": status, "missing_scheduled_content": [],
@@ -219,6 +220,14 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "automation_speed_purchases": result["automation_speed_purchases"],
         "scheduled_reset_count": result["scheduled_reset_count"],
         "tick_evaluations": result["tick_evaluations"],
+        "observed_structural_events": {
+            kind: sorted({event["id"] for event in result["events"]
+                          if event["type"] == kind})
+            for kind in ("milestone", "layer_unlock", "automation_unlock",
+                         "automation_purchase", "automation_granted",
+                         "automation_activation", "automatic_action",
+                         "scheduled_reset", "automatic_reset")
+        },
     }
 
 
