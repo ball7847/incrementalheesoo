@@ -47,6 +47,15 @@ class OriginalTptTwoUpgradeTests(unittest.TestCase):
                 self.assertEqual(len(policy["original_action_purchase_impact"]),
                                  len(self.case["actions"]))
                 self.assertEqual(len(policy["unlocks_seconds"]), 2)
+                self.assertEqual(len(policy["individual_upgrade_goal_seconds"]), 2)
+                self.assertEqual(len(policy["pair_minus_each_single_seconds"]), 2)
+                for single, delta in zip(
+                        policy["individual_upgrade_goal_seconds"],
+                        policy["pair_minus_each_single_seconds"]):
+                    if single is not None and policy["modified_goal_seconds"] is not None:
+                        self.assertEqual(delta, policy["modified_goal_seconds"] - single)
+                    else:
+                        self.assertIsNone(delta)
                 self.assertEqual(len(policy["purchases_seconds"]), 2)
                 self.assertEqual(
                     set(policy["original_action_purchase_impact"]),
