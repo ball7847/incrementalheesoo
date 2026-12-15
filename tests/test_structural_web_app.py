@@ -70,6 +70,14 @@ class StructuralWebAppTests(unittest.TestCase):
                       [x["outcome"] for c in report["result"]["candidate_results"]
                        for x in c["rows"]])
 
+    def test_evidence_gap_matrix_is_source_verified_read_only(self):
+        result=evaluate_request({"mode":"source_gaps","specification":{}})
+        self.assertEqual(result["result"]["source_game_count"],6)
+        self.assertEqual(result["result"]["automation_source_declaration_count"],33)
+        self.assertFalse(result["result"]["original_full_game_parity_verified"])
+        with self.assertRaises(ValueError):
+            evaluate_request({"mode":"source_gaps","specification":{"overwrite":True}})
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
