@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 통합 성장구조 설계 보고서 (2026-12-15)
+
+`python -m balance design-report balance/examples/five-cycle-economy.json balance/examples/integrated-five-cycle-design.json --verify-half-step --output /tmp/growth-design-report.json --best-config /tmp/qualified-five-cycle.json`
+
+여러 목표 환생 시각과 행동 정책에 맞춰 **2~3개의 경제 수치 후보를 역산**하고, 조건에 맞는 단일 후보를 선택해 **최대 5회 환생 간격·재화·생산율·가속/감속 진단**을 한 보고서에 통합한다. 적격 후보가 없으면 `no_qualified_candidate`를 반환하고, 환생 분석 및 설정 내보내기를 생략한다. [입력 계약·예제·제한](../docs/integrated-growth-design-report.md). 원본 인증 또는 자동 밸런싱 완료를 뜻하지 않는다.
+
+
 ## 신규: 3~5회 연속 환생 페이싱 검증 (2026-12-15)
 
 `python -m balance cycle-pacing balance/examples/five-cycle-economy.json balance/examples/five-cycle-policies.json --prestige ascend --currency coins --count 5`
