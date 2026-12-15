@@ -156,9 +156,23 @@ def build_structure(raw, *, currencies, actions):
                                           for k, v in preserve.items()},
                              **extra_resets, **extra_preserve)
             elif group == "milestones":
-                if item.get("effect") != "flag_only":
-                    raise ValueError("Only flag_only milestone effect is supported")
-                entry["effect"] = "flag_only"
+                effect = item.get("effect")
+                if effect == "flag_only":
+                    entry["effect"] = "flag_only"
+                elif (isinstance(effect, dict)
+                      and set(effect) == {"type", "currency", "factor"}
+                      and effect["type"] == "production_multiplier"
+                      and effect["currency"] in refs["currencies"]):
+                    factor = amount(effect["factor"])
+                    if factor <= 0:
+                        raise ValueError("Milestone production factor must be positive")
+                    entry["effect"] = {
+                        "type": "production_multiplier",
+                        "currency": effect["currency"],
+                        "factor": str(factor),
+                    }
+                else:
+                    raise ValueError("Unsupported milestone effect")
             normalized[group][ident] = entry
     return normalized
 

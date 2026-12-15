@@ -170,6 +170,13 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             rates, softcapped = production(economy, state["balances"], state["action_levels"])
             if softcapped:
                 raise ValueError("Dynamic softcap prevents this runtime")
+            # A supported *hypothetical* milestone multiplier applies after
+            # the ordinary economy rate calculation and before production.
+            # Cleared milestones stop contributing immediately on reset.
+            for ident, milestone in structure["milestones"].items():
+                effect = milestone["effect"]
+                if ident in state["milestones"] and isinstance(effect, dict):
+                    rates[effect["currency"]] *= Decimal(effect["factor"])
             for key in economy.currencies:
                 state["balances"][key] += rates[key] * step
 
