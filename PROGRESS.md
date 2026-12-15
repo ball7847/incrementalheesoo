@@ -1,5 +1,10 @@
 # 마이닝 진행표
 
+## 2026-12-15 신규 구현 진행 (인수인계 최신 링크)
+
+[PR #215~#229 기능별 구현·원본 근거·재현 명령·의존성 및 CI 병합 지침](docs/latest-growth-structure-engine-handover-20261215.md). 구현 PR #215~#224은 원본/합성 구분을 유지한 채 생성 및 기존 검증/병합을 진행했고, #225~#229는 실제 HEAD CI·병합 상태를 추가 확인해야 한다. 기존 E4/M3 범위제한 2구간/완전 원본 인증0/엄격 자동 밸런스 적격0 변동 없음. 장기 synthetic game-days는 현실 28일 엔딩 보정 근거가 아니다.
+---
+
 ## 2026-12-15 현재 최종 개발 방향과 완료/미완료 분리
 
 [최종 목표·원본 마이닝/검증 규칙](docs/whole-game-growth-design-objectives.md) · [아키텍처](docs/whole-game-designer-architecture.md) · [개발 단계 및 완료 기준](ROADMAP.md).

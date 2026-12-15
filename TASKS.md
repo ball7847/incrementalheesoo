@@ -1,5 +1,12 @@
 # 실행 목록
 
+## 2026-12-15 신규 실행 우선순위
+
+- [ ] [#225~#229 최신 기능/원본 상태/병합 순서 및 제한](docs/latest-growth-structure-engine-handover-20261215.md) 확인 후 **HEAD 전체 CI 10/10** 성공분만 병합. 속도 강화 의존성 #225→#226→#228 먼저 처리.
+- [ ] 다음: 3~5 레이어·속도 강화·반복 자동 환생·마일스톤의 통합 신규 콘텐츠 디자인 검증; 대표 fixed/hybrid prefix 정확성 및 장기 synthetic 계산을 분리.
+- [ ] CE/Shark/IMR/AD/DD의 시계·bulk·reset 원본 예외와 6게임 TPT 미검토 상태를 유지하고, source-backed 범용 부분 변환 경계를 검증. 사용자 게임 미승인 규칙 자동 적용 금지.
+---
+
 ## 2026-12-15 원본 Shark 자동화 시계·비선형 폴백·하드캡 최종 실물
 
 [원본 SHA 고정 Clock/Buy 비용·범용 엔진 적용 경계·PR #202~#208 및 다음 개발 순서](docs/shark-clock-composite-handover-20261215.md)를 기존 진행 문서보다 먼저 확인한다. Shark 원본 자동화 speed-level 구매/토글/트리거는 범용 유료 purchase_action 자동화와 **서로 다른 메커니즘**이다. 전체 CI 10/10과 main 병합 결과를 매번 재확인한다.\n
