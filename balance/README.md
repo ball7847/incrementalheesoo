@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 원본 TPT 기반 신규 업그레이드 2개 동시 설계 (2026-12-15)
+
+`python -m balance recommend-native-tpt-two-upgrades balance/examples/tpt-original-new-unlock-upgrade-targets.json --evidence-root . --output /tmp/tpt-pair-report.json`.
+
+원본 TPT 1.3.1 Vue UI 초기 P/p11/P 3정책과 원본 파일 SHA 일치부터 확인하고 **신규 업그레이드 2개를 같은 경제에서 동시 구매**하는 가상 모델을 평가한다. 각 업그레이드의 해금·구매 시점, 가격·생산 배율·대상, 목표시간, 기존 행동 구매 지연을 비교한다. [2개 조합 탐색 및 한계](../docs/tpt-two-upgrade-portfolio.md). 가상 변경 후 TPT 원본 게임은 실행하지 않았으며 전역 최적성을 주장하지 않는다.
+
+
 ## 특정 생산기 전용 배율 — 신규 해금 추천 기능과 통합 (2026-12-15)
 
 `actions.<upgrade>.boost_actions: {"producer_id":"3"}`는 전체 재화가 아니라 지정 생산기의 생산량만 ×3을 적용한다. 여러 대상 전용 배율은 생산기별로 중첩하고 기존 전역 `multiplier`는 그 이후에 적용한다. 원본 TPT 초기 P/p11/P 부분 모델과 결합해 특수 강화의 가상 영향을 시험한다. [수식·원본 검증 범위](../docs/targeted-producer-upgrade-effects.md). 신규 추천기의 `effect_mode=targeted_only` 또는 `global_and_targeted`와 `producer_targets`로 대상 생산기까지 가격·배율·해금과 공동 탐색한다.
