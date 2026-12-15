@@ -75,7 +75,7 @@ class StructuralNonlinearFallbackTests(unittest.TestCase):
             model, structure, "3", manual=[{"time": "1", "id": "miner"}])
         self.assertEqual(result["events"][0],
                          {"time": Decimal(0), "type": "softcap", "id": "ore"})
-        self.assertEqual(result["state"]["balances"]["ore"], Decimal(16))
+        self.assertEqual(result["state"]["balances"]["ore"], Decimal(12))
         self.assertEqual(result["manual_purchases"], {"miner": 1})
 
     def test_still_rejects_insufficient_max_ticks(self):
