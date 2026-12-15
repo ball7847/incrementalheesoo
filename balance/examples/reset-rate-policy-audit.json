@@ -1,0 +1,129 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          },
+          "core": {
+            "initial": "0",
+            "rate": "0"
+          }
+        },
+        "actions": {
+          "drill": {
+            "cost": {
+              "ore": "2"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "2"
+            }
+          }
+        }
+      },
+      "structure": {},
+      "duration": "12",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "repurchase",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "drill"
+          },
+          {
+            "time": "5",
+            "id": "drill"
+          }
+        ],
+        "reset_schedule": [
+          {
+            "time": "3",
+            "id": "r"
+          },
+          {
+            "time": "8",
+            "id": "r"
+          }
+        ]
+      },
+      {
+        "id": "no_repurchase",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "drill"
+          }
+        ],
+        "reset_schedule": [
+          {
+            "time": "3",
+            "id": "r"
+          },
+          {
+            "time": "8",
+            "id": "r"
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "repurchase",
+        "type": "scheduled_reset",
+        "id": "r",
+        "occurrence": 1,
+        "target": "3",
+        "tolerance": "0"
+      },
+      {
+        "policy": "no_repurchase",
+        "type": "scheduled_reset",
+        "id": "r",
+        "occurrence": 1,
+        "target": "3",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "core",
+    "candidates": [
+      {
+        "id": "sample_reset",
+        "changes": [
+          {
+            "group": "resets",
+            "id": "r",
+            "definition": {
+              "requires": [
+                {
+                  "type": "currency_at_least",
+                  "id": "ore",
+                  "value": "2"
+                }
+              ],
+              "reset_currencies": [
+                "ore"
+              ],
+              "reset_actions": [
+                "drill"
+              ],
+              "reward_currency": "core",
+              "reward_amount": "1"
+            }
+          }
+        ]
+      }
+    ],
+    "ablate": false,
+    "accelerated": true
+  }
+}

@@ -61,6 +61,15 @@ class StructuralWebAppTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             evaluate_request({"mode":"full_parity","specification":sample})
 
+    def test_rate_recovery_does_not_claim_original_game(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["rate_recovery"]).read_text(encoding="utf-8"))
+        report=evaluate_request({"mode":"rate_recovery","specification":spec})
+        self.assertFalse(report["original_game_parity_verified"])
+        self.assertFalse(report["result"]["realized_credit_rate_recovery_verified"])
+        self.assertIn("censored_by_next_reset",
+                      [x["outcome"] for c in report["result"]["candidate_results"]
+                       for x in c["rows"]])
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
