@@ -32,3 +32,7 @@ node --check web/structural-workbench/app.js
 - 신규 재화의 실제 생산/소비는 **합성 시뮬레이션 원장에 한함**. 초기 잔액이나 reset wipe를 유효한 흐름으로 취급하지 않는다.
 - 원본 22건은 **선별된 체크포인트**일 뿐 모든 레이어/마일스톤/자동화/리셋의 전수 검증이 아니다. CE/TPT/DD/Shark/IMR/AD가 공유하는 통일 현실 시간 지표가 없다.
 - 남은 작업: 원본 자동화 최초 실행과 초기화 전후 보존을 **원본 소스 및 정책 SHA**와 연결, 긴 합성 런타임의 고정/하이브리드 수치 보존 검증 확대, 신규 콘텐츠 도입의 시간·효율·행동 부담 기여도 추가. 원본 및 사용자 게임 코드·규칙 자동 변경 금지.
+
+## 추가 PR #271 — 원본 자동화 소스 시계 비교
+
+[#271](https://github.com/ball7847/incrementalheesoo/pull/271)은 Shark 23개 초기 상태 간격, Calculator Evolution Quantum 7개 소스 tick/phase, DodecaDragons 3개 nominal 500ms 콜백 규칙을 SHA 고정 원본 JSON에서 추출해 로컬 UI에서 비교한다. 총 **33개는 소스 규칙/초기값**이지 실제 해금 또는 작동 시간 관측값이 아니다. DD `script.js` 배포 SHA 충돌, CE 현실 초 변환 불가, 미포함 TPT/IMR/AD의 자동화 부재 주장 금지를 유지한다. 전체 10개 Actions 성공 확인 후 #270 병합 다음에 #271을 병합한다. 재현: `python growth-models/source_automation_clock_contracts.py`, `python -m unittest discover -s tests -p 'test_source_automation_clock_contracts.py' -v`.
