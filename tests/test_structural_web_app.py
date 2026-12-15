@@ -55,6 +55,13 @@ class StructuralWebAppTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate_request(value)
 
+    def test_checkpoint_mode_does_not_invent_exact_times(self):
+        example=json.loads((ROOT/"balance/examples"/EXAMPLES["checkpoint_windows"]).read_text(encoding="utf-8"))
+        result=evaluate_request({"mode":"checkpoint_windows","specification":example})
+        self.assertFalse(result["user_game_changes_applied"])
+        self.assertFalse(result["result"]["actual_purchase_timestamp_reconstructed"])
+        self.assertEqual(result["result"]["time_axis"],"wall_elapsed_seconds")
+
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")
         script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")

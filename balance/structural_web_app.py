@@ -17,6 +17,7 @@ from .automation_content_prototypes import propose_automation_design
 from .milestone_layer_prototypes import propose_milestone_layer_pair
 from .reset_reward_curve_prototypes import propose_reset_reward_curves
 from .structural_design_package import export_structural_design
+from .sparse_checkpoint_windows import infer_sparse_event_windows
 
 ROOT=Path(__file__).resolve().parents[1]
 FILES=ROOT/"web/structural-workbench"
@@ -32,6 +33,7 @@ EXAMPLES={
  "layer_concepts":"milestone-layer-prototypes.json",
  "prestige_curves":"reset-reward-curve-prototypes.json",
  "export_package":"structural-design-package.json",
+ "checkpoint_windows":"sparse-checkpoint-windows.json",
 }
 MAX_REQUEST=262144
 MAX_RESPONSE=2097152
@@ -55,7 +57,8 @@ def evaluate_request(payload):
          "automation_concepts":propose_automation_design,
          "layer_concepts":propose_milestone_layer_pair,
          "prestige_curves":propose_reset_reward_curves,
-         "export_package":export_structural_design}
+         "export_package":export_structural_design,
+         "checkpoint_windows":infer_sparse_event_windows}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]
     if not isinstance(spec,dict):
