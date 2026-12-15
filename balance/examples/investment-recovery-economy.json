@@ -1,0 +1,29 @@
+{
+  "name": "Synthetic cash investment payback, not CE original",
+  "precision": 48,
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    }
+  },
+  "actions": {
+    "machine": {
+      "cost": {
+        "coins": "4"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "production": {
+        "coins": "1"
+      }
+    }
+  },
+  "simulation": {
+    "duration": "12",
+    "step": "1",
+    "policy": {
+      "mode": "idle",
+      "priority": []
+    }
+  }
+}
