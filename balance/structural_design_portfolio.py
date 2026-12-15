@@ -209,6 +209,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "terminal_balances": None,
             "reset_transition_audits": None,
             "automation_lifecycle_stages": None,
+            "post_reset_action_recovery": None,
             "observed_structural_events": None,
         }
     return {
@@ -234,6 +235,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "terminal_balances": result["state"]["balances"].copy(),
         "reset_transition_audits": result["reset_transition_audits"],
         "automation_lifecycle_stages": result["automation_lifecycle_stages"],
+        "post_reset_action_recovery": result["post_reset_action_recovery"],
         "observed_structural_events": {
             kind: sorted({event["id"] for event in result["events"]
                           if event["type"] == kind})

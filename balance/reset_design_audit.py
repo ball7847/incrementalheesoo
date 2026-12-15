@@ -25,7 +25,8 @@ def audit_reset_design(spec):
                     "policy_id":policy_id,"status":run["status"],
                     "transition_count":None,"scheduled_count":None,
                     "automatic_count":None,"preserved_count":None,
-                    "cleared_count":None,"reward_by_currency":None,"transitions":None})
+                    "cleared_count":None,"reward_by_currency":None,"transitions":None,
+                    "action_level_recovery":None})
                 continue
             records=run["reset_transition_audits"]
             rewards={}
@@ -41,6 +42,7 @@ def audit_reset_design(spec):
                 "cleared_count":sum(t["changed"] and not t["preserved"]
                                     for r in records for t in r["targets"]),
                 "reward_by_currency":rewards,"transitions":records,
+                "action_level_recovery":run["post_reset_action_recovery"],
                 "all_currency_balances_reconciled":run["currency_conservation"]["all_balanced"],
             })
         results.append({
