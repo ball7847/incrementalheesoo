@@ -36,7 +36,8 @@ function renderTimeline(mode,result){
   row.append(label,track,time);root.appendChild(row);
  }
 }
-\nasync function run(){el("run").disabled=true;status("분석 중");try{const mode=el("mode").value,body={mode,specification:JSON.parse(el("source").value)},r=await fetch("/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw Error(j.error||"실행 실패");latest=j;render(mode,j.result);el("save-result").disabled=false;status("완료 · 사용자 게임 자동 반영 없음");}catch(e){latest=null;el("save-result").disabled=true;status("오류: "+e.message)}finally{el("run").disabled=false}}
+
+async function run(){el("run").disabled=true;status("분석 중");try{const mode=el("mode").value,body={mode,specification:JSON.parse(el("source").value)},r=await fetch("/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw Error(j.error||"실행 실패");latest=j;render(mode,j.result);el("save-result").disabled=false;status("완료 · 사용자 게임 자동 반영 없음");}catch(e){latest=null;el("save-result").disabled=true;status("오류: "+e.message)}finally{el("run").disabled=false}}
 el("load").addEventListener("click",load);el("mode").addEventListener("change",load);el("run").addEventListener("click",run);
 el("save-input").addEventListener("click",()=>{try{download("structure-input.json",{mode:el("mode").value,specification:JSON.parse(el("source").value)})}catch(e){status(e.message)}});
 el("save-result").addEventListener("click",()=>{if(latest)download("structure-report.json",latest)});load();
