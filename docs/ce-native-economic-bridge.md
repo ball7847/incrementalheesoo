@@ -39,4 +39,4 @@ python -m unittest discover -s tests -p 'test_ce_original_bridge.py' -v
 
 보고서의 `full_original_game_covered`, `original_cpu_base_purchase_mechanics_reproduced_by_generic_engine`, `automatic_balance_ready`는 모두 `false`. 개별 브라우저 JSON 파일의 바이트 원본을 이 명령에서 재검증하지는 않으므로 `source_original_browser_json_bytes_independently_verified=false`이며, 고정 저장소의 원본 UI 대조와 독립 실행 증거를 혼동하지 않는다.
 
-**다음 구현**은 CE 원본 CPU와 Base 구매 전의 의사결정 및 비용·프로그램 전환을 공통 경제 상태/타이머/구매 규칙에 점진적으로 추가해 원본 5정책의 구매시간까지 재현하는 것이다. 정확히 재현되지 않는 규칙은 별도로 차단한다.
+**2026-12-15 후속 우선순위 변경:** CE 원본 전체 5정책의 모든 구매 시각을 맞추는 것이 다음 필수 단계는 아니다. CPU/Base 가격·프로그램 전환 공식과 자동화·레이어·리셋·마일스톤의 실제 동작을 마이닝하고 **대표 구매/해금/전환 사건**만 검증한다. 게임 전체의 긴 성장구간을 빠르게 분석하는 공통 상태/이벤트 엔진을 개발하며, 미지원 원본 규칙은 차단한다. [새 최종 목표·원칙](whole-game-growth-design-objectives.md) 및 [개발 우선순위](../ROADMAP.md)를 따른다.
