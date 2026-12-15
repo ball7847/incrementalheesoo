@@ -21,8 +21,8 @@ class OriginalResetBoundaryTests(unittest.TestCase):
         initial=copy.deepcopy(raw)
         result=module.verify_original_reset_boundaries(raw)
         self.assertEqual(initial,raw)
-        self.assertEqual(result["case_count"],10)
-        self.assertEqual(result["source_game_count"],3)
+        self.assertEqual(result["case_count"],11)
+        self.assertEqual(result["source_game_count"],4)
         self.assertFalse(result["real_time_reset_timestamps_verified"])
         self.assertFalse(result["automatic_balance_ready"])
         cases={x["id"]:x for x in result["cases"]}
@@ -33,6 +33,17 @@ class OriginalResetBoundaryTests(unittest.TestCase):
         self.assertTrue(cleared["changed"])
         self.assertFalse(saved["changed"])
         self.assertFalse(cases["ce-quantum-underfunded"]["normal_play_reachability_verified"])
+
+    def test_native_shark_same_time_prestige_and_shards(self):
+        result=module.verify_original_reset_boundaries(self.fixture())
+        shark=next(x for x in result["cases"] if x["game"]=="shark")
+        fields={f["field_path"]:f for f in shark["fields"]}
+        self.assertEqual(fields["seconds"]["before"],fields["seconds"]["after"])
+        self.assertEqual(fields["prestigeShards"]["before"],"0")
+        self.assertEqual(fields["prestigeShards"]["after"],"1")
+        self.assertEqual(fields["prestigeTimes"]["before"],0)
+        self.assertEqual(fields["prestigeTimes"]["after"],1)
+        self.assertFalse(shark["normal_play_reachability_verified"])
 
     def test_tampering_source_sha_fails_closed(self):
         raw=self.fixture()
@@ -63,7 +74,7 @@ class OriginalResetBoundaryTests(unittest.TestCase):
     def test_workbench_is_readonly_and_reuses_verifier(self):
         from balance.original_reset_boundary_workbench import evaluate_original_reset_boundaries
         report=evaluate_original_reset_boundaries({})
-        self.assertEqual(report["case_count"],10)
+        self.assertEqual(report["case_count"],11)
         for bad in ([],None,{"override_sha":"anything"}):
             with self.assertRaises(ValueError):
                 evaluate_original_reset_boundaries(bad)
