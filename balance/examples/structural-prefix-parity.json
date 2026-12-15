@@ -1,0 +1,92 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "rate": "1"
+        },
+        "core": {
+          "rate": "0"
+        }
+      },
+      "actions": {
+        "miner": {
+          "cost": {
+            "ore": "2"
+          },
+          "max_level": 4,
+          "production": {
+            "ore": "1"
+          }
+        }
+      }
+    },
+    "structure": {
+      "automations": {
+        "auto": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "4"
+            }
+          ],
+          "cost": {
+            "ore": "4"
+          },
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "3"
+        }
+      },
+      "resets": {
+        "rebirth": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "12"
+            }
+          ],
+          "reset_currencies": [
+            "ore"
+          ],
+          "reward_currency": "core",
+          "reward_amount": "1",
+          "reset_automations": [
+            "auto"
+          ]
+        }
+      }
+    },
+    "duration": "120",
+    "step": "1",
+    "reset_schedule": [],
+    "automatic_reset_policy": [
+      {
+        "id": "rebirth",
+        "earliest_time": "0",
+        "min_interval": "1",
+        "max_executions": 5
+      }
+    ],
+    "manual_action_schedule": [
+      {
+        "time": "2",
+        "id": "miner"
+      }
+    ],
+    "checkpoint_times": [
+      "10",
+      "30",
+      "60",
+      "120"
+    ]
+  },
+  "prefix_times": [
+    "10",
+    "30",
+    "60",
+    "120"
+  ]
+}
