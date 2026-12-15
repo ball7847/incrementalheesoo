@@ -67,7 +67,10 @@ class Simulation:
         while True:
             newly_achieved = []
             for key, item in self.model.milestones.items():
-                if (key not in self.achieved and self.balances[item.currency] >= item.threshold
+                if (key not in self.achieved
+                        and (self.levels[item.action] >= item.action_level
+                             if item.action is not None
+                             else self.balances[item.currency] >= item.threshold)
                         and self.achieved.keys() >= set(item.requires)):
                     self.achieved[key] = time
                     newly_achieved.append(key)
@@ -196,10 +199,12 @@ def run(model: Model, policy: Policy, duration, step, *, record_samples=True,
                 state.balances[key] = grant(state.balances[key], rates[key] * tick, currency)
             time += tick
         for key, milestone in model.milestones.items():
-            currency = model.currencies[milestone.currency]
             if key in state.achieved:
                 continue
-            issue = "cap_below_threshold" if currency.cap is not None and currency.cap < milestone.threshold else "target_not_reached"
+            currency = model.currencies[milestone.currency] if milestone.currency is not None else None
+            issue = ("cap_below_threshold" if currency is not None
+                     and currency.cap is not None and currency.cap < milestone.threshold
+                     else "target_not_reached")
             state.diagnostics.append({"id": key, "type": issue})
         if not any(rates.values()) and not any(state.achieved):
             state.diagnostics.append({"type": "zero_final_production"})

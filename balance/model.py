@@ -53,9 +53,11 @@ class Action:
 @dataclass(frozen=True)
 class Milestone:
     id: str
-    currency: str
-    threshold: Decimal
+    currency: str | None
+    threshold: Decimal | None
     requires: tuple = ()
+    action: str | None = None
+    action_level: int | None = None
 
 
 @dataclass(frozen=True)
@@ -120,10 +122,25 @@ def build_model(raw):
         if any(value < ONE for value in action.multiplier.values()):
             raise ValueError(f"Upgrade multipliers must be >= 1: {key}")
         actions[key] = action
-    milestones = {
-        key: Milestone(key, data["currency"], amount(data["threshold"]), tuple(data.get("requires", ())))
-        for key, data in raw.get("milestones", {}).items()
-    }
+    milestones = {}
+    for key, data in raw.get("milestones", {}).items():
+        has_currency = "currency" in data or "threshold" in data
+        has_action = "action" in data or "action_level" in data
+        if has_currency == has_action:
+            raise ValueError(f"Milestone must use exactly one state condition: {key}")
+        if has_currency:
+            if not ("currency" in data and "threshold" in data):
+                raise ValueError(f"Milestone currency and threshold must both exist: {key}")
+            milestone = Milestone(
+                key, data["currency"], amount(data["threshold"]),
+                tuple(data.get("requires", ())))
+        else:
+            if not ("action" in data and "action_level" in data):
+                raise ValueError(f"Milestone action and action_level must both exist: {key}")
+            milestone = Milestone(
+                key, None, None, tuple(data.get("requires", ())),
+                data["action"], integer(data["action_level"], 1))
+        milestones[key] = milestone
     prestiges = {}
     for key, data in raw.get("prestiges", {}).items():
         p = Prestige(
@@ -160,7 +177,13 @@ def validate_references(model):
         if (set(action.cost) | set(action.production) | set(action.multiplier)) - currency_ids:
             raise ValueError(f"Unknown action currency: {action.id}")
     for milestone in model.milestones.values():
-        if milestone.currency not in currency_ids:
+        if milestone.action is not None:
+            if milestone.action not in action_ids:
+                raise ValueError(f"Unknown milestone action: {milestone.id}")
+            action = model.actions[milestone.action]
+            if action.max_level is not None and milestone.action_level > action.max_level:
+                raise ValueError(f"Milestone unreachable action level: {milestone.id}")
+        elif milestone.currency not in currency_ids:
             raise ValueError(f"Unknown milestone currency: {milestone.id}")
     for prestige in model.prestiges.values():
         if ({prestige.reward} | set(prestige.reset_currencies)) - currency_ids:

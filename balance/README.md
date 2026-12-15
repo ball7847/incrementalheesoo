@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 실제 원본 TPT 관측에 연결한 신규 업그레이드 해금·가격·효과 추천 (2026-12-15)
+
+`python -m balance recommend-native-tpt-upgrade balance/examples/tpt-original-new-unlock-upgrade-targets.json --evidence-root . --output /tmp/recommended-upgrade.json`.
+
+TPT 원본 Vue UI 3정책의 첫/둘째 P 및 p11 사건/검열을 SHA-256 고정 원본 자료와 비교한 뒤, **가상 신규 1회성 업그레이드**의 해금 조건(재화 보유 또는 기존 생산기 레벨), 구매 가격 및 효과 배율을 공동 탐색한다. 정책별 해금·실제 구매·목표 도달 시각을 별도 기록한다. [구현·실행·원본 범위 제한](../docs/new-upgrade-state-unlock-designer.md). 가상 신규 업그레이드가 원본 TPT에서 실행·인증된 것은 아니다.
+
+
 ## 100개+ 경제의 다변수 자동 후보 탐색 (2026-12-15)
 
 `python -m balance.large_fixture --config /tmp/mass.json --specification /tmp/impact.json --optimizer-specification /tmp/optimize.json` 생성 후, `python -m balance optimize-large /tmp/mass.json /tmp/optimize.json --output /tmp/tuned.json`.

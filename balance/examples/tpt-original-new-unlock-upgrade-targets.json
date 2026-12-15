@@ -1,0 +1,55 @@
+{
+  "goal": "prestige:p#2",
+  "target_seconds": {
+    "buy-now": "8.05",
+    "buy-at2": "10.05"
+  },
+  "relative_tolerance": "0.25",
+  "currency": "points",
+  "unlock_candidates": [
+    {
+      "currency": "points",
+      "threshold": "2"
+    },
+    {
+      "currency": "points",
+      "threshold": "4"
+    },
+    {
+      "action": "p11",
+      "action_level": 1
+    }
+  ],
+  "prices": [
+    "1",
+    "2"
+  ],
+  "multipliers": [
+    "2",
+    "3"
+  ],
+  "policies": [
+    {
+      "name": "buy-now",
+      "mode": "priority",
+      "priority": [
+        "p",
+        "p11"
+      ],
+      "max_per_step": 10
+    },
+    {
+      "name": "buy-at2",
+      "mode": "priority",
+      "priority": [
+        "p",
+        "p11"
+      ],
+      "max_per_step": 10,
+      "action_earliest_at": {
+        "p11": "2"
+      }
+    }
+  ],
+  "purchase_insertion": "last"
+}
