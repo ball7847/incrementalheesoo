@@ -89,6 +89,17 @@ class SourceBackedProposalsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "computed or ambiguous"):
                 source_pinned_economy(self.config, manifest, source_root=folder)
 
+    def test_local_nested_literal_is_not_treated_as_top_level_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            data = b"function wrapped() {\\n  const BASE_RATE = 1;\\n}\\n"
+            (folder / "nested.js").write_bytes(data)
+            manifest = {"source_file": "nested.js", "sha256": hashlib.sha256(data).hexdigest(),
+                        "constants": {"/currencies/coins/rate": "BASE_RATE"},
+                        "coverage": "numeric_literals_only"}
+            with self.assertRaisesRegex(ValueError, "missing, computed or ambiguous"):
+                source_pinned_economy(self.config, manifest, source_root=folder)
+
     def test_unmapped_variable_and_path_traversal_rejected(self):
         self.spec["variations"]["/boost_by_balance/shards/coins"] = ["0.1", "0.5", 2]
         self.manifest["constants"].pop("/boost_by_balance/shards/coins")
