@@ -14,7 +14,7 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
     """Return a bounded source-model milestone trace with O(events), not O(ticks).
 
     Exact-parity domain: idle policy, no balance-dependent production, no
-    effective softcaps/hardcaps, exact Decimal arithmetic at model precision,
+    effective softcaps, exact Decimal arithmetic at model precision,
     complete uniform ticks.  No original game runtime parity is asserted.
     """
     duration, step = amount(duration), amount(step)
@@ -25,10 +25,9 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
         raise ValueError("Fast idle runner does not execute actions or prestiges")
     if model.boost_by_balance:
         raise ValueError("Balance-dependent production requires fixed-tick fallback")
-    if any(c.cap is not None or
-           (c.softcap_start is not None and c.softcap_power != 1)
+    if any(c.softcap_start is not None and c.softcap_power != 1
            for c in model.currencies.values()):
-        raise ValueError("Caps and effective softcaps require fixed-tick fallback")
+        raise ValueError("Effective softcaps require fixed-tick fallback")
     if (policy.requires is not None or policy.action_earliest_at
             or amount(policy.activate_at) != ZERO
             or policy.priority):
@@ -57,7 +56,17 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
         time = ZERO
         remaining = ticks
         passes = 0
+        caps = {key: c.cap for key, c in model.currencies.items() if c.cap is not None}
+
+        def record_caps(at):
+            now = {key for key, limit in caps.items()
+                   if state.balances[key] >= limit}
+            for key in sorted(now - state.capped):
+                state.events.append({"time": at, "type": "hardcap", "id": key})
+            state.capped = now
+
         state.milestones(time)
+        record_caps(time)
         while remaining:
             candidates = {}
             for ident, milestone in model.milestones.items():
@@ -67,23 +76,35 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
                     # Action levels are fixed at zero in idle mode.
                     continue
                 candidates[ident] = {milestone.currency: milestone.threshold}
+            # Reaching a hardcap is an event even without any milestone.
+            # The baseline reports it on the *first* reached tick, once.
+            for key, limit in caps.items():
+                if state.balances[key] >= limit:
+                    continue
+                marker = "__cap_boundary__:" + key
+                if marker in model.milestones:
+                    raise ValueError("Hardcap event marker collides with milestone ID")
+                candidates[marker] = {key: limit}
             # Threshold division may be inexact (e.g. 2 / 0.75);
             # event_jump verifies the rounded candidate against both sides
             # of the boundary. Keep exact traps for actual balance updates.
             with localcontext() as boundary_ctx:
                 boundary_ctx.traps[Inexact] = False
                 outcome = jump_to_next_event(
-                    state.balances, initial_rates, candidates, step, max_ticks=remaining)
+                    state.balances, initial_rates, candidates, step,
+                    caps=caps, max_ticks=remaining)
             distance = outcome["ticks"]
             if distance is None or distance <= 0:
                 raise ValueError("Nonprogressing event jump")
             # Recompute at model precision and reject any rounding here.
             for key in state.balances:
-                state.balances[key] += initial_rates[key] * step * distance
+                value = state.balances[key] + initial_rates[key] * step * distance
+                state.balances[key] = min(value, caps[key]) if key in caps else value
             time += step * distance
             remaining -= distance
             if outcome["status"] == "event":
                 state.milestones(time)
+                record_caps(time)
                 passes += 1
                 if passes > max_events:
                     raise ValueError("Event budget exhausted")
@@ -92,7 +113,12 @@ def run_fast_idle(model, policy, duration, step, *, max_events=100000):
         for key, milestone in model.milestones.items():
             if key in state.achieved:
                 continue
-            state.diagnostics.append({"id": key, "type": "target_not_reached"})
+            currency = (model.currencies[milestone.currency]
+                        if milestone.currency is not None else None)
+            issue = ("cap_below_threshold" if currency is not None
+                     and currency.cap is not None and currency.cap < milestone.threshold
+                     else "target_not_reached")
+            state.diagnostics.append({"id": key, "type": issue})
         if not any(initial_rates.values()) and not state.achieved:
             state.diagnostics.append({"type": "zero_final_production"})
         return {
