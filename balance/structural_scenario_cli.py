@@ -13,7 +13,8 @@ from .structural_lifecycle import build_structure
 
 
 _ALLOWED = {"economy", "structure", "duration", "step",
-            "reset_schedule", "auto_purchase", "auto_activate"}
+            "reset_schedule", "auto_purchase", "auto_activate",
+            "accelerated", "max_ticks", "max_evaluations", "checkpoint_times"}
 
 
 def evaluate_structural_scenario(spec):
@@ -29,7 +30,11 @@ def evaluate_structural_scenario(spec):
         model, structure, spec["duration"], spec["step"],
         reset_schedule=spec.get("reset_schedule"),
         auto_purchase=spec.get("auto_purchase", True),
-        auto_activate=spec.get("auto_activate", True))
+        auto_activate=spec.get("auto_activate", True),
+        accelerated=spec.get("accelerated", False),
+        max_ticks=spec.get("max_ticks", 100000),
+        max_evaluations=spec.get("max_evaluations", 100000),
+        checkpoint_times=spec.get("checkpoint_times"))
     first = {}
     for event in results["events"]:
         first.setdefault(event["type"], {})
@@ -41,6 +46,12 @@ def evaluate_structural_scenario(spec):
         "step_game_seconds": results["step"],
         "first_event_times_by_type": first,
         "event_count": len(results["events"]),
+        "checkpoint_snapshots": results["checkpoint_snapshots"],
+        "evaluation_mode": results["evaluation_mode"],
+        "tick_evaluations": results["tick_evaluations"],
+        "theoretical_fixed_tick_evaluations": results["theoretical_fixed_tick_evaluations"],
+        "fixed_ticks_avoided": results["fixed_ticks_avoided"],
+        "accelerated_jumps": results["accelerated_jumps"],
         "event_timeline": results["events"],
         "scheduled_reset_count": results["scheduled_reset_count"],
         "reset_counts": results["reset_counts"],
