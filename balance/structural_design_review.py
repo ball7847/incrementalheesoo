@@ -33,50 +33,65 @@ def review_structural_design(spec):
     candidates = [row for row in report["candidate_results"] if row["id"] in eligible]
     candidates.sort(key=lambda row: (row["total_absolute_timing_error"],
                                     -row["worst_policy_terminal_balance"], row["id"]))
-    selected = candidates[0]["id"] if candidates else None
-    exported = export_structural_design({**spec, "selected_id": selected}) if selected else None
-    package = exported["package"] if exported else None
-    if package is None:
+    rejected = []
+    last_dependency, last_replay = None, None
+    for candidate in candidates:
+        exported = export_structural_design({
+            "portfolio": spec["portfolio"], "selected_id": candidate["id"]})
+        package = exported["package"]
+        if package is None:
+            raise ValueError("Eligible candidate failed exact export")
+        dependency = audit_structural_dependencies({"scenario": package["scenario"]})
+        replay = audit_exported_structure({
+            "status": "qualified_synthetic_design_export",
+            "package": package,
+            "user_approved": False, "applied": False})
+        last_dependency, last_replay = dependency, replay
+        cycles = dependency["cycles"]
+        if cycles or not replay["matched"]:
+            rejected.append({
+                "candidate_id": candidate["id"],
+                "reason": "dependency_cycle" if cycles else "replay_mismatch",
+                "cycle_count": len(cycles),
+                "replay_matched": replay["matched"],
+            })
+            continue
         return {
-            "status": "no_candidate_passes_content_and_timing_gates",
-            "selected_id": None,
-            "package": None,
+            "status": "synthetic_design_reviewable",
+            "selected_id": candidate["id"],
+            "package": package,
             "coverage_audit": coverage,
             "action_usage_audit": actions,
             "currency_flow_audit": currencies,
-            "dependency_audit": None, "replay_audit": None,
-            "ready_for_user_review": False,
+            "dependency_audit": dependency,
+            "replay_audit": replay,
+            "rejected_higher_priority_candidates": rejected,
+            "ready_for_user_review": True,
             "user_approved": False, "applied": False,
             "original_game_parity_verified": False,
+            "caveat": (
+                "A bounded synthetic candidate met timing and observed-use gates, "
+                "had no detected prerequisite cycle, and passed exact export replay. "
+                "Earlier eligible but failed candidates were retained in rejection "
+                "diagnostics. This does not establish utility, source-game parity, "
+                "real human completion time, global optimality or user approval."
+            ),
         }
-    dependency = audit_structural_dependencies({"scenario":package["scenario"]})
-    replay = audit_exported_structure({
-        "status":"qualified_synthetic_design_export",
-        "package":package,
-        "user_approved":False, "applied":False})
-    cycles = dependency["cycles"]
-    pass_gate = not cycles and replay["matched"]
+    blocked = bool(rejected)
     return {
-        "status": "synthetic_design_reviewable" if pass_gate
-                  else "synthetic_design_blocked_by_dependency_or_replay",
-        "selected_id": exported["selected_id"],
-        "package": package if pass_gate else None,
+        "status": ("synthetic_design_blocked_by_dependency_or_replay" if blocked
+                   else "no_candidate_passes_content_and_timing_gates"),
+        "selected_id": None,
+        "package": None,
         "coverage_audit": coverage,
-            "action_usage_audit": actions,
-            "currency_flow_audit": currencies,
-        "dependency_audit": dependency,
-        "replay_audit": replay,
-        "ready_for_user_review": pass_gate,
+        "action_usage_audit": actions,
+        "currency_flow_audit": currencies,
+        "dependency_audit": last_dependency,
+        "replay_audit": last_replay,
+        "rejected_higher_priority_candidates": rejected,
+        "ready_for_user_review": False,
         "user_approved": False, "applied": False,
         "original_game_parity_verified": False,
-        "caveat":(
-            "Passing means a bounded synthetic candidate met timing goals, "
-            "every newly added action was purchased, every new currency circulated (inflow and purchase spending), and every newly added structural object was observed executing in "
-            "at least one declared policy, no static prerequisite cycles were "
-            "reported, and export replay matched. It does NOT prove usefulness "
-            "of actions or currencies, original-game parity, optimality, "
-            "human real-time completion, or user approval."
-        ),
     }
 
 

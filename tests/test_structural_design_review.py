@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 from balance.structural_design_review import review_structural_design
 
 PATH=Path(__file__).resolve().parents[1]/"balance/examples/structural-content-coverage.json"
@@ -51,6 +52,40 @@ class StructuralDesignReviewTests(unittest.TestCase):
         result = review_structural_design(data)
         self.assertFalse(result["ready_for_user_review"])
         self.assertIsNone(result["package"])
+
+    def test_candidate_fallback_on_dependency_failure(self):
+        data = fixture()
+        best = next(x for x in data["portfolio"]["candidates"] if x["id"] == "mixed")
+        second = copy.deepcopy(best)
+        second["id"] = "z_fallback"
+        data["portfolio"]["candidates"].append(second)
+        from balance.structural_design_review import audit_structural_dependencies
+        def first_bad_then_real(*args, **kwargs):
+            if not hasattr(first_bad_then_real, "called"):
+                first_bad_then_real.called = True
+                return {"cycles": [["mock_static_cycle"]]}
+            return audit_structural_dependencies(*args, **kwargs)
+        with patch("balance.structural_design_review.audit_structural_dependencies",
+                   side_effect=first_bad_then_real):
+            report = review_structural_design(data)
+        self.assertTrue(report["ready_for_user_review"])
+        self.assertEqual(report["selected_id"], "z_fallback")
+        self.assertEqual(report["rejected_higher_priority_candidates"][0]["candidate_id"],
+                         "mixed")
+        self.assertEqual(report["rejected_higher_priority_candidates"][0]["reason"],
+                         "dependency_cycle")
+        self.assertFalse(report["original_game_parity_verified"])
+
+    def test_when_every_candidate_fails_integrity_gate_no_package(self):
+        data = fixture()
+        with patch("balance.structural_design_review.audit_exported_structure",
+                   return_value={"matched": False}):
+            report = review_structural_design(data)
+        self.assertFalse(report["ready_for_user_review"])
+        self.assertIsNone(report["package"])
+        self.assertEqual(report["status"],
+                         "synthetic_design_blocked_by_dependency_or_replay")
+        self.assertTrue(report["rejected_higher_priority_candidates"])
 
     def test_contract_rejected(self):
         for raw in ({},[],{"portfolio":{},"claim_verified":True}):
