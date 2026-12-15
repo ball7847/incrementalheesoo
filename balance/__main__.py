@@ -8,6 +8,7 @@ from .designer import design_sweep
 from .grid import design_grid, apply_candidate
 from .policy_portfolio import policy_portfolio
 from .policy_frontier import policy_frontier
+from .investment_recovery import investment_recovery
 from .robust import policy_robust_grid
 from .observations import compare_observations
 from .curve_observations import compare_curve
@@ -68,6 +69,11 @@ def main(argv=None):
     frontier.add_argument("variants", type=Path)
     frontier.add_argument("--goal", required=True)
     frontier.add_argument("--currency", required=True)
+    investment = commands.add_parser("investment-recovery", help="compare liquid cash recovery vs a named baseline policy")
+    investment.add_argument("config", type=Path)
+    investment.add_argument("variants", type=Path, help="JSON with baseline and investor policy objects")
+    investment.add_argument("--action", required=True, help="purchase action ID")
+    investment.add_argument("--currency", required=True, help="currency spent by purchase")
     robust = commands.add_parser("design-robust", help="score finite economic designs across multiple policy variants")
     robust.add_argument("config", type=Path)
     robust.add_argument("variants", type=Path, help="JSON containing goals and 2 to 4 policies")
@@ -162,6 +168,9 @@ def main(argv=None):
         elif args.command == "policy-frontier":
             variants = load_config(args.variants)
             payload = policy_frontier(config, variants, args.goal, args.currency)
+        elif args.command == "investment-recovery":
+            definitions = load_config(args.variants)
+            payload = investment_recovery(config, definitions, args.action, args.currency)
         elif args.command == "design-robust":
             definitions = load_config(args.variants)
             if not isinstance(definitions, dict) or not set(definitions) >= {"policies", "goals"}:
