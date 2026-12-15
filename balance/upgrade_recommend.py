@@ -235,7 +235,9 @@ def recommend_unlock_upgrade(config, spec, *, max_candidates=80,
                 # Time zero must be checked exactly; relative error is undefined there.
                 timing_error = (absolute_error / target_time if target_time
                                 else absolute_error) if absolute_error is not None else None
-                timing_pass = timing_error is not None and timing_error <= tolerance
+                timing_pass = (timing_error is not None and
+                               (absolute_error == 0 if target_time == 0
+                                else timing_error <= tolerance))
                 timing[field] = {"target_seconds": target_time,
                                  "absolute_error_seconds": absolute_error,
                                  "relative_error": timing_error,
