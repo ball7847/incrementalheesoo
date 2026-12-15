@@ -49,12 +49,14 @@ class MarginalContributionAuditTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit_marginal_contributions(value)
 
-    def test_single_change_with_unavailable_baseline_is_not_zero(self):
+    def test_censored_ablation_is_not_zero(self):
         result = audit_marginal_contributions(fixture())
-        row = next(x for x in result["candidates"] if x["candidate_id"] == "add_auto")
-        self.assertTrue(any(p["status"] == "not_evaluated"
-                            for p in row["ablation_results"][0]["policies"]))
-        self.assertIsNone(row["ablation_results"][0]["observed_difference"])
+        row = next(x for x in result["candidates"] if x["candidate_id"] == "mixed")
+        removed_automation = row["ablation_results"][1]
+        self.assertFalse(removed_automation["all_policy_comparisons_available"])
+        self.assertTrue(any(p["status"] == "partial_no_change_detected"
+                            for p in removed_automation["policies"]))
+        self.assertIsNone(removed_automation["observed_difference"])
 
 if __name__ == "__main__":
     unittest.main()
