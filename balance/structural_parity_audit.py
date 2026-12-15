@@ -18,6 +18,7 @@ COMPARE_FIELDS = (
     "automation_trigger_attempts", "automatic_actions_executed",
     "manual_action_attempts", "manual_action_purchases",
     "currency_ledger", "currency_conservation", "reset_transition_audits",
+    "automation_lifecycle_stages",
 )
 MAX_PREFIXES = 8
 MAX_TOTAL_TICKS = 25000
