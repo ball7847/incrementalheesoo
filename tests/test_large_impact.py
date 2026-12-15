@@ -71,7 +71,7 @@ class LargeImpactTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid numeric model parameter"):
             large_economy_impact(self.economy, spec)
         spec["scenarios"][0]["changes"] = {"/actions/producer_00/max_level": "1.5"}
-        with self.assertRaisesRegex(ValueError, "does not fit model schema"):
+        with self.assertRaisesRegex(ValueError, "Expected an integer"):
             large_economy_impact(self.economy, spec)
 
     def test_duplicate_checkpoints_and_policy_names_rejected(self):
@@ -101,6 +101,7 @@ class LargeImpactTests(unittest.TestCase):
         economy = synthetic_economy(producers=40, upgrades=60, specials=20, duration=30)
         spec = default_impact_spec(economy)
         spec["checkpoints_seconds"] = ["0", "30"]
+        spec["goals"] = {"m40": "20", "m80": "30"}
         report = large_economy_impact(economy, spec)
         self.assertEqual(report["action_count"], 120)
         self.assertEqual(len(report["scenarios"][0]["policies"]["producers-first"][
