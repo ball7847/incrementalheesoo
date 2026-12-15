@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 목표 시점 정책 Pareto 설계
+
+`python -m balance policy-frontier balance/examples/goal-event-frontier-economy.json balance/examples/goal-event-frontier-policies.json --goal reach_five --currency shards`
+
+사용자 경제에서 정책별 **목표 달성까지 걸린 게임초**와 **목표 사건 처리 직후 남은 재화**를 비교해 비지배 정책을 구분한다. 중간 이벤트 수치와 전체 시뮬레이션 최종 잔액을 혼동하지 않는다. [설계 가이드](../docs/policy-frontier-at-goal.md). 외부 원본 게임을 인증하거나 자동으로 최적 정책을 결정하지 않는다.
+
+
 ## 성장 곡선 수치 대조: 관측 재화·생산율 vs 설계 모델
 
 `python -m balance compare-curve balance/examples/tpt-p11-source-cache-buy-now.json balance/examples/curve-synthetic-checkpoints.json --require-within-tolerance`
