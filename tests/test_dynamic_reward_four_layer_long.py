@@ -24,7 +24,7 @@ class DynamicRewardFourLayerLongTests(unittest.TestCase):
         self.assertEqual(r["checkpoint_snapshots"][-1]["time"],Decimal(2419200))
         self.assertGreater(r["fixed_ticks_avoided"],2400000)
         self.assertLessEqual(r["tick_evaluations"],1200)
-        self.assertFalse(r["original_game_parity_verified"])
+        self.assertFalse(r["source_game_parity_verified"])
         self.assertFalse(r["automatic_balance_ready"])
 
     def test_scaled_four_layer_full_fixed_tick_matches_hybrid(self):
