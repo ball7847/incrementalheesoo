@@ -1,0 +1,57 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "initial": "0",
+          "rate": "2"
+        }
+      },
+      "actions": {
+        "miner": {
+          "cost": {
+            "ore": "1"
+          },
+          "max_level": 20
+        }
+      }
+    },
+    "structure": {
+      "automations": {
+        "auto": {
+          "acquisition": "free_unlock",
+          "operation": "purchase_action",
+          "target": "miner",
+          "interval": "4",
+          "speed_upgrade": {
+            "cost": {
+              "ore": "1"
+            },
+            "ratio": "2",
+            "factor": "0.5",
+            "min_interval": "1",
+            "max_level": 1
+          }
+        }
+      }
+    },
+    "duration": "12",
+    "step": "1",
+    "accelerated": true
+  },
+  "automation_id": "auto",
+  "purchase_times": [
+    null,
+    "2",
+    "4",
+    "6"
+  ],
+  "goal": {
+    "type": "automatic_action",
+    "id": "auto",
+    "occurrence": 2,
+    "target": "6",
+    "tolerance": "0"
+  },
+  "terminal_currency": "ore"
+}
