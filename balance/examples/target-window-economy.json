@@ -1,0 +1,39 @@
+{
+  "name": "Synthetic two-target pacing economic fixture, not original source",
+  "precision": 48,
+  "currencies": {
+    "coins": {
+      "rate": "1"
+    }
+  },
+  "actions": {
+    "booster": {
+      "cost": {
+        "coins": "2"
+      },
+      "ratio": "1",
+      "max_level": 1,
+      "production": {
+        "coins": "1"
+      }
+    }
+  },
+  "milestones": {
+    "first": {
+      "currency": "coins",
+      "threshold": "4"
+    },
+    "second": {
+      "currency": "coins",
+      "threshold": "8"
+    }
+  },
+  "simulation": {
+    "duration": "12",
+    "step": "1",
+    "policy": {
+      "mode": "idle",
+      "priority": []
+    }
+  }
+}

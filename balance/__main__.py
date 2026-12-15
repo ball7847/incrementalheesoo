@@ -10,6 +10,7 @@ from .policy_portfolio import policy_portfolio
 from .policy_frontier import policy_frontier
 from .investment_recovery import investment_recovery
 from .robust import policy_robust_grid
+from .target_windows import target_window_design
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -81,6 +82,15 @@ def main(argv=None):
     robust.add_argument("--max-candidates", type=int, default=36)
     robust.add_argument("--max-total-ticks", type=int, default=120000)
     robust.add_argument("--best-config", type=Path)
+    windows = commands.add_parser("design-target-windows", help="fit two-sided pacing targets across multiple policies")
+    windows.add_argument("config", type=Path)
+    windows.add_argument("variants", type=Path, help="JSON containing goals and 2-4 policies")
+    windows.add_argument("--vary", action="append", required=True, metavar="POINTER=LOW:HIGH:COUNT")
+    windows.add_argument("--relative-tolerance", required=True, help="allowed early/late fraction, e.g. 0.1")
+    windows.add_argument("--verify-half-step", action="store_true")
+    windows.add_argument("--max-candidates", type=int, default=36)
+    windows.add_argument("--max-total-ticks", type=int, default=240000)
+    windows.add_argument("--best-config", type=Path, help="export only a candidate passing every target window")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -194,6 +204,30 @@ def main(argv=None):
                 exported = apply_candidate(config, best["values"])
                 args.best_config.write_text(json.dumps(exported, default=encode,
                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "design-target-windows":
+            definitions = load_config(args.variants)
+            if not isinstance(definitions, dict) or set(definitions) != {"policies", "goals"}:
+                raise ValueError("Window variants require exactly policies and goals")
+            variations = {}
+            for raw in args.vary:
+                pointer, sep, spec = raw.partition("=")
+                fields = spec.split(":")
+                if not sep or not pointer or len(fields) != 3 or not all(fields):
+                    raise ValueError("Expected --vary POINTER=LOW:HIGH:COUNT")
+                if pointer in variations:
+                    raise ValueError("Duplicate design parameter")
+                variations[pointer] = (fields[0], fields[1], int(fields[2]))
+            payload = target_window_design(
+                config, definitions["goals"], variations, definitions["policies"],
+                tolerance=args.relative_tolerance, max_candidates=args.max_candidates,
+                max_total_ticks=args.max_total_ticks, verify_half_step=args.verify_half_step)
+            if args.best_config:
+                selected = payload["best_qualified_sample"]
+                if selected is None:
+                    raise ValueError("No candidate meets every policy target window")
+                exported = apply_candidate(config, selected["values"])
+                args.best_config.write_text(json.dumps(exported, default=encode,
+                                  ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)
