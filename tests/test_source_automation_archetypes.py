@@ -17,7 +17,7 @@ class SourceAutomationArchetypesTests(unittest.TestCase):
         by={x["game_id"]:x for x in report["patterns"]}
         self.assertEqual(by["ce"]["clock"],"tick_index_phase")
         self.assertEqual(by["ad"]["clock"],"recorded_real_time_played_ms")
-        self.assertEqual(by["tpt"]["clock"],"unreviewed")
+        self.assertEqual(by["tpt"]["clock"],"once_per_source_calc_dispatch")
 
     def test_tampered_pointer_is_rejected_without_change_to_project(self):
         source=Path(__file__).resolve().parents[1]
