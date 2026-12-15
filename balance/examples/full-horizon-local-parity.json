@@ -1,0 +1,105 @@
+{
+  "scenario": {
+    "economy": {
+      "currencies": {
+        "ore": {
+          "initial": "0",
+          "rate": "1"
+        },
+        "core": {
+          "initial": "0",
+          "rate": "0"
+        }
+      },
+      "actions": {
+        "drill": {
+          "cost": {
+            "ore": "100"
+          },
+          "max_level": 1,
+          "production": {
+            "ore": "1"
+          }
+        }
+      }
+    },
+    "structure": {
+      "resets": {
+        "r": {
+          "requires": [
+            {
+              "type": "currency_at_least",
+              "id": "ore",
+              "value": "1000"
+            }
+          ],
+          "reset_currencies": [
+            "ore"
+          ],
+          "reset_actions": [
+            "drill"
+          ],
+          "reward_currency": "core",
+          "reward_amount": "1"
+        }
+      },
+      "milestones": {
+        "mid": {
+          "requires": [
+            {
+              "type": "reset_count_at_least",
+              "id": "r",
+              "value": "3"
+            }
+          ],
+          "effect": "flag_only"
+        }
+      },
+      "layers": {
+        "upper": {
+          "requires": [
+            {
+              "type": "milestone_achieved",
+              "id": "mid"
+            }
+          ],
+          "cost": {
+            "core": "1"
+          }
+        }
+      },
+      "automations": {
+        "auto_drill": {
+          "requires": [
+            {
+              "type": "layer_unlocked",
+              "id": "upper"
+            }
+          ],
+          "acquisition": "free_unlock",
+          "operation": "purchase_action",
+          "target": "drill",
+          "interval": "3600"
+        }
+      }
+    },
+    "duration": "8000",
+    "step": "10",
+    "reset_schedule": [
+      {
+        "time": "1000",
+        "id": "r"
+      },
+      {
+        "time": "2000",
+        "id": "r"
+      },
+      {
+        "time": "3000",
+        "id": "r"
+      }
+    ],
+    "auto_purchase": false,
+    "auto_activate": true
+  }
+}

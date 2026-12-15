@@ -49,6 +49,18 @@ class StructuralWebAppTests(unittest.TestCase):
             else:
                 self.assertIsNotNone(out["result"]["portfolio_result"]["recommended_id"])
 
+    def test_full_horizon_http_budget_rejects_unbounded_work(self):
+        sample=json.loads((ROOT/"balance/examples"/EXAMPLES["full_parity"]).read_text(encoding="utf-8"))
+        before=copy.deepcopy(sample)
+        sample["scenario"]["duration"]="200010"
+        sample["scenario"]["step"]="10"
+        with self.assertRaisesRegex(ValueError,"20000 ticks"):
+            evaluate_request({"mode":"full_parity","specification":sample})
+        self.assertEqual(before["scenario"]["step"],"10")
+        sample["scenario"]["step"]="0"
+        with self.assertRaises(ValueError):
+            evaluate_request({"mode":"full_parity","specification":sample})
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
@@ -87,6 +99,11 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(out["result"]["user_approved"])
             else:
                 self.assertFalse(out["result"]["event_midpoints_invented"])
+
+    def test_reset_recovery_is_visible_in_local_ui(self):
+        script=(ROOT/"web/structural-workbench/app.js").read_text(encoding="utf-8")
+        self.assertIn("액션 레벨 복구/검열",script)
+        self.assertIn("recovery_duration_game_seconds",script)
 
     def test_timeline_is_static_and_uses_text_content(self):
         page=(ROOT/"web/structural-workbench/index.html").read_text(encoding="utf-8")

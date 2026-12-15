@@ -10,6 +10,7 @@ from .structural_candidate_grid import evaluate_template_grid
 from .structural_design_portfolio import evaluate_design_portfolio
 from .structural_scenario_cli import evaluate_structural_scenario
 from .structural_parity_audit import audit_prefix_parity
+from .full_horizon_parity_audit import audit_full_horizon_parity
 from .automation_speed_policy_search import compare_speed_purchase_times
 from .structural_progression_diagnostics import diagnose_progression
 from .structural_design_explain import explain_design_portfolio
@@ -38,6 +39,7 @@ EXAMPLES={
  "scenario":"automatic-reset-policy.json",
  "speed_policy":"automation-speed-policy-search.json",
  "parity":"structural-prefix-parity.json",
+ "full_parity":"full-horizon-local-parity.json",
  "progression":"structural-progression-diagnostic.json",
  "explain":"structural-design-explain.json",
  "automation_concepts":"automation-content-prototypes.json",
@@ -75,6 +77,7 @@ def evaluate_request(payload):
     fns={"grid":evaluate_template_grid,"portfolio":evaluate_design_portfolio,
          "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
          "parity":audit_prefix_parity,
+         "full_parity":audit_full_horizon_parity,
          "progression":diagnose_progression,"explain":explain_design_portfolio,
          "automation_concepts":propose_automation_design,
          "layer_concepts":propose_milestone_layer_pair,
@@ -99,6 +102,15 @@ def evaluate_request(payload):
     # The source CLI remains available for larger workloads. This HTTP route
     # admits only fixed budgets even if a request supplies looser limits.
     from .model import amount
+    if mode=="full_parity":
+        from .model import amount
+        scenario=spec.get("scenario",{})
+        if not isinstance(scenario,dict) or "duration" not in scenario or "step" not in scenario:
+            raise ValueError("Local full parity requires scenario duration and step")
+        step=amount(scenario["step"])
+        duration=amount(scenario["duration"])
+        if step<=0 or duration<0 or duration%step or duration/step>20000:
+            raise ValueError("Local full parity limited to 20000 ticks")
     if mode=="scenario":
         if ("duration" not in spec or "step" not in spec or
                 amount(spec["step"]) == 0 or
