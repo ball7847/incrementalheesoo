@@ -167,7 +167,23 @@ def recommend_two_upgrade_portfolio(config, spec, *, max_single_candidates=8,
                     "first_delta_seconds": (
                         after - before if before is not None and after is not None else None),
                 }
+            individual_times = [
+                candidate["policies"][name]["modified_goal_seconds"]
+                for candidate in selected
+            ]
+            standalone_errors = [
+                abs(at - targets[name]) for at in individual_times if at is not None
+            ]
             per_policy[name] = {
+                "individual_upgrade_goal_seconds": individual_times,
+                "pair_minus_each_single_seconds": [
+                    time - single if time is not None and single is not None else None
+                    for single in individual_times
+                ],
+                "pair_vs_best_single_absolute_target_error_seconds": (
+                    abs(time - targets[name]) - min(standalone_errors)
+                    if time is not None and standalone_errors else None
+                ),
                 "baseline_goal_seconds": baseline[name],
                 "modified_goal_seconds": time,
                 "target_seconds": targets[name],
