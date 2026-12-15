@@ -12,7 +12,7 @@ def next_safe_structural_jump(*, state, structure, rates, step,
                               current_time, remaining_ticks,
                               reset_times, next_due,
                               checkpoint_times=(), manual_times=(),
-                              auto_purchase=True):
+                              caps=None, auto_purchase=True):
     """Return an integer number of steps, >=1, to the next *possible* event.
 
     Currency thresholds are tracked even if their associated AND predicate
@@ -73,6 +73,11 @@ def next_safe_structural_jump(*, state, structure, rates, step,
             if group == "automations" and auto_purchase:
                 for key, value in obj["cost"].items():
                     thresholds.append((key, Decimal(value)))
+    # Cap transitions are observable events and can block later purchases or
+    # otherwise unreachable milestone thresholds. Never skip their first tick.
+    for key, limit in (caps or {}).items():
+        if state["balances"][key] < limit:
+            thresholds.append((key, limit))
     # Candidate is always <= the actual earliest threshold crossing.
     # Conservative -1 accounts for near-integer inexact divisions.
     for key, threshold in thresholds:
