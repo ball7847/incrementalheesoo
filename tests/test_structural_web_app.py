@@ -49,6 +49,18 @@ class StructuralWebAppTests(unittest.TestCase):
             else:
                 self.assertIsNotNone(out["result"]["portfolio_result"]["recommended_id"])
 
+    def test_full_horizon_http_budget_rejects_unbounded_work(self):
+        sample=json.loads((ROOT/"balance/examples"/EXAMPLES["full_parity"]).read_text(encoding="utf-8"))
+        before=copy.deepcopy(sample)
+        sample["scenario"]["duration"]="200010"
+        sample["scenario"]["step"]="10"
+        with self.assertRaisesRegex(ValueError,"20000 ticks"):
+            evaluate_request({"mode":"full_parity","specification":sample})
+        self.assertEqual(before["scenario"]["step"],"10")
+        sample["scenario"]["step"]="0"
+        with self.assertRaises(ValueError):
+            evaluate_request({"mode":"full_parity","specification":sample})
+
     def test_unknown_modes_and_extra_fields_rejected(self):
         for value in ({},{"mode":"bad","specification":{}},
                       {"mode":"grid","specification":{},"inject":1}):
