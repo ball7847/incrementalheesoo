@@ -15,6 +15,7 @@ from .cycle_pacing import cycle_pacing_audit
 from .integrated_design import integrated_design_report
 from .source_proposal import source_backed_proposal
 from .calibrated_proposal import calibrated_source_proposal
+from .native_tpt_design import tpt_original_scoped_design
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -130,6 +131,12 @@ def main(argv=None):
     calibrated.add_argument("--max-candidates", type=int, default=36)
     calibrated.add_argument("--max-total-ticks", type=int, default=240000)
     calibrated.add_argument("--best-config", type=Path, help="export only after matching baseline and qualified goals")
+    native_tpt = commands.add_parser("design-native-tpt", help="TPT pinned original UI baseline gate then policy-specific hypothetical economy design")
+    native_tpt.add_argument("specification", type=Path)
+    native_tpt.add_argument("--evidence-root", type=Path, default=Path("."), help="repo root with frozen original UI observation bytes")
+    native_tpt.add_argument("--verify-half-step", action="store_true")
+    native_tpt.add_argument("--max-candidates", type=int, default=36)
+    native_tpt.add_argument("--max-total-ticks", type=int, default=240000)
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -146,7 +153,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        config = load_config(args.config)
+        config = load_config(args.config) if args.command != "design-native-tpt" else None
         if args.command == "simulate":
             result = configured_run(config, args.mode, record_samples=not args.summary or bool(args.plot))
             if args.plot:
@@ -312,6 +319,12 @@ def main(argv=None):
                     raise ValueError("Baseline curve mismatch or no qualified source candidate; refusing export")
                 args.best_config.write_text(json.dumps(proposed, default=encode,
                                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "design-native-tpt":
+            specification = load_config(args.specification)
+            payload = tpt_original_scoped_design(
+                specification, evidence_root=args.evidence_root,
+                verify_half_step=args.verify_half_step,
+                max_candidates=args.max_candidates, max_total_ticks=args.max_total_ticks)
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
             payload = compare_observations(config, reference, evidence_root=args.verify_evidence_root)

@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 실제 TPT 원본 3정책 검증 후 목표시간별 수치 역산 (2026-12-15)
+
+`python -m balance design-native-tpt balance/examples/tpt-native-policy-specific-design.json --evidence-root . --verify-half-step --output /tmp/tpt-hypothetical-balance-report.json`
+
+**고정 TPT 원본 Vue UI**의 P/p11/두 번째 P 사건을 즉시 구매·2초 후 구매·미구매 정책 각각 비교하고, 모델이 원본에 맞아야 지정한 **정책별 서로 다른 두 번째 P 목표시간**에 맞는 2개 경제 수치 후보를 역산한다. 미구매 정책의 우측 검열도 유지한다. [원본 사건 기준·예제·변경 수치 계산 및 한계](../docs/native-tpt-policy-specific-design.md). 새 후보는 **가상 경제**로서 원본 게임의 새 수치 실행을 검증한 것이 아니다.
+
+
 ## 원본 관측 성장곡선과 기준 모델 비교 후 밸런스 제안 (2026-12-15)
 
 `python -m balance propose-calibrated balance/examples/source-backed-calibrated-economy.json balance/examples/integrated-five-cycle-design.json balance/examples/source-backed-toy-manifest.json balance/examples/source-backed-calibration-checkpoints.json --source-root . --verify-half-step --output /tmp/proposal.json`

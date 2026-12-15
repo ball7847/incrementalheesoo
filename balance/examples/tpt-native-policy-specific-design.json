@@ -1,0 +1,23 @@
+{
+  "policy_goal_times": {
+    "buy-now": {
+      "prestige:p#2": "8.05"
+    },
+    "buy-at2": {
+      "prestige:p#2": "10.05"
+    }
+  },
+  "variations": {
+    "/actions/p11/production/points": [
+      "1",
+      "1.5",
+      2
+    ],
+    "/prestiges/p/threshold": [
+      "8",
+      "10",
+      3
+    ]
+  },
+  "absolute_tolerance_seconds": "0.05"
+}
