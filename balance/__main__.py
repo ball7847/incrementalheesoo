@@ -13,6 +13,7 @@ from .robust import policy_robust_grid
 from .target_windows import target_window_design
 from .cycle_pacing import cycle_pacing_audit
 from .integrated_design import integrated_design_report
+from .source_proposal import source_backed_proposal
 from .observations import compare_observations
 from .curve_observations import compare_curve
 from .experiments import configured_run, fit_deadline, sensitivity, replace_number
@@ -108,6 +109,15 @@ def main(argv=None):
     integrated.add_argument("--max-candidates", type=int, default=36)
     integrated.add_argument("--max-total-ticks", type=int, default=240000)
     integrated.add_argument("--best-config", type=Path, help="write only a qualified economy")
+    sourced = commands.add_parser("propose-from-source", help="source-pinned, minimum-change balance parameter proposals")
+    sourced.add_argument("config", type=Path)
+    sourced.add_argument("specification", type=Path)
+    sourced.add_argument("manifest", type=Path, help="SHA-256 pinned source-to-model literals")
+    sourced.add_argument("--source-root", type=Path, default=Path("."))
+    sourced.add_argument("--verify-half-step", action="store_true")
+    sourced.add_argument("--max-candidates", type=int, default=36)
+    sourced.add_argument("--max-total-ticks", type=int, default=240000)
+    sourced.add_argument("--best-config", type=Path, help="export a qualified candidate economy only")
     compare = commands.add_parser("compare-observations", help="compare declared original/synthetic event times without auto-attesting provenance")
     compare.add_argument("config", type=Path)
     compare.add_argument("observations", type=Path, help="JSON declared scenario and observed/right-censored goal times")
@@ -261,6 +271,19 @@ def main(argv=None):
                     raise ValueError("No qualified design: economy not exported")
                 case = apply_candidate(config, selected)
                 args.best_config.write_text(json.dumps(case, default=encode,
+                                              ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        elif args.command == "propose-from-source":
+            specification = load_config(args.specification)
+            manifest = load_config(args.manifest)
+            payload = source_backed_proposal(
+                config, specification, manifest, source_root=args.source_root,
+                verify_half_step=args.verify_half_step,
+                max_candidates=args.max_candidates, max_total_ticks=args.max_total_ticks)
+            if args.best_config:
+                proposed = payload["selected_economy_config"]
+                if proposed is None:
+                    raise ValueError("No source-pinned candidate meets all stated goal windows")
+                args.best_config.write_text(json.dumps(proposed, default=encode,
                                               ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         elif args.command == "compare-observations":
             reference = load_config(args.observations)
