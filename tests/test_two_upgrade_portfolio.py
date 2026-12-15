@@ -94,9 +94,16 @@ class OriginalTptTwoUpgradeTests(unittest.TestCase):
         self.assertIsNone(result["selected_portfolio"])
 
     def test_strict_work_limit_blocks_expensive_pairs(self):
-        with self.assertRaisesRegex(ValueError, "bounded simulation budget"):
+        with self.assertRaisesRegex(ValueError, "Upgrade search workload limit exceeded"):
             recommend_two_upgrade_portfolio(
                 self.case, self.spec, max_total_ticks=200)
+        # When a verified single-candidate report is already supplied, test
+        # the independent pair-level computational budget guard itself.
+        from balance.upgrade_recommend import recommend_unlock_upgrade
+        single = recommend_unlock_upgrade(self.case, self.spec)
+        with self.assertRaisesRegex(ValueError, "bounded simulation budget"):
+            recommend_two_upgrade_portfolio(
+                self.case, self.spec, single_report=single, max_total_ticks=200)
         with self.assertRaisesRegex(ValueError, "candidate budget"):
             recommend_two_upgrade_portfolio(
                 self.case, self.spec, max_single_candidates=17)
