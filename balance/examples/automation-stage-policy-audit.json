@@ -1,0 +1,82 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "2"
+          }
+        },
+        "actions": {
+          "drill": {
+            "cost": {
+              "ore": "4"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "1"
+            }
+          }
+        }
+      },
+      "structure": {},
+      "duration": "12",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "buy_auto",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "reset_schedule": [],
+        "manual_action_schedule": []
+      },
+      {
+        "id": "manual_only",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "reset_schedule": [],
+        "manual_action_schedule": [
+          {
+            "time": "2",
+            "id": "drill"
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "buy_auto",
+        "type": "automation_activation",
+        "id": "auto_drill",
+        "occurrence": 1,
+        "target": "2",
+        "tolerance": "2"
+      }
+    ],
+    "terminal_currency": "ore",
+    "candidates": [
+      {
+        "id": "with_auto",
+        "changes": [
+          {
+            "group": "automations",
+            "id": "auto_drill",
+            "definition": {
+              "operation": "purchase_action",
+              "target": "drill",
+              "interval": "2",
+              "cost": {
+                "ore": "2"
+              },
+              "requires": []
+            }
+          }
+        ]
+      }
+    ],
+    "ablate": false,
+    "accelerated": true
+  }
+}
