@@ -1,0 +1,69 @@
+{
+  "economy": {
+    "currencies": {
+      "ore": {
+        "rate": "2"
+      },
+      "core": {
+        "rate": "0"
+      }
+    }
+  },
+  "structure": {
+    "resets": {
+      "rebirth": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "ore",
+            "value": "10"
+          }
+        ],
+        "reset_currencies": [
+          "ore"
+        ],
+        "reward_currency": "core",
+        "reward_formula": {
+          "type": "floor_scaled_power",
+          "source_currency": "ore",
+          "divisor": "5",
+          "power": 2,
+          "minimum": "1"
+        }
+      }
+    },
+    "layers": {
+      "core_layer": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "core",
+            "value": "4"
+          }
+        ]
+      }
+    },
+    "milestones": {
+      "core_eight": {
+        "requires": [
+          {
+            "type": "currency_at_least",
+            "id": "core",
+            "value": "8"
+          }
+        ],
+        "effect": "flag_only"
+      }
+    }
+  },
+  "duration": "12",
+  "step": "1",
+  "automatic_reset_policy": [
+    {
+      "id": "rebirth",
+      "earliest_time": "0",
+      "min_interval": "1",
+      "max_executions": 2
+    }
+  ]
+}
