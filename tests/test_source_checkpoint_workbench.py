@@ -16,8 +16,8 @@ class SourceCheckpointWorkbenchTests(unittest.TestCase):
         self.assertFalse(result["automatic_balance_ready"])
         self.assertFalse(result["user_game_changes_applied"])
         ad = [r for r in result["observations"] if r["game"] == "ad"]
-        self.assertEqual(len(ad), 1)
-        self.assertFalse(ad[0]["exact_event_timestamp_known"])
+        self.assertEqual(len(ad), 3)
+        self.assertTrue(all(not row["exact_event_timestamp_known"] for row in ad))
 
     def test_reject_unrequested_source_override(self):
         for value in ({"source": "custom"}, [], None):
