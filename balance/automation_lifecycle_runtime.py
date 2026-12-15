@@ -11,6 +11,10 @@ from .currency_ledger_conservation import reconcile_currency_ledger
 from .reset_transition_audit import audit_reset_state_transition
 from .automation_stage_observations import collect_automation_stages
 from .reset_action_recovery import summarize_action_recovery
+from .reset_production_rate_recovery import (
+    effective_production_rates, begin_rate_recovery,
+    observe_rate_recovery, end_rate_recovery,
+)
 from .model import amount, integer
 from .structural_event_jump import next_safe_structural_jump
 from .structural_lifecycle import (
@@ -174,6 +178,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         # Independent, nonnegative gross flow accounting. Reset wipes are
         # not purchases; capped-away production is not credited.
         reset_transition_audits = []
+        reset_rate_recovery_windows = []
         currency_ledger = {
             key: {"produced": Decimal(0), "spent_manual": Decimal(0),
                   "spent_automatic": Decimal(0), "spent_layer": Decimal(0),
@@ -223,10 +228,16 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
 
         def perform_reset(time, state, ident, kind, unlocked):
             before_state = state
+            if reset_rate_recovery_windows and (
+                    reset_rate_recovery_windows[-1]["observation_end_reason"] is None):
+                end_rate_recovery(reset_rate_recovery_windows[-1], time, "next_reset")
             before = state["balances"].copy()
             state = apply_structure_event(structure, state, "resets", ident)
             reset_transition_audits.append(audit_reset_state_transition(
                 structure, before_state, state, ident, time=time, kind=kind))
+            reset_rate_recovery_windows.append(begin_rate_recovery(
+                economy, structure, before_state, time, ident,
+                state["reset_counts"][ident], kind))
             reward = structure["resets"][ident]["reward_currency"]
             for key in economy.currencies:
                 if key == reward:
@@ -432,26 +443,18 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                     "trigger_attempts": trigger_attempts.copy(),
                     "executed_actions": executed.copy(),
                 })
-            # Decimal fractional powers used by softcaps can signal Inexact
-            # even for mathematically exact roots. Follow the existing engine
-            # rate rounding at model.precision; accounting remains strictly
-            # inexact-trapping outside this deliberately scoped calculation.
-            with localcontext() as rate_ctx:
-                rate_ctx.traps[Inexact] = False
-                rates, softcapped = production(
-                    economy, state["balances"], state["action_levels"])
+            # The SAME effective rate calculation is used for actual production
+            # and reset recovery. It includes post-softcap milestone factors.
+            rates, softcapped = effective_production_rates(economy, structure, state)
             for key in sorted(softcapped - previously_softcapped):
                 emit(time, "softcap", key)
             previously_softcapped = softcapped
+            if reset_rate_recovery_windows and (
+                    reset_rate_recovery_windows[-1]["observation_end_reason"] is None):
+                observe_rate_recovery(reset_rate_recovery_windows[-1], time, rates)
             if tick == ticks:
                 break
-            # A supported *hypothetical* milestone multiplier applies after
-            # the ordinary economy rate calculation and before production.
-            # Cleared milestones stop contributing immediately on reset.
-            for ident, milestone in structure["milestones"].items():
-                effect = milestone["effect"]
-                if ident in state["milestones"] and isinstance(effect, dict):
-                    rates[effect["currency"]] *= Decimal(effect["factor"])
+            # Rates already include currently owned milestone modifiers.
             # Cooldown expiration is an explicit boundary. If a rule
             # becomes eligible only after its evaluation phase (a preceding
             # automatic reset, manual purchase or other late action), revisit
@@ -491,6 +494,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 accelerated_jumps += 1
                 fixed_ticks_avoided += distance - 1
 
+        if reset_rate_recovery_windows and (
+                reset_rate_recovery_windows[-1]["observation_end_reason"] is None):
+            end_rate_recovery(reset_rate_recovery_windows[-1], duration, "simulation_horizon")
         stages = collect_automation_stages(structure, events, duration)
         action_recovery = summarize_action_recovery(reset_transition_audits, events, duration)
         conservation = reconcile_currency_ledger(
@@ -513,6 +519,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "reset_transition_audits": reset_transition_audits,
             "automation_lifecycle_stages": stages,
             "post_reset_action_recovery": action_recovery,
+            "post_reset_production_rate_recovery": reset_rate_recovery_windows,
             # Automatic actions are observed within this synthetic policy.
             # They are not evidence that a person would have clicked each
             # purchase. Do not infer manual-input savings from this count.
