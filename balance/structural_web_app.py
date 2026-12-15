@@ -24,6 +24,7 @@ from .structural_design_review import review_structural_design
 from .marginal_contribution_audit import audit_marginal_contributions
 from .added_currency_flow_audit import audit_added_currency_flows
 from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog
+from .source_automation_clock_catalog import evaluate_source_automation_contracts
 from .sparse_window_design_portfolio import evaluate_sparse_design_portfolio
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -47,6 +48,7 @@ EXAMPLES={
  "marginal_audit":"marginal-contribution-audit.json",
  "currency_flow":"added-currency-flow-audit.json",
  "source_checkpoints":"source-checkpoint-catalog.json",
+ "source_automation":"source-automation-clock-contracts.json",
  "sparse_portfolio":"sparse-window-design-portfolio.json",
 }
 MAX_REQUEST=262144
@@ -79,6 +81,7 @@ def evaluate_request(payload):
          "marginal_audit":audit_marginal_contributions,
          "currency_flow":audit_added_currency_flows,
          "source_checkpoints":evaluate_source_checkpoint_catalog,
+         "source_automation":evaluate_source_automation_contracts,
          "sparse_portfolio":evaluate_sparse_design_portfolio}
     if mode not in fns:raise ValueError("Unknown structural mode")
     spec=payload["specification"]

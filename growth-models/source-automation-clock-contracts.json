@@ -1,0 +1,24 @@
+{
+  "schema": "source_pinned_automation_clock_contracts_v1",
+  "source_files": {
+    "shark": {
+      "file": "games/shark/automation-interval-samples.json",
+      "blob_sha": "cca64419007fa9599074cb8a3141830f58e8feab",
+      "scope": "source_runtime_automation_interval_initial_state"
+    },
+    "ce": {
+      "file": "games/ce/quantum-automation-dispatch.json",
+      "blob_sha": "d71b11898524c9b5efb069562c743db6f4868e4a",
+      "scope": "frozen flags per calcQuantumAuto call; downstream actions may mutate later guards"
+    },
+    "dd": {
+      "file": "games/dd/automation-source-scheduler.json",
+      "blob_sha": "b878f645a9a8c405f965497e42055ee839459734",
+      "scope": "pinned_repository_not_deployed_site"
+    }
+  },
+  "full_game_automation_parity_verified": false,
+  "source_deployment_parity_verified": false,
+  "real_time_unlock_schedule_verified": false,
+  "automatic_balance_ready": false
+}
