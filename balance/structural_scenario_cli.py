@@ -14,7 +14,8 @@ from .structural_lifecycle import build_structure
 
 _ALLOWED = {"economy", "structure", "duration", "step",
             "reset_schedule", "auto_purchase", "auto_activate",
-            "accelerated", "max_ticks", "max_evaluations", "checkpoint_times"}
+            "accelerated", "max_ticks", "max_evaluations", "checkpoint_times",
+            "manual_action_schedule"}
 
 
 def evaluate_structural_scenario(spec):
@@ -35,7 +36,8 @@ def evaluate_structural_scenario(spec):
         max_ticks=spec.get("max_ticks", 100000),
         max_evaluations=spec.get(
             "max_evaluations", 100000 if spec.get("accelerated") else None),
-        checkpoint_times=spec.get("checkpoint_times"))
+        checkpoint_times=spec.get("checkpoint_times"),
+        manual_action_schedule=spec.get("manual_action_schedule"))
     first = {}
     for event in results["events"]:
         first.setdefault(event["type"], {})
@@ -59,6 +61,8 @@ def evaluate_structural_scenario(spec):
         "final_state": final,
         "automation_trigger_attempts": results["trigger_attempts"],
         "automatic_actions_executed": results["executed_actions"],
+        "manual_action_attempts": results["manual_attempts"],
+        "manual_action_purchases": results["manual_purchases"],
         "source_game_parity_verified": False,
         "real_time_or_manual_input_time_observed": False,
         "automatic_balance_ready": False,
