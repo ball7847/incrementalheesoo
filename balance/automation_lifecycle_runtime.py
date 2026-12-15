@@ -19,7 +19,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                              reset_schedule=None,
                              max_ticks=100000, max_events=100000,
                              accelerated=False, max_evaluations=None,
-                             checkpoint_times=None):
+                             checkpoint_times=None,
+                             manual_action_schedule=None):
     """Return complete synthetic fixed-step automation events and final state.
 
     Tick order: milestone/layer closure, explicitly scheduled resets,
@@ -93,6 +94,22 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             if ident in same_tick:
                 raise ValueError("Duplicate same-tick reset")
             same_tick.append(ident)
+        if manual_action_schedule is None:
+            manual_action_schedule = []
+        if not isinstance(manual_action_schedule, list) or len(manual_action_schedule) > 1000:
+            raise ValueError("At most 1000 explicit manual attempts can be scheduled")
+        manual_by_time = {}
+        last_manual_time = None
+        for row in manual_action_schedule:
+            if not isinstance(row, dict) or set(row) != {"time", "id"}:
+                raise ValueError("Manual action requires exact time and id fields")
+            moment, ident = amount(row["time"]), row["id"]
+            if ident not in economy.actions or moment > duration or moment % step != 0:
+                raise ValueError("Manual purchase must target a known action on a valid tick")
+            if last_manual_time is not None and moment < last_manual_time:
+                raise ValueError("Manual attempts must be in chronological order")
+            last_manual_time = moment
+            manual_by_time.setdefault(moment, []).append(ident)
         state = new_structure_state(
             balances={key: currency.initial for key, currency in economy.currencies.items()},
             action_levels={key: 0 for key in economy.actions})
@@ -101,6 +118,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         next_due = {}
         trigger_attempts = {}
         executed = {}
+        manual_attempts = {}
+        manual_purchases = {}
 
         def emit(time, kind, ident, **details):
             if len(events) >= max_events:
@@ -152,6 +171,26 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 unlocked = {autom_id for autom_id in unlocked
                             if eligible(state, structure["automations"][autom_id]["requires"])}
             if time in scheduled:
+                state = settle_flags(time, state)
+            # Declared human inputs occur after explicit resets, before
+            # automation. Multiple clicks on the same tick retain order.
+            for action_id in manual_by_time.get(time, []):
+                manual_attempts[action_id] = manual_attempts.get(action_id, 0) + 1
+                action = economy.actions[action_id]
+                level = state["action_levels"][action_id]
+                if action.max_level is not None and level >= action.max_level:
+                    emit(time, "manual_action_blocked", action_id, reason="max_level")
+                    continue
+                prices = cost(action, level)
+                if any(state["balances"][key] < value for key, value in prices.items()):
+                    emit(time, "manual_action_blocked", action_id, reason="insufficient_currency")
+                    continue
+                for key, value in prices.items():
+                    state["balances"][key] -= value
+                state["action_levels"][action_id] += 1
+                manual_purchases[action_id] = manual_purchases.get(action_id, 0) + 1
+                emit(time, "manual_action_purchase", action_id,
+                     level=state["action_levels"][action_id])
                 state = settle_flags(time, state)
             for ident, item in structure["automations"].items():
                 if not eligible(state, item["requires"]):
@@ -216,6 +255,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 current_time=time, remaining_ticks=ticks - tick,
                 reset_times=scheduled, next_due=next_due,
                 checkpoint_times=checkpoint_moments,
+                manual_times=manual_by_time,
                 auto_purchase=auto_purchase,
             ) if accelerated else 1)
             for key in economy.currencies:
@@ -231,6 +271,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "unlocked_automations": unlocked,
             "trigger_attempts": trigger_attempts,
             "executed_actions": executed,
+            "manual_attempts": manual_attempts,
+            "manual_purchases": manual_purchases,
             "automation_manual_actions_replaced": sum(executed.values()),
             "tick_evaluations": actual_evaluations,
             "theoretical_fixed_tick_evaluations": ticks + 1,
