@@ -60,7 +60,8 @@ class CyclePacingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.audit(slow_ratio="1")
         with self.assertRaises(ValueError):
-            cycle_pacing_audit(self.economy, self.policies, prestige="ascend",\n                               currency="nonexistent")
+            cycle_pacing_audit(self.economy, self.policies, prestige="ascend",
+                               currency="nonexistent")
 
     def test_exceed_tick_limit(self):
         self.economy["simulation"]["step"] = "0.001"
