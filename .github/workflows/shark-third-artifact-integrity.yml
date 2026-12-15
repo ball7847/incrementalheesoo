@@ -1,0 +1,43 @@
+name: Shark third Prestige original source artifact SHA verification
+on:
+  pull_request:
+    paths:
+      - 'growth-models/shark_third_native_policy_analysis.py'
+      - 'growth-models/shark-third-native-two-policy-results-20261214.json'
+      - 'tests/test_shark_third_source_artifact_integrity.py'
+      - '.github/workflows/shark-third-artifact-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verified-source-artifacts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download both immutable original Chromium JSON artifacts from source CI 49233745050
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/source"
+          gh run download 49233745050 --repo ball7847/incrementalheesoo --name shark-original-third-prestige-buy-p1 --dir "$RUNNER_TEMP/source"
+          gh run download 49233745050 --repo ball7847/incrementalheesoo --name shark-original-third-prestige-save-shard --dir "$RUNNER_TEMP/source"
+          test -s "$RUNNER_TEMP/source/shark-third-prestige-buy-p1-result.json"
+          test -s "$RUNNER_TEMP/source/shark-third-prestige-save-shard-result.json"
+      - name: Verify actual original source bytes, both UI resets, rewards and policy arithmetic
+        run: |
+          python growth-models/shark_third_native_policy_analysis.py \
+            --buy-p1 "$RUNNER_TEMP/source/shark-third-prestige-buy-p1-result.json" \
+            --save-shard "$RUNNER_TEMP/source/shark-third-prestige-save-shard-result.json" \
+            --verify-original-bytes --check \
+            --output shark-third-source-verified-policy-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shark-third-verified-source-policy-comparison
+          path: shark-third-source-verified-policy-comparison.json
+          if-no-files-found: warn
