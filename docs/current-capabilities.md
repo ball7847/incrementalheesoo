@@ -6,6 +6,8 @@ This is a **current implementation inventory**, not a product completion percent
 
 Do not sum source rows, tests, PR counts or synthetic periods into a completeness percentage. For source evidence consult `balance/source_evidence_gap_inventory.py`; its three catalogs are a subset of historical mining, not the complete evidence universe.
 
+The source-native timeline adapter now derives only SHA-pinned same-policy intervals, and the relative pacing bridge uses exact dimensionless ratios without clock conversion. These are **partial evidence and comparison features**, not full-game source certification or human-time forecasts. See [source intervals](source-native-pacing-intervals-20261216.md) and [relative comparison limits](source-relative-pacing-bridge-20261216.md).
+
 Read this current index alongside `ROADMAP.md`. Keep historical work logs in `HANDOVER.md` rather than generating another competing live status table.
 
 ## Next repairs in dependency order
