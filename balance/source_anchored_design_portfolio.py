@@ -63,7 +63,7 @@ def audit_source_anchored_design_portfolio(spec):
     source_ratio=Fraction(source_b-source_a)/Fraction(source_a)
     report=evaluate_design_portfolio(spec["portfolio"])
     policy_id=reference["policy"]
-    if policy_id not in report["policies"]:
+    if not any(policy["id"]==policy_id for policy in report["policies"]):
         raise ValueError("Unknown synthetic policy for source-paced reference")
     for selector in (earlier,later):
         if not any(g["policy"]==policy_id and all(g[k]==selector[k]
