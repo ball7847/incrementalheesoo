@@ -69,12 +69,19 @@
     },
     {
       "id": "reset_realized_credit_recovery",
-      "status": "not_supported",
-      "code": [],
-      "tests": [],
+      "status": "partial",
+      "code": [
+        "balance/credited_rate_recovery.py",
+        "balance/automation_lifecycle_runtime.py"
+      ],
+      "tests": [
+        "tests/test_credited_rate_recovery.py"
+      ],
       "source_game_verified": false,
       "limitations": [
-        "Needs currency flow and hardcap-aware accounting."
+        "Accepted-credit interval-average recovery, not instantaneous.",
+        "Jump interval reports upper bound at its end; cadence affects measurement.",
+        "No original-game equivalence."
       ]
     },
     {
