@@ -1,0 +1,146 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          },
+          "core": {
+            "initial": "0",
+            "rate": "0"
+          }
+        },
+        "actions": {
+          "drill": {
+            "cost": {
+              "ore": "1"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "1"
+            }
+          }
+        }
+      },
+      "structure": {
+        "layers": {
+          "core_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "core",
+                "value": "2"
+              }
+            ]
+          }
+        },
+        "resets": {
+          "rebirth": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "10"
+              }
+            ],
+            "reset_currencies": [
+              "ore"
+            ],
+            "reward_currency": "core",
+            "reward_amount": "1"
+          }
+        },
+        "automations": {
+          "drill_auto": {
+            "acquisition": "free_unlock",
+            "requires": [
+              {
+                "type": "layer_unlocked",
+                "id": "core_layer"
+              }
+            ],
+            "operation": "purchase_action",
+            "target": "drill",
+            "interval": "1"
+          }
+        }
+      },
+      "duration": "22",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "automatic",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": [],
+        "automatic_reset_policy": [
+          {
+            "id": "rebirth",
+            "earliest_time": "0",
+            "min_interval": "1",
+            "max_executions": 2
+          }
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "policy": "automatic",
+        "type": "automatic_reset",
+        "id": "rebirth",
+        "occurrence": 1,
+        "target": "5",
+        "tolerance": "0"
+      },
+      {
+        "policy": "automatic",
+        "type": "automation_activation",
+        "id": "drill_auto",
+        "occurrence": 1,
+        "target": "5",
+        "tolerance": "0"
+      },
+      {
+        "policy": "automatic",
+        "type": "automatic_action",
+        "id": "drill_auto",
+        "occurrence": 1,
+        "target": "6",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "accelerated": true,
+    "max_evaluations_per_run": 100
+  },
+  "tuning": {
+    "gates": [
+      {
+        "target": {
+          "group": "resets",
+          "id": "rebirth",
+          "condition_index": 0
+        },
+        "thresholds": [
+          "5",
+          "10"
+        ]
+      },
+      {
+        "target": {
+          "group": "layers",
+          "id": "core_layer",
+          "condition_index": 0
+        },
+        "thresholds": [
+          "1",
+          "2"
+        ]
+      }
+    ]
+  }
+}
