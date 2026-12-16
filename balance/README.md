@@ -1,5 +1,19 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 목표시간 기반 생산률 후보 자동 생성 (합성 게임, 2026-12-16)
+
+`python -m balance.goal_guided_rate_tuning balance/examples/goal-guided-rate-tuning.json`으로 기존 생산률 하나를 지정한 배율 후보로 바꿔가며 **모든 선언된 정책·목표시간**을 기존 성장 구조 엔진으로 평가한다. 로컬 UI에서는 **목표시간 기반 생산률 자동 조정**을 선택한다.
+
+입력 JSON:
+- `portfolio`: 기존 `structural_design_portfolio` 입력에서 `candidates`와 `ablate`를 제외한 `scenario`, `policies`, `goals`, `terminal_currency` 및 선택적 `accelerated`, `max_evaluations_per_run`.
+- `tuning.target`: `{"kind":"currency_rate","id":"ore"}` 또는 `{"kind":"action_production","id":"miner","currency":"ore"}`.
+- `tuning.multipliers`: 1~12개의 **사용자가 지정한** 양수 배율. 1배는 원래 baseline으로만 평가하며, 최소 한 배율이 1이 아니어야 한다.
+
+예제의 기본 ore 생산률 1/게임초, 첫 마일스톤 필요 ore 10, 목표 5게임초 조건에서는 배율 2(생산률 2/게임초)가 목표를 만족하는 후보로 선택된다. 배율·선행조건·해금·정책은 원본 게임 자료로부터 추측하여 생성하지 않는다.
+
+결과 `recommended_id`는 **모든 정책의 목표가 허용오차 안에 들어온 적격 후보** 중 기존 포트폴리오 기준으로 선택된다. 아무 후보도 적격이 아니면 `recommended_id=null`과 `recommended_scenario=null`이며, 단지 관측 시각 오차가 가장 작은 후보가 존재할 경우 `closest_fully_observed_id`에 참고용으로 별도 표시한다. 미관측 목표의 시각을 만들어내지 않는다. 실제 게임 데이터 수정·신규 콘텐츠 생성·사용자 승인·원본 게임 전체 동등성은 수행하지 않는다.
+
+
 ## 28일 규모 합성 경제 안전 점프 (2026-12-16)
 
 `balance.automation_lifecycle_runtime.run_automation_lifecycle(..., accelerated=True)`는 가속 모드에서 **이론상 총 틱 수**와 실제 **경제/이벤트 평가 횟수**를 별도로 제한한다. 고정 모드에서 `max_ticks`는 기존대로 전체 틱 수의 상한이며, 가속 모드에서는 점프 가능한 총 틱을 최대 100,000,000으로 제한하고 `max_evaluations`로 실제 평가 횟수를 제한한다. 가속이 불가능한 비선형 구간은 기존처럼 매 틱 평가하여 계산 예산에 도달하면 실패한다. 계산 예산을 조용히 초과하거나 이벤트를 누락하지 않는다.
