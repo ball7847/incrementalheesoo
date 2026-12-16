@@ -1,5 +1,8 @@
 # 로드맵
 
+
+> **현재 구현 상태의 단일 기준:** [실행 기능 인덱스](docs/current-capabilities.md) · [기계 판독 상태](docs/current-capabilities.json). 이 문서의 과거 PR/미완료 표기는 작성 당시 기록이며 현재 구현 여부의 근거가 아닙니다. 현재 PR의 CI·병합 여부는 GitHub에서 직접 확인합니다.
+
 ## 2026-12-16 최신: 환생 후 명목 생산률 복구·원본 근거 공백
 
 [PR #283~#286 구현/검증/우선순위](docs/latest-rate-recovery-source-gap-handover-20261216.md). 새 대화에서는 최신 HEAD와 실제 10개 CI 결과 확인. 전체 원본 6게임 인증 0, 엄격 자동 밸런싱 적격 0. 실험은 미승인 사용자 게임을 변경하지 않음.
