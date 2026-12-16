@@ -102,6 +102,12 @@ def validate_automation_contracts(manifest, root=ROOT):
             "deployed_runtime_parity_verified": False,
             "first_unlock_time": None, "first_execution_time": None,
         })
+    # Every projected source rule carries the exact SHA-verified fixture it
+    # came from, without claiming verification of full-game unlock timing.
+    for row in rows:
+        fixture=manifest["source_files"][row["game"]]
+        row["source_file"]=fixture["file"]
+        row["source_blob_sha"]=fixture["blob_sha"]
     if len({(row["game"], row["id"]) for row in rows}) != len(rows):
         raise ValueError("Duplicate source automation identifier")
     return {
