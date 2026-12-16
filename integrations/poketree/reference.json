@@ -1,0 +1,222 @@
+{
+  "schema": "poketree-snapshot-v1",
+  "source": {
+    "repository": "ball7847/poketreeincremental",
+    "commit": "9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff",
+    "files": [
+      "web-game/src/balance-config.js",
+      "web-game/src/balance-model.js",
+      "web-game/src/pokemon.js",
+      "web-game/src/game.js"
+    ],
+    "note": "Pinned source-derived configuration; this analysis is not the game runtime. Recheck when source SHA changes."
+  },
+  "max_upgrade_level": 100000,
+  "base_growth_per_second": "1",
+  "costs": {
+    "tree": {
+      "base": "10",
+      "geometric": "1.76",
+      "quadratic": "1.012"
+    },
+    "leaves": {
+      "base": "80",
+      "geometric": "1.85",
+      "quadratic": "1.01"
+    },
+    "root": {
+      "base": "12",
+      "geometric": "1.42",
+      "quadratic": "1.01"
+    }
+  },
+  "tree_production_power": "1.35",
+  "leaves_additive_bonus": "0.35",
+  "influence": {
+    "base": 0.12,
+    "tree": 0.014,
+    "root": 0.025,
+    "synergy": 0.00025
+  },
+  "arrival": {
+    "initial_radius_power": 0.12,
+    "initial_interval_seconds": 60,
+    "anchor_radius_km": 10,
+    "anchor_interval_seconds": 1
+  },
+  "energy_gate": {
+    "first_target_level": 20,
+    "base_cost": "10",
+    "geometric": "1.5",
+    "types": {
+      "tree": "normal",
+      "leaves": "grass",
+      "root": "ground"
+    },
+    "status": "energy amounts experimental; types and gate approved"
+  },
+  "species": [
+    {
+      "id": "rattata",
+      "name": "꼬렛",
+      "types": [
+        "normal"
+      ],
+      "requires": {
+        "tree": 8
+      }
+    },
+    {
+      "id": "pidgey",
+      "name": "구구",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "requires": {
+        "tree": 8,
+        "leaves": 10
+      }
+    },
+    {
+      "id": "mankey",
+      "name": "망키",
+      "types": [
+        "fighting"
+      ],
+      "requires": {
+        "radius": 1
+      }
+    },
+    {
+      "id": "spearow",
+      "name": "깨비참",
+      "types": [
+        "normal",
+        "flying"
+      ],
+      "requires": {
+        "pokemonAny": {
+          "weedle": 1,
+          "caterpie": 1
+        }
+      }
+    },
+    {
+      "id": "weedle",
+      "name": "뿔충이",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "requires": {
+        "lifetimeGP": "2000"
+      }
+    },
+    {
+      "id": "caterpie",
+      "name": "캐터피",
+      "types": [
+        "bug"
+      ],
+      "requires": {
+        "lifetimeGP": "2000"
+      }
+    },
+    {
+      "id": "kakuna",
+      "name": "딱충이",
+      "types": [
+        "bug",
+        "poison"
+      ],
+      "requires": {
+        "pokemon": {
+          "weedle": 5
+        }
+      }
+    },
+    {
+      "id": "metapod",
+      "name": "단데기",
+      "types": [
+        "bug"
+      ],
+      "requires": {
+        "pokemon": {
+          "caterpie": 5
+        }
+      }
+    },
+    {
+      "id": "geodude",
+      "name": "꼬마돌",
+      "types": [
+        "rock",
+        "ground"
+      ],
+      "requires": {
+        "root": 10
+      }
+    },
+    {
+      "id": "bulbasaur",
+      "name": "이상해씨",
+      "types": [
+        "grass",
+        "poison"
+      ],
+      "requires": {
+        "tree": 16
+      }
+    },
+    {
+      "id": "charmander",
+      "name": "파이리",
+      "types": [
+        "fire"
+      ],
+      "requires": {
+        "tree": 16
+      }
+    },
+    {
+      "id": "squirtle",
+      "name": "꼬부기",
+      "types": [
+        "water"
+      ],
+      "requires": {
+        "tree": 16
+      }
+    },
+    {
+      "id": "pikachu",
+      "name": "피카츄",
+      "types": [
+        "electric"
+      ],
+      "requires": {
+        "pokemon": {
+          "bulbasaur": 1,
+          "charmander": 1,
+          "squirtle": 1
+        }
+      }
+    },
+    {
+      "id": "eevee",
+      "name": "이브이",
+      "types": [
+        "normal"
+      ],
+      "requires": {
+        "pokemon": {
+          "bulbasaur": 1,
+          "charmander": 1,
+          "squirtle": 1
+        }
+      }
+    }
+  ]
+}
