@@ -79,6 +79,7 @@ def evaluate_structural_scenario(spec):
         "automation_lifecycle_stages": results["automation_lifecycle_stages"],
         "post_reset_action_recovery": results["post_reset_action_recovery"],
         "post_reset_production_rate_recovery": results["post_reset_production_rate_recovery"],
+        "post_reset_credited_rate_recovery": results["post_reset_credited_rate_recovery"],
         "source_game_parity_verified": False,
         "real_time_or_manual_input_time_observed": False,
         "automatic_balance_ready": False,
