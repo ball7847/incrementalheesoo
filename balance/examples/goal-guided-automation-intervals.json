@@ -1,0 +1,89 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        },
+        "actions": {
+          "drill": {
+            "cost": {
+              "ore": "1"
+            },
+            "max_level": 1,
+            "production": {
+              "ore": "1"
+            }
+          }
+        }
+      },
+      "structure": {
+        "automations": {
+          "auto_drill": {
+            "requires": [],
+            "cost": {
+              "ore": "1"
+            },
+            "operation": "purchase_action",
+            "target": "drill",
+            "interval": "1"
+          }
+        },
+        "layers": {
+          "machine_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "6"
+              }
+            ]
+          }
+        }
+      },
+      "duration": "10",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "auto",
+        "auto_purchase": true,
+        "auto_activate": true,
+        "manual_action_schedule": [],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "auto",
+        "type": "automatic_action",
+        "id": "auto_drill",
+        "occurrence": 1,
+        "target": "3",
+        "tolerance": "0"
+      },
+      {
+        "policy": "auto",
+        "type": "layer_unlock",
+        "id": "machine_layer",
+        "occurrence": 1,
+        "target": "6",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "accelerated": true,
+    "max_evaluations_per_run": 100
+  },
+  "tuning": {
+    "automation_id": "auto_drill",
+    "intervals": [
+      "1",
+      "2",
+      "3"
+    ]
+  }
+}
