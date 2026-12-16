@@ -45,10 +45,22 @@ def audit_full_horizon_parity(spec):
     left,right=fixed["event_timeline"],hybrid["event_timeline"]
     first_different_index=next((i for i in range(min(len(left),len(right)))
         if left[i]!=right[i]),min(len(left),len(right)) if len(left)!=len(right) else None)
+    equivalent = not mismatched
+    conserved = (fixed["currency_conservation"]["all_balanced"] and
+                 hybrid["currency_conservation"]["all_balanced"])
+    saved = fixed["tick_evaluations"] - hybrid["tick_evaluations"]
     return {
+        "audit_valid": equivalent and conserved,
+        "fixed_minus_hybrid_evaluations": saved,
+        "evaluation_reduction_fraction": (
+            Decimal(saved) / Decimal(fixed["tick_evaluations"])
+            if fixed["tick_evaluations"] else Decimal(0)),
+        "accelerated_is_faster_in_evaluations": saved > 0,
+        "verified_horizon_fraction": Decimal(1),
+        "independent_original_game_validation": False,
         "status":"bounded_entire_synthetic_horizon_parity",
         "full_horizon_checked":True,
-        "entire_horizon_parity":not mismatched,
+        "entire_horizon_parity":equivalent,
         "duration_game_seconds":duration,
         "step_game_seconds":step,
         "theoretical_fixed_tick_evaluations":ticks+1,
@@ -60,8 +72,7 @@ def audit_full_horizon_parity(spec):
         "hybrid_event_count":len(right),
         "first_different_event_index":first_different_index,
         "differing_fields":mismatched,
-        "final_currency_conservation":fixed["currency_conservation"]["all_balanced"] and
-                                      hybrid["currency_conservation"]["all_balanced"],
+        "final_currency_conservation":conserved,
         "reset_transition_count":len(fixed["reset_transition_audits"]),
         "same_game_clock":True,
         "original_game_parity_verified":False,
