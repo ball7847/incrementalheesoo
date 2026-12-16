@@ -27,7 +27,8 @@ def audit_reset_design(spec):
                     "automatic_count":None,"preserved_count":None,
                     "cleared_count":None,"reward_by_currency":None,"transitions":None,
                     "action_level_recovery":None,
-                    "production_rate_recovery":None})
+                    "production_rate_recovery":None,
+                    "credited_rate_recovery":None})
                 continue
             records=run["reset_transition_audits"]
             rewards={}
@@ -45,6 +46,7 @@ def audit_reset_design(spec):
                 "reward_by_currency":rewards,"transitions":records,
                 "action_level_recovery":run["post_reset_action_recovery"],
                 "production_rate_recovery":run["post_reset_production_rate_recovery"],
+                "credited_rate_recovery":run["post_reset_credited_rate_recovery"],
                 "all_currency_balances_reconciled":run["currency_conservation"]["all_balanced"],
             })
         results.append({
