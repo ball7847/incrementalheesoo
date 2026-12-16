@@ -9,7 +9,8 @@ from decimal import Decimal, Inexact, ROUND_CEILING, localcontext
 from .engine import cost, production
 from .currency_ledger_conservation import reconcile_currency_ledger
 from .credited_rate_recovery import (
-    begin_credited_recovery, observe_credited_recovery, end_credited_recovery)
+    begin_credited_recovery, observe_credited_recovery, end_credited_recovery,
+    credited_interval_rate)
 from .reset_transition_audit import audit_reset_state_transition
 from .automation_stage_observations import collect_automation_stages
 from .reset_action_recovery import summarize_action_recovery
@@ -504,7 +505,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 credited_in_interval[key] = accepted
             interval_seconds = step * distance
             last_credited_rates.update({
-                key: accepted / interval_seconds
+                key: credited_interval_rate(accepted, interval_seconds)
                 for key, accepted in credited_in_interval.items()})
             if reset_credited_recovery_windows and (
                     reset_credited_recovery_windows[-1]["observation_end_reason"] is None):
