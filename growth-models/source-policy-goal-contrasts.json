@@ -1,0 +1,22 @@
+{
+  "schema": "curated_source_native_policy_goal_contrasts_v1",
+  "scope": "same source fixture, event semantics, clock axis and time origin; policy variants only",
+  "comparisons": [
+    {
+      "id": "tpt-p11-purchase-policy-second-prestige",
+      "game": "tpt",
+      "event_semantics": "second_prestige_clicked",
+      "policy_a_event_id": "tpt-p11-second-prestige",
+      "policy_b_event_id": "tpt-delayed-p11-second-prestige",
+      "description": "Immediate p11 purchase versus delayed p11 purchase; second Prestige native UI click"
+    },
+    {
+      "id": "ce-program-policy-first-money",
+      "game": "ce",
+      "event_semantics": "first_positive_money",
+      "policy_a_event_id": "ce-first-money-alternate",
+      "policy_b_event_id": "ce-first-money-rotate",
+      "description": "Alternate Increment/Mine versus rotating Increment/Memory/Mine source scheduler, first positive Money"
+    }
+  ]
+}
