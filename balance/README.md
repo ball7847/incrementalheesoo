@@ -1,5 +1,16 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 다중 목표 생산률·해금 문턱값 동시 조정 (합성 게임, 2026-12-16)
+
+`python -m balance.goal_guided_joint_tuning balance/examples/goal-guided-joint-tuning.json`
+
+하나의 기존 생산률과 하나의 기존 레이어·마일스톤·자동화·환생 `currency_at_least` 해금 조건을 **동시에** 변경하는 후보를 탐색한다. `rate.target`은 기존 통화 생산률 또는 액션의 생산률이며 `rate.multipliers`로 후보 배율을 지정한다. `gate.target`은 기존 `{"group":"layers","id":"first_layer","condition_index":0}`와 같은 선행조건이며 `gate.thresholds`로 문턱값을 지정한다. 두 축의 카르테시안 곱이 최대 12개여야 한다.
+
+예제의 경제는 ore 1/게임초, 첫 레이어 해금 ore 10, 두 번째 레이어 해금 ore 20이다. **첫 레이어 3게임초·두 번째 레이어 10게임초**를 동시에 만족시키려면, 지정된 후보 범위에서 ore 생산률 2배와 첫 레이어 필요량 6을 조합할 수 있다. 단일 변경으로는 두 목표를 동시에 만족시키지 못한다. 기존 다중 정책·목표 허용오차·시간 순서와 재화 잔액은 동일 엔진에서 함께 계산한다.
+
+`recommended_id`는 선언된 모든 정책·목표를 충족하는 적격 후보만 나타낸다. 목표가 관측되지 않으면 그 시각은 null로 남기며, 미적격 후보를 적격으로 표시하지 않는다. **원본 게임 재현, 자동 콘텐츠 생성, 인간 현실시간 예측, 사용자 게임 변경 또는 승인에는 해당하지 않는다.**
+
+
 ## 목표시간 기반 기존 해금·환생 문턱값 조정 (합성 게임, 2026-12-16)
 
 `python -m balance.goal_guided_gate_tuning balance/examples/goal-guided-gate-tuning.json`
