@@ -1,0 +1,15 @@
+{
+  "economy": {
+    "currencies": {
+      "ore": {
+        "rate": "1"
+      }
+    }
+  },
+  "structure": {},
+  "duration": "2419200",
+  "step": "1",
+  "accelerated": true,
+  "max_ticks": 100,
+  "max_evaluations": 50
+}
