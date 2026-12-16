@@ -34,6 +34,20 @@ def audit_source_evidence_gaps(spec):
         reset=[x for x in cases if x["game"]==game]
         timed=[x for x in cp if x["exact_event_timestamp_known"]]
         counts=[x for x in cp if not x["exact_event_timestamp_known"]]
+        evidence_references = {
+            "representative_checkpoints": [
+                {"id": x["id"], "source_file": x["source_file"],
+                 "source_blob_sha": x["source_blob_sha"],
+                 "time_axis": x["time_axis"]} for x in cp],
+            "automation_source_rules": [
+                {"id": x["id"], "trigger_clock": x["trigger_clock"],
+                 "evidence_scope": x["evidence_scope"]} for x in auto],
+            "reset_boundary_cases": [
+                {"id": x["id"], "source_file": x["source_path"],
+                 "source_blob_sha": x["source_blob_sha"],
+                 "normal_play_reachability_verified":
+                    x["normal_play_reachability_verified"]} for x in reset],
+        }
         native=[x for x in reset if x["id"]=="shark-first-native-dom-prestige"]
         injected=[x for x in reset if x["id"]!="shark-first-native-dom-prestige"]
         gaps=[
@@ -47,12 +61,14 @@ def audit_source_evidence_gaps(spec):
             gaps.insert(0,"source_reset_before_after_fixture_for_this_comparison")
         games.append({
             "game":game,
+            "evidence_references":evidence_references,
             "verified_representative_checkpoint_count":len(cp),
             "source_game_second_checkpoint_count":len(timed),
             "count_not_timestamp_checkpoint_count":len(counts),
             "checkpoint_clock_axes":sorted({x["time_axis"] for x in cp}),
             "source_automation_declaration_count":len(auto),
-            "source_native_automation_first_execution_times_observed":0,
+            "source_native_automation_first_execution_times_observed":
+                sum(x.get("first_execution_time") is not None for x in auto),
             "source_reset_before_after_cases":len(reset),
             "actual_chromium_dom_reset_cases":len(native),
             "injected_source_reset_cases":len(injected),
@@ -75,7 +91,9 @@ def audit_source_evidence_gaps(spec):
         "source_reset_before_after_case_count":resets["case_count"],
         "source_files_revalidated_on_each_request":True,
         "source_clock_conversion_performed":False,
-        "any_native_first_automation_execution_time_verified":False,
+        "any_native_first_automation_execution_time_verified":
+            any(x["source_native_automation_first_execution_times_observed"] > 0
+                for x in games),
         "original_full_game_parity_verified":False,
         "automatic_balance_ready":False,
         "user_game_changes_applied":False,
