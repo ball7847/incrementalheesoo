@@ -57,3 +57,6 @@ python -m integrations.poketree --portfolio --horizon 1800 --trials 4 --output /
 python -m integrations.poketree.diagnose --horizon 1800 --trials 8 --out /tmp/poketree-research
 ```
 해당 실행은 정책별 8개 독립 난수 시드(총 24회)를 돌려 `cohort.json`, `diagnostics.json`, `diagnostics.md`를 생성한다. 별도 [PokeTree source-pinned cross-engine parity](../../.github/workflows/poketree-cross-engine.yml) GitHub Actions 워크플로는 실제 JS 소스를 임시 디렉터리에 체크아웃해 Python 모델과 공식·비용·조건/대표 상태전이 **72개 대조 항목**을 확인하고 보고서를 Actions artifact로 제공한다. 미래 PokeTree 커밋으로 자동 갱신되거나 원본 전체 게임 패리티를 증명하는 것은 아니다.
+
+## 원본 전체 틱 일부 교차검증
+원본 JS는 1초 단위 600틱 동안 idle/tree-first/balanced 세 가지 정책을 직접 실행한다. 각 정책의 **6개 대표 시점**에서 레벨·개체 수·잔액·생산 누적·영향력·3종 에너지 등을 Python 시뮬레이터에 대조한다. 난수는 모든 유입에서 0.25로 고정해 다른 언어의 난수 생성기 차이를 제거한다. 이 대조는 초기 600초 구간에만 해당하며 1초 틱보다 짧은 모바일 프레임·다른 난수·후반 대형 수 연산까지 입증하지 않는다.

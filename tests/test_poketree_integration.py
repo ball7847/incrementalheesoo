@@ -134,6 +134,11 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual(r["summary"]["idle"]["first_captures_observed"]["eevee"],0)
         self.assertNotIn("eevee",r["cases"][0]["first_capture"])
 
+    def test_fixed_draw_determinism(self):
+        opt=Options(horizon=240,policy="tree-first",fixed_draw=.25)
+        self.assertEqual(simulate(options=opt),simulate(options=opt))
+        with self.assertRaises(ValueError):simulate(options=Options(fixed_draw=1))
+
     def test_invalid_budget_and_policies_rejected(self):
         with self.assertRaises(ValueError):simulate(options=Options(step=1.5))
         with self.assertRaises(ValueError):simulate(options=Options(policy="optimal"))

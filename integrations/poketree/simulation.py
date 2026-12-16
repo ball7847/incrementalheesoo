@@ -23,6 +23,7 @@ class Options:
     purchase_every: float = 1.0
     event_limit: int = 5000
     sample_every: int = 60
+    fixed_draw: float | None = None  # deterministic only for JS parity experiments
 
 
 def validate(options):
@@ -33,6 +34,7 @@ def validate(options):
     if not isinstance(options.seed,int):raise ValueError("Seed must be integer")
     if not isinstance(options.event_limit,int) or options.event_limit<0:raise ValueError("Invalid event budget")
     if not isinstance(options.sample_every,int) or options.sample_every<1:raise ValueError("Invalid sample period")
+    if options.fixed_draw is not None and (not math.isfinite(options.fixed_draw) or not 0<=options.fixed_draw<1):raise ValueError("Invalid fixed random draw")
     if math.ceil(options.horizon/options.step)>200000:raise ValueError("Too many ticks")
 
 
@@ -54,6 +56,10 @@ def simulate(model=None,options=Options()):
     m=model or Model()
     s=State()
     rng=random.Random(options.seed)
+    if options.fixed_draw is not None:
+        class FixedRng:
+            def random(self):return options.fixed_draw
+        rng=FixedRng()
     first_unlock={}
     first_capture={}
     first_gate_purchase={}

@@ -47,7 +47,31 @@ const simulated=state(8,0,0);
 const after=advanceArrival(simulated,60,influence(simulated),SPECIES,()=>0);
 const instant={...state(0,0,0),growth:D.from("1000000000000000000000000000000")};
 const purchase=buy(instant,"root");
-const report={balance:BALANCE,species:SPECIES,values,costs,firstArrival:{pokemon:after.pokemon,elapsed:after.arrivalElapsed},
+function gameTrace(policy){
+ let s=freshState();
+ const points=[];
+ for(let second=1;second<=600;second++){
+  s=tick(s,1,()=>0.25);
+  let priority;
+  if(policy==="idle")priority=[];
+  else if(policy==="tree-first")priority=["tree","leaves","root"];
+  else priority=["tree","leaves","root"].sort((a,b)=>s.levels[a]-s.levels[b]||["tree","leaves","root"].indexOf(a)-["tree","leaves","root"].indexOf(b));
+  for(const upgrade of priority){
+   const fee=upgradeCosts(upgrade,s.levels[upgrade]);
+   if(s.growth.compare(fee.growth)>=0&&s.energy[fee.energyType].compare(fee.energy)>=0){
+    s=buy(s,upgrade).state;break;
+   }
+  }
+  if([60,120,240,360,480,600].includes(second)){
+   points.push({t:second,levels:s.levels,gp:s.growth.toString(),lifetime:s.lifetime.toString(),
+    pokemon:s.pokemon,arrivalElapsed:s.arrivalElapsed,radius:influence(s),
+    energies:{normal:s.energy.normal.toString(),grass:s.energy.grass.toString(),ground:s.energy.ground.toString()}});
+  }
+ }
+ return points;
+}
+const traces={idle:gameTrace("idle"),"tree-first":gameTrace("tree-first"),balanced:gameTrace("balanced")};
+const report={balance:BALANCE,species:SPECIES,values,costs,traces,firstArrival:{pokemon:after.pokemon,elapsed:after.arrivalElapsed},
   rootFirstPurchase:{bought:purchase.bought,root:purchase.state.levels.root},
   weights:[0,1,2,3,4,6,18,102].map(weightForCount)};
 writeFileSync(outfile,JSON.stringify(report,null,2)+"\n");

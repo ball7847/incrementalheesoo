@@ -4,6 +4,7 @@ import json
 import math
 import sys
 from .model import Model, State, d
+from .simulation import Options, simulate
 
 
 def close(a,b,label):
@@ -57,8 +58,36 @@ def check(path):
         raise AssertionError("First arrival transition unexpected")
     if data["rootFirstPurchase"]!={"bought":True,"root":1}:
         raise AssertionError("First root purchase unexpected")
+    # Controlled RNG removes cross-language random-generator differences.
+    # Actual game.js tick() and buy() are executed 600 times per policy in JS.
+    for policy,checkpoints in data.get("traces",{}).items():
+        result=simulate(model,Options(horizon=600,step=1,seed=0,policy=policy,
+                         fixed_draw=0.25,sample_every=60,event_limit=0))
+        by_time={round(x["t"]):x for x in result["samples"]}
+        for entry in checkpoints:
+            observed=by_time[entry["t"]]
+            if observed["levels"]!=entry["levels"]:
+                raise AssertionError(f"{policy} at {entry['t']}: purchase level divergence")
+            if observed["population"]!=sum(entry["pokemon"].values()):
+                raise AssertionError(f"{policy} at {entry['t']}: arrival total divergence")
+            # Compare full Pokemon species counts and energy balances via detailed
+            # fixed checkpoints, not only headline totals.
+            # Research report stores only count totals in samples; add final below.
+            close(entry["gp"],observed["gp"],f"{policy} GP {entry['t']}")
+            close(entry["lifetime"],observed["lifetime_gp"],f"{policy} lifetime {entry['t']}")
+            close(entry["radius"],observed["radius_km"],f"{policy} radius {entry['t']}")
+            for energy_type,energy_amount in entry["energies"].items():
+                close(energy_amount,observed["energy"][energy_type],
+                      f"{policy} {energy_type} {entry['t']}")
+            checks+=9
+        final=result["final"]
+        if final["pokemon"]!=checkpoints[-1]["pokemon"]:
+            raise AssertionError(f"{policy} final species populations diverged")
+        close(final["arrival_elapsed_seconds"],checkpoints[-1]["arrivalElapsed"],
+              f"{policy} final arrival clock")
+        checks+=2
     return {"checks":checks+3,"result":"PASS","source_sha":conf["source"]["commit"],
-            "scope":"formula/eligibility/cost/individual first transitions; not full-game numerical identity"}
+            "scope":"formula/unlock/cost plus three policies x 600s original JS tick+purchase checkpoints; no full-game parity"}
 
 
 def main():
