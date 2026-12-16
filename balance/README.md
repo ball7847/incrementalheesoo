@@ -1,5 +1,20 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 목표시간 기반 기존 해금·환생 문턱값 조정 (합성 게임, 2026-12-16)
+
+`python -m balance.goal_guided_gate_tuning balance/examples/goal-guided-gate-tuning.json`
+
+기존 마일스톤·레이어·자동화·환생의 선언된 `requires` 중 하나의 **currency_at_least** 조건을 선택하고, 사용자가 지정한 최대 12개 문턱값을 성장구조 시뮬레이션으로 비교한다. 다른 AND 조건, 정책, 공식, 원본 게임 데이터는 변경하지 않는다.
+
+- `tuning.gate`: `{"group":"layers","id":"second_layer","condition_index":0}`. 기존 구조에 존재하고, 선택한 조건이 `currency_at_least`여야 한다.
+- `tuning.thresholds`: 서로 다른 양수 재화 문턱값 목록. 이미 존재하는 기존 문턱값은 baseline으로만 평가한다.
+- `portfolio`: `scenario`, `policies`, `goals`, `terminal_currency` 및 선택적 가속/평가 예산. 사전 작성된 후보는 받지 않는다.
+
+예제는 ore 10에서 처음 해금되는 2번째 레이어를 5게임초에 해금하는 목표에 대해, **사용자가 지정한** 후보 5·8·10·15를 비교한다. ore 생산률은 1/게임초 그대로이며, 필요량 5로 변경한 가상 후보가 목표시간에 맞는다.
+
+모든 목표 허용오차를 만족하지 못하면 `recommended_id=null`로 처리한다. 별도 `closest_fully_observed_id`는 미적격 대안일 뿐 채택 추천이 아니다. **실제 게임, 원본 마이닝, 사람의 현실 28일 시간표를 변경·재현하지 않는다.**
+
+
 ## 목표시간 기반 생산률 후보 자동 생성 (합성 게임, 2026-12-16)
 
 `python -m balance.goal_guided_rate_tuning balance/examples/goal-guided-rate-tuning.json`으로 기존 생산률 하나를 지정한 배율 후보로 바꿔가며 **모든 선언된 정책·목표시간**을 기존 성장 구조 엔진으로 평가한다. 로컬 UI에서는 **목표시간 기반 생산률 자동 조정**을 선택한다.
