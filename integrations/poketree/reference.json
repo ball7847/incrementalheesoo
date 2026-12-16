@@ -13,7 +13,9 @@
     "logic_fingerprints": {
       "balance-model.js": "474f9572",
       "game.js": "92e1983d",
-      "pokemon.js": "e93090dc"
+      "pokemon.js": "e93090dc",
+      "large-number.js": "0c7a709e",
+      "package.json": "1a3ecec0"
     }
   },
   "max_upgrade_level": 100000,
