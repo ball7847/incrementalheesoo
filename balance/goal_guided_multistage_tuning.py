@@ -92,6 +92,17 @@ def tune_multistage_growth(spec):
             "goals": goals,
             "policy_statuses": {name: policy["status"]
                                 for name, policy in row["policies"].items()},
+            # The candidate's reset/automation progression is part of the
+            # pacing design, not just its final layer unlock timestamp.
+            # Ineligible policies have null observations, never empty success.
+            "reset_counts_by_policy": {
+                name: (policy["reset_counts"] if policy["status"]=="executed" else None)
+                for name, policy in row["policies"].items()},
+            "automation_stage_observations_by_policy": {
+                name: (list(policy["automation_lifecycle_stages"].values())
+                       if policy["status"]=="executed" else None)
+                for name, policy in row["policies"].items()},
+
         })
     qualified = [r for r in rows if r["qualified"]]
     least_edits = (min(qualified, key=lambda r: (
