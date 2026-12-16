@@ -107,6 +107,14 @@ class StructuralWebAppTests(unittest.TestCase):
                       [x["outcome"] for c in report["result"]["candidate_results"]
                        for x in c["rows"]])
 
+    def test_source_anchored_candidate_comparison_is_read_only(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["source_design_audit"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"source_design_audit","specification":spec})
+        self.assertEqual(out["result"]["synthetic_goal_recommended_id"],"joint")
+        self.assertEqual(out["result"]["nearest_reference_shape_id_not_recommendation"],"gate_only")
+        self.assertFalse(out["result"]["source_timestamps_used_as_synthetic_targets"])
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_native_source_timeline_and_relative_ratio_are_read_only(self):
         timeline=evaluate_request({"mode":"source_timelines","specification":{}})
         self.assertEqual(timeline["result"]["source_observation_count"],22)
