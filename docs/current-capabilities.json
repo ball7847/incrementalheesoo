@@ -114,6 +114,24 @@
       ]
     },
     {
+      "id": "source_same_event_policy_contrasts",
+      "status": "partial",
+      "code": [
+        "balance/source_native_policy_contrasts.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_source_native_policy_contrasts.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only 2 explicitly curated same-event differences in TPT and CE source fixtures.",
+        "Underlying source field suffix, Git blob SHA, clock axis and origin must match; cross-policy meaning is separately curated.",
+        "No inference about other games, later progression, human time, optimality or full-game parity."
+      ]
+    },
+    {
       "id": "source_relative_pacing_comparison",
       "status": "partial",
       "code": [
