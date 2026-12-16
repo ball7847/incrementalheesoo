@@ -1,5 +1,20 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 목표시간 기반 기존 해금·환생 문턱값 조정 (합성 게임, 2026-12-16)
+
+`python -m balance.goal_guided_gate_tuning balance/examples/goal-guided-gate-tuning.json`
+
+기존 마일스톤·레이어·자동화·환생의 선언된 `requires` 중 하나의 **currency_at_least** 조건을 선택하고, 사용자가 지정한 최대 12개 문턱값을 성장구조 시뮬레이션으로 비교한다. 다른 AND 조건, 정책, 공식, 원본 게임 데이터는 변경하지 않는다.
+
+- `tuning.gate`: `{"group":"layers","id":"second_layer","condition_index":0}`. 기존 구조에 존재하고, 선택한 조건이 `currency_at_least`여야 한다.
+- `tuning.thresholds`: 서로 다른 양수 재화 문턱값 목록. 이미 존재하는 기존 문턱값은 baseline으로만 평가한다.
+- `portfolio`: `scenario`, `policies`, `goals`, `terminal_currency` 및 선택적 가속/평가 예산. 사전 작성된 후보는 받지 않는다.
+
+예제는 ore 10에서 처음 해금되는 2번째 레이어를 5게임초에 해금하는 목표에 대해, **사용자가 지정한** 후보 5·8·10·15를 비교한다. ore 생산률은 1/게임초 그대로이며, 필요량 5로 변경한 가상 후보가 목표시간에 맞는다.
+
+모든 목표 허용오차를 만족하지 못하면 `recommended_id=null`로 처리한다. 별도 `closest_fully_observed_id`는 미적격 대안일 뿐 채택 추천이 아니다. **실제 게임, 원본 마이닝, 사람의 현실 28일 시간표를 변경·재현하지 않는다.**
+
+
 ## 28일 규모 합성 경제 안전 점프 (2026-12-16)
 
 `balance.automation_lifecycle_runtime.run_automation_lifecycle(..., accelerated=True)`는 가속 모드에서 **이론상 총 틱 수**와 실제 **경제/이벤트 평가 횟수**를 별도로 제한한다. 고정 모드에서 `max_ticks`는 기존대로 전체 틱 수의 상한이며, 가속 모드에서는 점프 가능한 총 틱을 최대 100,000,000으로 제한하고 `max_evaluations`로 실제 평가 횟수를 제한한다. 가속이 불가능한 비선형 구간은 기존처럼 매 틱 평가하여 계산 예산에 도달하면 실패한다. 계산 예산을 조용히 초과하거나 이벤트를 누락하지 않는다.
