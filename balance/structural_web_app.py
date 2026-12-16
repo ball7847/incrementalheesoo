@@ -32,6 +32,7 @@ from .added_currency_flow_audit import audit_added_currency_flows
 from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog
 from .source_native_progression_timelines import audit_native_progression_timelines
 from .source_relative_pacing_bridge import compare_source_relative_pacing
+from .source_anchored_design_portfolio import audit_source_anchored_design_portfolio
 from .source_evidence_gap_inventory import audit_source_evidence_gaps
 from .source_automation_clock_catalog import evaluate_source_automation_contracts
 from .original_reset_boundary_workbench import evaluate_original_reset_boundaries
@@ -69,6 +70,7 @@ EXAMPLES={
  "source_checkpoints":"source-checkpoint-catalog.json",
  "source_timelines":"source-checkpoint-catalog.json",
  "source_relative":"source-relative-pacing-bridge.json",
+ "source_design_audit":"source-anchored-design-portfolio.json",
  "source_gaps":"source-evidence-gap-inventory.json",
  "source_automation":"source-automation-clock-contracts.json",
  "original_resets":"original-reset-boundaries.json",
@@ -115,6 +117,7 @@ def evaluate_request(payload):
          "source_checkpoints":evaluate_source_checkpoint_catalog,
          "source_timelines":audit_native_progression_timelines,
          "source_relative":compare_source_relative_pacing,
+         "source_design_audit":audit_source_anchored_design_portfolio,
          "source_gaps":audit_source_evidence_gaps,
          "source_automation":evaluate_source_automation_contracts,
          "original_resets":evaluate_original_reset_boundaries,

@@ -130,6 +130,24 @@
       ]
     },
     {
+      "id": "source_anchored_design_portfolio",
+      "status": "partial",
+      "code": [
+        "balance/source_anchored_design_portfolio.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_source_anchored_design_portfolio.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Uses SHA-verified source-fixture pair only as a dimensionless shape reference, never as synthetic target or original mechanic.",
+        "Evaluates baseline and explicitly declared candidates with a single synthetic goal/policy set.",
+        "Nearest source pacing shape is diagnostic, not recommendation or proof of full-game parity."
+      ]
+    },
+    {
       "id": "design_portfolio_abc",
       "status": "partial",
       "code": [
