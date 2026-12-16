@@ -1,5 +1,13 @@
 # Current capability index — 2026-12-16
 
+## PokeTree independent integration (2026-12-16)
+
+- [PokeTree research adapter](../integrations/poketree/README.md): pinned JSON data → early-game fixed-step simulation, 14 species, three level20 GP+type-energy gates, multiple deterministic purchase policies, seeded probabilistic capture cohorts, first unlock/capture and accounting diagnostics.
+- Separate GitHub Actions cross-engine job compares **72 scoped checks** against the **actual pinned PokeTree game JavaScript**, including costs, influence, unlock criteria, type gates and individual transitions. This is **not full-game JS parity**; `source_game_verified=false` stays true for complete behavior.
+- Real `ball7847/poketreeincremental` repository and GitHub Pages bundle are not modified. Snapshot updates require explicit game SHA review; source commit is pinned.
+- [Reproducible cohort reports](../integrations/poketree/README.md) retain censoring/missing acquisitions; no TL10 time goal or automatic balancing approval.
+
+
 Machine-readable source: [current-capabilities.json](current-capabilities.json). Run `python tools/check_capability_catalog.py` to detect missing referenced code, duplicate IDs and invalid classifications.
 
 This is a **current implementation inventory**, not a product completion percentage. Status `implemented` means executable code exists, **not** verified original-game equivalence. `partial` states an executable subset exists. `research` records evidence without claiming an integrated reusable feature. `not_supported` records explicitly missing capabilities.

@@ -332,6 +332,27 @@
       "limitations": [
         "Injected source states; not a normal-play unlock timeline."
       ]
+    },
+    {
+      "id": "poketree_standalone_adapter",
+      "status": "partial",
+      "code": [
+        "integrations/poketree/model.py",
+        "integrations/poketree/simulation.py",
+        "integrations/poketree/reporting.py",
+        "integrations/poketree/source_parity.py"
+      ],
+      "tests": [
+        "tests/test_poketree_integration.py",
+        "tests/test_poketree_reporting.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Pinned PokeTree JS reference SHA and 72 scope-limited cross-engine fixture checks; not full-run parity.",
+        "No original game code or assets bundled; user game repo/deployment unchanged.",
+        "Fixed-step seeded synthetic purchase policies and finite-horizon Pokemon lotteries; not offline or real-player time.",
+        "No auto-applied recommendations; no source synchronization to future game revisions."
+      ]
     }
   ]
 }
