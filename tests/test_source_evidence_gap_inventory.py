@@ -55,6 +55,8 @@ class SourceEvidenceGapInventoryTests(unittest.TestCase):
                              row["verified_representative_checkpoint_count"])
             self.assertEqual(len(refs["automation_source_rules"]),
                              row["source_automation_declaration_count"])
+            self.assertTrue(all(x["source_file"] and x["source_blob_sha"]
+                                for x in refs["automation_source_rules"]))
             self.assertEqual(len(refs["reset_boundary_cases"]),
                              row["source_reset_before_after_cases"])
             for category in ("representative_checkpoints", "reset_boundary_cases"):
