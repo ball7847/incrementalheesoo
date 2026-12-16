@@ -1,5 +1,12 @@
 # 신규 증분형 게임 밸런스 도구
 
+## 28일 규모 합성 경제 안전 점프 (2026-12-16)
+
+`balance.automation_lifecycle_runtime.run_automation_lifecycle(..., accelerated=True)`는 가속 모드에서 **이론상 총 틱 수**와 실제 **경제/이벤트 평가 횟수**를 별도로 제한한다. 고정 모드에서 `max_ticks`는 기존대로 전체 틱 수의 상한이며, 가속 모드에서는 점프 가능한 총 틱을 최대 100,000,000으로 제한하고 `max_evaluations`로 실제 평가 횟수를 제한한다. 가속이 불가능한 비선형 구간은 기존처럼 매 틱 평가하여 계산 예산에 도달하면 실패한다. 계산 예산을 조용히 초과하거나 이벤트를 누락하지 않는다.
+
+`python -m unittest discover -s tests -p 'test_accelerated_horizon_budget.py' -v`는 1초 간격의 28일(2,419,200 게임초) 선형 합성 예제, 고정 모드 예산 거부, 비선형 폴백 예산 초과, 가속 게임시계 상한을 검증한다. **원본 Shark 28일 실제 플레이 경과/오프라인 시간 재현이나 복합 경제 고속 동등성 인증은 아니다.**
+
+
 ## 환생 후 실적립 생산률 관측 (2026-12-16, 합성 경제)
 
 `python -m balance.structural_scenario_cli balance/examples/automatic-reset-policy.json` 등의 구조 시나리오 결과에서 `post_reset_credited_rate_recovery`는 기존 `post_reset_production_rate_recovery`와 **서로 다른 지표**이다. 기존 명목 생산률은 생산 효과·소프트캡 이후의 상한 전 속도이고, 신규 지표는 재화 하드캡으로 버려진 생산을 제외해 원장에 실제 기록한 양을 해당 **관측 시간구간 길이로 나눈 평균**이다.
