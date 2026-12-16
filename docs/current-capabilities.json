@@ -109,6 +109,23 @@
       ]
     },
     {
+      "id": "goal_guided_rate_tuning",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_rate_tuning.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_rate_tuning.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only one declared existing currency rate or action production rate at a time.",
+        "At most twelve user-specified multipliers; no inference from six original games.",
+        "No automatic approval or applied mutations."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
