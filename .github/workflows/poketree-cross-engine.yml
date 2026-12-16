@@ -6,6 +6,8 @@ on:
     paths:
       - 'integrations/poketree/**'
       - 'tests/test_poketree_integration.py'
+      - 'tests/test_poketree_auto_sync.py'
+      - 'tests/test_poketree_reporting.py'
       - '.github/workflows/poketree-cross-engine.yml'
   workflow_dispatch:
 
