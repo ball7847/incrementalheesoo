@@ -107,6 +107,12 @@ class StructuralWebAppTests(unittest.TestCase):
                       [x["outcome"] for c in report["result"]["candidate_results"]
                        for x in c["rows"]])
 
+    def test_source_clock_compatibility_matrix_preserves_unknowns(self):
+        out=evaluate_request({"mode":"source_auto_compatibility","specification":{}})
+        self.assertEqual(out["result"]["source_rule_count"],33)
+        self.assertEqual(out["result"]["complete_generic_rule_mappings_verified"],0)
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_native_source_timeline_and_relative_ratio_are_read_only(self):
         timeline=evaluate_request({"mode":"source_timelines","specification":{}})
         self.assertEqual(timeline["result"]["source_observation_count"],22)
