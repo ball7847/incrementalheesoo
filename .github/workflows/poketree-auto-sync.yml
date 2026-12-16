@@ -1,0 +1,118 @@
+name: PokeTree automatic source rule synchronization
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: poketree-auto-rule-sync
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      game_sha: ${{ steps.diff.outputs.game_sha }}
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          path: research
+          persist-credentials: false
+      - name: Checkout latest game main (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: ball7847/poketreeincremental
+          ref: main
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install original JS runtime dependencies in temporary game checkout
+        working-directory: game
+        run: npm install --no-audit --no-fund
+      - name: Extract actual game rules (unsupported logic blocked)
+        run: |
+          mkdir -p "$RUNNER_TEMP/poketree-candidate"
+          echo "Game commit: $(git -C game rev-parse HEAD)"
+          node research/integrations/poketree/extract-rules.mjs game "$RUNNER_TEMP/poketree-candidate/reference.json" "$(git -C game rev-parse HEAD)"
+      - name: Check semantic changes versus last validated rules
+        id: diff
+        run: |
+          python research/integrations/poketree/sync-status.py \
+            research/integrations/poketree/reference.json "$RUNNER_TEMP/poketree-candidate/reference.json" \
+            --github-output "$GITHUB_OUTPUT" --report "$RUNNER_TEMP/poketree-candidate/change-report.json"
+      - name: Check generated rules against actual game JS and Python engine
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          POKETREE_REFERENCE: ${{ runner.temp }}/poketree-candidate/reference.json
+        run: |
+          node research/integrations/poketree/source-parity.mjs game "$RUNNER_TEMP/poketree-candidate/parity.json"
+          cd research
+          python -m integrations.poketree.source_parity "$RUNNER_TEMP/poketree-candidate/parity.json"
+          python -m unittest tests.test_poketree_integration tests.test_poketree_reporting tests.test_poketree_auto_sync -v
+          python -m integrations.poketree.diagnose --horizon 1800 --trials 4 --out "$RUNNER_TEMP/poketree-diagnostics"
+      - name: Upload validated candidate for PR
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: poketree-validated-reference
+          path: ${{ runner.temp }}/poketree-candidate/reference.json
+          retention-days: 7
+      - name: Upload change and parity audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poketree-sync-audit
+          path: |
+            ${{ runner.temp }}/poketree-candidate/change-report.json
+            ${{ runner.temp }}/poketree-candidate/parity.json
+            ${{ runner.temp }}/poketree-diagnostics/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  propose:
+    needs: validate
+    if: needs.validate.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          path: research
+      - name: Download already validated snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: poketree-validated-reference
+          path: research/integrations/poketree/
+      - name: Create or update reviewable PR (never auto-merge)
+        uses: peter-evans/create-pull-request@v7
+        with:
+          path: research
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/poketree-rule-sync
+          delete-branch: true
+          commit-message: 'chore(poketree): sync verified game rules ${{ needs.validate.outputs.game_sha }}'
+          title: 'PokeTree: verified rule snapshot update'
+          body: |
+            Automated PokeTree rule snapshot from game commit
+            `${{ needs.validate.outputs.game_sha }}`.
+
+            - Source logic fingerprints unchanged (engine change => sync blocked).
+            - Game JS vs Python scoped comparison and regression tests passed.
+            - Only research `integrations/poketree/reference.json` updated.
+            - This is **not** a gameplay/deployment update or automatic game balancing.
+            - Review and merge to accept the snapshot. Never auto-merge.
+          add-paths: |
+            integrations/poketree/reference.json
