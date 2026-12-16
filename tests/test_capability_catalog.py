@@ -20,9 +20,9 @@ class CapabilityCatalogTests(unittest.TestCase):
     def test_missing_features_are_explicit(self):
         data = json.loads((ROOT / "docs/current-capabilities.json").read_text(encoding="utf-8"))
         by_id = {x["id"]: x for x in data["features"]}
-        for name in ("whole_game_source_parity", "human_elapsed_playtime_prediction",
-                     "reset_realized_credit_recovery"):
+        for name in ("whole_game_source_parity", "human_elapsed_playtime_prediction"):
             self.assertEqual(by_id[name]["status"], "not_supported")
+        self.assertEqual(by_id["reset_realized_credit_recovery"]["status"], "partial")
 
 if __name__ == "__main__":
     unittest.main()
