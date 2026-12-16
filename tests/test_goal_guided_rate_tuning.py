@@ -59,7 +59,8 @@ class GoalGuidedRateTuningTests(unittest.TestCase):
         spec=template()
         econ=spec["portfolio"]["scenario"]["economy"]
         econ["currencies"]["ore"]["rate"]="0"
-        econ["actions"]={"miner":{"cost":{"ore":"0"}, "production":{"ore":"1"},
+        econ["currencies"]["ore"]["initial"]="1"
+        econ["actions"]={"miner":{"cost":{"ore":"1"}, "production":{"ore":"1"},
                                     "max_level":1}}
         spec["portfolio"]["policies"][0]["manual_action_schedule"]=[{"time":"0","id":"miner"}]
         spec["portfolio"]["scenario"]["structure"]["milestones"]["first_machine"][
