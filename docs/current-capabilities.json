@@ -245,6 +245,24 @@
       ]
     },
     {
+      "id": "goal_guided_automation_interval_tuning",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_automation_interval_tuning.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_automation_interval_tuning.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only one existing explicit automation interval, with <=12 user-declared positive on-tick values.",
+        "Same declared policies and goal timings determine qualification; no source-native tick mapping.",
+        "No invented automation targets, new rules, approval or applied game changes."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
