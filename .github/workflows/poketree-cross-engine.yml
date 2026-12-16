@@ -56,6 +56,13 @@ jobs:
           node research/integrations/poketree/extract-rules.mjs "$RUNNER_TEMP/poketree-fixture" /tmp/poketree-edited.json "$(git -C source rev-parse HEAD)"
           python research/integrations/poketree/sync-status.py research/integrations/poketree/reference.json /tmp/poketree-edited.json --report /tmp/poketree-edit-status.json
           python -c 'import json; x=json.load(open("/tmp/poketree-edit-status.json")); assert x["changed"], x'
+          node research/integrations/poketree/source-parity.mjs "$RUNNER_TEMP/poketree-fixture" /tmp/poketree-edited-parity.json
+          (
+            cd research
+            export POKETREE_REFERENCE=/tmp/poketree-edited.json
+            python -m integrations.poketree.source_parity /tmp/poketree-edited-parity.json
+            python -m unittest tests.test_poketree_integration tests.test_poketree_reporting tests.test_poketree_auto_sync -v
+          )
           python - "$RUNNER_TEMP/poketree-fixture/web-game/src/pokemon.js" <<'PY'
           from pathlib import Path
           import sys
