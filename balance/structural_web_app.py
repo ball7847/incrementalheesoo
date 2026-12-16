@@ -8,6 +8,7 @@ import json
 
 from .structural_candidate_grid import evaluate_template_grid
 from .structural_design_portfolio import evaluate_design_portfolio
+from .goal_guided_gate_tuning import tune_goal_gates
 from .structural_scenario_cli import evaluate_structural_scenario
 from .structural_parity_audit import audit_prefix_parity
 from .full_horizon_parity_audit import audit_full_horizon_parity
@@ -37,6 +38,7 @@ ROOT=Path(__file__).resolve().parents[1]
 FILES=ROOT/"web/structural-workbench"
 EXAMPLES={
  "grid":"structural-candidate-grid.json",
+ "goal_gate_tuning":"goal-guided-gate-tuning.json",
  "portfolio":"structural-design-portfolio.json",
  "scenario":"automatic-reset-policy.json",
  "speed_policy":"automation-speed-policy-search.json",
@@ -79,6 +81,7 @@ def evaluate_request(payload):
         raise ValueError("Expected exact mode and specification")
     mode=payload["mode"]
     fns={"grid":evaluate_template_grid,"portfolio":evaluate_design_portfolio,
+         "goal_gate_tuning":tune_goal_gates,
          "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
          "parity":audit_prefix_parity,
          "full_parity":audit_full_horizon_parity,
