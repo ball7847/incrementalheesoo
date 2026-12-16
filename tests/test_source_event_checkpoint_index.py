@@ -62,7 +62,7 @@ class CheckpointCatalogTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_checkpoint_catalog(raw)
         raw = fixture()
-        raw["events"][-1]["time_origin"] = "fresh_start"
+        next(row for row in raw["events"] if row["value_unit"] == "count_not_timestamp")["time_origin"] = "fresh_start"
         with self.assertRaisesRegex(ValueError, "not a time"):
             module.validate_checkpoint_catalog(raw)
 
