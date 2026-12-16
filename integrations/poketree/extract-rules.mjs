@@ -26,12 +26,15 @@ function fingerprint(str){
 const pokemonCode=read("pokemon.js");
 const replaced=pokemonCode.replace(/export const SPECIES=Object\.freeze\(\[[\s\S]*?\]\);/,"export const SPECIES=<DATA>;");
 if(replaced===pokemonCode)throw new Error("Unsupported Pokemon source declaration; manual review required");
+const frameMatch=read("main.js").match(/let last=performance\.now\(\)[\s\S]*?render\(\);requestAnimationFrame\(frame\);/);
+if(!frameMatch)throw new Error("Unknown game browser frame scheduling; manual model review required");
 const guard={
  "balance-model.js":fingerprint(read("balance-model.js")),
  "game.js":fingerprint(read("game.js")),
  "pokemon.js":fingerprint(replaced),
  "large-number.js":fingerprint(read("large-number.js")),
- "package.json":fingerprint(readFileSync(resolve(game,"package.json"),"utf8"))
+ "package.json":fingerprint(readFileSync(resolve(game,"package.json"),"utf8")),
+ "main-frame.js":fingerprint(frameMatch[0])
 };
 const oldGuard=previous.source?.logic_fingerprints;
 if(!oldGuard||Object.keys(guard).some(k=>guard[k]!==oldGuard[k])){
