@@ -97,6 +97,24 @@
       ]
     },
     {
+      "id": "source_automation_clock_compatibility_matrix",
+      "status": "partial",
+      "code": [
+        "balance/source_automation_compatibility_matrix.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_source_automation_compatibility_matrix.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only 33 SHA-pinned source declarations across three games, other games unknown.",
+        "Source clock primitive expressibility does not establish operation, unlock, acquisition, execution or deployed parity.",
+        "DD 500 ms callback plus wall delta/deployment conflict remains unmodeled."
+      ]
+    },
+    {
       "id": "source_native_progression_intervals",
       "status": "partial",
       "code": [
