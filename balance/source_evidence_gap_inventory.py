@@ -41,7 +41,9 @@ def audit_source_evidence_gaps(spec):
                  "time_axis": x["time_axis"]} for x in cp],
             "automation_source_rules": [
                 {"id": x["id"], "trigger_clock": x["trigger_clock"],
-                 "evidence_scope": x["evidence_scope"]} for x in auto],
+                 "evidence_scope": x["evidence_scope"],
+                 "source_file": x["source_file"],
+                 "source_blob_sha": x["source_blob_sha"]} for x in auto],
             "reset_boundary_cases": [
                 {"id": x["id"], "source_file": x["source_path"],
                  "source_blob_sha": x["source_blob_sha"],
