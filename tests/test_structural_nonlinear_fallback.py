@@ -30,7 +30,7 @@ class StructuralNonlinearFallbackTests(unittest.TestCase):
     def test_balance_growth_changes_own_rate_each_tick(self):
         model = build_model({
             "currencies": {"ore": {"initial": "0", "rate": "1"}},
-            "boost_by_balance": {"ore": {"ore": "1"}}})
+            "boost_by_balance": {"ore": {"ore": "0.1"}}})
         structure = build_structure({}, currencies=["ore"], actions=[])
         output = self.run_pair(model, structure, "5")
         self.assertEqual(output["state"]["balances"]["ore"], Decimal("6.1051"))
@@ -81,7 +81,7 @@ class StructuralNonlinearFallbackTests(unittest.TestCase):
     def test_nonlinear_fallback_honors_evaluation_limit(self):
         model = build_model({
             "currencies": {"ore": {"rate": 1}},
-            "boost_by_balance": {"ore": {"ore": "0.1"}}})
+            "boost_by_balance": {"ore": {"ore": "1"}}})
         structure = build_structure({}, currencies=["ore"], actions=[])
         with self.assertRaises(ValueError):
             run_automation_lifecycle(
