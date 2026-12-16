@@ -8,6 +8,8 @@ from decimal import Decimal, Inexact, ROUND_CEILING, localcontext
 
 from .engine import cost, production
 from .currency_ledger_conservation import reconcile_currency_ledger
+from .credited_rate_recovery import (
+    begin_credited_recovery, observe_credited_recovery, end_credited_recovery)
 from .reset_transition_audit import audit_reset_state_transition
 from .automation_stage_observations import collect_automation_stages
 from .reset_action_recovery import summarize_action_recovery
@@ -179,6 +181,8 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         # not purchases; capped-away production is not credited.
         reset_transition_audits = []
         reset_rate_recovery_windows = []
+        reset_credited_recovery_windows = []
+        last_credited_rates = {}
         currency_ledger = {
             key: {"produced": Decimal(0), "spent_manual": Decimal(0),
                   "spent_automatic": Decimal(0), "spent_layer": Decimal(0),
@@ -231,6 +235,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             if reset_rate_recovery_windows and (
                     reset_rate_recovery_windows[-1]["observation_end_reason"] is None):
                 end_rate_recovery(reset_rate_recovery_windows[-1], time, "next_reset")
+            if reset_credited_recovery_windows and (
+                    reset_credited_recovery_windows[-1]["observation_end_reason"] is None):
+                end_credited_recovery(reset_credited_recovery_windows[-1], time, "next_reset")
             before = state["balances"].copy()
             state = apply_structure_event(structure, state, "resets", ident)
             reset_transition_audits.append(audit_reset_state_transition(
@@ -238,6 +245,9 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             reset_rate_recovery_windows.append(begin_rate_recovery(
                 economy, structure, before_state, time, ident,
                 state["reset_counts"][ident], kind))
+            reset_credited_recovery_windows.append(begin_credited_recovery(
+                time, ident, state["reset_counts"][ident], kind,
+                last_credited_rates, economy.currencies))
             reward = structure["resets"][ident]["reward_currency"]
             for key in economy.currencies:
                 if key == reward:
@@ -483,12 +493,24 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
                 late_state_recheck_ticks += 1
             if accelerated and nonlinear_rates:
                 nonlinear_fixed_tick_fallbacks += 1
+            credited_in_interval = {}
             for key in economy.currencies:
                 before_production = state["balances"][key]
                 produced = before_production + rates[key] * step * distance
                 state["balances"][key] = (min(produced, hardcaps[key])
                                           if key in hardcaps else produced)
-                currency_ledger[key]["produced"] += state["balances"][key] - before_production
+                accepted = state["balances"][key] - before_production
+                currency_ledger[key]["produced"] += accepted
+                credited_in_interval[key] = accepted
+            interval_seconds = step * distance
+            last_credited_rates.update({
+                key: accepted / interval_seconds
+                for key, accepted in credited_in_interval.items()})
+            if reset_credited_recovery_windows and (
+                    reset_credited_recovery_windows[-1]["observation_end_reason"] is None):
+                observe_credited_recovery(
+                    reset_credited_recovery_windows[-1], time,
+                    time + interval_seconds, credited_in_interval)
             tick += distance
             if distance > 1:
                 accelerated_jumps += 1
@@ -497,6 +519,10 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         if reset_rate_recovery_windows and (
                 reset_rate_recovery_windows[-1]["observation_end_reason"] is None):
             end_rate_recovery(reset_rate_recovery_windows[-1], duration, "simulation_horizon")
+        if reset_credited_recovery_windows and (
+                reset_credited_recovery_windows[-1]["observation_end_reason"] is None):
+            end_credited_recovery(reset_credited_recovery_windows[-1],
+                                  duration, "simulation_horizon")
         stages = collect_automation_stages(structure, events, duration)
         action_recovery = summarize_action_recovery(reset_transition_audits, events, duration)
         conservation = reconcile_currency_ledger(
@@ -520,6 +546,7 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
             "automation_lifecycle_stages": stages,
             "post_reset_action_recovery": action_recovery,
             "post_reset_production_rate_recovery": reset_rate_recovery_windows,
+            "post_reset_credited_rate_recovery": reset_credited_recovery_windows,
             # Automatic actions are observed within this synthetic policy.
             # They are not evidence that a person would have clicked each
             # purchase. Do not infer manual-input savings from this count.
