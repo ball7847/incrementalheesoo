@@ -1,0 +1,54 @@
+{
+  "source": {
+    "game": "dd",
+    "earlier_id": "dd-first-dragon",
+    "later_id": "dd-fire-unlocked"
+  },
+  "synthetic": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        }
+      },
+      "structure": {
+        "layers": {
+          "first_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "5"
+              }
+            ]
+          },
+          "second_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "15"
+              }
+            ]
+          }
+        }
+      },
+      "duration": "18",
+      "step": "1",
+      "accelerated": true
+    },
+    "earlier": {
+      "type": "layer_unlock",
+      "id": "first_layer",
+      "occurrence": 1
+    },
+    "later": {
+      "type": "layer_unlock",
+      "id": "second_layer",
+      "occurrence": 1
+    }
+  }
+}
