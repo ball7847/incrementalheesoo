@@ -107,6 +107,18 @@ class StructuralWebAppTests(unittest.TestCase):
                       [x["outcome"] for c in report["result"]["candidate_results"]
                        for x in c["rows"]])
 
+    def test_native_source_timeline_and_relative_ratio_are_read_only(self):
+        timeline=evaluate_request({"mode":"source_timelines","specification":{}})
+        self.assertEqual(timeline["result"]["source_observation_count"],22)
+        self.assertEqual(timeline["result"]["same_clock_adjacent_interval_count"],8)
+        self.assertFalse(timeline["user_game_changes_applied"])
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["source_relative"]).read_text(encoding="utf-8"))
+        compared=evaluate_request({"mode":"source_relative","specification":spec})
+        self.assertEqual(compared["result"]["source_relative_interval_to_first"],
+                         {"numerator":436,"denominator":165})
+        self.assertFalse(compared["result"]["same_clock_assumed"])
+        self.assertFalse(compared["original_game_parity_verified"])
+
     def test_evidence_gap_matrix_is_source_verified_read_only(self):
         result=evaluate_request({"mode":"source_gaps","specification":{}})
         self.assertEqual(result["result"]["source_game_count"],6)

@@ -97,6 +97,39 @@
       ]
     },
     {
+      "id": "source_native_progression_intervals",
+      "status": "partial",
+      "code": [
+        "balance/source_native_progression_timelines.py"
+      ],
+      "tests": [
+        "tests/test_source_native_progression_timelines.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only per-source-fixture, same-policy and same-origin SHA-verified representative event intervals.",
+        "Same-timestamp events have no inferred order; 3 AD count observations are not timestamps.",
+        "No independent normal-play/full-game parity or human time validation."
+      ]
+    },
+    {
+      "id": "source_relative_pacing_comparison",
+      "status": "partial",
+      "code": [
+        "balance/source_relative_pacing_bridge.py"
+      ],
+      "tests": [
+        "tests/test_source_relative_pacing_bridge.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only exact dimensionless timing-ratio comparison between two source events and two synthetic model events.",
+        "No clock mapping, absolute elapsed time transfer, source mechanics matching, or automatic tuning."
+      ]
+    },
+    {
       "id": "design_portfolio_abc",
       "status": "partial",
       "code": [
