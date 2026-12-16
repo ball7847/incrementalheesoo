@@ -87,11 +87,14 @@ def audit_prefix_parity(spec):
         "all_prefixes_match": all(row["match"] for row in trials),
         "prefixes": trials, "total_fixed_evaluations_reserved": total_fixed_ticks,
         "full_horizon_checked": prefixes[-1] == duration,
+        "derived_interval_metrics_not_compared": ["post_reset_credited_rate_recovery"],
         "original_game_parity_verified": False,
         "automatic_balance_ready": False,
         "caveat": "Only compared synthetic model prefixes. Unsampled intervals "
                   "and any long full horizon not included remain unverified. "
-                  "A match does not establish parity with source games.",
+                  "Accepted-credit interval averages may depend on jump partition "
+                  "and are not exact parity channels. A match does not establish "
+                  "parity with source games.",
     }
 
 
