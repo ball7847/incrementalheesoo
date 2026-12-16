@@ -17,6 +17,13 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(result["user_game_changes_applied"])
                 self.assertIsInstance(json.dumps(result,default=encode),str)
 
+    def test_goal_gate_tuning_is_bounded_and_read_only(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["goal_gate_tuning"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"goal_gate_tuning","specification":spec})
+        self.assertEqual(out["result"]["recommended_id"],"gate_variant_1")
+        self.assertFalse(out["result"]["applied"])
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_goal_rate_tuning_is_read_only_and_targeted(self):
         spec=json.loads((ROOT/"balance/examples"/EXAMPLES["goal_rate_tuning"]).read_text(encoding="utf-8"))
         out=evaluate_request({"mode":"goal_rate_tuning","specification":spec})
