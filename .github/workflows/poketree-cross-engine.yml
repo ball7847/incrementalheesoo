@@ -36,6 +36,11 @@ jobs:
           test "$(git -C source rev-parse HEAD)" = "9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff"
           cd source
           npm install --no-audit --no-fund
+      - name: Verify live rule extractor reproduces pinned reference without semantic drift
+        run: |
+          node research/integrations/poketree/extract-rules.mjs source /tmp/poketree-extracted.json "$(git -C source rev-parse HEAD)"
+          python research/integrations/poketree/sync-status.py research/integrations/poketree/reference.json /tmp/poketree-extracted.json --report /tmp/poketree-sync-status.json
+          python -c 'import json; x=json.load(open("/tmp/poketree-sync-status.json")); assert not x["changed"] and not x["metadata_only"], x'
       - name: Compare source JS game formula and 14 species to Python research adapter
         run: |
           node research/integrations/poketree/source-parity.mjs source /tmp/poketree-parity.json
