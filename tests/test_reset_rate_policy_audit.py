@@ -29,6 +29,15 @@ class RateRecoveryPolicyTests(unittest.TestCase):
         self.assertIsNone(censored["recovery_game_seconds"])
         self.assertEqual(str(censored["observation_end_game_seconds"]),"8")
         self.assertFalse(report["source_game_parity_verified"])
+        self.assertTrue(report["synthetic_accepted_credit_interval_recovery_observed"])
+        sample=next(c for c in report["candidate_results"]
+                    if c["candidate_id"]=="sample_reset")
+        self.assertTrue(sample["credited_rows"])
+        self.assertTrue(any(r["outcome"]=="observed_recovered_by_interval_end"
+                            for r in sample["credited_rows"]))
+        self.assertTrue(all(r["recovery_duration_upper_bound_game_seconds"] is None
+                            for r in sample["credited_rows"]
+                            if r["outcome"]=="unknown_pre_reset_interval"))
 
     def test_zero_rate_is_not_a_fake_recovery(self):
         report=audit_rate_recovery_portfolio(fixture())

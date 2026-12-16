@@ -1,6 +1,6 @@
-"""Read-only recovery comparison of per-currency rates after synthetic prestige.
+"""Synthetic reset recovery: nominal rates and actual accepted-credit interval rates.
 
-These are nominal effective model rates, not realized currency credit.
+The two channels differ, especially with hardcaps and accelerated jump intervals.
 Unobserved recovery is right censored, never assigned a synthetic timestamp.
 """
 import argparse
@@ -19,8 +19,10 @@ def audit_rate_recovery_portfolio(spec):
     candidates = []
     for candidate in report["candidate_results"]:
         rows = []
+        credited_rows = []
         for policy in candidate["policies"]:
             windows = policy["production_rate_recovery"]
+            credited = policy["credited_rate_recovery"]
             if windows is None:
                 rows.append({
                     "policy_id": policy["policy_id"], "status": policy["status"],
@@ -29,7 +31,47 @@ def audit_rate_recovery_portfolio(spec):
                     "recovered_at_game_seconds": None, "recovery_game_seconds": None,
                     "observation_end_game_seconds": None, "outcome": "policy_unavailable",
                 })
+                credited_rows.append({
+                    "policy_id":policy["policy_id"], "status":policy["status"],
+                    "outcome":"policy_unavailable", "reset_id":None,
+                    "reset_number":None, "currency":None,
+                    "pre_reset_last_interval_credited_rate":None,
+                    "first_post_reset_interval_credited_rate":None,
+                    "recovery_duration_upper_bound_game_seconds":None,
+                    "recovered_at_interval_end_game_seconds":None,
+                    "observation_end_game_seconds":None,
+                })
                 continue
+            for window in credited:
+                for currency, value in window["currencies"].items():
+                    credited_rows.append({
+                        "policy_id":policy["policy_id"], "status":policy["status"],
+                        "reset_id":window["reset_id"],
+                        "reset_number":window["reset_count"],
+                        "currency":currency,
+                        "pre_reset_last_interval_credited_rate":
+                            value["pre_reset_last_interval_credited_rate"],
+                        "first_post_reset_interval_credited_rate":
+                            value["first_post_reset_interval_credited_rate"],
+                        "recovery_duration_upper_bound_game_seconds":
+                            value["recovery_duration_upper_bound_game_seconds"],
+                        "recovered_at_interval_end_game_seconds":
+                            value["recovered_at_interval_end_game_seconds"],
+                        "observation_end_game_seconds":
+                            window["observation_end_game_seconds"],
+                        "outcome":value["status"],
+                    })
+            if not credited:
+                credited_rows.append({
+                    "policy_id":policy["policy_id"], "status":policy["status"],
+                    "outcome":"no_reset_observed", "reset_id":None,
+                    "reset_number":None, "currency":None,
+                    "pre_reset_last_interval_credited_rate":None,
+                    "first_post_reset_interval_credited_rate":None,
+                    "recovery_duration_upper_bound_game_seconds":None,
+                    "recovered_at_interval_end_game_seconds":None,
+                    "observation_end_game_seconds":None,
+                })
             for window in windows:
                 for currency, field in window["currencies"].items():
                     rows.append({
@@ -55,19 +97,24 @@ def audit_rate_recovery_portfolio(spec):
             "candidate_id": candidate["candidate_id"],
             "goal_qualified": candidate["goal_qualified"],
             "rows": rows,
+            "credited_rows": credited_rows,
         })
     return {
         "status": "nominal_synthetic_production_rate_recovery_by_policy",
         "candidate_results": candidates,
         "source_game_parity_verified": False,
         "realized_credit_rate_recovery_verified": False,
+        "synthetic_accepted_credit_interval_recovery_observed": True,
         "automatic_balance_ready": False,
         "user_approved": False,
         "caveat": (
             "Only observed effective nominal model rates after actual declared "
-            "synthetic resets, not hardcap-limited realized credited currency "
-            "and not original-game production. Recovery time is game seconds; "
-            "unrecovered windows retain censor bounds. No human-play timing."
+            "synthetic resets; credited rows measure hardcap-accepted production "
+            "rather than original-game production. Recovery time is game seconds; "
+            "unrecovered windows retain censor bounds. Accepted-credit rows are "
+            "synthetic interval averages (possibly jumped), and recovery at "
+            "interval end is an upper bound, not an exact instantaneous time. "
+            "No human-play timing."
         ),
     }
 

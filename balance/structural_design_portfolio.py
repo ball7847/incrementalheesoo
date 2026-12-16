@@ -211,6 +211,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
             "automation_lifecycle_stages": None,
             "post_reset_action_recovery": None,
             "post_reset_production_rate_recovery": None,
+            "post_reset_credited_rate_recovery": None,
             "observed_structural_events": None,
         }
     return {
@@ -238,6 +239,7 @@ def _run_policy(raw, prepared, policy, goals, currency, duration, step, ticks,
         "automation_lifecycle_stages": result["automation_lifecycle_stages"],
         "post_reset_action_recovery": result["post_reset_action_recovery"],
         "post_reset_production_rate_recovery": result["post_reset_production_rate_recovery"],
+        "post_reset_credited_rate_recovery": result["post_reset_credited_rate_recovery"],
         "observed_structural_events": {
             kind: sorted({event["id"] for event in result["events"]
                           if event["type"] == kind})

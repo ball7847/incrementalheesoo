@@ -26,6 +26,8 @@ class ResetDesignAuditTests(unittest.TestCase):
         self.assertEqual(rows["no_wipe"]["cleared_count"],0)
         self.assertEqual(str(rows["ore_wipe"]["reward_by_currency"]["core"]),"2")
         self.assertTrue(rows["ore_wipe"]["all_currency_balances_reconciled"])
+        self.assertEqual(len(rows["ore_wipe"]["credited_rate_recovery"]),
+                         rows["ore_wipe"]["transition_count"])
         self.assertFalse(report["original_game_parity_verified"])
 
     def test_fast_and_fixed_produce_same_transition_observations(self):
