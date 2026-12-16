@@ -13,11 +13,11 @@ class NativeSourceTimelineTests(unittest.TestCase):
     def test_all_six_games_checked_but_ad_count_never_converted(self):
         r=self.report
         self.assertEqual(r["source_game_count"],6)
-        self.assertEqual(r["source_observation_count"],22)
+        self.assertEqual(r["source_observation_count"],25)
         self.assertEqual(len(r["non_timestamp_observations"]),3)
         self.assertTrue(all(x["game"]=="ad" and x["reason"]=="count_not_timestamp"
                             for x in r["non_timestamp_observations"]))
-        self.assertEqual(r["same_clock_adjacent_interval_count"],8)
+        self.assertEqual(r["same_clock_adjacent_interval_count"],10)
         self.assertFalse(r["human_28day_shark_runtime_inferred"])
         self.assertFalse(r["cross_game_intervals_calculated"])
         self.assertFalse(r["clock_conversion_performed"])
@@ -27,11 +27,11 @@ class NativeSourceTimelineTests(unittest.TestCase):
         groups=[x for x in self.report["timelines"] if x["game"]=="shark"]
         policy=next(g for g in groups if g["policy_index"]==1 and
                     g["time_origin"]=="fresh_start")
-        self.assertEqual(policy["adjacent_intervals"][0]["from_ids"],["shark-p1-purchased"])
-        self.assertEqual(policy["adjacent_intervals"][0]["to_ids"],["shark-second-reset-p1"])
+        self.assertEqual(policy["adjacent_intervals"][0]["from_ids"],["shark-buy-p1-first-prestige-reset"])\n        self.assertEqual(policy["adjacent_intervals"][0]["to_ids"],["shark-p1-purchased"])\n        self.assertEqual(policy["adjacent_intervals"][0]["elapsed_source_game_seconds"],Decimal("0.1"))\n        self.assertEqual(policy["adjacent_intervals"][1]["from_ids"],["shark-p1-purchased"])
+        self.assertEqual(policy["adjacent_intervals"][1]["to_ids"],["shark-second-reset-p1"])
         self.assertEqual(policy["adjacent_intervals"][0]["elapsed_source_game_seconds"],
                          Decimal("2105.7"))
-        self.assertTrue(any(g["policy_index"] is None and g["event_count"]==1
+        saved=next(g for g in groups if g["policy_index"]==0 and g["time_origin"]=="fresh_start")\n        self.assertEqual(saved["adjacent_intervals"][0]["elapsed_source_game_seconds"],Decimal("6387.2"))\n        self.assertTrue(any(g["policy_index"] is None and g["event_count"]==1
                             for g in groups))
         self.assertTrue(any(g["time_origin"]=="since_first_reset" for g in groups))
 
