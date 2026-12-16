@@ -8,6 +8,8 @@ Do not sum source rows, tests, PR counts or synthetic periods into a completenes
 
 The source-native timeline adapter now derives only SHA-pinned same-policy intervals, and the relative pacing bridge uses exact dimensionless ratios without clock conversion. These are **partial evidence and comparison features**, not full-game source certification or human-time forecasts. See [source intervals](source-native-pacing-intervals-20261216.md) and [relative comparison limits](source-relative-pacing-bridge-20261216.md).
 
+Original source mining now also separates [automation clock expressibility gaps](source-automation-compatibility-20261216.md) from [two explicitly curated same-event policy time contrasts](source-native-policy-contrasts-20261216.md). Clock syntax and policy event deltas are evidence only; neither confirms normal-play automatic operation or game-wide optimality.
+
 Read this current index alongside `ROADMAP.md`. Keep historical work logs in `HANDOVER.md` rather than generating another competing live status table.
 
 ## Next repairs in dependency order
