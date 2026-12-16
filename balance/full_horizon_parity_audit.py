@@ -82,7 +82,9 @@ def audit_full_horizon_parity(spec):
             "The entire DECLARED synthetic horizon was simulated with both fixed "
             "ticks and conservative event jumps. All event, checkpoint, purchase, "
             "reset, currency-flow, conservation and final-state channels are "
-            "compared exactly; unmatched channels are identified. This proves "
+            "compared exactly, but credited interval-average recovery is "
+            "excluded because fixed and event-jump intervals can differ. "
+            "Unmatched comparable channels are identified. This proves "
             "neither source-game parity nor any 28-day human playtime. "
             "Computation is limited to 100000 fixed tick evaluations."
         ),
