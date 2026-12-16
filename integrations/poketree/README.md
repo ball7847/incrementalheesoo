@@ -1,0 +1,53 @@
+# PokeTree Incremental → 별도 밸런싱 연구 도구
+
+## 목적 및 분리 원칙
+
+- 이 모듈은 **`ball7847/incrementalheesoo`** 안에서만 실행한다. 게임 저장소 `ball7847/poketreeincremental`의 `web-game`, `dist`, GitHub Pages 배포 설정 및 다운로드 크기에는 **어떠한 변경도 없다**.
+- `reference.json`은 PokeTree 커밋 **`9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff`**의 경제 공식/14종 조건을 참조한 **선택된 설정 데이터 스냅샷**이다. 원본 JS 소스를 그대로 저장하지 않는다.
+- 모든 시간은 **게임 시뮬레이션 초**이다. 현실 28일·플레이어 실제 수동 구매 전략·오프라인 생산으로 추정하지 않는다.
+- TL10의 예전 300초 목표는 **폐기**되었으므로 다시 강제하거나 자동 목표로 사용하지 않는다.
+- 비용 1.5배, 대상 레벨20의 추가 타입에너지10은 **임시 게임 수치**일 뿐 확정 가격이 아니다. TL/LL/RL 목표20부터 각각 노말/풀/땅을 소비하는 규칙만 확정.
+
+## 실행
+
+```sh
+python -m unittest tests.test_poketree_integration -v
+python -m integrations.poketree --horizon 1800 --step 1 --policy gate-aware --seed 42 --output /tmp/poketree-gate-aware.json
+python -m integrations.poketree --portfolio --horizon 1800 --trials 4 --output /tmp/poketree-portfolio.json
+```
+
+위 예제는 테스트나 데이터 분석을 실행하는 방법이며 게임에 자동 구매를 넣지 않는다. 게임에서는 UI를 누를 때만 구매하지만, 연구용 정책은 `purchase_every` 간격에 최대 한 건을 **가상 자동 구매**한다.
+
+## 지원 및 미지원
+
+| 항목 | 지원 여부 |
+|---|---|
+| TL·LL·RL 비용 및 GP 공식, LL 내부 보너스 합연산, 영향력 | 초기 게임 구간 수치 구현 |
+| 14종 해금 TL/LL/RL/누적GP/영향력/AND/OR 및 종 5마리 체인 | 지원 |
+| 종별 가중치 추첨(0→1,1→2,2→5,이후 5+floor√(n−2)), 60초~10km1초 지수간격 | 지원 |
+| 포켓몬 유형당 타입에너지 기본1/초, 복합타입 각1/초 | 지원 |
+| GP+노말/풀/땅 에너지 복합 강화 및 소비 원장 | 지원 |
+| 정책별 게임시간 변화, 최초 해금·첫 포획, 최초 레벨20 구매·재화 지출 | 지원 |
+| 고정 난수 시드 재현, 정책·시드 포트폴리오 비교, 미관측 우측 검열 | 지원 |
+| 원본 JS와의 자동 실시간 비교·원본 전체 동등성 | **미지원**. 별도 정밀 대조 필요 |
+| region, 버프, 환생/리셋, 자동화/오프라인, 현실시간 | **미지원** |
+| 큰 수 계층(exponent towers), break_eternity.js 연산 동일성 | **미지원**. Python Decimal 근사 |
+| 모든 플레이 정책의 전역 최적성 및 전체 게임 밸런스 | **검증되지 않음** |
+
+## 게임 측 코드 및 동기화
+
+출처 명시: [게임 공식](https://github.com/ball7847/poketreeincremental/blob/9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff/web-game/src/balance-model.js), [코스트/기준](https://github.com/ball7847/poketreeincremental/blob/9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff/web-game/src/balance-config.js), [14종 데이터](https://github.com/ball7847/poketreeincremental/blob/9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff/web-game/src/pokemon.js), [틱/구매](https://github.com/ball7847/poketreeincremental/blob/9dd249f0e7a44ef813dc19e5d339bc42bf8bc0ff/web-game/src/game.js).
+
+게임 `main`의 SHA가 바뀌면 항상 소스 변경을 비교하고 스냅샷/테스트를 동기화해야 한다. **시뮬레이션은 소스 연동이 아닌 고정 스냅샷 실행**이며 변경사항의 자동 실시간 반영을 주장하지 않는다.
+
+### 정확성/시간 해석
+
+실게임 `tick`의 순서: 이전 포켓몬 생산→GP·에너지 누적→유입 후보 판정/추첨. 연구 정책은 **틱 종료 후** 구매를 수행한다. 포획 직후 포켓몬은 **다음 틱부터 에너지 생산**한다. 후보가 0종일 때 유입 시간은 전혀 증가하지 않는다.
+
+고정 스텝 `step <= 1`이며 tick 타이밍과 구매 결정이 더 작은 간격일 경우 결과가 달라질 수 있다. `state.arrivalElapsed` 초는 영향력이 바뀔 때 초기화하지 않는다. 고속 대량 유입·정밀 초대형 재화·게임 실행 브라우저 패리티를 입증하지 않았다.
+
+### 주요 출력
+
+`milestones.first_unlock`과 `milestones.first_capture`를 분리하고, `first_gate_purchase`, `first_level`, `accounting.spent_gp`, `accounting.spent_energy`, `no_species_seconds`, `samples`를 기록한다. 씨앗별 수집 확률 분석은 통계 요약에서 관측 건수를 표시하며 **미획득을 평균 획득시간으로 보정하지 않는다**.
+
+향후 개발: 실제 JS 엔진과 주요 경계 스텝 교차 검증 → 규칙 변경 자동 스냅샷 무결성 검사 → 대량 시드 난수 분포 → 통합 ROI·행동 정책 → 범용 엔진의 원장·자동화·환생 연결.
