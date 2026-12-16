@@ -110,7 +110,7 @@ def audit_rate_recovery_portfolio(spec):
         "caveat": (
             "Only observed effective nominal model rates after actual declared "
             "synthetic resets; credited rows measure hardcap-accepted production "
-            "rather than original-game production. Recovery time is game seconds; 
+            "rather than original-game production. Recovery time is game seconds; "
             "unrecovered windows retain censor bounds. Accepted-credit rows are "
             "synthetic interval averages (possibly jumped), and recovery at "
             "interval end is an upper bound, not an exact instantaneous time. "
