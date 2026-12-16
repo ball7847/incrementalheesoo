@@ -12,11 +12,10 @@
 | DodecaDragons | Fire 해금 → Dragon Stage 2 | 601 → 1,955 | **1,354** |
 | DodecaDragons | Dragon Stage 2 → Alchemy 해금 | 1,955 → 2,250 | **295** |
 | Incremental Mass Rewritten | 첫 Rank → 두 번째 Rank 도달 가능 | 5.1 → 100.05 | **94.95** |
-| Incremental Mass Rewritten | 두 번째 Rank 가능 → 실제 Rank | 100.05 → 100.05 | **0** |
 | Incremental Mass Rewritten | 두 번째 Rank → 다음 Muscler 구매 | 100.05 → 180.05 | **80** |
 | Calculator Evolution | Money 최초 양수 → 첫 2자리 숫자 | 2.013 → 3.993 | **1.980** |
 
-The Prestige Tree의 다른 정책에서는 두 번째 Prestige 가능·클릭이 둘 다 10.05초로 등록되어 **동일 시각·정렬 규칙 내 0초 간격**으로 기록된다. 이벤트 처리 순서를 추측하지 않는다.
+The Prestige Tree의 다른 정책에서는 두 번째 Prestige 가능·클릭이 둘 다 10.05초, Incremental Mass Rewritten에서는 두 번째 Rank 도달 가능·실행이 둘 다 100.05초로 기록된다. **동일 시각 사건은 하나의 관측 묶음으로 처리하며 선후 순서 또는 실질 0초 경로를 추측하지 않는다.**
 
 각 기록의 원본 JSON 파일명, Git blob SHA, 선언 정책 인덱스, 출처 특유의 타이머와 시작 기준은 `balance/source_native_progression_timelines.py`의 결과에 포함된다. **Shark의 정책 미지정 공통 최초 Prestige(6,387.1초)는 정책 1 전용 최초 p1 구매와 임의 연결하지 않는다.** `since_first_reset`과 `fresh_start` 기준 사건도 자동 합산하지 않는다.
 
