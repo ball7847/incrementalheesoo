@@ -42,3 +42,14 @@ jobs:
           cd research
           python -m integrations.poketree.source_parity /tmp/poketree-parity.json
           python -m unittest tests.test_poketree_integration -v
+      - name: Generate bounded PokeTree probability and three-gate research report
+        working-directory: research
+        run: python -m integrations.poketree.diagnose --horizon 1800 --trials 8 --out /tmp/poketree-research
+      - name: Print research summary
+        run: cat /tmp/poketree-research/diagnostics.md
+      - name: Archive research reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: poketree-research-pinned-9dd249f0
+          path: /tmp/poketree-research/
+          retention-days: 14

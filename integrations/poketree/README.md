@@ -51,3 +51,9 @@ python -m integrations.poketree --portfolio --horizon 1800 --trials 4 --output /
 `milestones.first_unlock`과 `milestones.first_capture`를 분리하고, `first_gate_purchase`, `first_level`, `accounting.spent_gp`, `accounting.spent_energy`, `no_species_seconds`, `samples`를 기록한다. 씨앗별 수집 확률 분석은 통계 요약에서 관측 건수를 표시하며 **미획득을 평균 획득시간으로 보정하지 않는다**.
 
 향후 개발: 실제 JS 엔진과 주요 경계 스텝 교차 검증 → 규칙 변경 자동 스냅샷 무결성 검사 → 대량 시드 난수 분포 → 통합 ROI·행동 정책 → 범용 엔진의 원장·자동화·환생 연결.
+
+## 분석 보고서 및 원본 엔진 대조 CI
+```sh
+python -m integrations.poketree.diagnose --horizon 1800 --trials 8 --out /tmp/poketree-research
+```
+해당 실행은 정책별 8개 독립 난수 시드(총 24회)를 돌려 `cohort.json`, `diagnostics.json`, `diagnostics.md`를 생성한다. 별도 [PokeTree source-pinned cross-engine parity](../../.github/workflows/poketree-cross-engine.yml) GitHub Actions 워크플로는 실제 JS 소스를 임시 디렉터리에 체크아웃해 Python 모델과 공식·비용·조건/대표 상태전이 **72개 대조 항목**을 확인하고 보고서를 Actions artifact로 제공한다. 미래 PokeTree 커밋으로 자동 갱신되거나 원본 전체 게임 패리티를 증명하는 것은 아니다.
