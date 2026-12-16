@@ -176,6 +176,24 @@
       ]
     },
     {
+      "id": "multistage_goal_pacing",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_multistage_tuning.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_multistage_tuning.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Two to three existing independent currency_at_least gates and optional one existing production rate.",
+        "At most twelve Cartesian combinations in one bounded synthetic policy portfolio.",
+        "Does not infer original game systems, time conversion or user approval."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
