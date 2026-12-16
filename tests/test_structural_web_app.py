@@ -17,6 +17,14 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(result["user_game_changes_applied"])
                 self.assertIsInstance(json.dumps(result,default=encode),str)
 
+    def test_multistage_growth_design_three_layers_without_applying(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["multistage_tuning"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"multistage_tuning","specification":spec})
+        self.assertEqual(out["result"]["recommended_id"],"stage_2_1_1")
+        self.assertEqual(out["result"]["grid_combinations_including_baseline"],8)
+        self.assertFalse(out["result"]["applied"])
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_unified_design_brief_presents_all_strategies_without_applying(self):
         spec=json.loads((ROOT/"balance/examples"/EXAMPLES["design_brief"]).read_text(encoding="utf-8"))
         out=evaluate_request({"mode":"design_brief","specification":spec})
