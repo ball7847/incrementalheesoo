@@ -58,6 +58,7 @@ def audit_full_horizon_parity(spec):
         "accelerated_is_faster_in_evaluations": saved > 0,
         "verified_horizon_fraction": Decimal(1),
         "independent_original_game_validation": False,
+        "derived_interval_metrics_not_compared": ["post_reset_credited_rate_recovery"],
         "status":"bounded_entire_synthetic_horizon_parity",
         "full_horizon_checked":True,
         "entire_horizon_parity":equivalent,
@@ -82,7 +83,9 @@ def audit_full_horizon_parity(spec):
             "The entire DECLARED synthetic horizon was simulated with both fixed "
             "ticks and conservative event jumps. All event, checkpoint, purchase, "
             "reset, currency-flow, conservation and final-state channels are "
-            "compared exactly; unmatched channels are identified. This proves "
+            "compared exactly, but credited interval-average recovery is "
+            "excluded because fixed and event-jump intervals can differ. "
+            "Unmatched comparable channels are identified. This proves "
             "neither source-game parity nor any 28-day human playtime. "
             "Computation is limited to 100000 fixed tick evaluations."
         ),

@@ -21,6 +21,8 @@ class StructuralPrefixParityTests(unittest.TestCase):
         self.assertEqual([p["prefix_game_seconds"] for p in result["prefixes"]],
                          [Decimal(10),Decimal(30),Decimal(60),Decimal(120)])
         self.assertFalse(result["original_game_parity_verified"])
+        self.assertIn("post_reset_credited_rate_recovery",
+                      result["derived_interval_metrics_not_compared"])
 
     def test_accounting_and_reset_transition_channels_are_checked(self):
         spec=fixture()
