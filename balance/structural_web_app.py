@@ -12,6 +12,7 @@ from .goal_guided_rate_tuning import tune_goal_rates
 from .goal_guided_gate_tuning import tune_goal_gates
 from .goal_guided_joint_tuning import tune_joint_growth
 from .goal_guided_design_brief import review_growth_brief
+from .goal_guided_multistage_tuning import tune_multistage_growth
 from .structural_scenario_cli import evaluate_structural_scenario
 from .structural_parity_audit import audit_prefix_parity
 from .full_horizon_parity_audit import audit_full_horizon_parity
@@ -45,6 +46,7 @@ EXAMPLES={
  "goal_gate_tuning":"goal-guided-gate-tuning.json",
  "goal_joint_tuning":"goal-guided-joint-tuning.json",
  "design_brief":"goal-guided-design-brief.json",
+ "multistage_tuning":"goal-guided-multistage-tuning.json",
  "portfolio":"structural-design-portfolio.json",
  "scenario":"automatic-reset-policy.json",
  "speed_policy":"automation-speed-policy-search.json",
@@ -91,6 +93,7 @@ def evaluate_request(payload):
          "goal_gate_tuning":tune_goal_gates,
          "goal_joint_tuning":tune_joint_growth,
          "design_brief":review_growth_brief,
+         "multistage_tuning":tune_multistage_growth,
          "scenario":evaluate_structural_scenario,"speed_policy":compare_speed_purchase_times,
          "parity":audit_prefix_parity,
          "full_parity":audit_full_horizon_parity,
