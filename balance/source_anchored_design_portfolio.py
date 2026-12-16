@@ -68,7 +68,7 @@ def audit_source_anchored_design_portfolio(spec):
     for selector in (earlier,later):
         if not any(g["policy"]==policy_id and all(g[k]==selector[k]
                     for k in ("type","id","occurrence"))
-                   for g in report["goals"]):
+                   for g in spec["portfolio"]["goals"]):
             raise ValueError("Pacing comparison requires explicit declared portfolio goals")
     rows=[]
     for cand in [report["baseline"],*report["candidate_results"]]:
