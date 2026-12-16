@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from .model import Model
 from .reporting import cohort_report,markdown_report
-from .simulation import experiment
+from .simulation import experiment, POLICIES
 
 
 def main():
@@ -13,10 +13,11 @@ def main():
     p.add_argument("--trials",type=int,default=8)
     p.add_argument("--seed-start",type=int,default=0)
     p.add_argument("--out",type=Path,default=Path("/tmp/poketree-research"))
+    p.add_argument("--policies",nargs="+",choices=POLICIES,default=["idle","balanced","gate-aware"])
     args=p.parse_args()
-    if not 1<=args.trials<=20:p.error("1..20 trials per policy (60 maximum)")
+    if not 1<=args.trials<=20 or args.trials*len(args.policies)>60:p.error("1..20 trials per policy (60 total maximum)")
     m=Model()
-    raw=experiment(m,seeds=range(args.seed_start,args.seed_start+args.trials),horizon=args.horizon)
+    raw=experiment(m,policies=tuple(args.policies),seeds=range(args.seed_start,args.seed_start+args.trials),horizon=args.horizon)
     analyzed=cohort_report(raw,m)
     args.out.mkdir(parents=True,exist_ok=True)
     (args.out/"cohort.json").write_text(json.dumps(raw,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

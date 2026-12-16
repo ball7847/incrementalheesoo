@@ -85,9 +85,26 @@ jobs:
           cd research
           python -m integrations.poketree.source_parity /tmp/poketree-parity.json
           python -m unittest tests.test_poketree_integration -v
-      - name: Generate bounded PokeTree probability and three-gate research report
+      - name: Run actual PokeTree simulator cohort (one game-hour, five buying policies)
         working-directory: research
-        run: python -m integrations.poketree.diagnose --horizon 1800 --trials 8 --out /tmp/poketree-research
+        run: python -m integrations.poketree.diagnose --horizon 3600 --trials 8 --policies idle tree-first leaves-first balanced gate-aware --out /tmp/poketree-research
+      - name: Print scenario final levels, population and observed unlocks
+        working-directory: research
+        run: |
+          python - <<'PY'
+          import json
+          from collections import defaultdict
+          p=json.load(open("/tmp/poketree-research/cohort.json"))
+          by=defaultdict(list)
+          for item in p["cases"]:by[item["policy"]].append(item)
+          print("SIMULATION RESULT: 3600 game seconds, 8 seeds per strategy")
+          for name,arr in by.items():
+              avg=lambda k:sum(x[k] for x in arr)/len(arr)
+              ranges={u:(min(x["levels"][u] for x in arr),max(x["levels"][u] for x in arr)) for u in ("tree","leaves","root")}
+              captures={s:sum(s in x["first_capture"] for x in arr) for s in ("rattata","weedle","caterpie","geodude","bulbasaur","pikachu","eevee")}
+              gates={u:sum(u in x["first_gate_purchase"] for x in arr) for u in ("tree","leaves","root")}
+              print(json.dumps({"policy":name,"level_ranges":ranges,"population_mean":avg("population"),"population_range":[min(x["population"] for x in arr),max(x["population"] for x in arr)],"captures_out_of_8":captures,"level20_purchases_out_of_8":gates},ensure_ascii=False))
+          PY
       - name: Print research summary
         run: cat /tmp/poketree-research/diagnostics.md
       - name: Archive research reports
