@@ -1,0 +1,68 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          },
+          "core": {
+            "initial": "0",
+            "rate": "0"
+          }
+        }
+      },
+      "structure": {
+        "layers": {
+          "second_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "10"
+              }
+            ]
+          }
+        }
+      },
+      "duration": "12",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "idle",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "idle",
+        "type": "layer_unlock",
+        "id": "second_layer",
+        "occurrence": 1,
+        "target": "5",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "accelerated": true,
+    "max_evaluations_per_run": 100
+  },
+  "tuning": {
+    "gate": {
+      "group": "layers",
+      "id": "second_layer",
+      "condition_index": 0
+    },
+    "thresholds": [
+      "5",
+      "8",
+      "10",
+      "15"
+    ]
+  }
+}
