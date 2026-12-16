@@ -33,7 +33,7 @@ class SyncSafety(unittest.TestCase):
             result=sync.inspect(a,b)
             self.assertFalse(result["changed"])
             self.assertTrue(result["metadata_only"])
-            altered["species"][0]["requires"]["tree"]=12
+            altered["species"][0]["requires"]["tree"]=int(altered["species"][0]["requires"]["tree"])+1
             b.write_text(json.dumps(altered),encoding="utf-8")
             self.assertTrue(sync.inspect(a,b)["changed"])
             altered["source"]["logic_fingerprints"]["game.js"]="00000000"
