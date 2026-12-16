@@ -6,6 +6,8 @@
 
 | 게임 | 원본 자료의 동일 정책 사건 | 관측 시각 (소스 게임초) | 차이 (소스 게임초) |
 |---|---|---|---|
+| Shark Incremental | Shard 보유: 첫 Prestige → 두 번째 Prestige | 6,387.1 → 12,774.3 | **6,387.2** |
+| Shark Incremental | p1 즉시 구매: 첫 Prestige → 첫 p1 구매 | 6,387.1 → 6,387.2 | **0.1** |
 | Shark Incremental | p1 첫 구매 → 두 번째 Prestige 리셋 | 6,387.2 → 8,492.9 | **2,105.7** |
 | The Prestige Tree | p11 2초 지연 구매 → 두 번째 Prestige 클릭 | 2 → 12.05 | **10.05** |
 | DodecaDragons | 최초 Dragon → Fire 해금 | 165 → 601 | **436** |
@@ -17,7 +19,7 @@
 
 The Prestige Tree의 다른 정책에서는 두 번째 Prestige 가능·클릭이 둘 다 10.05초, Incremental Mass Rewritten에서는 두 번째 Rank 도달 가능·실행이 둘 다 100.05초로 기록된다. **동일 시각 사건은 하나의 관측 묶음으로 처리하며 선후 순서 또는 실질 0초 경로를 추측하지 않는다.**
 
-각 기록의 원본 JSON 파일명, Git blob SHA, 선언 정책 인덱스, 출처 특유의 타이머와 시작 기준은 `balance/source_native_progression_timelines.py`의 결과에 포함된다. **Shark의 정책 미지정 공통 최초 Prestige(6,387.1초)는 정책 1 전용 최초 p1 구매와 임의 연결하지 않는다.** `since_first_reset`과 `fresh_start` 기준 사건도 자동 합산하지 않는다.
+각 기록의 원본 JSON 파일명, Git blob SHA, 선언 정책 인덱스, 출처 특유의 타이머와 시작 기준은 `balance/source_native_progression_timelines.py`의 결과에 포함된다. **Shark의 정책 미지정 공통 최초 Prestige(6,387.1초)는 정책 1 전용 최초 p1 구매와 임의 연결하지 않는다.** 이번에 정책 0·1의 `firstReset` 필드를 별도로 출처 고정해 정책 안의 전후 간격만 합법적으로 추가 계산했다. `since_first_reset`과 `fresh_start` 기준 사건도 자동 합산하지 않는다.
 
 ## 제외·제약
 
