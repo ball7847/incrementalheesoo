@@ -9,7 +9,7 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
-from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog
+from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog, CATALOG
 
 INDEX=Path(__file__).resolve().parents[1]/"growth-models/source-policy-goal-contrasts.json"
 
@@ -25,7 +25,7 @@ def compare_native_policy_goals(spec):
         raise ValueError("Invalid curated source policy comparison manifest")
     catalog=evaluate_source_checkpoint_catalog({})
     source={x["id"]:x for x in catalog["observations"]}
-    raw=json.loads((INDEX.parent/"source-event-checkpoints.json").read_text(encoding="utf-8"))
+    raw=json.loads(CATALOG.read_text(encoding="utf-8"))
     paths={row["id"]:row["path"] for row in raw["events"]}
     results=[]
     seen=set()
