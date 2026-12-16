@@ -9,7 +9,12 @@
       "web-game/src/pokemon.js",
       "web-game/src/game.js"
     ],
-    "note": "Pinned source-derived configuration; this analysis is not the game runtime. Recheck when source SHA changes."
+    "note": "Pinned source-derived configuration; this analysis is not the game runtime. Recheck when source SHA changes.",
+    "logic_fingerprints": {
+      "balance-model.js": "474f9572",
+      "game.js": "92e1983d",
+      "pokemon.js": "e93090dc"
+    }
   },
   "max_upgrade_level": 100000,
   "base_growth_per_second": "1",
