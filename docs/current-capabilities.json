@@ -148,6 +148,42 @@
       ]
     },
     {
+      "id": "source_automation_clock_compatibility_matrix",
+      "status": "partial",
+      "code": [
+        "balance/source_automation_compatibility_matrix.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_source_automation_compatibility_matrix.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only 33 SHA-pinned source declarations across three games; other game clocks unknown.",
+        "Source clock primitive expressibility does not prove unlock, acquisition, operation, execution or deployment.",
+        "DD wall delta and deployment script conflict remain unsupported."
+      ]
+    },
+    {
+      "id": "source_same_event_policy_contrasts",
+      "status": "partial",
+      "code": [
+        "balance/source_native_policy_contrasts.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_source_native_policy_contrasts.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Only two explicitly curated same-goal comparisons within TPT and CE SHA-pinned fixtures.",
+        "Comparison needs different policy indices on the exact same source file, event field suffix, clock and time origin.",
+        "No human-time prediction, policy optimality, late-game extrapolation or original full-game parity."
+      ]
+    },
+    {
       "id": "design_portfolio_abc",
       "status": "partial",
       "code": [
