@@ -114,6 +114,18 @@ class StructuralWebAppTests(unittest.TestCase):
                       [x["outcome"] for c in report["result"]["candidate_results"]
                        for x in c["rows"]])
 
+    def test_source_clock_compatibility_matrix_preserves_unknowns(self):
+        out=evaluate_request({"mode":"source_auto_compatibility","specification":{}})
+        self.assertEqual(out["result"]["source_rule_count"],33)
+        self.assertEqual(out["result"]["complete_generic_rule_mappings_verified"],0)
+        self.assertFalse(out["user_game_changes_applied"])
+
+    def test_source_same_event_policy_contrasts_are_sha_verified(self):
+        out=evaluate_request({"mode":"source_policy_contrasts","specification":{}})
+        self.assertEqual(out["result"]["compared_event_goal_count"],2)
+        self.assertFalse(out["result"]["optimal_policy_verified"])
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_source_anchored_candidate_comparison_is_read_only(self):
         spec=json.loads((ROOT/"balance/examples"/EXAMPLES["source_design_audit"]).read_text(encoding="utf-8"))
         out=evaluate_request({"mode":"source_design_audit","specification":spec})
