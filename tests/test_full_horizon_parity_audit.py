@@ -22,6 +22,11 @@ class FullHorizonParityTests(unittest.TestCase):
         self.assertTrue(report["entire_horizon_parity"])
         self.assertTrue(report["full_horizon_checked"])
         self.assertTrue(report["final_currency_conservation"])
+        self.assertTrue(report["audit_valid"])
+        self.assertEqual(report["verified_horizon_fraction"], 1)
+        self.assertFalse(report["independent_original_game_validation"])
+        self.assertTrue(report["accelerated_is_faster_in_evaluations"])
+        self.assertGreater(report["evaluation_reduction_fraction"], 0)
         self.assertEqual(report["theoretical_fixed_tick_evaluations"],60481)
         self.assertEqual(report["reset_transition_count"],7)
         self.assertGreater(report["hybrid_fixed_ticks_avoided"],50000)
@@ -54,6 +59,7 @@ class FullHorizonParityTests(unittest.TestCase):
                    side_effect=mutated):
             report=audit_full_horizon_parity(raw)
         self.assertFalse(report["entire_horizon_parity"])
+        self.assertFalse(report["audit_valid"])
         self.assertIn("currency_ledger",report["differing_fields"])
 
 if __name__=="__main__":
