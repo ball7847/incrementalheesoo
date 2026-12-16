@@ -24,7 +24,7 @@ class CheckpointCatalogTests(unittest.TestCase):
         result = module.validate_checkpoint_catalog(raw)
         self.assertEqual(raw, snapshot)
         self.assertEqual(result["source_game_count"], 6)
-        self.assertEqual(result["observation_count"], 22)
+        self.assertEqual(result["observation_count"], 25)
         self.assertFalse(result["source_clock_conversion_performed"])
         self.assertFalse(result["automatic_balance_ready"])
         ad = next(x for x in result["observations"] if x["game"] == "ad")
