@@ -109,6 +109,22 @@
       ]
     },
     {
+      "id": "goal_guided_gate_tuning",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_gate_tuning.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_gate_tuning.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "User-enumerated thresholds for one existing currency_at_least condition on a milestone/layer/automation/reset.",
+        "No automatic source-rule inference, multiple condition tuning, or original game parity."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
