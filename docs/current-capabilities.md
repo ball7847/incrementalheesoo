@@ -1,0 +1,18 @@
+# Current capability index — 2026-12-16
+
+Machine-readable source: [current-capabilities.json](current-capabilities.json). Run `python tools/check_capability_catalog.py` to detect missing referenced code, duplicate IDs and invalid classifications.
+
+This is a **current implementation inventory**, not a product completion percentage. Status `implemented` means executable code exists, **not** verified original-game equivalence. `partial` states an executable subset exists. `research` records evidence without claiming an integrated reusable feature. `not_supported` records explicitly missing capabilities.
+
+Do not sum source rows, tests, PR counts or synthetic periods into a completeness percentage. For source evidence consult `balance/source_evidence_gap_inventory.py`; its three catalogs are a subset of historical mining, not the complete evidence universe.
+
+Read this current index alongside `ROADMAP.md`. Keep historical work logs in `HANDOVER.md` rather than generating another competing live status table.
+
+## Next repairs in dependency order
+
+1. **Source evidence provenance:** add per-observation, SHA-anchored source and clock references; remove hard-coded aggregate claims when a proof-bearing registry exists. Preserve unknown outcomes.
+2. **Post-reset credited output:** distinguish nominal pre-cap rate, accepted currency credit and spend/grants using the existing currency ledger. Do not infer production from balance delta alone.
+3. **Long horizon verification:** continue using conservative event jumps. Prove interval eligibility, validate dynamic boundaries via dense fallback, report coverage and computation budgets. Never claim that sampling a few windows certifies the unobserved full horizon.
+4. **Integrated design:** trace a verified rule through original source -> normalized schema -> generic engine -> proposed content -> goal-time comparison, without auto-approving user game changes.
+
+Every repair must add regression tests and preserve existing API compatibility; keep `automatic_balance_ready=false` unless strict gates are independently satisfied.
