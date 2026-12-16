@@ -12,7 +12,7 @@ class SourceEvidenceGapInventoryTests(unittest.TestCase):
         result=audit_source_evidence_gaps(raw)
         self.assertEqual(raw,original)
         self.assertEqual(result["source_game_count"],6)
-        self.assertEqual(result["verified_checkpoint_observation_count"],22)
+        self.assertEqual(result["verified_checkpoint_observation_count"],25)
         self.assertEqual(result["automation_source_declaration_count"],33)
         self.assertEqual(result["source_reset_before_after_case_count"],11)
         self.assertTrue(result["source_files_revalidated_on_each_request"])

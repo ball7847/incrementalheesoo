@@ -36,6 +36,8 @@ from .source_relative_pacing_bridge import compare_source_relative_pacing
 from .source_anchored_design_portfolio import audit_source_anchored_design_portfolio
 from .source_evidence_gap_inventory import audit_source_evidence_gaps
 from .source_automation_clock_catalog import evaluate_source_automation_contracts
+from .source_automation_compatibility_matrix import audit_automation_rule_compatibility
+from .source_native_policy_contrasts import compare_native_policy_goals
 from .original_reset_boundary_workbench import evaluate_original_reset_boundaries
 from .reset_design_audit import audit_reset_design
 from .reset_rate_policy_audit import audit_rate_recovery_portfolio
@@ -75,6 +77,8 @@ EXAMPLES={
  "source_design_audit":"source-anchored-design-portfolio.json",
  "source_gaps":"source-evidence-gap-inventory.json",
  "source_automation":"source-automation-clock-contracts.json",
+ "source_auto_compatibility":"source-automation-clock-contracts.json",
+ "source_policy_contrasts":"source-checkpoint-catalog.json",
  "original_resets":"original-reset-boundaries.json",
  "reset_design":"reset-design-audit.json",
  "rate_recovery":"reset-rate-policy-audit.json",
@@ -123,6 +127,8 @@ def evaluate_request(payload):
          "source_design_audit":audit_source_anchored_design_portfolio,
          "source_gaps":audit_source_evidence_gaps,
          "source_automation":evaluate_source_automation_contracts,
+         "source_auto_compatibility":audit_automation_rule_compatibility,
+         "source_policy_contrasts":compare_native_policy_goals,
          "original_resets":evaluate_original_reset_boundaries,
          "reset_design":audit_reset_design,
          "rate_recovery":audit_rate_recovery_portfolio,
