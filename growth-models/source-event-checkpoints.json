@@ -329,6 +329,45 @@
       "value_unit": "count_not_timestamp",
       "time_origin": null,
       "description": "Native DOM purchase policy first Dimension amount (not timestamp)"
+    },
+    {
+      "game": "shark",
+      "id": "shark-save-first-prestige-reset",
+      "path": [
+        "policies",
+        0,
+        "firstReset"
+      ],
+      "expected_value": "6387.1",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "save-shard scripted source policy, first Prestige reset"
+    },
+    {
+      "game": "shark",
+      "id": "shark-save-second-prestige-reset",
+      "path": [
+        "policies",
+        0,
+        "secondReset"
+      ],
+      "expected_value": "12774.3",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "save-shard policy second Prestige reset without first p1 purchase"
+    },
+    {
+      "game": "shark",
+      "id": "shark-buy-p1-first-prestige-reset",
+      "path": [
+        "policies",
+        1,
+        "firstReset"
+      ],
+      "expected_value": "6387.1",
+      "value_unit": "game_seconds",
+      "time_origin": "fresh_start",
+      "description": "buy-p1 source policy, first Prestige reset"
     }
   ],
   "original_full_game_parity_verified": false,
