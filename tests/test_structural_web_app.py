@@ -17,6 +17,14 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(result["user_game_changes_applied"])
                 self.assertIsInstance(json.dumps(result,default=encode),str)
 
+    def test_unified_design_brief_presents_all_strategies_without_applying(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["design_brief"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"design_brief","specification":spec})
+        self.assertEqual(out["result"]["recommended_id"],"joint_2_1")
+        self.assertEqual(out["result"]["candidate_count_including_baseline"],4)
+        self.assertFalse(out["user_game_changes_applied"])
+        self.assertFalse(out["result"]["real_world_timing_verified"])
+
     def test_joint_goals_require_rate_and_gate_without_applying(self):
         spec=json.loads((ROOT/"balance/examples"/EXAMPLES["goal_joint_tuning"]).read_text(encoding="utf-8"))
         out=evaluate_request({"mode":"goal_joint_tuning","specification":spec})

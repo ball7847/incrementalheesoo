@@ -158,6 +158,24 @@
       ]
     },
     {
+      "id": "unified_design_brief",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_design_brief.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_design_brief.py",
+        "tests/test_structural_web_app.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Rate-only, gate-only and two-axis candidates are evaluated against one common bounded synthetic portfolio.",
+        "Only declared options, up to 12 distinct non-baseline candidates; no rules or human-time inferred.",
+        "Recommendations are not approved nor applied."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
