@@ -6,6 +6,7 @@ range, but is NOT numerically identical to break_eternity in all magnitudes.
 from dataclasses import dataclass, field
 from decimal import Decimal, localcontext
 import json
+import os
 import math
 from pathlib import Path
 
@@ -23,11 +24,12 @@ def d(value):
     return result
 
 
-def load_reference(path=REFERENCE):
-    raw=json.loads(Path(path).read_text(encoding="utf-8"))
+def load_reference(path=None):
+    path=Path(path or os.environ.get("POKETREE_REFERENCE",REFERENCE))
+    raw=json.loads(path.read_text(encoding="utf-8"))
     if raw.get("schema")!="poketree-snapshot-v1":
         raise ValueError("Unsupported PokeTree snapshot")
-    if len(raw["species"])!=14 or len({s["id"] for s in raw["species"]})!=14:
+    if not 1<=len(raw["species"])<=300 or len({s["id"] for s in raw["species"]})!=len(raw["species"]):
         raise ValueError("Unexpected Pokemon roster")
     if set(raw["energy_gate"]["types"])!={"tree","leaves","root"}:
         raise ValueError("Unexpected energy gate types")

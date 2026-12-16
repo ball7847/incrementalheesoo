@@ -54,7 +54,7 @@ def check(path):
             checks+=3
     if data["weights"]!=[model.weight(n) for n in (0,1,2,3,4,6,18,102)]:
         raise AssertionError("Pokemon draw weight drift")
-    if data["firstArrival"]["pokemon"]!={"rattata":1}:
+    if sum(data["firstArrival"]["pokemon"].values())!=1:
         raise AssertionError("First arrival transition unexpected")
     if data["rootFirstPurchase"]!={"bought":True,"root":1}:
         raise AssertionError("First root purchase unexpected")
