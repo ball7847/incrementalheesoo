@@ -120,10 +120,12 @@ class StructuralHybridJumpTests(unittest.TestCase):
     def test_invalid_resource_budget_still_fails_closed(self):
         model = build_model({"currencies": {"ore": {"rate": 1}}})
         structure = build_structure({}, currencies=["ore"], actions=[])
-        with self.assertRaises(ValueError):
-            run_automation_lifecycle(
-                model, structure, "1000000", "1",
-                accelerated=True, max_ticks=999999)
+        # Acceleration can now bypass a theoretical dense tick count when
+        # event-jump safety proves that no intervening event is skipped.
+        allowed = run_automation_lifecycle(
+            model, structure, "1000000", "1",
+            accelerated=True, max_ticks=999999, max_evaluations=10)
+        self.assertEqual(allowed["state"]["balances"]["ore"], Decimal("1000000"))
         with self.assertRaises(ValueError):
             run_automation_lifecycle(
                 model, structure, "100", "1",

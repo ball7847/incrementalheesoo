@@ -78,15 +78,15 @@ class StructuralNonlinearFallbackTests(unittest.TestCase):
         self.assertEqual(result["state"]["balances"]["ore"], Decimal(12))
         self.assertEqual(result["manual_purchases"], {"miner": 1})
 
-    def test_still_rejects_insufficient_max_ticks(self):
+    def test_nonlinear_fallback_honors_evaluation_limit(self):
         model = build_model({
             "currencies": {"ore": {"rate": 1}},
-            "boost_by_balance": {"ore": {"ore": "0.1"}}})
+            "boost_by_balance": {"ore": {"ore": "1"}}})
         structure = build_structure({}, currencies=["ore"], actions=[])
         with self.assertRaises(ValueError):
             run_automation_lifecycle(
                 model, structure, "1000000", "1",
-                max_ticks=999999, accelerated=True)
+                max_ticks=999999, accelerated=True, max_evaluations=5)
 
 
 if __name__ == "__main__":
