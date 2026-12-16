@@ -73,10 +73,10 @@ python -m integrations.poketree.diagnose --horizon 1800 --trials 8 --out /tmp/po
 - 새 규칙에 대해 원본 JS↔Python 비용/해금/600초 3정책 상태 대조 및 PokeTree 테스트 실행. 통과한 규칙 파일만 별도 artifact로 다음 Job에 전달한다.
 - 최종 job이 `peter-evans/create-pull-request@v7`로 **`automation/poketree-rule-sync` PR을 생성/갱신**한다. GitHub 저장소 설정에서 Actions의 PR 생성이 허용되고 token 권한이 있어야 동작한다. **자동 병합·게임 규칙 수정은 하지 않는다.**
 - 출처 코드의 공식·구매·틱·추첨 알고리즘 또는 수치 엔진이 바뀌면 **동기화 실패(수동 모델 개발 필요)**. 현재 지원하지 않는 `region` 등 신규 조건·중첩 규칙도 거부한다.
-- 분석 코드는 계속 `incrementalheesoo`에서만 실행하고 PokeTree 게임 번들/저장 파일은 변경하지 않는다.
+- 분석 코드는 계속 `incrementalheesoo`에서만 실행하고 PokeTree 게임 번들/저장 파일은 변경하지 않는다. 현재 미구현인 지역 해금 임계값·면적 기반 수용량·예시 타입 버프도 데이터만 자동 반영하지 않고 변경 시 수동 분석 대상으로 차단한다.
 
 ### 중요 보장 범위
-현재 extractor는 게임 내 `balance-config.js` 및 `pokemon.js`의 지원되는 데이터 선언을 대상으로 한다. `balance-model.js`, `game.js`, 포켓몬 추첨 로직, `large-number.js`, `package.json`이 달라지면 검증 불가능한 변형으로 **차단**한다. 해당 방식은 누락 없는 모든 소스 변경 감지나 전 게임 완전한 동등성 인증을 뜻하지 않는다. 특히 게임 화면의 프레임 스케줄러 `main.js`는 별도 브라우저 플레이 검증 대상이므로 그 동작 변경은 추가 검토가 필요하다.
+현재 extractor는 게임 내 `balance-config.js` 및 `pokemon.js`의 지원되는 데이터 선언을 대상으로 한다. `balance-model.js`, `game.js`, 포켓몬 추첨 로직, `large-number.js`, `package.json`이 달라지면 검증 불가능한 변형으로 **차단**한다. 해당 방식은 누락 없는 모든 소스 변경 감지나 전 게임 완전한 동등성 인증을 뜻하지 않는다. 게임 화면의 프레임 스케줄러 `main.js`에서는 틱/저장 프레임 코드 구간을 별도 핑거프린트로 검사한다. 해당 구간 변경은 자동 동기화를 차단하며 **별도 브라우저 플레이 검증**이 필요하다. 일반적인 UI 표시 코드 변경은 규칙 변경으로 간주하지 않는다.
 
 ### 검증
 별도 `poketree-cross-engine.yml`은 실제 게임 원본 데이터와 추출 파일 일치, **가상 꼬렛 등장 조건 변경을 실제 JS/연구 모델 양쪽에 적용한 교차 테스트**, 포켓몬 계산 알고리즘 변경 시 동기화가 중단되는지 확인한다. `sync-status.py` 회귀 테스트로 UI/커밋만 변경된 경우와 실제 규칙 변경을 구별한다.
