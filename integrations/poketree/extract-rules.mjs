@@ -89,6 +89,14 @@ const safe=() => {
  if(Object.values(BALANCE.energyGate.types).some(t=>!TYPE_IDS.includes(t)))throw new Error("Unknown energy type");
 };safe();
 const toCost=u=>({base:String(BALANCE[u].baseCost),geometric:String(BALANCE[u].geometric),quadratic:String(BALANCE[u].quadratic)});
+const unmodeled={
+ regionMilestonesKm:BALANCE.regionMilestonesKm,
+ populationDensityPerKm2:BALANCE.influence.populationDensityPerKm2,
+ exampleTypeBuffMultiplier:BALANCE.exampleTypeBuffMultiplier
+};
+if(JSON.stringify(unmodeled)!==JSON.stringify(previous.unmodeled_balance)){
+ throw new Error("UNMODELED BALANCE DATA CHANGED: region/density/example buff requires manual simulation review");
+}
 const snapshot={
  schema,
  source:{
@@ -98,6 +106,7 @@ const snapshot={
   note:previous.source.note,
   logic_fingerprints:guard
  },
+ unmodeled_balance:unmodeled,
  max_upgrade_level:BALANCE.maxUpgradeLevel,
  base_growth_per_second:String(BALANCE.baseGrowthPerSecond),
  costs:{tree:toCost("tree"),leaves:toCost("leaves"),root:toCost("root")},

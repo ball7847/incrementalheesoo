@@ -225,5 +225,17 @@
         }
       }
     }
-  ]
+  ],
+  "unmodeled_balance": {
+    "regionMilestonesKm": [
+      1,
+      2,
+      4,
+      7,
+      12,
+      20
+    ],
+    "populationDensityPerKm2": 0.9,
+    "exampleTypeBuffMultiplier": "1.5"
+  }
 }
