@@ -2,6 +2,8 @@
 
 ## PokeTree independent integration (2026-12-16)
 
+- **자동 소스 데이터 동기화 구현:** 게임 `main`을 약 6시간 주기로 조회, 변경된 지원 데이터 추출 및 의미적 변경 여부 판정, 원본 JS↔Python 체크포인트와 테스트 검증 성공 시 **연구 저장소 PR** 생성. PR 생성 권한/설정이 허용되어야 하며 자동 병합·새 알고리즘 해석·즉시 웹훅은 지원하지 않음. [워크플로](../.github/workflows/poketree-auto-sync.yml).
+
 - [PokeTree research adapter](../integrations/poketree/README.md): pinned JSON data → early-game fixed-step simulation, 14 species, three level20 GP+type-energy gates, multiple deterministic purchase policies, seeded probabilistic capture cohorts, first unlock/capture and accounting diagnostics.
 - Separate GitHub Actions cross-engine job compares **240 scoped checks** against the **actual pinned PokeTree game JavaScript**, including costs, influence, unlock criteria, type gates and individual transitions. This is **not full-game JS parity**; `source_game_verified=false` stays true for complete behavior.
 - Real `ball7847/poketreeincremental` repository and GitHub Pages bundle are not modified. Snapshot updates require explicit game SHA review; source commit is pinned.

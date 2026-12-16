@@ -353,6 +353,26 @@
         "Fixed-step seeded synthetic purchase policies and finite-horizon Pokemon lotteries; not offline or real-player time.",
         "No auto-applied recommendations; no source synchronization to future game revisions."
       ]
+    },
+    {
+      "id": "poketree_safe_rule_sync",
+      "status": "partial",
+      "code": [
+        "integrations/poketree/extract-rules.mjs",
+        "integrations/poketree/sync-status.py",
+        ".github/workflows/poketree-auto-sync.yml"
+      ],
+      "tests": [
+        "tests/test_poketree_auto_sync.py",
+        ".github/workflows/poketree-cross-engine.yml"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "Polls game main every six hours UTC; GitHub schedule delays possible, no immediate game webhook.",
+        "Supported numeric/roster data only; logic fingerprint changes or unknown mechanics block sync.",
+        "Validated changes proposed as non-merged research PR; Actions repository PR creation permission required.",
+        "No game repository/deployment modification, not full game parity."
+      ]
     }
   ]
 }
