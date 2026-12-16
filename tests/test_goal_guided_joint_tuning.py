@@ -55,6 +55,16 @@ class JointGrowthTuningTests(unittest.TestCase):
         self.assertIsNone(baseline["total_absolute_timing_error"])
         self.assertLess(baseline["observed_goal_count"],baseline["total_goal_count"])
 
+    def test_28_game_days_two_layer_goals_with_bounded_jump_budget(self):
+        long_spec=json.loads((EXAMPLE.parent/"goal-guided-joint-multiweek.json").read_text(encoding="utf-8"))
+        result=tune_joint_growth(long_spec)
+        self.assertEqual(result["recommended_id"],"joint_2_2")
+        choice=next(x for x in result["rows"] if x["id"]=="joint_2_2")
+        self.assertEqual([g["observed"] for g in choice["goal_observations"]],
+                         [Decimal(172800),Decimal(604800)])
+        self.assertTrue(choice["qualified"])
+        self.assertFalse(result["original_game_parity_verified"])
+
     def test_invalid_budget_and_predicate_rejected(self):
         for raw in ({},[],{"portfolio":{},"rate":{},"gate":{},"override":1}):
             with self.assertRaises(ValueError):
