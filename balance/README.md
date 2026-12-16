@@ -2,7 +2,7 @@
 
 ## 환생 후 실적립 생산률 관측 (2026-12-16, 합성 경제)
 
-`python -m balance.structural_scenario_cli balance/examples/full-horizon-weeklong-parity.json` 등의 구조 시나리오 결과에서 `post_reset_credited_rate_recovery`는 기존 `post_reset_production_rate_recovery`와 **서로 다른 지표**이다. 기존 명목 생산률은 생산 효과·소프트캡 이후의 상한 전 속도이고, 신규 지표는 재화 하드캡으로 버려진 생산을 제외해 원장에 실제 기록한 양을 해당 **관측 시간구간 길이로 나눈 평균**이다.
+`python -m balance.structural_scenario_cli balance/examples/automatic-reset-policy.json` 등의 구조 시나리오 결과에서 `post_reset_credited_rate_recovery`는 기존 `post_reset_production_rate_recovery`와 **서로 다른 지표**이다. 기존 명목 생산률은 생산 효과·소프트캡 이후의 상한 전 속도이고, 신규 지표는 재화 하드캡으로 버려진 생산을 제외해 원장에 실제 기록한 양을 해당 **관측 시간구간 길이로 나눈 평균**이다.
 
 환생 직전 가장 최근 관측 구간의 평균을 기준선으로 삼는다. 관측 기록이 없으면 `unknown_pre_reset_interval`, 0이면 `no_positive_pre_reset_credited_rate`이며 시간은 추정하지 않는다. 회복 기록의 `recovered_at_interval_end_game_seconds`는 이벤트 점프가 포함된 구간의 끝이므로 **정확한 순간이 아니라 관측상 상한**이다. 고정 틱과 가속 계산의 구간 분할이 다르면 이 통계는 달라질 수 있으며, 엔진 상태 동등성·원본 게임 동등성·인간 경과시간 인증을 뜻하지 않는다.
 
