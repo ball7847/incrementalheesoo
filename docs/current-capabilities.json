@@ -348,7 +348,7 @@
       ],
       "source_game_verified": false,
       "limitations": [
-        "Pinned PokeTree JS reference SHA and 72 scope-limited cross-engine fixture checks; not full-run parity.",
+        "Pinned PokeTree JS reference SHA and 240 scope-limited cross-engine fixture checks; not full-run parity.",
         "No original game code or assets bundled; user game repo/deployment unchanged.",
         "Fixed-step seeded synthetic purchase policies and finite-horizon Pokemon lotteries; not offline or real-player time.",
         "No auto-applied recommendations; no source synchronization to future game revisions."
