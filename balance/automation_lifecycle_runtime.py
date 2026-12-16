@@ -25,6 +25,9 @@ from .structural_lifecycle import (
 )
 
 
+MAX_ACCELERATED_HORIZON_TICKS = 100_000_000
+
+
 def run_automation_lifecycle(economy, structure, duration, step, *,
                              auto_purchase=True, auto_activate=True,
                              reset_schedule=None,
@@ -76,7 +79,12 @@ def run_automation_lifecycle(economy, structure, duration, step, *,
         if duration % step != 0:
             raise ValueError("Duration must be an integer number of ticks")
         ticks = int(duration // step)
-        if ticks > max_ticks:
+        # Theoretical skipped ticks differ from actual evaluation count.
+        # Refuse unbounded horizons even when event jumps are enabled.
+        if accelerated:
+            if ticks > MAX_ACCELERATED_HORIZON_TICKS:
+                raise ValueError("Accelerated game-clock horizon budget exceeded")
+        elif ticks > max_ticks:
             raise ValueError("Fixed-tick resource budget exceeded")
         if automatic_reset_policy is None:
             automatic_reset_policy = []
