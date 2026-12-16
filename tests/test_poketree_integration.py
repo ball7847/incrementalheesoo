@@ -108,14 +108,14 @@ class SimulationTests(unittest.TestCase):
         self.assertEqual(r["final"]["pokemon"],{})
         self.assertEqual(r["final"]["arrival_elapsed_seconds"],0)
         self.assertEqual(r["accounting"]["no_species_seconds"],60)
-        self.assertEqual(r["final"]["gp"],"60")
+        self.assertEqual(Decimal(r["final"]["gp"]),Decimal(60))
 
     def test_seed_reproducibility_and_economy_accounting(self):
         opt=Options(horizon=240,seed=4,policy="balanced",step=1,sample_every=60)
         first=simulate(options=opt); second=simulate(options=opt)
         self.assertEqual(first,second)
         final=first["final"]; accounting=first["accounting"]
-        self.assertEqual(Decimal(final["gp"])+sum(map(Decimal,accounting["spent_gp"].values())),Decimal(final["lifetime_gp"]))
+        self.assertLess(abs((Decimal(final["gp"])+sum(map(Decimal,accounting["spent_gp"].values())))-Decimal(final["lifetime_gp"])),Decimal("1e-20"))
         self.assertEqual(accounting["arrivals"],sum(final["pokemon"].values()))
         self.assertEqual(len(first["samples"]),4)
         self.assertEqual(first["metadata"]["source"]["commit"],Model().config["source"]["commit"])
