@@ -17,6 +17,13 @@ class StructuralWebAppTests(unittest.TestCase):
                 self.assertFalse(result["user_game_changes_applied"])
                 self.assertIsInstance(json.dumps(result,default=encode),str)
 
+    def test_automation_interval_tuning_exposes_qualified_first_execution(self):
+        spec=json.loads((ROOT/"balance/examples"/EXAMPLES["automation_interval_tuning"]).read_text(encoding="utf-8"))
+        out=evaluate_request({"mode":"automation_interval_tuning","specification":spec})
+        self.assertEqual(out["result"]["recommended_id"],"interval_2")
+        self.assertFalse(out["result"]["source_clock_mapping_performed"])
+        self.assertFalse(out["user_game_changes_applied"])
+
     def test_multistage_growth_design_three_layers_without_applying(self):
         spec=json.loads((ROOT/"balance/examples"/EXAMPLES["multistage_tuning"]).read_text(encoding="utf-8"))
         out=evaluate_request({"mode":"multistage_tuning","specification":spec})
