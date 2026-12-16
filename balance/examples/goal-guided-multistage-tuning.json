@@ -1,0 +1,121 @@
+{
+  "portfolio": {
+    "scenario": {
+      "economy": {
+        "currencies": {
+          "ore": {
+            "initial": "0",
+            "rate": "1"
+          }
+        }
+      },
+      "structure": {
+        "layers": {
+          "early_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "10"
+              }
+            ]
+          },
+          "mid_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "20"
+              }
+            ]
+          },
+          "late_layer": {
+            "requires": [
+              {
+                "type": "currency_at_least",
+                "id": "ore",
+                "value": "30"
+              }
+            ]
+          }
+        }
+      },
+      "duration": "35",
+      "step": "1"
+    },
+    "policies": [
+      {
+        "id": "idle",
+        "auto_purchase": false,
+        "auto_activate": false,
+        "manual_action_schedule": [],
+        "reset_schedule": []
+      }
+    ],
+    "goals": [
+      {
+        "policy": "idle",
+        "type": "layer_unlock",
+        "id": "early_layer",
+        "occurrence": 1,
+        "target": "3",
+        "tolerance": "0"
+      },
+      {
+        "policy": "idle",
+        "type": "layer_unlock",
+        "id": "mid_layer",
+        "occurrence": 1,
+        "target": "8",
+        "tolerance": "0"
+      },
+      {
+        "policy": "idle",
+        "type": "layer_unlock",
+        "id": "late_layer",
+        "occurrence": 1,
+        "target": "15",
+        "tolerance": "0"
+      }
+    ],
+    "terminal_currency": "ore",
+    "accelerated": true,
+    "max_evaluations_per_run": 100
+  },
+  "tuning": {
+    "rate": {
+      "target": {
+        "kind": "currency_rate",
+        "id": "ore"
+      },
+      "multipliers": [
+        "1",
+        "2"
+      ]
+    },
+    "gates": [
+      {
+        "target": {
+          "group": "layers",
+          "id": "early_layer",
+          "condition_index": 0
+        },
+        "thresholds": [
+          "6",
+          "10"
+        ]
+      },
+      {
+        "target": {
+          "group": "layers",
+          "id": "mid_layer",
+          "condition_index": 0
+        },
+        "thresholds": [
+          "16",
+          "20"
+        ]
+      }
+    ]
+  }
+}
