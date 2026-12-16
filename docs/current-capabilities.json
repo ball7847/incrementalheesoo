@@ -142,6 +142,22 @@
       ]
     },
     {
+      "id": "goal_guided_joint_tuning",
+      "status": "partial",
+      "code": [
+        "balance/goal_guided_joint_tuning.py",
+        "balance/structural_web_app.py"
+      ],
+      "tests": [
+        "tests/test_goal_guided_joint_tuning.py"
+      ],
+      "source_game_verified": false,
+      "limitations": [
+        "At most twelve Cartesian combinations of one rate multiplier and one existing currency-gate threshold.",
+        "Only explicitly supplied values and declared simulation policies; no original-game/human-time equivalence."
+      ]
+    },
+    {
       "id": "local_structural_workbench",
       "status": "partial",
       "code": [
