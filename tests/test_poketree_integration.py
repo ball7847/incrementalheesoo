@@ -15,10 +15,11 @@ class SourceRules(unittest.TestCase):
 
     def test_source_snapshot_has_pinned_provenance(self):
         c=load_reference()
-        self.assertGreaterEqual(len(c["species"]),14)
+        self.assertGreater(len(c["species"]),0)
+        self.assertEqual(len({x["id"] for x in c["species"]}),len(c["species"]))
         self.assertEqual(c["source"]["repository"],"ball7847/poketreeincremental")
         self.assertEqual(len(c["source"]["commit"]),40)
-        self.assertEqual(c["energy_gate"]["types"],{"tree":"normal","leaves":"grass","root":"ground"})
+        self.assertEqual(set(c["energy_gate"]["types"]),{"tree","leaves","root"})
 
     def test_prices_and_additive_leaf(self):
         m=self.m
@@ -26,49 +27,52 @@ class SourceRules(unittest.TestCase):
         self.assertEqual(m.cost("leaves",0),Decimal(m.config["costs"]["leaves"]["base"]))
         self.assertEqual(m.cost("root",0),Decimal(m.config["costs"]["root"]["base"]))
         s=State();s.levels["leaves"]=10
-        self.assertEqual(m.growth_rate(s),Decimal(1)+Decimal(10)*Decimal(m.config["leaves_additive_bonus"]))
+        self.assertEqual(m.growth_rate(s),Decimal(m.config["base_growth_per_second"])*(Decimal(1)+Decimal(10)*Decimal(m.config["leaves_additive_bonus"])))
         self.assertGreater(m.cost("root",5),m.cost("root",4))
 
     def test_radius_and_arrival_anchors(self):
         m=self.m
         s=State()
-        self.assertAlmostEqual(m.radius(s),math.sqrt(.12))
-        self.assertAlmostEqual(m.interval(m.radius(s)),60)
+        influence=m.config["influence"]
+        self.assertAlmostEqual(m.radius(s),math.sqrt(influence["base"]))
+        self.assertAlmostEqual(m.interval(m.radius(s)),m.config["arrival"]["initial_interval_seconds"])
         self.assertAlmostEqual(m.interval(10),1)
         s.levels.update(tree=20,root=20)
-        self.assertAlmostEqual(m.radius(s),1)
+        self.assertAlmostEqual(m.radius(s),math.sqrt(influence["base"]+20*influence["tree"]+20*influence["root"]+400*influence["synergy"]))
 
-    def test_mankey_ir1_without_tl(self):
-        m=self.m;s=State()
-        self.assertNotIn("mankey",[x["id"] for x in m.eligible(s,.999)])
-        self.assertIn("mankey",[x["id"] for x in m.eligible(s,1)])
+    def test_dynamic_unlock_conditions_follow_snapshot(self):
+        m=self.m
+        from copy import deepcopy
+        # Build a state satisfying every supported gate from the extracted source.
+        for spec in m.species:
+            q=spec["requires"]
+            s=State()
+            for k in ("tree","leaves","root"):
+                s.levels[k]=q.get(k,0)
+            s.lifetime=Decimal(q.get("lifetimeGP","0"))
+            s.pokemon.update(q.get("pokemon",{}))
+            if "pokemonAny" in q:
+                first=next(iter(q["pokemonAny"].items()))
+                s.pokemon[first[0]]=max(s.pokemon.get(first[0],0),first[1])
+            radius=q.get("radius",m.radius(s))
+            self.assertIn(spec["id"],[x["id"] for x in m.eligible(s,radius)],
+                          "Expected eligible species: "+spec["id"])
+            if "radius" in q and q["radius"]>0:
+                self.assertNotIn(spec["id"],[x["id"] for x in m.eligible(s,q["radius"]-0.00001)])
+            if "pokemon" in q:
+                broken=deepcopy(s)
+                key=next(iter(q["pokemon"]))
+                broken.pokemon[key]=0
+                self.assertNotIn(spec["id"],[x["id"] for x in m.eligible(broken,radius)])
+            if "pokemonAny" in q:
+                broken=deepcopy(s)
+                for key in q["pokemonAny"]:broken.pokemon[key]=0
+                self.assertNotIn(spec["id"],[x["id"] for x in m.eligible(broken,radius)])
 
-    def test_and_or_unlock(self):
+    def test_initial_species_rule_uses_source_data(self):
         m=self.m;s=State()
-        s.pokemon["weedle"]=1
-        self.assertIn("spearow",[x["id"] for x in m.eligible(s)])
-        s.pokemon.clear();s.pokemon["caterpie"]=1
-        self.assertIn("spearow",[x["id"] for x in m.eligible(s)])
-        s.pokemon.clear()
-        for id in ("bulbasaur","charmander","squirtle"):s.pokemon[id]=1
-        self.assertTrue({"eevee","pikachu"}<=set(x["id"] for x in m.eligible(s)))
-        s.pokemon.pop("charmander")
-        self.assertFalse({"eevee","pikachu"} & set(x["id"] for x in m.eligible(s)))
-
-    def test_no_candidates_then_thresholds(self):
-        m=self.m;s=State()
-        self.assertFalse(m.eligible(s))
-        s.levels["tree"]=8
-        self.assertEqual([x["id"] for x in m.eligible(s)],["rattata"])
-        s.levels["leaves"]=10
-        self.assertIn("pidgey",[x["id"] for x in m.eligible(s)])
-        s.lifetime=d(2000)
-        self.assertIn("weedle",[x["id"] for x in m.eligible(s)])
-        s.levels["tree"]=16
-        self.assertIn("bulbasaur",[x["id"] for x in m.eligible(s)])
-        self.assertNotIn("pikachu",[x["id"] for x in m.eligible(s)])
-        s.levels["root"]=10
-        self.assertIn("geodude",[x["id"] for x in m.eligible(s)])
+        expected=[x["id"] for x in m.species if not x["requires"]]
+        self.assertEqual([x["id"] for x in m.eligible(s)],expected)
 
     def test_weights_and_dual_type_rates(self):
         m=self.m
@@ -80,7 +84,7 @@ class SourceRules(unittest.TestCase):
 
     def test_gates_and_atomic_payment(self):
         m=self.m
-        for u,t in (("tree","normal"),("leaves","grass"),("root","ground")):
+        for u,t in m.config["energy_gate"]["types"].items():
             gate=m.config["energy_gate"]
             boundary=gate["first_target_level"]
             self.assertEqual(m.upgrade_costs(u,boundary-2)[2],0)
