@@ -58,20 +58,31 @@ def audit_native_progression_timelines(spec):
                 item[0][5] if item[0][5] is not None else -1,
                 item[0][4], item[0][3])):
         events.sort(key=lambda x: (x["observed_source_game_seconds"], x["id"]))
+        # Same-timestamp events have no verified order. Group them into a
+        # simultaneous observation cluster rather than inferring which fired
+        # first from alphabetical IDs.
+        clusters = []
+        for event in events:
+            time=event["observed_source_game_seconds"]
+            if clusters and clusters[-1]["source_game_seconds"]==time:
+                clusters[-1]["event_ids"].append(event["id"])
+            else:
+                clusters.append({"source_game_seconds": time, "event_ids": [event["id"]]})
         intervals = []
-        for first, second in zip(events, events[1:]):
-            delta = (second["observed_source_game_seconds"]
-                     - first["observed_source_game_seconds"])
-            if delta < 0:
-                raise ValueError("Unexpected decreasing source clock")
+        for first, second in zip(clusters, clusters[1:]):
+            delta=second["source_game_seconds"]-first["source_game_seconds"]
+            if delta <= 0:
+                raise ValueError("Nonincreasing distinct source clock")
             intervals.append({
-                "from_id": first["id"], "to_id": second["id"],
-                "from_time": first["observed_source_game_seconds"],
-                "to_time": second["observed_source_game_seconds"],
+                "from_ids": first["event_ids"],
+                "to_ids": second["event_ids"],
+                "from_time": first["source_game_seconds"],
+                "to_time": second["source_game_seconds"],
                 "elapsed_source_game_seconds": delta,
                 "same_declared_policy": True,
                 "same_source_clock": True,
                 "source_runtime_scope": "source_pinned_scripted_fixture",
+                "coincident_event_order_inferred": False,
             })
         total_intervals += len(intervals)
         timelines.append({
@@ -83,6 +94,8 @@ def audit_native_progression_timelines(spec):
             "time_origin": origin,
             "event_count": len(events),
             "events": events,
+            "observation_clusters": clusters,
+            "same_timestamp_event_order_inferred": False,
             "adjacent_intervals": intervals,
             "normal_human_playtime_verified": False,
             "full_game_parity_verified": False,
