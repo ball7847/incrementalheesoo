@@ -1,12 +1,21 @@
 """Diff validated generated snapshot and tracked reference; fail closed on source drift."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 
 def inspect(current, candidate):
     a=json.loads(Path(current).read_text(encoding="utf-8"))
     b=json.loads(Path(candidate).read_text(encoding="utf-8"))
+    for label, item in (("current",a),("candidate",b)):
+        sha=item["source"].get("commit","")
+        if not isinstance(sha,str) or not re.fullmatch(r"[0-9a-f]{40}",sha):
+            raise ValueError(f"{label}: invalid source commit SHA")
+        if item["source"].get("repository")!="ball7847/poketreeincremental":
+            raise ValueError(f"{label}: unexpected source repository")
+    if a["source"].get("repository")!=b["source"].get("repository"):
+        raise ValueError("Source repository changed")
     if a["schema"]!=b["schema"]:
         raise ValueError("Schema version changed")
     if a["source"]["logic_fingerprints"]!=b["source"]["logic_fingerprints"]:

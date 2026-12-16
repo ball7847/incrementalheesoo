@@ -22,6 +22,18 @@ class SyncSafety(unittest.TestCase):
         self.assertEqual(len(m.eligible(__import__("integrations.poketree.model",fromlist=["State"]).State())),0)
         self.assertTrue(audit_dependencies(m)["all_open"])
 
+    def test_invalid_source_identity_is_rejected(self):
+        base=load_reference()
+        with TemporaryDirectory() as root:
+            a,b=Path(root)/"old.json",Path(root)/"new.json"
+            a.write_text(json.dumps(base),encoding="utf-8")
+            for field,value in (("commit","not-a-commit"),("repository","another/repository")):
+                candidate=json.loads(json.dumps(base))
+                candidate["source"][field]=value
+                b.write_text(json.dumps(candidate),encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    sync.inspect(a,b)
+
     def test_metadata_only_patch_is_not_a_new_rules_pr(self):
         base=load_reference()
         with TemporaryDirectory() as root:
