@@ -31,6 +31,7 @@ from .marginal_contribution_audit import audit_marginal_contributions
 from .added_currency_flow_audit import audit_added_currency_flows
 from .source_checkpoint_catalog import evaluate_source_checkpoint_catalog
 from .source_native_progression_timelines import audit_native_progression_timelines
+from .source_native_policy_contrasts import compare_native_policy_goals
 from .source_relative_pacing_bridge import compare_source_relative_pacing
 from .source_evidence_gap_inventory import audit_source_evidence_gaps
 from .source_automation_clock_catalog import evaluate_source_automation_contracts
@@ -68,6 +69,7 @@ EXAMPLES={
  "currency_flow":"added-currency-flow-audit.json",
  "source_checkpoints":"source-checkpoint-catalog.json",
  "source_timelines":"source-checkpoint-catalog.json",
+ "source_policy_contrasts":"source-checkpoint-catalog.json",
  "source_relative":"source-relative-pacing-bridge.json",
  "source_gaps":"source-evidence-gap-inventory.json",
  "source_automation":"source-automation-clock-contracts.json",
@@ -114,6 +116,7 @@ def evaluate_request(payload):
          "currency_flow":audit_added_currency_flows,
          "source_checkpoints":evaluate_source_checkpoint_catalog,
          "source_timelines":audit_native_progression_timelines,
+         "source_policy_contrasts":compare_native_policy_goals,
          "source_relative":compare_source_relative_pacing,
          "source_gaps":audit_source_evidence_gaps,
          "source_automation":evaluate_source_automation_contracts,
