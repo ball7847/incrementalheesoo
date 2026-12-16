@@ -3,6 +3,14 @@
   "scope": "same source fixture, event semantics, clock axis and time origin; policy variants only",
   "comparisons": [
     {
+      "id": "shark-p1-invest-or-save-second-prestige",
+      "game": "shark",
+      "event_semantics": "second_prestige_reset",
+      "policy_a_event_id": "shark-save-second-prestige-reset",
+      "policy_b_event_id": "shark-second-reset-p1",
+      "description": "Native 30fps Shark second Prestige reset; save shard vs buy p1 immediately after first reset"
+    },
+    {
       "id": "tpt-p11-purchase-policy-second-prestige",
       "game": "tpt",
       "event_semantics": "second_prestige_clicked",
