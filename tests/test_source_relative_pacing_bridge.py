@@ -62,10 +62,7 @@ class RelativePacingBridgeTests(unittest.TestCase):
         spec=fixture()
         spec["synthetic"]["scenario"]["structure"]["layers"][
             "first_layer"]["requires"][0]["value"]="0"
-        with self.assertRaises(ValueError):
-            # The model may see the first event at 0; ratio undefined.
-            # A structured report, not a fabricated ratio, is expected below.
-            raise ValueError("placeholder")
+        # A first event at t=0 has an undefined interval/start ratio.
         out=compare_source_relative_pacing(spec)
         self.assertEqual(out["status"],"synthetic_first_timestamp_not_positive")
         self.assertIsNone(out["synthetic_relative_interval_to_first"])
