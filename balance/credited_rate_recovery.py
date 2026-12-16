@@ -4,7 +4,14 @@ Accepted credits exclude hardcap-discarded production. This is not an
 instantaneous production-rate estimate: event-jump intervals are averaged and
 a recovery is reported at the observed interval END, never backdated.
 """
-from decimal import Decimal
+from decimal import Decimal, Inexact, localcontext
+
+
+def credited_interval_rate(accepted, interval):
+    # Reporting must not change the exact-integer/trapped-inexact simulation.
+    with localcontext() as context:
+        context.traps[Inexact] = False
+        return accepted / interval
 
 
 def begin_credited_recovery(time, ident, count, kind, last_rates, currencies):
@@ -41,7 +48,7 @@ def observe_credited_recovery(window, start, end, credited):
     for key, amount in credited.items():
         if not isinstance(amount, Decimal) or not amount.is_finite() or amount < 0:
             raise ValueError("Invalid accepted production credit")
-        rate = amount / (end - start)
+        rate = credited_interval_rate(amount, end - start)
         rates[key] = rate
         row = window["currencies"][key]
         if row["first_post_reset_interval_credited_rate"] is None:
