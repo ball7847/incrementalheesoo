@@ -1,6 +1,12 @@
 name: PokeTree automatic source rule synchronization
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/poketree-auto-sync.yml'
+      - 'integrations/poketree/extract-rules.mjs'
+      - 'integrations/poketree/sync-status.py'
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:

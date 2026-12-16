@@ -41,6 +41,35 @@ jobs:
           node research/integrations/poketree/extract-rules.mjs source /tmp/poketree-extracted.json "$(git -C source rev-parse HEAD)"
           python research/integrations/poketree/sync-status.py research/integrations/poketree/reference.json /tmp/poketree-extracted.json --report /tmp/poketree-sync-status.json
           python -c 'import json; x=json.load(open("/tmp/poketree-sync-status.json")); assert not x["changed"] and not x["metadata_only"], x'
+      - name: Test automatic sync accepts data edits and rejects algorithm edits
+        run: |
+          cp -a source "$RUNNER_TEMP/poketree-fixture"
+          python - "$RUNNER_TEMP/poketree-fixture/web-game/src/pokemon.js" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1])
+          s=p.read_text(encoding="utf8")
+          before='name:"꼬렛",types:["normal"],requires:{tree:8}'
+          assert before in s
+          p.write_text(s.replace(before,'name:"꼬렛",types:["normal"],requires:{tree:12}',1),encoding="utf8")
+          PY
+          node research/integrations/poketree/extract-rules.mjs "$RUNNER_TEMP/poketree-fixture" /tmp/poketree-edited.json "$(git -C source rev-parse HEAD)"
+          python research/integrations/poketree/sync-status.py research/integrations/poketree/reference.json /tmp/poketree-edited.json --report /tmp/poketree-edit-status.json
+          python -c 'import json; x=json.load(open("/tmp/poketree-edit-status.json")); assert x["changed"], x'
+          python - "$RUNNER_TEMP/poketree-fixture/web-game/src/pokemon.js" <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path(sys.argv[1])
+          s=p.read_text(encoding="utf8")
+          assert "return 5+Math.floor" in s
+          p.write_text(s.replace("return 5+Math.floor","return 6+Math.floor",1),encoding="utf8")
+          PY
+          if node research/integrations/poketree/extract-rules.mjs "$RUNNER_TEMP/poketree-fixture" /tmp/poketree-invalid.json "$(git -C source rev-parse HEAD)"; then
+            echo "ERROR: semantic game logic drift must fail closed"
+            exit 1
+          else
+            echo "Unsupported game logic drift blocked as intended"
+          fi
       - name: Compare source JS game formula and 14 species to Python research adapter
         run: |
           node research/integrations/poketree/source-parity.mjs source /tmp/poketree-parity.json
