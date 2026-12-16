@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "source_commit": "dbb795278da3b7bc986f3796ba29bfc19e90c501",
+  "status_definitions": {
+    "implemented": "Executable code exists; not necessarily validated against an original game.",
+    "partial": "Executable subset exists; known gaps remain.",
+    "research": "Evidence or reference material exists, but an executable universal feature is not claimed.",
+    "not_supported": "No supported feature is claimed."
+  },
+  "features": [
+    {
+      "id": "economic_simulation",
+      "status": "implemented",
+      "code": [
+        "balance/engine.py"
+      ],
+      "tests": [
+        "tests/test_balance.py"
+      ],
+      "source_game_verified": false
+    },
+    {
+      "id": "structural_scenario",
+      "status": "partial",
+      "code": [
+        "balance/structural_scenario_cli.py",
+        "balance/automation_lifecycle_runtime.py"
+      ],
+      "tests": [],
+      "source_game_verified": false
+    },
+    {
+      "id": "full_horizon_parity",
+      "status": "partial",
+      "code": [
+        "balance/full_horizon_parity_audit.py"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Bounded synthetic horizon; up to 100000 fixed evaluations.",
+        "Not source-game full parity."
+      ]
+    },
+    {
+      "id": "automation_lifecycle",
+      "status": "partial",
+      "code": [
+        "balance/automation_stage_portfolio_audit.py"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Synthetic observation is distinct from original game first-execution time."
+      ]
+    },
+    {
+      "id": "reset_nominal_rate_recovery",
+      "status": "implemented",
+      "code": [
+        "balance/reset_production_rate_recovery.py",
+        "balance/reset_rate_policy_audit.py"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Before hard cap; not realized credited rate."
+      ]
+    },
+    {
+      "id": "reset_realized_credit_recovery",
+      "status": "not_supported",
+      "code": [],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Needs currency flow and hardcap-aware accounting."
+      ]
+    },
+    {
+      "id": "source_evidence_gap_inventory",
+      "status": "partial",
+      "code": [
+        "balance/source_evidence_gap_inventory.py"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Based on three source catalogs; not total historical mining corpus."
+      ]
+    },
+    {
+      "id": "design_portfolio_abc",
+      "status": "partial",
+      "code": [
+        "balance/structural_design_portfolio.py"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Explicit candidate definitions; not universal automatic game design."
+      ]
+    },
+    {
+      "id": "local_structural_workbench",
+      "status": "partial",
+      "code": [
+        "balance/structural_web_app.py"
+      ],
+      "tests": [],
+      "source_game_verified": false
+    },
+    {
+      "id": "whole_game_source_parity",
+      "status": "not_supported",
+      "code": [],
+      "tests": [],
+      "source_game_verified": false
+    },
+    {
+      "id": "human_elapsed_playtime_prediction",
+      "status": "not_supported",
+      "code": [],
+      "tests": [],
+      "source_game_verified": false
+    },
+    {
+      "id": "original_shark_automation_injected_gate",
+      "status": "research",
+      "code": [
+        "games/shark/original-first-automation-stage-gates.cjs"
+      ],
+      "tests": [],
+      "source_game_verified": false,
+      "limitations": [
+        "Injected source states; not a normal-play unlock timeline."
+      ]
+    }
+  ]
+}
