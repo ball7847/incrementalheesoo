@@ -1,5 +1,7 @@
 # PokeTree Incremental → 별도 밸런싱 연구 도구
 
+> **2026-12-17 다음 대화 재개:** [포켓몬 성장 효과 기획 + 40회 실제 시뮬레이션 진단 + 구매 전략 개선 과제](pokemon-effects-next-session.md). 포켓몬 고유 효과는 사용자 승인/게임 구현 전의 **기획 후보**입니다. 시뮬레이터 코드에 자동 적용하지 마세요.
+
 ## 목적 및 분리 원칙
 
 - 이 모듈은 **`ball7847/incrementalheesoo`** 안에서만 실행한다. 게임 저장소 `ball7847/poketreeincremental`의 `web-game`, `dist`, GitHub Pages 배포 설정 및 다운로드 크기에는 **어떠한 변경도 없다**.
