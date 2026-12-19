@@ -1,0 +1,49 @@
+name: PokeTree v2 source audit (manual; no sync)
+
+# Only manual invocation. Never re-enable schedule before full Python tick,
+# Pokemon effect, arrival, save and influence milestone parity is demonstrated.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-current-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research-only repository
+        uses: actions/checkout@v4
+        with:
+          path: research
+          persist-credentials: false
+      - name: Checkout current PokeTree source read-only
+        uses: actions/checkout@v4
+        with:
+          repository: ball7847/poketreeincremental
+          ref: main
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install game JS engine dependency
+        working-directory: game
+        run: npm ci --no-audit --no-fund
+      - name: Generate independent source-audited v2 snapshot from running JS
+        run: |
+          mkdir -p "$RUNNER_TEMP/poketree-v2"
+          node research/integrations/poketree/audit-current-v2.mjs \
+            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)"
+      - name: Independently check v2 numeric LP, cost and influence fixtures
+        run: python research/integrations/poketree/validate-v2.py "$RUNNER_TEMP/poketree-v2/source-v2.json"
+      - name: Preserve audit report for review
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poketree-v2-readonly-audit
+          path: ${{ runner.temp }}/poketree-v2/source-v2.json
+          retention-days: 14
