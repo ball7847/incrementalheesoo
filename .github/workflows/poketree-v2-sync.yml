@@ -1,9 +1,12 @@
 name: PokeTree v2 rules sync (review-only)
 
-# During initial verification this workflow runs only after changes to itself
-# or the preparation script. No game updates, no auto-merge, no v1 mutation.
+# Read-only source verification and review-only reference PR.
+# Unsupported source drift is blocked without recurring failure emails.
+# No game updates, no auto-merge, no v1 mutation.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
     paths:
@@ -76,6 +79,8 @@ jobs:
             --github-output "$GITHUB_OUTPUT"
       - name: Open review-only rules PR
         if: steps.diff.outputs.changed == 'true'
+        id: propose
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           path: research
@@ -97,6 +102,12 @@ jobs:
               and full-game time-to-goal parity are not certified.
           add-paths: |
             integrations/poketree/reference-v2.json
+      - name: Report when GitHub Actions cannot create PRs
+        if: steps.propose.outcome == 'failure'
+        run: |
+          echo "::warning::Verified rules branch may be updated, but GitHub Actions PR creation is disallowed by repository Actions settings."
+          echo "Enable Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests."
+          echo "Existing draft PR: https://github.com/ball7847/incrementalheesoo/pull/311"
       - name: Preserve audit or blocked-adapter diagnostics
         if: always()
         uses: actions/upload-artifact@v4
