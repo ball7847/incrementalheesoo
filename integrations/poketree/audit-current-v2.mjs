@@ -131,12 +131,59 @@ function sourceTrace(policy,horizon=360){
  return {policy,seconds:horizon,draw:0.25,checkpoints};
 }
 const traces=["idle","tree-first","balanced"].map(p=>sourceTrace(p));
+// Bounded regression scenarios for actual-v6 milestone calibration, automation
+// and v6 save roundtrip, using the original source functions (no mocks).
+const D=(await load("large-number.js")).LargeNumber;
+const milestoneInitial={...game.freshState(),
+  levels:{tree:10,leaves:10,root:9,stem:0},
+  growth:D.from("1000000000000"),lifetime:D.from("1000000000000"),
+  influenceMeters:125,playSeconds:123};
+const milestoneBought=game.buy(milestoneInitial,"root");
+verify(milestoneBought.bought&&milestoneBought.state.influenceMilestone!==null,
+  "RL9->RL10 must recalibrate 1km influence milestone");
+let milestoneState=milestoneBought.state;
+for(let t=0;t<600;t++)milestoneState=game.tick(milestoneState,1,()=>0.25);
+near(milestoneState.influenceMeters,1000,"600s raw influence milestone",1e-8);
+const milestoneScenario={
+ startMeters:125,startSeconds:123,levelsBefore:{...milestoneInitial.levels},
+ buyCost:game.upgradeCosts("root",9,milestoneInitial).growth.toString(),
+ milestone:milestoneBought.state.influenceMilestone,
+ after600:{rawMeters:milestoneState.influenceMeters,effectiveRadiusKm:game.influence(milestoneState),
+  levels:{...milestoneState.levels},pokemon:{...milestoneState.pokemon},
+  arrivalElapsed:milestoneState.arrivalElapsed}
+};
+const autoInitial={...game.freshState(),
+  growth:D.from("1000000000"),lifetime:D.from("1000000000"),
+  levels:{tree:20,leaves:12,root:12,stem:0},
+  pokemon:{pikachu:1,rattata:1},energy:{...game.freshState().energy,
+   normal:D.from(10000),grass:D.from(10000),ground:D.from(10000)},
+  autoBuy:{tree:true,leaves:true,root:true,stem:true},
+  influenceMeters:100,playSeconds:45};
+const autoAfter=game.tick(autoInitial,0.05,()=>0.25);
+const automationScenario={dt:0.05,
+ start:{levels:{...autoInitial.levels},life:autoInitial.growth.toString(),
+  lifetime:autoInitial.lifetime.toString(),meters:autoInitial.influenceMeters,
+  pokemon:{...autoInitial.pokemon},
+  energy:Object.fromEntries(TYPE_IDS.map(type=>[type,autoInitial.energy[type].toString()])),
+  autoBuy:{...autoInitial.autoBuy}},
+ after:{levels:{...autoAfter.levels},life:autoAfter.growth.toString(),
+  lifetime:autoAfter.lifetime.toString(),meters:autoAfter.influenceMeters,
+  pokemon:{...autoAfter.pokemon},
+  energy:Object.fromEntries(TYPE_IDS.map(type=>[type,autoAfter.energy[type].toString()]))}
+};
+const saved=game.serialize(autoAfter),restored=game.deserialize(saved);
+verify(game.serialize(restored)===saved,"v6 serialize/deserialize roundtrip must be stable");
+const saveScenario={version:game.SAVE_VERSION,serialized:saved,
+ restored:{levels:{...restored.levels},life:restored.growth.toString(),
+  lifetime:restored.lifetime.toString(),pokemon:{...restored.pokemon},
+  meters:restored.influenceMeters,autoBuy:{...restored.autoBuy}}};
 const snapshot={
  schema:"poketree-snapshot-v2-audit",status:"research-only-not-python-parity",
  source:{repository:"ball7847/poketreeincremental",commit:sha,sha256:sourceHashes},
  saveVersion:game.SAVE_VERSION,balance:BALANCE,
  species,effects:effects.POKEMON_EFFECTS,
  assertions:{costs,productions,influences,profiles:profilesAudited,traces,
+  milestoneScenario,automationScenario,saveScenario,
   starterLife:first.state.growth.toString(),firstLifeRate:game.production(first.state).toString(),
   arrivalWeights:[0,1,2,3,4,6,18,102].map(pokemon.weightForCount)}
 };
