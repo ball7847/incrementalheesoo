@@ -9,7 +9,7 @@ import math
 import re
 import sys
 from pathlib import Path
-from v2_replay import compare_traces
+from v2_replay import compare_traces, compare_regressions
 
 
 def close(actual, expected, label, rel=2e-8):
@@ -213,13 +213,14 @@ def validate(file):
     for profile in raw["assertions"]["profiles"]:
         checks += validate_profile(profile, raw)
     checks += compare_traces(raw,close)
+    checks += compare_regressions(raw,close)
     if raw["assertions"]["starterLife"] != "0" or raw["assertions"]["firstLifeRate"] != "1":
         raise AssertionError("First LP purchase mismatch")
     if raw["assertions"]["arrivalWeights"] != [1,2,5,6,6,7,9,15]:
         raise AssertionError("Pokemon influx weights changed")
     return {"status": "PASS", "bounded_checks": checks,
             "source": src["commit"],
-            "scope": "v2 bounded tick/buy/arrival replay for three policies x 360s plus costs, LP, influence and Pokemon effects; save parity NOT verified"}
+            "scope": "v2 360s x 3 traces, 600s RL10 milestone, 50ms Pikachu automation, v6 save roundtrip contract; older save migration and high magnitudes NOT verified"}
 
 
 if __name__ == "__main__":
