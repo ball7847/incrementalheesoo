@@ -94,7 +94,7 @@ const profilesAudited=profiles.map(profile=>{
   influenceMeters:profile.meters};
  const radius=game.influence(state);
  return {...profile,
-  radiusKm:radius,meters:game.influenceMeters(state),
+  radiusKm:radius,effectiveMeters:game.influenceMeters(state),
   influenceRate:game.influenceRate(state),
   lifePerSecond:game.production(state).toString(),
   eligible:pokemon.eligibleSpecies(SPECIES,state,radius).map(s=>s.id),
