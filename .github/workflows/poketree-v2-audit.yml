@@ -32,7 +32,7 @@ jobs:
           python-version: '3.11'
       - name: Install game JS engine dependency
         working-directory: game
-        run: npm ci --no-audit --no-fund
+        run: npm install --no-audit --no-fund
       - name: Generate independent source-audited v2 snapshot from running JS
         run: |
           mkdir -p "$RUNNER_TEMP/poketree-v2"
