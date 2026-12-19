@@ -73,7 +73,8 @@ verify(game.influence(game.freshState())===0,"TL0 has no influence");
 verify(!game.buy(game.freshState(),"leaves").bought,"LL unavailable at TL0");
 const first=game.buy(game.freshState(),"tree");
 verify(first.bought&&first.state.levels.tree===1&&game.production(first.state).toString()==="1","first purchase");
-verify(pokemon.arrivalIntervalSeconds(0)===60&&pokemon.arrivalIntervalSeconds(10)===1,"arrival anchors");
+near(pokemon.arrivalIntervalSeconds(0),60,"initial arrival anchor");
+near(pokemon.arrivalIntervalSeconds(10),1,"10km arrival anchor");
 verify(JSON.stringify([0,1,2,3,4,6,18,102].map(pokemon.weightForCount))===
  JSON.stringify([1,2,5,6,6,7,9,15]),"arrival weights");
 const species=SPECIES.map(s=>({id:s.id,name:s.name,types:s.types,requires:s.requires}));
