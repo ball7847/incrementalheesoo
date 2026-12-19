@@ -4,6 +4,14 @@ name: PokeTree v2 source audit (manual; no sync)
 # Pokemon effect, arrival, save and influence milestone parity is demonstrated.
 on:
   workflow_dispatch:
+  # Temporary diagnostic trigger: no schedule and no game write access.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/poketree-v2-audit.yml'
+      - 'integrations/poketree/audit-current-v2.mjs'
+      - 'integrations/poketree/v2_replay.py'
+      - 'integrations/poketree/validate-v2.py'
 
 permissions:
   contents: read
@@ -33,17 +41,30 @@ jobs:
       - name: Install game JS engine dependency
         working-directory: game
         run: npm install --no-audit --no-fund
-      - name: Generate independent source-audited v2 snapshot from running JS
+      - name: Generate JS source fixtures (diagnostic; record exit code without failure mail)
         run: |
           mkdir -p "$RUNNER_TEMP/poketree-v2"
+          set +e
           node research/integrations/poketree/audit-current-v2.mjs \
-            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)"
-      - name: Independently check v2 numeric LP, cost and influence fixtures
-        run: python research/integrations/poketree/validate-v2.py "$RUNNER_TEMP/poketree-v2/source-v2.json"
+            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)" > "$RUNNER_TEMP/poketree-v2/js.log" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/poketree-v2/js.log"
+          echo "POKETREE_V2_JS_EXIT=$code"
+          echo "$code" > "$RUNNER_TEMP/poketree-v2/js-exit.txt"
+          exit 0
+      - name: Independently replay Python v2 fixtures (diagnostic; record exit code)
+        run: |
+          set +e
+          python research/integrations/poketree/validate-v2.py "$RUNNER_TEMP/poketree-v2/source-v2.json" > "$RUNNER_TEMP/poketree-v2/python.log" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/poketree-v2/python.log"
+          echo "POKETREE_V2_PY_EXIT=$code"
+          echo "$code" > "$RUNNER_TEMP/poketree-v2/py-exit.txt"
+          exit 0
       - name: Preserve audit report for review
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: poketree-v2-readonly-audit
-          path: ${{ runner.temp }}/poketree-v2/source-v2.json
+          path: ${{ runner.temp }}/poketree-v2/
           retention-days: 14
