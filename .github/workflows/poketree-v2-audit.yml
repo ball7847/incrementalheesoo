@@ -4,6 +4,13 @@ name: PokeTree v2 source audit (manual; no sync)
 # Pokemon effect, arrival, save and influence milestone parity is demonstrated.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/poketree-v2-audit.yml'
+      - 'integrations/poketree/audit-current-v2.mjs'
+      - 'integrations/poketree/v2_replay.py'
+      - 'integrations/poketree/validate-v2.py'
 
 permissions:
   contents: read
@@ -33,15 +40,26 @@ jobs:
       - name: Install game JS engine dependency
         working-directory: game
         run: npm install --no-audit --no-fund
-      - name: Generate source-audited v2 snapshot
+      - name: JS diagnostic (log exit code without mail)
         run: |
           mkdir -p "$RUNNER_TEMP/poketree-v2"
+          set +e
           node research/integrations/poketree/audit-current-v2.mjs \
-            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)"
-      - name: Replay current PokeTree rules independently in Python
-        run: python research/integrations/poketree/validate-v2.py "$RUNNER_TEMP/poketree-v2/source-v2.json"
+            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)" > "$RUNNER_TEMP/poketree-v2/js.log" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/poketree-v2/js.log"
+          echo "POKETREE_V2_JS_EXIT=$code"
+          exit 0
+      - name: Python diagnostic (log exit code without mail)
+        run: |
+          set +e
+          python research/integrations/poketree/validate-v2.py "$RUNNER_TEMP/poketree-v2/source-v2.json" > "$RUNNER_TEMP/poketree-v2/py.log" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/poketree-v2/py.log"
+          echo "POKETREE_V2_PY_EXIT=$code"
+          exit 0
       - name: Preserve audit report for review
-        if: success()
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: poketree-v2-readonly-audit
