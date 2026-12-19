@@ -80,12 +80,34 @@ verify(JSON.stringify([0,1,2,3,4,6,18,102].map(pokemon.weightForCount))===
 const species=SPECIES.map(s=>({id:s.id,name:s.name,types:s.types,requires:s.requires}));
 const sourceFiles=["balance-config.js","balance-model.js","game.js","pokemon.js","pokemon-effects.js","large-number.js"];
 const sourceHashes=Object.fromEntries(sourceFiles.map(p=>[p,createHash("sha256").update(readFileSync(resolve(src,p))).digest("hex")]));
+const profiles=[
+ {tl:0,ll:0,rl:0,sl:0,meters:0,lifetime:"0",pokemon:{}},
+ {tl:8,ll:10,rl:0,sl:0,meters:100,lifetime:"2000",pokemon:{rattata:3,pidgey:1,bellsprout:1}},
+ {tl:16,ll:10,rl:10,sl:0,meters:1200,lifetime:"250000",pokemon:{bulbasaur:1,charmander:1,squirtle:1,mankey:1,weedle:5,caterpie:5}},
+ {tl:25,ll:20,rl:20,sl:2,meters:2500,lifetime:"100000000",pokemon:{rattata:20,raticate:1,sentret:15,furret:1,pikachu:1,eevee:1,obstagoon:1,linoone_galar:20}},
+ {tl:40,ll:25,rl:25,sl:5,meters:10000,lifetime:"1000000000000",pokemon:{zigzagoon:20,zigzagoon_galar:20,linoone:1,linoone_galar:1,lechonk:20,oinkologne_female:1,oinkologne_male:1}}
+];
+const profilesAudited=profiles.map(profile=>{
+ const levels={tree:profile.tl,leaves:profile.ll,root:profile.rl,stem:profile.sl};
+ const state={...game.freshState(),levels,pokemon:profile.pokemon,
+  lifetime:game.freshState().lifetime.add(profile.lifetime),
+  influenceMeters:profile.meters};
+ const radius=game.influence(state);
+ return {...profile,
+  radiusKm:radius,meters:game.influenceMeters(state),
+  influenceRate:game.influenceRate(state),
+  lifePerSecond:game.production(state).toString(),
+  eligible:pokemon.eligibleSpecies(SPECIES,state,radius).map(s=>s.id),
+  modifiers:effects.pokemonModifiers(state),
+  energyRates:Object.fromEntries(Object.entries(game.typeRates(state)).map(([type,value])=>[type,value.toString()]))
+ };
+});
 const snapshot={
  schema:"poketree-snapshot-v2-audit",status:"research-only-not-python-parity",
  source:{repository:"ball7847/poketreeincremental",commit:sha,sha256:sourceHashes},
  saveVersion:game.SAVE_VERSION,balance:BALANCE,
  species,effects:effects.POKEMON_EFFECTS,
- assertions:{costs,productions,influences,
+ assertions:{costs,productions,influences,profiles:profilesAudited,
   starterLife:first.state.growth.toString(),firstLifeRate:game.production(first.state).toString(),
   arrivalWeights:[0,1,2,3,4,6,18,102].map(pokemon.weightForCount)}
 };
