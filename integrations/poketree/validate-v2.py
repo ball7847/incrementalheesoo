@@ -46,6 +46,113 @@ def price(config, upgrade, level):
         raise ValueError("Unsupported upgrade")
 
 
+def pokemon_modifiers(profile, effects):
+    owned = profile["pokemon"]
+    m = {"gpIncrease": 0.0, "gpAmplify": 1.0, "radiusIncrease": 0.0,
+         "arrivalIntervalMultiplier": 1.0,
+         "discount": {k: 1.0 for k in ("tree","leaves","root","stem")},
+         "energyIncrease": {}, "energyAmplify": {}}
+    for sid, effect in effects.items():
+        if owned.get(sid, 0) < 1 or effect["kind"] in ("unlock","pending"):
+            continue
+        for part in effect.get("components", [effect]):
+            kind, target = part["kind"], part.get("target", "")
+            if kind == "discount":
+                for upgrade in target.split(","):
+                    m["discount"][upgrade] *= (1-part["value"])
+            elif kind == "increase":
+                if target == "gp":
+                    m["gpIncrease"] += part["value"]
+                elif target == "radius":
+                    m["radiusIncrease"] += part["value"]
+                else:
+                    dct = m["energyIncrease"]
+                    dct[target] = dct.get(target, 0) + part["value"]
+            elif kind in ("amplify", "count-amplify"):
+                factor = (1 + sum(owned.get(k,0) for k in part["ids"])/100
+                          if kind == "count-amplify" else part["value"])
+                if target == "gp":
+                    m["gpAmplify"] *= factor
+                else:
+                    dct = m["energyAmplify"]
+                    dct[target] = dct.get(target, 1) * factor
+            elif kind == "arrival-interval":
+                m["arrivalIntervalMultiplier"] *= part["value"]
+            else:
+                raise ValueError("Unknown Pokemon modifier: "+kind)
+    return m
+
+
+def meets(q, profile, radius_km):
+    if "anyOf" in q and not any(meets(part,profile,radius_km) for part in q["anyOf"]):
+        return False
+    owned=profile["pokemon"]
+    if any(owned.get(sid,0)!=n for sid,n in q.get("pokemonZero",{}).items()):
+        return False
+    for field,lev in (("tree","tl"),("leaves","ll"),("root","rl")):
+        if field in q and profile[lev] < q[field]:
+            return False
+    if "radius" in q and radius_km*1000 < q["radius"]:
+        return False
+    if "lifetimeGP" in q and Decimal(profile["lifetime"]) < Decimal(q["lifetimeGP"]):
+        return False
+    if "region" in q:
+        return False  # No implemented regions in the source v6 profiles.
+    if any(owned.get(sid,0) < n for sid,n in q.get("pokemon",{}).items()):
+        return False
+    if "pokemonAny" in q and not any(
+        owned.get(sid,0) >= n for sid,n in q["pokemonAny"].items()
+    ):
+        return False
+    return True
+
+
+def compare_object(expected, observed, label):
+    if set(expected)!=set(observed):
+        raise AssertionError(f"{label} keys mismatch: {set(expected)^set(observed)}")
+    for k, val in expected.items():
+        if isinstance(val, dict):
+            compare_object(val,observed[k],f"{label}.{k}")
+        else:
+            close(observed[k],val,f"{label}.{k}")
+
+
+def validate_profile(profile, raw):
+    balance=raw["balance"]
+    mods=pokemon_modifiers(profile, raw["effects"])
+    compare_object(mods,profile["modifiers"],"Pokemon modifiers")
+    tl,ll,rl,sl=(profile[k] for k in ("tl","ll","rl","sl"))
+    base=(0 if tl==0 else tl*(2**tl-tl**1.1)
+          * (1+.12*(ll**(1+sl*.05) if ll else 0)))
+    close(profile["lifePerSecond"],base*(1+mods["gpIncrease"])*mods["gpAmplify"],
+          "Pokemon LP production")
+    meters=(0 if tl==0 else profile["meters"]*(1+mods["radiusIncrease"]))
+    close(profile["radiusKm"],meters/1000,"Pokemon-modified radius")
+    close(profile["influenceRate"],
+          (0 if tl==0 else 8*(tl+1)*(rl+1)/(profile["meters"]+100)
+           *(1+mods["radiusIncrease"])), "Pokemon-modified influence rate")
+    by_id={x["id"]:x for x in raw["species"]}
+    eligible=[sid for sid,species in by_id.items()
+              if meets(species["requires"],profile,profile["radiusKm"])]
+    if eligible!=profile["eligible"]:
+        raise AssertionError("Pokemon eligibility differs: "+repr((eligible,profile["eligible"])))
+    rates={}
+    for sid,n in profile["pokemon"].items():
+        if sid not in by_id:
+            raise AssertionError("Unknown Pokemon "+sid)
+        for typ in by_id[sid]["types"]:
+            rates[typ]=rates.get(typ,0)+n
+    for typ,base_rate in rates.items():
+        expected=(base_rate*(1+mods["energyIncrease"].get(typ,0))
+                  *mods["energyAmplify"].get(typ,1)
+                  *mods["energyAmplify"].get("all-energy",1))
+        if typ not in profile["energyRates"]:
+            raise AssertionError("Missing "+typ+" energy")
+        close(profile["energyRates"][typ],expected,typ+" energy rate")
+    if set(rates)!=set(profile["energyRates"]):
+        raise AssertionError("Extra energy types")
+    return 5+len(eligible)+len(rates)
+
 def validate(file):
     raw = json.loads(Path(file).read_text(encoding="utf-8"))
     if raw.get("schema") != "poketree-snapshot-v2-audit":
@@ -101,16 +208,18 @@ def validate(file):
         expected = max(meters, math.sqrt((meters+100)**2 + 2*factor*seconds)-100)
         close(item["after"], expected, f"TL{tl} RL{rl} influence")
         checks += 1
+    for profile in raw["assertions"]["profiles"]:
+        checks += validate_profile(profile, raw)
     if raw["assertions"]["starterLife"] != "0" or raw["assertions"]["firstLifeRate"] != "1":
         raise AssertionError("First LP purchase mismatch")
     if raw["assertions"]["arrivalWeights"] != [1,2,5,6,6,7,9,15]:
         raise AssertionError("Pokemon influx weights changed")
     return {"status": "PASS", "bounded_checks": checks,
             "source": src["commit"],
-            "scope": "v2 numeric cost/LP/influence fixtures only; full tick/arrival/effects parity NOT verified"}
+            "scope": "v2 numeric costs, LP/influence, Pokemon unlock/effects and energy fixture checks; full tick/arrival/save parity NOT verified"}
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise SystemExit("Usage: python -m integrations.poketree.validate-v2 PATH")
+        raise SystemExit("Usage: python integrations/poketree/validate-v2.py PATH")
     print(json.dumps(validate(sys.argv[1]), ensure_ascii=False))
