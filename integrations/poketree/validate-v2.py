@@ -127,6 +127,7 @@ def validate_profile(profile, raw):
     close(profile["lifePerSecond"],base*(1+mods["gpIncrease"])*mods["gpAmplify"],
           "Pokemon LP production")
     meters=(0 if tl==0 else profile["meters"]*(1+mods["radiusIncrease"]))
+    close(profile["effectiveMeters"],meters,"Pokemon-modified meters")
     close(profile["radiusKm"],meters/1000,"Pokemon-modified radius")
     close(profile["influenceRate"],
           (0 if tl==0 else 8*(tl+1)*(rl+1)/(profile["meters"]+100)
