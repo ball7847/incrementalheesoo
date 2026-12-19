@@ -102,12 +102,41 @@ const profilesAudited=profiles.map(profile=>{
   energyRates:Object.fromEntries(Object.entries(game.typeRates(state)).map(([type,value])=>[type,value.toString()]))
  };
 });
+// Deterministic source-driven synthetic action policies for independent Python replay.
+// Each trace executes ACTUAL game.tick and game.buy; only synthetic decisions are added.
+function sourceTrace(policy,horizon=360){
+ let current=game.freshState();
+ const checkpoints=[];
+ for(let t=1;t<=horizon;t++){
+  current=game.tick(current,1,()=>0.25);
+  if(policy!=="idle"){
+   const order=policy==="tree-first"?upgradeNames:
+    [...upgradeNames].sort((a,b)=>
+      current.levels[a]-current.levels[b]||upgradeNames.indexOf(a)-upgradeNames.indexOf(b));
+   for(const upgrade of order){
+    const result=game.buy(current,upgrade);
+    if(result.bought){current=result.state;break;}
+   }
+  }
+  if(t%30===0){
+   checkpoints.push({t,levels:{...current.levels},
+    life:current.growth.toString(),lifetime:current.lifetime.toString(),
+    radiusKm:game.influence(current),rawMeters:current.influenceMeters,
+    influencePower:current.influenceRatePower,
+    milestone:current.influenceMilestone,
+    pokemon:{...current.pokemon},arrivalElapsed:current.arrivalElapsed,
+    energy:Object.fromEntries(TYPE_IDS.map(type=>[type,current.energy[type].toString()]))});
+  }
+ }
+ return {policy,seconds:horizon,draw:0.25,checkpoints};
+}
+const traces=["idle","tree-first","balanced"].map(p=>sourceTrace(p));
 const snapshot={
  schema:"poketree-snapshot-v2-audit",status:"research-only-not-python-parity",
  source:{repository:"ball7847/poketreeincremental",commit:sha,sha256:sourceHashes},
  saveVersion:game.SAVE_VERSION,balance:BALANCE,
  species,effects:effects.POKEMON_EFFECTS,
- assertions:{costs,productions,influences,profiles:profilesAudited,
+ assertions:{costs,productions,influences,profiles:profilesAudited,traces,
   starterLife:first.state.growth.toString(),firstLifeRate:game.production(first.state).toString(),
   arrivalWeights:[0,1,2,3,4,6,18,102].map(pokemon.weightForCount)}
 };
