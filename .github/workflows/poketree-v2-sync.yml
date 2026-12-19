@@ -44,6 +44,8 @@ jobs:
       - name: Install game runtime
         working-directory: game
         run: npm install --no-audit --no-fund
+      - name: Verify v2 semantic diff and no-op safety
+        run: python -m unittest discover -s research/tests -p 'test_poketree_v2_sync.py' -v
       - name: Independently audit engine, simulation, Pokemon and save model
         id: verify
         shell: bash
