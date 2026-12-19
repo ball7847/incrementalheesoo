@@ -1,0 +1,107 @@
+name: PokeTree v2 rules sync (review-only)
+
+# During initial verification this workflow runs only after changes to itself
+# or the preparation script. No game updates, no auto-merge, no v1 mutation.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/poketree-v2-sync.yml'
+      - 'integrations/poketree/prepare-v2-sync.py'
+
+concurrency:
+  group: poketree-v2-rules-sync
+  cancel-in-progress: false
+
+jobs:
+  verify-and-propose:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          path: research
+      - name: Checkout actual PokeTree game read-only
+        uses: actions/checkout@v4
+        with:
+          repository: ball7847/poketreeincremental
+          ref: main
+          path: game
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install game runtime
+        working-directory: game
+        run: npm install --no-audit --no-fund
+      - name: Independently audit engine, simulation, Pokemon and save model
+        id: verify
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/poketree-v2"
+          if ! node research/integrations/poketree/audit-current-v2.mjs \
+            game "$RUNNER_TEMP/poketree-v2/source-v2.json" "$(git -C game rev-parse HEAD)" \
+              > "$RUNNER_TEMP/poketree-v2/js.log" 2>&1; then
+            cat "$RUNNER_TEMP/poketree-v2/js.log"
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::PokeTree source changed beyond approved v2 adapter; rule PR blocked."
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/poketree-v2/js.log"
+          if ! python research/integrations/poketree/validate-v2.py \
+            "$RUNNER_TEMP/poketree-v2/source-v2.json" \
+              > "$RUNNER_TEMP/poketree-v2/python.log" 2>&1; then
+            cat "$RUNNER_TEMP/poketree-v2/python.log"
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::PokeTree JS/Python v2 parity mismatch; rule PR blocked."
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/poketree-v2/python.log"
+          echo "passed=true" >> "$GITHUB_OUTPUT"
+      - name: Prepare semantic rule changes only
+        if: steps.verify.outputs.passed == 'true'
+        id: diff
+        run: |
+          python research/integrations/poketree/prepare-v2-sync.py \
+            "$RUNNER_TEMP/poketree-v2/source-v2.json" \
+            research/integrations/poketree/reference-v2.json \
+            research/integrations/poketree/reference-v2.json \
+            --github-output "$GITHUB_OUTPUT"
+      - name: Open review-only rules PR
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          path: research
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/poketree-v2-rules
+          delete-branch: true
+          commit-message: 'chore(poketree): propose independently verified v2 rules ${{ steps.diff.outputs.game_sha }}'
+          title: 'PokeTree: review independently verified v2 rules'
+          body: |
+            PokeTree source rules have changed or a v2 reference is being bootstrapped.
+            Original game source SHA: `${{ steps.diff.outputs.game_sha }}`.
+
+            - Source game JS modules were executed read-only.
+            - Independent Python v2 replay and bounded assertions passed.
+            - Only the research `integrations/poketree/reference-v2.json` is proposed.
+            - Game files, simulation v1 and deployments are **not** edited.
+            - This PR requires human review and is **never auto-merged**.
+            - Validation is limited to covered rules; legacy saves, huge magnitudes,
+              and full-game time-to-goal parity are not certified.
+          add-paths: |
+            integrations/poketree/reference-v2.json
+      - name: Preserve audit or blocked-adapter diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poketree-v2-sync-diagnostics
+          path: ${{ runner.temp }}/poketree-v2/
+          if-no-files-found: ignore
+          retention-days: 14
