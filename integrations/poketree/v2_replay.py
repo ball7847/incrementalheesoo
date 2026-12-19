@@ -266,6 +266,72 @@ class Replay:
         return checkpoints
 
 
+def compare_regressions(snapshot,close):
+    """Replay source v6 milestone calibration and 50ms Pikachu automation.
+
+    The save fixture independently checks the JSON contract; this is not
+    a full cross-language save migration implementation.
+    """
+    model=Replay(snapshot)
+    checks=0
+    milestone=snapshot["assertions"]["milestoneScenario"]
+    st=State(life=1e12,lifetime=1e12,
+             levels=dict(milestone["levelsBefore"]),
+             influence_meters=milestone["startMeters"],
+             seconds=milestone["startSeconds"])
+    if not model.buy(st,"root"):
+        raise AssertionError("Milestone RL10 purchase refused")
+    if st.milestone is None:
+        raise AssertionError("Milestone calibration missing")
+    for k in ("atSeconds","startMeters","power","tree","root"):
+        close(milestone["milestone"][k],st.milestone[k],"Milestone "+k)
+        checks+=1
+    for _ in range(600):
+        model.tick(st,1,.25)
+    after=milestone["after600"]
+    close(after["rawMeters"],st.influence_meters,"600s milestone raw radius",rel=1e-7)
+    close(after["effectiveRadiusKm"],model.influence_km(st),
+          "600s milestone effective radius",rel=1e-7)
+    close(after["arrivalElapsed"],st.arrival_elapsed,
+          "600s milestone arrival clock",rel=1e-6)
+    if after["levels"]!=st.levels or after["pokemon"]!=st.pokemon:
+        raise AssertionError("600s milestone population or levels diverged")
+    checks+=5
+
+    scenario=snapshot["assertions"]["automationScenario"]
+    start=scenario["start"]
+    auto=State(life=float(start["life"]),lifetime=float(start["lifetime"]),
+               levels=dict(start["levels"]),pokemon=dict(start["pokemon"]),
+               energy={k:float(v) for k,v in start["energy"].items()},
+               influence_meters=float(start["meters"]),
+               seconds=45,auto_buy=dict(start["autoBuy"]))
+    model.tick(auto,scenario["dt"],.25)
+    observed=scenario["after"]
+    if auto.levels!=observed["levels"] or auto.pokemon!=observed["pokemon"]:
+        raise AssertionError("Pikachu auto-buy levels or species count diverged")
+    for key,val in (("life",auto.life),("lifetime",auto.lifetime),("meters",auto.influence_meters)):
+        close(observed[key],val,"50ms Pikachu auto-buy "+key,rel=1e-6)
+        checks+=1
+    for kind,v in auto.energy.items():
+        close(observed["energy"][kind],v,"50ms auto-buy energy "+kind,rel=1e-6)
+        checks+=1
+
+    save=snapshot["assertions"]["saveScenario"]
+    payload=__import__("json").loads(save["serialized"])
+    if payload.get("version")!=6 or save["version"]!=6:
+        raise AssertionError("Unexpected save version")
+    if payload["levels"]!=save["restored"]["levels"] or payload["pokemon"]!=save["restored"]["pokemon"]:
+        raise AssertionError("v6 save did not preserve levels or species")
+    if payload["autoBuy"]!=save["restored"]["autoBuy"]:
+        raise AssertionError("v6 save automation drift")
+    if float(payload["influenceMeters"])!=save["restored"]["meters"]:
+        raise AssertionError("v6 save influence drift")
+    close(payload["life"],save["restored"]["life"],"save v6 life")
+    close(payload["lifetimeLife"],save["restored"]["lifetime"],"save v6 lifetime")
+    checks+=6
+    return checks
+
+
 def compare_traces(snapshot,close):
     replay=Replay(snapshot)
     count=0
