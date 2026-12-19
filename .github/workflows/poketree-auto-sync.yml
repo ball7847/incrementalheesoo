@@ -1,14 +1,8 @@
 name: PokeTree automatic source rule synchronization
 
+# Paused 2026-12-19: game engine drift requires manual parity review.
+# Keep manual diagnostics available; no scheduled runs or push-triggered failure mail.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/poketree-auto-sync.yml'
-      - 'integrations/poketree/extract-rules.mjs'
-      - 'integrations/poketree/sync-status.py'
-  schedule:
-    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 concurrency:
