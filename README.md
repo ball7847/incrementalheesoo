@@ -1,11 +1,11 @@
-## PokeTree 자동 규칙 동기화 일시 중지 (2026-12-19)
+## PokeTree v1 중지 및 v2 검토용 자동 규칙 동기화 (2026-12-19)
 
 - **상태: PAUSED** — `.github/workflows/poketree-auto-sync.yml`은 `workflow_dispatch`(수동 실행)만 허용한다. 기존 `schedule: 17 */6 * * *`와 `push` 트리거를 제거해 동일한 자동 실패 알림의 반복을 중단했다. 다른 Actions 워크플로에는 영향이 없다.
 - **실패 원인 확인:** [2026-12-19 실행 #50487050616](https://github.com/ball7847/incrementalheesoo/actions/runs/50487050616)의 `validate` 잡에서 `GAME LOGIC DRIFT` 감지. `balance-model.js`, `game.js`, `pokemon.js`, `large-number.js`, `package.json` 지문이 연구용 기준과 다르다.
 - **단순 해시 교체 금지:** `integrations/poketree/reference.json`은 옛 TL 비용(10×1.76ⁿ 계열), 옛 잎 보너스 35%, 14종 포켓몬, 고정 반지름 모델을 표현하는 `poketree-snapshot-v1` 데이터다. 실제 게임은 TL 초기가격 [10,17] 이후 ×3.5, LL +12%p와 TL2 해금, SL, 누적 시간형 영향력, 다수 포켓몬 및 별도 효과를 도입했다. 단순 지문 갱신은 시뮬레이터의 수치적 일치성을 입증하지 못한다.
 - **복구 절차:** (1) 현재 게임 API/저장 v6/강화 비용·생산·영향력·유입·타입 에너지/포켓몬 효과를 명시적으로 조사한다. (2) 스냅샷 v2 및 Python 경제 모델/추출기/유효성검사기를 변경한다. (3) 원본 JS의 틱·구매·유입 추적을 Python과 동일 초기 상태·난수로 비교한다. (4) 변경 데이터가 단순 UI 수정인지 게임 로직 변경인지 구별하되, 지원하지 않는 로직은 반드시 **실패로 차단**한다. (5) 게임 코드와 Python 모델의 회귀/패리티 테스트가 모두 통과한 후에만 정기 트리거를 복원한다.
 - 현 시점에는 **자동 동기화가 동작하지 않는다**. 게임 저장소의 배포·자동저장·개별 증분형 게임 마이닝 작업을 중지한 것이 아니다.
-- **v2 부분 복구(읽기 전용):** [감사·검증 범위 및 실행법](integrations/poketree/V2-AUDIT.md), [원본 JS 규칙 검사기](integrations/poketree/audit-current-v2.mjs), [독립 Python 검증기](integrations/poketree/validate-v2.py), [수동 실행 워크플로](.github/workflows/poketree-v2-audit.yml)를 추가했다. 2026-12-19 [진단 실행 #50488307667](https://github.com/ball7847/incrementalheesoo/actions/runs/50488307667)에서 원본 JS 및 독립 Python 검증기 모두 종료 코드 0, **3개 정책×360초·1,243개 검증 통과**를 확인했다. 다만 v1 시뮬레이터 교체 및 장시간 tick/arrival·저장 호환성 완전 검증은 미완료다. 따라서 정기 실행은 계속 중지한다.
+- **v2 부분 복구(읽기 전용):** [감사·검증 범위 및 실행법](integrations/poketree/V2-AUDIT.md), [원본 JS 규칙 검사기](integrations/poketree/audit-current-v2.mjs), [독립 Python 검증기](integrations/poketree/validate-v2.py), [수동 실행 워크플로](.github/workflows/poketree-v2-audit.yml)를 추가했다. 2026-12-19 [진단 실행 #50488307667](https://github.com/ball7847/incrementalheesoo/actions/runs/50488307667)에서 원본 JS 및 독립 Python 검증기 모두 종료 코드 0, **3개 정책×360초·1,243개 검증 통과**를 확인했다. 다만 v1 시뮬레이터 교체 및 장시간 tick/arrival·저장 호환성 완전 검증은 미완료다. 구형 v1 정기 실행은 계속 중지하지만, 신규 v2 규칙 검사·검토용 동기화는 6시간 간격으로 별도 운영한다. GitHub Actions PR 생성 권한이 아직 차단돼 있으므로 자동 PR 생성은 저장소 설정 변경 전까지 제한된다.
 
 # 증분형 게임 설계 지식베이스
 
