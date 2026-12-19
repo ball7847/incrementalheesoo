@@ -1,4 +1,4 @@
-name: PokeTree automatic source rule synchronization
+name: PokeTree legacy v1 sync (PAUSED)
 
 # Paused 2026-12-19: game engine drift requires manual parity review.
 # Keep manual diagnostics available; no scheduled runs or push-triggered failure mail.
@@ -11,6 +11,9 @@ concurrency:
 
 jobs:
   validate:
+    # Legacy v1 model is incompatible with current game; prevent manual failures.
+    # Use the separate manual v2 read-only audit until full model parity exists.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
